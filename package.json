@@ -8,7 +8,8 @@
     "start": "react-native start",
     "test": "jest",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
-    "generate": "graphql-codegen --config codegen.yml"
+    "generate": "graphql-codegen --config codegen.yml",
+    "clean": "rm -f yarn.lock && rm -rf node_modules && yarn cache clean && yarn"
   },
   "dependencies": {
     "@apollo/client": "^3.8.1",
