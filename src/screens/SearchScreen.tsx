@@ -29,7 +29,7 @@ const SearchScreen = () => {
 
   const navigation = useNavigation<RootNavigationProp>();
   const [search, {error}] = useLazyQuery<SearchQuery, SearchQueryVariables>(
-    SEARCH
+    SEARCH,
   );
   const {display} = useToast();
   const timeoutRef = useRef<NodeJS.Timeout>();
@@ -149,13 +149,13 @@ const SearchScreen = () => {
     return (
       <>
         {loading &&
-          [1, 2, 3, 4, 5].map((item) => (
+          [1, 2, 3, 4, 5].map(item => (
             <Skeleton width="100%" height={70} key={item} />
           ))}
         {renderLyrics()}
         {renderUsers()}
         {!users.length && !lyrics.length && !loading && searchText && (
-          <Text type="MontserratSemiBold" style="text-center text-xl">
+          <Text type="semiBold" style="text-center text-xl">
             No result
           </Text>
         )}
@@ -169,7 +169,7 @@ const SearchScreen = () => {
         <HideKeyboard>
           <Gutter>
             <View style={tw.style('mb-3')}>
-              <Text style="mb-5 text-2xl text-center" type="MontserratBold">
+              <Text style="mb-5 text-2xl text-center" type="bold">
                 Search
               </Text>
               <Input

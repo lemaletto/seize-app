@@ -35,7 +35,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
   };
 
   const [activeComments, setActiveComments] = useState<Comment[]>(
-    lyrics.comments
+    lyrics.comments,
   );
 
   const {me} = useMe();
@@ -88,7 +88,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
           hideActionSheet();
         }}
       />,
-      () => {}
+      () => {},
     );
   };
 
@@ -96,7 +96,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
     let intervalId: NodeJS.Timeout;
     if (activeComments.length > 1) {
       intervalId = setInterval(async () => {
-        setActiveComments((prev) => {
+        setActiveComments(prev => {
           const commentsExceptFirst = prev.filter((_, index) => index !== 0);
           return [...commentsExceptFirst, prev[0]];
         });
@@ -111,8 +111,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
       <Animated.View
         entering={FadeIn}
         exiting={FadeOut}
-        style={tw`flex-row items-center gap-2`}
-      >
+        style={tw`flex-row items-center gap-2`}>
         <Avatar user={user} size={5} />
         <Text numberOfLines={1}>{activeComments[0].comment}</Text>
       </Animated.View>
@@ -133,16 +132,14 @@ const LyricsPreview = ({lyrics, user}: Props) => {
               })
             }
             activeOpacity={0.1}
-            style={tw`mr-2`}
-          >
+            style={tw`mr-2`}>
             <Avatar user={user} />
           </TouchableOpacity>
           <Text
-            type="MontserratThin"
+            type="thin"
             onPress={() =>
               navigation.navigate('ProfileScreen', {data: {userId: user}})
-            }
-          >
+            }>
             {user.artistName}
           </Text>
           <Text style="mx-2">•</Text>
@@ -153,8 +150,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
                   lyricsId: lyrics.id,
                 },
               })
-            }
-          >
+            }>
             {lyrics.title.length > 30
               ? `${lyrics.title.substring(0, 30)}...`
               : lyrics.title}
@@ -212,7 +208,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
             onPress={() => {}}
             icon="commentOutline"
           />
-          <Text type="MontserratThin">{lyrics.comments.length}</Text>
+          <Text type="thin">{lyrics.comments.length}</Text>
         </View>
         <View>{activeComments.length > 0 && renderComments()}</View>
       </View>

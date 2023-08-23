@@ -41,7 +41,7 @@ const ProfileScreen = () => {
       variables: {
         userId: me?.id || '',
       },
-    }
+    },
   );
 
   const lyrics = useMemo(() => {
@@ -50,7 +50,7 @@ const ProfileScreen = () => {
 
   const renderLyrics = () => {
     if (lyricsLoading) {
-      return [1, 2, 3, 4].map((item) => (
+      return [1, 2, 3, 4].map(item => (
         <Skeleton height={200} width="100%" key={item} />
       ));
     }
@@ -72,7 +72,7 @@ const ProfileScreen = () => {
     }
 
     return lyrics.map((lyricsItem, index) =>
-      me ? <LyricsPreview user={me} lyrics={lyricsItem} key={index} /> : <></>
+      me ? <LyricsPreview user={me} lyrics={lyricsItem} key={index} /> : <></>,
     );
   };
 
@@ -114,7 +114,7 @@ const ProfileScreen = () => {
                 <Fallback
                   loading={getMeLoading}
                   children={
-                    <Text type="MontserratBold" style=" text-2xl">
+                    <Text type="bold" style=" text-2xl">
                       {me?.artistName}
                     </Text>
                   }
@@ -122,18 +122,14 @@ const ProfileScreen = () => {
                 <Fallback
                   loading={getMeLoading}
                   children={
-                    <Text
-                      type="MontserratExtraLight"
-                      style="text-sm text-center"
-                    >
+                    <Text type="extraLight" style="text-sm text-center">
                       {me?.bio || 'No bio written yet'}
                     </Text>
                   }
                 />
               </View>
               <View
-                style={tw`my-4 w-7/12 border-[1px] border-[#3a3a3a] rounded-lg py-2 px-3 flex-row justify-between`}
-              >
+                style={tw`my-4 w-7/12 border-[1px] border-[#3a3a3a] rounded-lg py-2 px-3 flex-row justify-between`}>
                 <View style={tw`flex-row items-center gap-3`}>
                   <Icon size={15} name="heartOutline" />
                   <Text>{amountLike}</Text>

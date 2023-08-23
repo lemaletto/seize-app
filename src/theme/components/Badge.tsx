@@ -14,9 +14,8 @@ const Badge = ({text, style, state, textStyle}: Props) => {
     <View
       style={tw`px-2 py-1 ${
         state === 'Active' ? 'bg-[#7D7AFF]' : 'bg-[#C2B9F0]'
-      } rounded-xl ${style ?? ''}`}
-    >
-      <Text type="MontserratMedium" style={`text-[12px] ${textStyle ?? ''}`}>
+      } rounded-xl ${style ?? ''}`}>
+      <Text type="mid" style={`text-[12px] ${textStyle ?? ''}`}>
         {text}
       </Text>
     </View>

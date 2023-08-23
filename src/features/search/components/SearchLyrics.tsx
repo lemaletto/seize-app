@@ -24,7 +24,7 @@ const SearchLyrics = ({lyrics, onPress}: Props) => {
       </View>
       <View style={tw`flex-4 ml-2 justify-between`}>
         <View style={tw`flex-row items-center`}>
-          <Text type="MontserratThin">pop_smoke</Text>
+          <Text type="thin">pop_smoke</Text>
           <Text style="mx-2">•</Text>
           <Text>
             {lyrics.title.length > 16
@@ -33,7 +33,7 @@ const SearchLyrics = ({lyrics, onPress}: Props) => {
           </Text>
         </View>
         <View style={tw`flex-row items-center`}>
-          <Text type="MontserratThin" style="text-3">
+          <Text type="thin" style="text-3">
             {lyrics.text.length} mesures
           </Text>
         </View>

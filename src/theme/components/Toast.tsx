@@ -78,9 +78,8 @@ const Toast = ({type, title, message}: Props) => {
           width: '80%',
         },
         style,
-      ]}
-    >
-      <Text style="text-white mb-1" type="MontserratBold">
+      ]}>
+      <Text style="text-white mb-1" type="bold">
         {title}
       </Text>
       {message && <Text style="text-white text-xs">{message}</Text>}

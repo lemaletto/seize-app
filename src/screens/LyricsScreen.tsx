@@ -45,7 +45,7 @@ const LyricsScreen = () => {
     getUserByLyricsId,
     {data: getUserByLyricsIdData, error: getUserByLyricsIdError},
   ] = useLazyQuery<GetUserByLyricsIdQuery, GetUserByLyricsIdQueryVariables>(
-    GET_USER_BY_LYRICS_ID
+    GET_USER_BY_LYRICS_ID,
   );
 
   const user = useMemo(() => {
@@ -90,7 +90,7 @@ const LyricsScreen = () => {
     if (getLyricsByIdLoading) {
       return (
         <View style={tw`w-full gap-3`}>
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((item) => {
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(item => {
             const random = Math.floor((Math.random() + 1) * 50);
             return <Skeleton width={`${random}%`} height={40} key={item} />;
           })}
@@ -124,11 +124,11 @@ const LyricsScreen = () => {
             likeCount={lyrics?.likes.length || 0}
           />
           <View style={tw`w-8/12 mx-auto mb-5`}>
-            <Text type="MontserratSemiBold" style="text-2xl text-center">
+            <Text type="semiBold" style="text-2xl text-center">
               {user?.artistName}
             </Text>
             <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#6e6e6e]`} />
-            <Text type="MontserratThin" style="text-xl text-center">
+            <Text type="thin" style="text-xl text-center">
               {lyrics?.title}
             </Text>
           </View>

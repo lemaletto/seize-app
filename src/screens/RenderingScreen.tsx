@@ -11,7 +11,7 @@ const RenderingScreen = () => {
   const [timer, setTimer] = useState(0);
   useEffect(() => {
     const id = setInterval(() => {
-      setTimer((prev) => prev + 1);
+      setTimer(prev => prev + 1);
     }, 10);
 
     if (timer === 100) {
@@ -39,11 +39,11 @@ const RenderingScreen = () => {
           style="w-30 h-30 rounded-full"
         />
         <View style={tw`w-11/12 mx-auto mt-10 items-center`}>
-          <Text type="MontserratExtraLight" style="text-2xl mb-3">
+          <Text type="extraLight" style="text-2xl mb-3">
             Wait !
           </Text>
-          <Text type="MontserratExtraLight" style="text-xl">
-            Your masterpiece is getting <Text type="MontserratBold">ready</Text>{' '}
+          <Text type="extraLight" style="text-xl">
+            Your masterpiece is getting <Text type="bold">ready</Text>{' '}
           </Text>
         </View>
       </View>

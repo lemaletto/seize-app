@@ -43,7 +43,7 @@ const Card = ({
         return 'Asar';
       case 'title':
       default:
-        return 'MontserratSemiBold';
+        return 'semiBold';
     }
   };
 
@@ -61,9 +61,8 @@ const Card = ({
     <TouchableOpacity
       onPress={onPress}
       style={tw.style(
-        `bg-[#7D7AFF] rounded-md h-[${getCardSize()}] w-full ${style || ''}`
-      )}
-    >
+        `bg-[#7D7AFF] rounded-md h-[${getCardSize()}] w-full ${style || ''}`,
+      )}>
       <View style={tw`w-full h-full flex-row justify-center items-center`}>
         {image ? (
           <Image
@@ -78,8 +77,7 @@ const Card = ({
         )}
         <Text
           type={getFontByType()}
-          style={`text-center w-10/12 ${getTextStyleByType()}`}
-        >
+          style={`text-center w-10/12 ${getTextStyleByType()}`}>
           {text}
         </Text>
       </View>

@@ -29,11 +29,11 @@ const LyricsInfos = ({setCurrentStep}: Props) => {
         <View style={tw`w-11/12 mx-auto mb-20`}>
           {/* Header */}
           <View style={tw`w-8/12 mx-auto mb-20`}>
-            <Text type="MontserratSemiBold" style="text-2xl text-center">
+            <Text type="semiBold" style="text-2xl text-center">
               pop_smoke
             </Text>
             <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#6e6e6e]`}></View>
-            <Text type="MontserratBold" style="text-2xl">
+            <Text type="bold" style="text-2xl">
               La vie que je mène
             </Text>
           </View>

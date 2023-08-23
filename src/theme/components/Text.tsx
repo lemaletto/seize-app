@@ -8,18 +8,18 @@ import {
 import tw from 'twrnc';
 
 export type TextDefinitions =
-  | 'MontserratBold'
+  | 'bold'
   | 'Asar'
   | 'AlexBrush'
-  | 'MontserratThin'
-  | 'MontserratLight'
-  | 'MontserratExtraLight'
-  | 'MontserratLight'
-  | 'MontserratRegular'
-  | 'MontserratMedium'
-  | 'MontserratSemiBold'
-  | 'MontserratBold'
-  | 'MontserratBlack';
+  | 'thin'
+  | 'light'
+  | 'extraLight'
+  | 'light'
+  | 'regular'
+  | 'mid'
+  | 'semiBold'
+  | 'bold'
+  | 'dark';
 
 type Props = {
   style?: string;
@@ -30,19 +30,38 @@ type Props = {
 const Text = ({
   style,
   children,
-  type = 'MontserratRegular',
+  type = 'regular',
   onPress,
   ...props
 }: Props) => {
+  const getFontWeight = () => {
+    switch (type) {
+      case 'extraLight':
+        return '100';
+      case 'thin':
+        return '200';
+
+      case 'regular':
+        return '500';
+      case 'semiBold':
+        return '700';
+      case 'dark':
+        return '800';
+      case 'bold':
+        return '900';
+      case 'mid':
+      default:
+        return '400';
+    }
+  };
   return (
     <RnText
       {...props}
       style={tw.style(
-        type ? {fontFamily: type} : {},
-        `text-white ${style ? style : ''}`
+        {fontFamily: 'Montserrat', fontWeight: getFontWeight()},
+        `text-white ${style ? style : ''}`,
       )}
-      onPress={onPress}
-    >
+      onPress={onPress}>
       {children}
     </RnText>
   );

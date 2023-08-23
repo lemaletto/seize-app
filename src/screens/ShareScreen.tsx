@@ -27,8 +27,6 @@ const ShareScreen = () => {
     },
   ];
 
-  const setShareActions = (tag: string) => {};
-
   const cancel = () => {
     navigation.navigate('HomeScreen');
   };
@@ -36,7 +34,7 @@ const ShareScreen = () => {
   return (
     <View style={tw`bg-[#0F1112] w-full h-full justify-end`}>
       <View style={tw`w-10/12 mx-auto`}>
-        <Text type="MontserratExtraLight" style="text-2xl text-center">
+        <Text type="extraLight" style="text-2xl text-center">
           Share this to your community
         </Text>
         <Button

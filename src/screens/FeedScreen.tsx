@@ -25,7 +25,7 @@ const FeedScreen = () => {
     useCallback(() => {
       // todo - refresh feeds here
       return () => {};
-    }, [])
+    }, []),
   );
 
   return (
@@ -39,8 +39,7 @@ const FeedScreen = () => {
               refreshing={refreshing}
               onRefresh={onRefresh}
             />
-          }
-        >
+          }>
           <View style={tw`mt-10`}>
             <View>
               <Recommended recommended={profilesRecommended} />
@@ -56,7 +55,7 @@ const FeedScreen = () => {
             </View>
           </View>
           <View style={tw`mt-10`}>
-            <Text type="MontserratBold" style="text-2xl mb-10">
+            <Text type="bold" style="text-2xl mb-10">
               Top Lyrics
             </Text>
             <View>

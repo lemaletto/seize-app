@@ -28,7 +28,7 @@ const Avatar = ({user, size = 10}: Props) => {
             colors={['#211dee', '#615eff']}
             style={tw`w-full h-full rounded-lg flex-row items-center justify-center`}>
             {user?.firstName && user?.lastName ? (
-              <Text type="MontserratBold" style="uppercase text-xl">
+              <Text type="bold" style="uppercase text-xl">
                 {user?.firstName[0]} {user?.lastName[0]}
               </Text>
             ) : (

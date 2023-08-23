@@ -14,13 +14,13 @@ const ChooseLyrics = ({setCurrentStep}: Props) => {
       <ScrollView style={tw`mt-10`}>
         <View style={tw`w-11/12 mx-auto mt-10`}>
           <StepTitle purpleText="inspiration" lightText="Find your" />
-          <Text type="MontserratMedium" style="mt-3">
+          <Text type="mid" style="mt-3">
             2. Choose Lyrics
           </Text>
           <View style={tw`mt-5`}>
             <DetailCard
               onPress={() => {
-                setCurrentStep((prev) => prev + 1);
+                setCurrentStep(prev => prev + 1);
               }}
               state="Lyrics"
             />

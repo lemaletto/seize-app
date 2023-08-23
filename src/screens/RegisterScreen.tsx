@@ -5,7 +5,7 @@ import tw from 'twrnc';
 import {RootNavigationProp} from '../types';
 import {COLORFUL_IMG} from '../theme/constant';
 import {useNavigation} from '@react-navigation/native';
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 import {
   GetMeQuery,
   GetMeQueryVariables,
@@ -107,7 +107,7 @@ const RegisterScreen = () => {
     <Layout variant="primary" image={COLORFUL_IMG}>
       <HideKeyboard>
         <View style={tw`w-10/12 mx-auto`}>
-          <Text type="MontserratSemiBold" style={`font-bold text-2xl`}>
+          <Text type="semiBold" style={`font-bold text-2xl`}>
             Ready to become {'\n'} the best artist !
           </Text>
 
@@ -141,12 +141,9 @@ const RegisterScreen = () => {
             />
           </View>
           <View style={tw`mt-7`}>
-            <Text style="font-thin" type="MontserratThin">
+            <Text style="font-thin" type="thin">
               Vous avez déjà un compte ?{' '}
-              <Text
-                onPress={() => redirect()}
-                style={`underline`}
-                type="MontserratMedium">
+              <Text onPress={() => redirect()} style={`underline`} type="mid">
                 Connectez-vous
               </Text>
             </Text>

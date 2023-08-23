@@ -104,7 +104,7 @@ const SettingsScreen = () => {
   };
 
   const updateUserData = (key: keyof UpdateUserInput, value: string) => {
-    setUserData((prev) => ({
+    setUserData(prev => ({
       ...prev,
       [key]: value,
     }));
@@ -116,8 +116,7 @@ const SettingsScreen = () => {
         <ScrollView
           showsVerticalScrollIndicator={false}
           scrollEventThrottle={16}
-          onScroll={onScroll}
-        >
+          onScroll={onScroll}>
           <View style={tw`w-full mt-[${topInset}px]`}>
             <View style={tw`flex-row justify-end mb-4`}>
               <Button
@@ -134,24 +133,24 @@ const SettingsScreen = () => {
             <Avatar user={me} size={30} />
           </View>
           <View style={tw`gap-4`}>
-            <Text type="MontserratSemiBold" style="text-xl">
+            <Text type="semiBold" style="text-xl">
               Votre compte
             </Text>
             <View style={tw`gap-2 flex-row items-center`}>
               <Text>Compteur de vue :</Text>
-              <Text type="MontserratLight">{me?.viewCount}</Text>
+              <Text type="light">{me?.viewCount}</Text>
             </View>
             {/* // todo - percentage ratio de like / dislike */}
             <View style={tw`gap-2 flex-row items-center`}>
               <Text>Nombre de subs :</Text>
-              <Text type="MontserratLight">{me?.subscribers.length}</Text>
+              <Text type="light">{me?.subscribers.length}</Text>
             </View>
             <View style={tw`gap-2 flex-row items-center`}>
               <Text>Nombre de points :</Text>
-              <Text type="MontserratLight">{me?.points}</Text>
+              <Text type="light">{me?.points}</Text>
             </View>
 
-            <Text type="MontserratSemiBold" style="text-xl mt-4">
+            <Text type="semiBold" style="text-xl mt-4">
               Modifier vos informations
             </Text>
 
@@ -160,7 +159,7 @@ const SettingsScreen = () => {
               <Input
                 style="text-sm"
                 value={userData.lastName}
-                onChangeText={(t) => updateUserData('lastName', t)}
+                onChangeText={t => updateUserData('lastName', t)}
               />
             </View>
             <View style={tw`gap-2`}>
@@ -168,7 +167,7 @@ const SettingsScreen = () => {
               <Input
                 style="text-sm"
                 value={userData.firstName}
-                onChangeText={(t) => updateUserData('firstName', t)}
+                onChangeText={t => updateUserData('firstName', t)}
               />
             </View>
             <View style={tw`gap-2`}>
@@ -176,7 +175,7 @@ const SettingsScreen = () => {
               <Input
                 style="text-sm"
                 value={userData.artistName || ''}
-                onChangeText={(t) => updateUserData('artistName', t)}
+                onChangeText={t => updateUserData('artistName', t)}
               />
             </View>
 
@@ -187,7 +186,7 @@ const SettingsScreen = () => {
                 style="h-32 text-sm"
                 maxLength={100}
                 value={userData.bio}
-                onChangeText={(t) => updateUserData('bio', t)}
+                onChangeText={t => updateUserData('bio', t)}
               />
             </View>
 
@@ -200,8 +199,7 @@ const SettingsScreen = () => {
                   fontSize: 16,
                 }}
                 selectedValue={userData.experience}
-                onValueChange={(value) => updateUserData('experience', value)}
-              >
+                onValueChange={value => updateUserData('experience', value)}>
                 <Picker.Item label="newbies" value="newbies" />
                 <Picker.Item label="amateur" value="amateur" />
                 <Picker.Item label="experimented" value="experimented" />

@@ -36,7 +36,7 @@ const LoginScreen = () => {
 
   const changeText = (text: string, name?: keyof MutationSignInArgs) => {
     if (!name) return;
-    setCredential((prev) => ({
+    setCredential(prev => ({
       ...prev,
       [name]: text,
     }));
@@ -61,7 +61,7 @@ const LoginScreen = () => {
       display(
         'error',
         'une erreur est survenue',
-        'veuillez réessayer plus tard'
+        'veuillez réessayer plus tard',
       );
     }
   }, [error]);
@@ -70,19 +70,19 @@ const LoginScreen = () => {
     <Layout variant="primary" image={COLORFUL_IMG}>
       <HideKeyboard>
         <View style={tw`w-10/12 mx-auto`}>
-          <Text style={`font-bold text-2xl`} type="MontserratBold">
+          <Text style={`font-bold text-2xl`} type="semiBold">
             Welcome Back !
           </Text>
           <View style={tw`mt-10 w-full gap-5`}>
             <Input
               value={credential.name}
-              onChangeText={(t) => changeText(t, 'name')}
+              onChangeText={t => changeText(t, 'name')}
               title="Email / Nom d'artiste"
               type="text"
               placeholder="sunly"
             />
             <Input
-              onChangeText={(t) => changeText(t, 'password')}
+              onChangeText={t => changeText(t, 'password')}
               value={credential.password}
               title="Mot de passe"
               type="password"
@@ -97,13 +97,12 @@ const LoginScreen = () => {
             />
           </View>
           <View style={tw`mt-7`}>
-            <Text type="MontserratThin">
+            <Text type="thin">
               Vous n'avez pas de compte ?{' '}
               <Text
                 onPress={() => navigation.navigate('RegisterScreen')}
                 style={`underline`}
-                type="MontserratMedium"
-              >
+                type="mid">
                 Créer un compte
               </Text>
             </Text>

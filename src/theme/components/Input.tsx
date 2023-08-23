@@ -34,20 +34,20 @@ const Input = ({
     }
   };
 
-  const getFontFamily = () => {
+  const getFontWeight = () => {
     switch (variant) {
       case 'secondary':
-        return 'MontserratBold';
+        return '900';
       case 'primary':
       default:
-        return 'MontserratMedium';
+        return '400';
     }
   };
 
   return (
     <View>
       {title && (
-        <Text style={`mb-2 text-sm `} type="MontserratLight">
+        <Text style={`mb-2 text-sm `} type="light">
           {title}
         </Text>
       )}
@@ -56,8 +56,8 @@ const Input = ({
         placeholderTextColor="#ffffff42"
         secureTextEntry={type === 'password'}
         style={tw.style(
-          {fontFamily: getFontFamily()},
-          `${getInputStyle()} py-2 rounded-md text-white ${style || ''}`
+          {fontFamily: 'Montserrat', fontWeight: getFontWeight()},
+          `${getInputStyle()} py-2 rounded-md text-white ${style || ''}`,
         )}
         {...props}
       />

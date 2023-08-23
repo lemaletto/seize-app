@@ -15,7 +15,7 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
   const [expand, setExpand] = useState(shrink);
 
   const toggleExpand = () => {
-    setExpand((prev) => !prev);
+    setExpand(prev => !prev);
   };
 
   return (
@@ -26,7 +26,7 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
             <>
               {id <= THRESHOLD ? (
                 <View style={tw`mb-5`}>
-                  <Text type="MontserratBold" style="text-xl">
+                  <Text type="bold" style="text-xl">
                     {item.line}
                   </Text>
                 </View>
@@ -34,10 +34,9 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
                 <>
                   {id === sampleLyrics.length - 1 && (
                     <Text
-                      type="MontserratBold"
+                      type="bold"
                       style="text-xl mb-5"
-                      onPress={toggleExpand}
-                    >
+                      onPress={toggleExpand}>
                       ...
                     </Text>
                   )}
@@ -46,7 +45,7 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
             </>
           ) : (
             <View style={tw`mb-5`}>
-              <Text type="MontserratBold" style="text-xl">
+              <Text type="bold" style="text-xl">
                 {item.line}
               </Text>
             </View>

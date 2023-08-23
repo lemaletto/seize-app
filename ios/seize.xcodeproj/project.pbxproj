@@ -14,17 +14,17 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		7699B88040F8A987B510C191 /* libPods-seize-seizeTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-seize-seizeTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		91817459F27949D8845127AA /* Montserrat-Black.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0283D58EF87F40B28BBF3F73 /* Montserrat-Black.otf */; };
-		2F797BBDCB8E42C794A2309C /* Montserrat-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 2A9A8073F80E49D8BA897B86 /* Montserrat-Bold.otf */; };
-		04BD197E718F4BFA95E560AA /* Montserrat-ExtraBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 80F4C5FA09254532934AB7E6 /* Montserrat-ExtraBold.otf */; };
-		E71E9868ADF840B593AF4F03 /* Montserrat-ExtraLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = 6C7C3DCC0C884423B1919E6F /* Montserrat-ExtraLight.otf */; };
-		CFFC7CAAFD2941A0B1945363 /* Montserrat-Light.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8A60442E08A8483C82A7FC71 /* Montserrat-Light.otf */; };
-		35BF76A995C643BEA1C88740 /* Montserrat-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = EF0E1A1659AE4A8E95D04AE9 /* Montserrat-Medium.otf */; };
-		A066D6E8E57A41039DB0A641 /* Montserrat-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 949088B2CFE6454A9171F5AE /* Montserrat-Regular.otf */; };
-		6AADF010F6AD4BBC8E243F39 /* Montserrat-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 7DE991897BFF42E4BD005FDE /* Montserrat-SemiBold.otf */; };
-		40CB0FB846584CCE812CF41A /* Montserrat-Thin.otf in Resources */ = {isa = PBXBuildFile; fileRef = 18CD47842AFB415EBD98A87B /* Montserrat-Thin.otf */; };
-		707AA237E9F04371BAABD63C /* AlexBrush-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1E285AC41E7446E4B5B9D657 /* AlexBrush-Regular.ttf */; };
-		8916213DC0A64C94B730ADA2 /* AsarRegular400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F3432EA9651643749D9EDDC1 /* AsarRegular400.ttf */; };
+		00E2B646B5664AF2B8D3AE34 /* MontserratBlack.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0D65757FBAD4481F91CFD0DE /* MontserratBlack.otf */; };
+		824172153BCA40B1B8FB75D7 /* MontserratBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = EA0F298C74FD44919D6DD8D6 /* MontserratBold.otf */; };
+		D1302DE43F2241189F72361A /* MontserratExtraBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = D4BDFB428BAB42F39DBE3024 /* MontserratExtraBold.otf */; };
+		1DA235E6ABC54D70B5DAA449 /* MontserratExtraLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = B7DD123285F7463F93F6B6AC /* MontserratExtraLight.otf */; };
+		C8C9AA04FF8A4D5194AF2A1E /* MontserratLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = 2BB2E14EB6784FB5A41BA419 /* MontserratLight.otf */; };
+		6EB2DED5223A49FD9D3EF54A /* MontserratMedium.otf in Resources */ = {isa = PBXBuildFile; fileRef = EE8F6481A6334BDCB1546AF2 /* MontserratMedium.otf */; };
+		3581F47D8AB44A4BA4D575DA /* MontserratRegular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 88BF4D80D6794F64A192227C /* MontserratRegular.otf */; };
+		5C39D83BA3014B5189B8A7EF /* MontserratSemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F0627B2615604DE5B97E3CA3 /* MontserratSemiBold.otf */; };
+		07681E76C7F74F6F886A6901 /* MontserratThin.otf in Resources */ = {isa = PBXBuildFile; fileRef = 157EE2E6773D4900BAA986BD /* MontserratThin.otf */; };
+		33F269D1BA1F44429BABC868 /* AlexBrush.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5E96A03F5AB842A391F80749 /* AlexBrush.ttf */; };
+		4ADF95C8C7BB4FB5B805996B /* Asar.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AC5AAA5FDE9E4452A1D2D63C /* Asar.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,17 +55,17 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = seize/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-seize-seizeTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-seize-seizeTests.release.xcconfig"; path = "Target Support Files/Pods-seize-seizeTests/Pods-seize-seizeTests.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		0283D58EF87F40B28BBF3F73 /* Montserrat-Black.otf */ = {isa = PBXFileReference; name = "Montserrat-Black.otf"; path = "../assets/fonts/Montserrat-Black.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		2A9A8073F80E49D8BA897B86 /* Montserrat-Bold.otf */ = {isa = PBXFileReference; name = "Montserrat-Bold.otf"; path = "../assets/fonts/Montserrat-Bold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		80F4C5FA09254532934AB7E6 /* Montserrat-ExtraBold.otf */ = {isa = PBXFileReference; name = "Montserrat-ExtraBold.otf"; path = "../assets/fonts/Montserrat-ExtraBold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		6C7C3DCC0C884423B1919E6F /* Montserrat-ExtraLight.otf */ = {isa = PBXFileReference; name = "Montserrat-ExtraLight.otf"; path = "../assets/fonts/Montserrat-ExtraLight.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		8A60442E08A8483C82A7FC71 /* Montserrat-Light.otf */ = {isa = PBXFileReference; name = "Montserrat-Light.otf"; path = "../assets/fonts/Montserrat-Light.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		EF0E1A1659AE4A8E95D04AE9 /* Montserrat-Medium.otf */ = {isa = PBXFileReference; name = "Montserrat-Medium.otf"; path = "../assets/fonts/Montserrat-Medium.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		949088B2CFE6454A9171F5AE /* Montserrat-Regular.otf */ = {isa = PBXFileReference; name = "Montserrat-Regular.otf"; path = "../assets/fonts/Montserrat-Regular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		7DE991897BFF42E4BD005FDE /* Montserrat-SemiBold.otf */ = {isa = PBXFileReference; name = "Montserrat-SemiBold.otf"; path = "../assets/fonts/Montserrat-SemiBold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		18CD47842AFB415EBD98A87B /* Montserrat-Thin.otf */ = {isa = PBXFileReference; name = "Montserrat-Thin.otf"; path = "../assets/fonts/Montserrat-Thin.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		1E285AC41E7446E4B5B9D657 /* AlexBrush-Regular.ttf */ = {isa = PBXFileReference; name = "AlexBrush-Regular.ttf"; path = "../assets/fonts/AlexBrush-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		F3432EA9651643749D9EDDC1 /* AsarRegular400.ttf */ = {isa = PBXFileReference; name = "AsarRegular400.ttf"; path = "../assets/fonts/AsarRegular400.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		0D65757FBAD4481F91CFD0DE /* MontserratBlack.otf */ = {isa = PBXFileReference; name = "MontserratBlack.otf"; path = "../assets/fonts/MontserratBlack.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		EA0F298C74FD44919D6DD8D6 /* MontserratBold.otf */ = {isa = PBXFileReference; name = "MontserratBold.otf"; path = "../assets/fonts/MontserratBold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D4BDFB428BAB42F39DBE3024 /* MontserratExtraBold.otf */ = {isa = PBXFileReference; name = "MontserratExtraBold.otf"; path = "../assets/fonts/MontserratExtraBold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B7DD123285F7463F93F6B6AC /* MontserratExtraLight.otf */ = {isa = PBXFileReference; name = "MontserratExtraLight.otf"; path = "../assets/fonts/MontserratExtraLight.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		2BB2E14EB6784FB5A41BA419 /* MontserratLight.otf */ = {isa = PBXFileReference; name = "MontserratLight.otf"; path = "../assets/fonts/MontserratLight.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		EE8F6481A6334BDCB1546AF2 /* MontserratMedium.otf */ = {isa = PBXFileReference; name = "MontserratMedium.otf"; path = "../assets/fonts/MontserratMedium.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		88BF4D80D6794F64A192227C /* MontserratRegular.otf */ = {isa = PBXFileReference; name = "MontserratRegular.otf"; path = "../assets/fonts/MontserratRegular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F0627B2615604DE5B97E3CA3 /* MontserratSemiBold.otf */ = {isa = PBXFileReference; name = "MontserratSemiBold.otf"; path = "../assets/fonts/MontserratSemiBold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		157EE2E6773D4900BAA986BD /* MontserratThin.otf */ = {isa = PBXFileReference; name = "MontserratThin.otf"; path = "../assets/fonts/MontserratThin.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		5E96A03F5AB842A391F80749 /* AlexBrush.ttf */ = {isa = PBXFileReference; name = "AlexBrush.ttf"; path = "../assets/fonts/AlexBrush.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		AC5AAA5FDE9E4452A1D2D63C /* Asar.ttf */ = {isa = PBXFileReference; name = "Asar.ttf"; path = "../assets/fonts/Asar.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -144,7 +144,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
-				3824A02CB82A45138194E8C8 /* Resources */,
+				A1C054D35543431284A5ABAF /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -171,20 +171,20 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
-		3824A02CB82A45138194E8C8 /* Resources */ = {
+		A1C054D35543431284A5ABAF /* Resources */ = {
 			isa = "PBXGroup";
 			children = (
-				0283D58EF87F40B28BBF3F73 /* Montserrat-Black.otf */,
-				2A9A8073F80E49D8BA897B86 /* Montserrat-Bold.otf */,
-				80F4C5FA09254532934AB7E6 /* Montserrat-ExtraBold.otf */,
-				6C7C3DCC0C884423B1919E6F /* Montserrat-ExtraLight.otf */,
-				8A60442E08A8483C82A7FC71 /* Montserrat-Light.otf */,
-				EF0E1A1659AE4A8E95D04AE9 /* Montserrat-Medium.otf */,
-				949088B2CFE6454A9171F5AE /* Montserrat-Regular.otf */,
-				7DE991897BFF42E4BD005FDE /* Montserrat-SemiBold.otf */,
-				18CD47842AFB415EBD98A87B /* Montserrat-Thin.otf */,
-				1E285AC41E7446E4B5B9D657 /* AlexBrush-Regular.ttf */,
-				F3432EA9651643749D9EDDC1 /* AsarRegular400.ttf */,
+				0D65757FBAD4481F91CFD0DE /* MontserratBlack.otf */,
+				EA0F298C74FD44919D6DD8D6 /* MontserratBold.otf */,
+				D4BDFB428BAB42F39DBE3024 /* MontserratExtraBold.otf */,
+				B7DD123285F7463F93F6B6AC /* MontserratExtraLight.otf */,
+				2BB2E14EB6784FB5A41BA419 /* MontserratLight.otf */,
+				EE8F6481A6334BDCB1546AF2 /* MontserratMedium.otf */,
+				88BF4D80D6794F64A192227C /* MontserratRegular.otf */,
+				F0627B2615604DE5B97E3CA3 /* MontserratSemiBold.otf */,
+				157EE2E6773D4900BAA986BD /* MontserratThin.otf */,
+				5E96A03F5AB842A391F80749 /* AlexBrush.ttf */,
+				AC5AAA5FDE9E4452A1D2D63C /* Asar.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -286,17 +286,17 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
-				91817459F27949D8845127AA /* Montserrat-Black.otf in Resources */,
-				2F797BBDCB8E42C794A2309C /* Montserrat-Bold.otf in Resources */,
-				04BD197E718F4BFA95E560AA /* Montserrat-ExtraBold.otf in Resources */,
-				E71E9868ADF840B593AF4F03 /* Montserrat-ExtraLight.otf in Resources */,
-				CFFC7CAAFD2941A0B1945363 /* Montserrat-Light.otf in Resources */,
-				35BF76A995C643BEA1C88740 /* Montserrat-Medium.otf in Resources */,
-				A066D6E8E57A41039DB0A641 /* Montserrat-Regular.otf in Resources */,
-				6AADF010F6AD4BBC8E243F39 /* Montserrat-SemiBold.otf in Resources */,
-				40CB0FB846584CCE812CF41A /* Montserrat-Thin.otf in Resources */,
-				707AA237E9F04371BAABD63C /* AlexBrush-Regular.ttf in Resources */,
-				8916213DC0A64C94B730ADA2 /* AsarRegular400.ttf in Resources */,
+				00E2B646B5664AF2B8D3AE34 /* MontserratBlack.otf in Resources */,
+				824172153BCA40B1B8FB75D7 /* MontserratBold.otf in Resources */,
+				D1302DE43F2241189F72361A /* MontserratExtraBold.otf in Resources */,
+				1DA235E6ABC54D70B5DAA449 /* MontserratExtraLight.otf in Resources */,
+				C8C9AA04FF8A4D5194AF2A1E /* MontserratLight.otf in Resources */,
+				6EB2DED5223A49FD9D3EF54A /* MontserratMedium.otf in Resources */,
+				3581F47D8AB44A4BA4D575DA /* MontserratRegular.otf in Resources */,
+				5C39D83BA3014B5189B8A7EF /* MontserratSemiBold.otf in Resources */,
+				07681E76C7F74F6F886A6901 /* MontserratThin.otf in Resources */,
+				33F269D1BA1F44429BABC868 /* AlexBrush.ttf in Resources */,
+				4ADF95C8C7BB4FB5B805996B /* Asar.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

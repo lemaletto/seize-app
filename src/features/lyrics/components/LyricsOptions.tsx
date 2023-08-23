@@ -60,7 +60,7 @@ const LyricsOptions = () => {
   };
   return (
     <View>
-      <Text type="MontserratBold" style="text-2xl mb-5 text-center">
+      <Text type="bold" style="text-2xl mb-5 text-center">
         About your lyrics
       </Text>
       {options.map((item, id) => (
@@ -75,14 +75,13 @@ const LyricsOptions = () => {
       ))}
 
       <View style={tw` mb-5`}>
-        <Text type="MontserratBold" style="text-2xl">
+        <Text type="bold" style="text-2xl">
           Moods
         </Text>
         <ScrollView
           horizontal
           style={tw`flex-row mt-3 `}
-          showsHorizontalScrollIndicator={false}
-        >
+          showsHorizontalScrollIndicator={false}>
           {moods.map((item, id) => (
             <TouchableOpacity style={tw`mr-2`} key={id}>
               <Badge
@@ -96,14 +95,13 @@ const LyricsOptions = () => {
         </ScrollView>
       </View>
       <View style={tw` mb-10`}>
-        <Text type="MontserratBold" style="text-2xl">
+        <Text type="bold" style="text-2xl">
           Genre
         </Text>
         <ScrollView
           horizontal
           style={tw`flex-row mt-3 `}
-          showsHorizontalScrollIndicator={false}
-        >
+          showsHorizontalScrollIndicator={false}>
           {genre.map((item, id) => (
             <TouchableOpacity style={tw`mr-2`} key={id}>
               <Badge

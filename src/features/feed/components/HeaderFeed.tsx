@@ -7,7 +7,7 @@ import {useToast} from '../../../context';
 export const HeaderLeft = ({name}: {name: string}) => {
   return (
     <View style={tw.style(`flex-row items-center`)}>
-      <Text type="MontserratSemiBold" style="text-3xl h-full">
+      <Text type="semiBold" style="text-3xl h-full">
         {name}
       </Text>
       <Icon name="pen" style="text-sm text-white ml-2" />
@@ -27,7 +27,7 @@ export const HeaderRight = () => {
           display(
             'info',
             'Prochainement Disponible',
-            'Cette fonctionnalité sera bientôt implémentée'
+            'Cette fonctionnalité sera bientôt implémentée',
           )
         }
       />
@@ -55,9 +55,8 @@ const FeedHeader = () => {
     <View
       style={tw.style(
         styles.shadow,
-        `bg-[#0F1112] pt-14 pb-3 w-full items-center`
-      )}
-    >
+        `bg-[#0F1112] pt-14 pb-3 w-full items-center`,
+      )}>
       <View style={tw`w-11/12 mx-auto flex-row items-center justify-between`}>
         <HeaderLeft name="Malet" />
         <HeaderRight />

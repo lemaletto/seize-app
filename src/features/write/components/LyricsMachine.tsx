@@ -84,7 +84,7 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
   const getNextKey = (): number => line.index + 1;
 
   const existNextLine = (index: number): boolean =>
-    currentText.some((item) => item.index === index);
+    currentText.some(item => item.index === index);
 
   const focusLineByKey = (nextKey: number): void => {
     const refEl = refs[nextKey];
@@ -95,8 +95,8 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
   };
 
   const renderCurrentText = (newLine: TextModel): void => {
-    setCurrentText((prev) => {
-      const newTexts = prev.map((item) => {
+    setCurrentText(prev => {
+      const newTexts = prev.map(item => {
         if (item.index === newLine.index) {
           return {
             ...item,
@@ -112,7 +112,7 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
   };
 
   const addNextLine = (nextKey: number): void => {
-    setCurrentText((prev) => [
+    setCurrentText(prev => [
       ...prev,
       {
         index: nextKey,
@@ -140,8 +140,8 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
   };
 
   const formatText = () => {
-    setCurrentText((prev) => {
-      return prev.map((item) => ({
+    setCurrentText(prev => {
+      return prev.map(item => ({
         ...item,
         line: item.line.trim(),
       }));
@@ -162,7 +162,7 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
 
   const complete = async (): Promise<void> => {
     try {
-      setCurrentStep((prev) => prev++);
+      setCurrentStep(prev => prev++);
     } catch (error) {
       setError(true);
       throw error;
@@ -171,8 +171,8 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
 
   const removeLine = () => {
     if (line.line !== '' || currentText.length === 1) return;
-    setCurrentText((prev) => {
-      const newText = prev.filter((item) => item.index !== line.index);
+    setCurrentText(prev => {
+      const newText = prev.filter(item => item.index !== line.index);
 
       const formatted = newText.map((item, index) => {
         return {
@@ -187,7 +187,7 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
   };
 
   const handleKeyPressed = (
-    e: NativeSyntheticEvent<TextInputKeyPressEventData>
+    e: NativeSyntheticEvent<TextInputKeyPressEventData>,
   ) => {
     const keyPressed = e.nativeEvent.key;
     switch (keyPressed) {
@@ -223,7 +223,7 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
     const getLastDraftTextFromStorage = async () => {
       setDraftTextLoading(true);
       const draftTitle = `draft-${title}-v`;
-      await new Promise((res) => setTimeout(res, 4000));
+      await new Promise(res => setTimeout(res, 4000));
       const draftText = await AsyncStorage.getItem(draftTitle);
       if (!draftText) {
         setCurrentText([...sampleLyrics]);
@@ -261,7 +261,7 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
     if (draftTextLoading) {
       return (
         <View style={tw`w-full gap-3`}>
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((item) => {
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(item => {
             const random = Math.floor((Math.random() + 1) * 50);
             return <Skeleton width={`${random}%`} height={40} key={item} />;
           })}
@@ -275,7 +275,7 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
         key={index}
         onFocus={() => selectCurrentLine(index, item.line)}
         placeholder="enter line here"
-        onChangeText={(line) => changeText(line, index)}
+        onChangeText={line => changeText(line, index)}
         onSubmitEditing={submit}
         blurOnSubmit={false}
         value={item.line}
@@ -316,7 +316,7 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
                 />
               </View>
 
-              <Text type="MontserratSemiBold" style="text-2xl text-center">
+              <Text type="semiBold" style="text-2xl text-center">
                 pop_smoke
               </Text>
               <View style={tw`my-2`}>
@@ -335,8 +335,7 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
             <View
               style={tw`flex-row gap-3 items-center justify-center mb-[${
                 bottomInset + 70
-              }]`}
-            >
+              }]`}>
               <Button
                 variant="gradientSecondary"
                 onPress={() => saveTextAs('draft')}
@@ -346,7 +345,7 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
 
               <Button
                 variant="gradientPrimary"
-                onPress={() => setCurrentStep((prev) => prev + 1)}
+                onPress={() => setCurrentStep(prev => prev + 1)}
                 text="GO"
                 style="rounded-xl flex-1"
               />

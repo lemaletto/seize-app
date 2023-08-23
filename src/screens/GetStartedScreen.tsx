@@ -17,15 +17,13 @@ const GetStarted = () => {
     <Layout variant="primary" image={COLORFUL_IMG}>
       <View style={tw`w-10/12 mx-auto flex-1`}>
         <Text
-          type="MontserratBold"
-          style="text-center text-white font-bold text-[30px] tracking-wide"
-        >
+          type="bold"
+          style="text-center text-white font-bold text-[30px] tracking-wide">
           Seize
         </Text>
         <Text
-          type="MontserratExtraLight"
-          style="text-center my-10 text-white font-thin text-[16px] tracking-wide"
-        >
+          type="extraLight"
+          style="text-center my-10 text-white font-thin text-[16px] tracking-wide">
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores
           excepturi sed assumenda
         </Text>

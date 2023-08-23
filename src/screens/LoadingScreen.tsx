@@ -13,7 +13,7 @@ const LoadingScreen = () => {
   useEffect(() => {
     setTimeout(async () => {
       setLoading(false);
-      await new Promise((res) => setTimeout(res, 2000));
+      await new Promise(res => setTimeout(res, 2000));
       navigation.navigate('FeedScreen');
     }, 3000);
   }, []);
@@ -22,17 +22,15 @@ const LoadingScreen = () => {
     <Layout variant="primary" image={COLORFUL_IMG}>
       <View style={tw`w-10/12 mx-auto flex-1`}>
         <Text
-          type="MontserratBold"
-          style={`text-center text-white font-bold text-[30px] tracking-wide`}
-        >
+          type="bold"
+          style={`text-center text-white font-bold text-[30px] tracking-wide`}>
           Seize
         </Text>
         {loading ? (
           <View>
             <Text
-              type="MontserratExtraLight"
-              style="text-center my-10 text-white font-thin text-[16px] tracking-wide"
-            >
+              type="extraLight"
+              style="text-center my-10 text-white font-thin text-[16px] tracking-wide">
               Your masterpiece is being shared
             </Text>
             <ActivityIndicator />
@@ -40,9 +38,8 @@ const LoadingScreen = () => {
         ) : (
           <View>
             <Text
-              type="MontserratLight"
-              style="text-center mt-10 mb-5 text-white font-thin text-[16px] tracking-wide"
-            >
+              type="light"
+              style="text-center mt-10 mb-5 text-white font-thin text-[16px] tracking-wide">
               Success ! Redirecting to the feeds..
             </Text>
             <View style={tw`flex-row justify-center`}>

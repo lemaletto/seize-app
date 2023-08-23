@@ -16,7 +16,7 @@ const ChooseIntrumental = ({setCurrentStep}: Props) => {
       <ScrollView style={tw`mt-10`}>
         <View style={tw`w-11/12 mx-auto mt-10`}>
           <StepTitle purpleText="tempo" lightText="Find your"></StepTitle>
-          <Text type="MontserratMedium" style="mt-3">
+          <Text type="mid" style="mt-3">
             2. Choose Instrumental
           </Text>
           <View style={tw`mt-5`}>

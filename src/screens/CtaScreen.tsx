@@ -35,18 +35,16 @@ const CtaScreen = () => {
     <Layout variant="secondary">
       <SafeAreaView>
         <View style={tw`mt-10 w-11/12 mx-auto`}>
-          <Text type="MontserratThin" style="text-center text-2xl">
+          <Text type="thin" style="text-center text-2xl">
             Choose a
           </Text>
           <Text
             type="AlexBrush"
-            style={`text-center text-[#7D7AFF] text-[40px]`}
-          >
+            style={`text-center text-[#7D7AFF] text-[40px]`}>
             action
           </Text>
           <View
-            style={tw`w-9/12 mx-auto mt-5 h-10/12 items-center justify-center`}
-          >
+            style={tw`w-9/12 mx-auto mt-5 h-10/12 items-center justify-center`}>
             {cta.map((item, id) => (
               <Button
                 key={id}
