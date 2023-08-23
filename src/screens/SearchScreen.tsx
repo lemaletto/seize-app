@@ -1,0 +1,194 @@
+import React, {useEffect, useRef} from 'react';
+import {ScrollView, View, SafeAreaView} from 'react-native';
+import {useLazyQuery} from '@apollo/client';
+import {
+  Layout,
+  Text,
+  Input,
+  Gutter,
+  HideKeyboard,
+  Skeleton,
+} from '../theme/components';
+import {useState} from 'react';
+import {useNavigation} from '@react-navigation/native';
+import tw from 'twrnc';
+import {RootNavigationProp} from '../types';
+import {SEARCH, SearchLyrics, SearchUser} from '../features/search';
+import {Lyrics, SearchQuery, SearchQueryVariables, User} from '../generated';
+import {useToast} from '../context';
+import {useMe} from '../hooks';
+
+const SearchScreen = () => {
+  const [searchText, setSearchText] = useState('');
+  const [canSearch, setCanSearch] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  // results
+  const [users, setUsers] = useState<User[]>([]);
+  const [lyrics, setLyrics] = useState<Lyrics[]>([]);
+
+  const navigation = useNavigation<RootNavigationProp>();
+  const [search, {error}] = useLazyQuery<SearchQuery, SearchQueryVariables>(
+    SEARCH
+  );
+  const {display} = useToast();
+  const timeoutRef = useRef<NodeJS.Timeout>();
+  const {me} = useMe();
+
+  const resetSearch = () => {
+    setUsers([]);
+    setLyrics([]);
+  };
+
+  const changeText = (text: string) => {
+    setSearchText(text);
+    setLoading(true);
+    resetSearch();
+    clearTimeout(timeoutRef.current);
+
+    timeoutRef.current = setTimeout(async () => {
+      setCanSearch(true);
+    }, 1500);
+  };
+  const renderUsers = () => {
+    return users.map((user, index) => {
+      const userMapped = user as User;
+      return (
+        <SearchUser
+          onPress={() => {
+            me.id === userMapped.id
+              ? navigation.navigate('UserScreen')
+              : navigation.navigate('ProfileScreen', {
+                  data: {
+                    userId: userMapped.id,
+                  },
+                });
+          }}
+          user={userMapped}
+          key={index}
+        />
+      );
+    });
+  };
+
+  const renderLyrics = () => {
+    return lyrics.map((lyricsItem, index) => {
+      const lyricsMapped = lyricsItem as Lyrics;
+      return (
+        <SearchLyrics
+          onPress={() => {
+            navigation.navigate('LyricsScreen', {
+              data: {
+                lyricsId: lyricsMapped.id,
+              },
+            });
+          }}
+          lyrics={lyricsMapped}
+          key={index}
+        />
+      );
+    });
+  };
+
+  useEffect(() => {
+    if (error) {
+      display('error', 'An Error Occured', 'Please try later');
+    }
+  }, [error]);
+
+  useEffect(() => {
+    (async () => {
+      if (canSearch) {
+        setCanSearch(false);
+        if (searchText.length === 0) {
+          resetSearch();
+          setLoading(false);
+          return;
+        }
+        const {data} = await search({
+          variables: {
+            term: searchText,
+          },
+        });
+
+        const lyrics = data?.search.lyrics;
+        const users = data?.search.users;
+
+        if (lyrics?.length) {
+          setLyrics(lyrics as Lyrics[]);
+        }
+
+        if (users?.length) {
+          setUsers(users as User[]);
+        }
+
+        setLoading(false);
+      }
+    })();
+  }, [canSearch]);
+
+  const renderHeader = () => {
+    if (loading) {
+      return (
+        <View style={tw`mb-3`}>
+          <Skeleton width="80%" height={30} />
+        </View>
+      );
+    }
+
+    if (searchText) {
+      return (
+        <Text style="mb-5 text-xl">Top des résultats pour {searchText}</Text>
+      );
+    }
+
+    return <></>;
+  };
+
+  const renderResult = () => {
+    return (
+      <>
+        {loading &&
+          [1, 2, 3, 4, 5].map((item) => (
+            <Skeleton width="100%" height={70} key={item} />
+          ))}
+        {renderLyrics()}
+        {renderUsers()}
+        {!users.length && !lyrics.length && !loading && searchText && (
+          <Text type="MontserratSemiBold" style="text-center text-xl">
+            No result
+          </Text>
+        )}
+      </>
+    );
+  };
+
+  return (
+    <Layout variant="secondary">
+      <SafeAreaView style={tw`h-full`}>
+        <HideKeyboard>
+          <Gutter>
+            <View style={tw.style('mb-3')}>
+              <Text style="mb-5 text-2xl text-center" type="MontserratBold">
+                Search
+              </Text>
+              <Input
+                title="What are you looking for ?"
+                type="text"
+                placeholder="search for lyrics, artist,.."
+                onChangeText={changeText}
+                value={searchText}
+              />
+            </View>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {renderHeader()}
+              <View style={tw`gap-5`}>{renderResult()}</View>
+            </ScrollView>
+          </Gutter>
+        </HideKeyboard>
+      </SafeAreaView>
+    </Layout>
+  );
+};
+
+export default SearchScreen;

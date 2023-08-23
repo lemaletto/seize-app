@@ -1,0 +1,374 @@
+export type Maybe<T> = T;
+export type InputMaybe<T> = T;
+export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
+export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
+export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+/** All built-in and custom scalars, mapped to their actual values */
+export type Scalars = {
+  ID: { input: string; output: string; }
+  String: { input: string; output: string; }
+  Boolean: { input: boolean; output: boolean; }
+  Int: { input: number; output: number; }
+  Float: { input: number; output: number; }
+};
+
+export type Comment = {
+  __typename?: 'Comment';
+  comment: Scalars['String']['output'];
+  id?: Maybe<Scalars['String']['output']>;
+  likes: Array<Maybe<Scalars['String']['output']>>;
+  userId: Scalars['String']['output'];
+};
+
+export type CreateLyricsInput = {
+  picture: Scalars['String']['input'];
+  soundtrack?: InputMaybe<Scalars['String']['input']>;
+  text: Array<InputMaybe<TextInput>>;
+  title: Scalars['String']['input'];
+  userId: Scalars['String']['input'];
+};
+
+export type Lyrics = {
+  __typename?: 'Lyrics';
+  categories: Array<Maybe<Scalars['String']['output']>>;
+  comments: Array<Maybe<Comment>>;
+  createdAt: Scalars['String']['output'];
+  dislikes: Array<Maybe<Scalars['String']['output']>>;
+  id?: Maybe<Scalars['String']['output']>;
+  likes: Array<Maybe<Scalars['String']['output']>>;
+  picture: Scalars['String']['output'];
+  restricted?: Maybe<Scalars['Boolean']['output']>;
+  score: Scalars['Int']['output'];
+  shares: Array<Maybe<Scalars['String']['output']>>;
+  soundtrack?: Maybe<Scalars['String']['output']>;
+  text: Array<Maybe<Text>>;
+  title: Scalars['String']['output'];
+  userId: Scalars['String']['output'];
+  viewedCount: Scalars['Int']['output'];
+};
+
+export type Meaning = {
+  __typename?: 'Meaning';
+  description: Scalars['String']['output'];
+  id?: Maybe<Scalars['String']['output']>;
+  userId: Scalars['String']['output'];
+};
+
+export type MeaningInput = {
+  description: Scalars['String']['input'];
+  userId: Scalars['String']['input'];
+};
+
+export type Mutation = {
+  __typename?: 'Mutation';
+  acceptMeaning: Lyrics;
+  addMeaning: Lyrics;
+  createLyrics: Lyrics;
+  deleteLyrics: Scalars['String']['output'];
+  deleteMeaning: Lyrics;
+  deleteUser?: Maybe<Scalars['Boolean']['output']>;
+  dislike: Lyrics;
+  increaseViewCount: Lyrics;
+  like: Lyrics;
+  signIn?: Maybe<SignInResult>;
+  signUp?: Maybe<SignUpResult>;
+  subscribe: User;
+  updateUser?: Maybe<User>;
+  void?: Maybe<Scalars['Boolean']['output']>;
+};
+
+
+export type MutationAcceptMeaningArgs = {
+  accepted: Scalars['Boolean']['input'];
+  lineIndex?: InputMaybe<Scalars['Int']['input']>;
+  lyricsId: Scalars['String']['input'];
+  userId: Scalars['String']['input'];
+};
+
+
+export type MutationAddMeaningArgs = {
+  description: Scalars['String']['input'];
+  lineIndex: Scalars['Int']['input'];
+  lyricsId: Scalars['String']['input'];
+  userId: Scalars['String']['input'];
+};
+
+
+export type MutationCreateLyricsArgs = {
+  lyrics?: InputMaybe<CreateLyricsInput>;
+};
+
+
+export type MutationDeleteLyricsArgs = {
+  lyricsId: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteMeaningArgs = {
+  lineIndex: Scalars['Int']['input'];
+  lyricsId: Scalars['String']['input'];
+  userId: Scalars['String']['input'];
+};
+
+
+export type MutationDislikeArgs = {
+  lyricsId: Scalars['String']['input'];
+};
+
+
+export type MutationIncreaseViewCountArgs = {
+  lyricsId: Scalars['String']['input'];
+};
+
+
+export type MutationLikeArgs = {
+  lyricsId: Scalars['String']['input'];
+};
+
+
+export type MutationSignInArgs = {
+  name: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+};
+
+
+export type MutationSignUpArgs = {
+  signUpInput: SignUpInput;
+};
+
+
+export type MutationSubscribeArgs = {
+  userId: Scalars['String']['input'];
+};
+
+
+export type MutationUpdateUserArgs = {
+  args?: InputMaybe<UpdateUserInput>;
+};
+
+export type Query = {
+  __typename?: 'Query';
+  anything?: Maybe<Scalars['Boolean']['output']>;
+  getAllLyrics: Array<Maybe<Lyrics>>;
+  getAllUsers: Array<Maybe<User>>;
+  getLikedLyricsByUserId: Array<Maybe<Lyrics>>;
+  getLyrics?: Maybe<Lyrics>;
+  getLyricsByUserId: Array<Maybe<Lyrics>>;
+  getMe: User;
+  getUserById?: Maybe<User>;
+  getUserByLyricsId: User;
+  search: SearchResult;
+};
+
+
+export type QueryGetLikedLyricsByUserIdArgs = {
+  userId: Scalars['String']['input'];
+};
+
+
+export type QueryGetLyricsArgs = {
+  lyricsId: Scalars['String']['input'];
+};
+
+
+export type QueryGetLyricsByUserIdArgs = {
+  userId: Scalars['String']['input'];
+};
+
+
+export type QueryGetUserByIdArgs = {
+  userId: Scalars['String']['input'];
+};
+
+
+export type QueryGetUserByLyricsIdArgs = {
+  lyricsId: Scalars['String']['input'];
+};
+
+
+export type QuerySearchArgs = {
+  term: Scalars['String']['input'];
+};
+
+export type SearchResult = {
+  __typename?: 'SearchResult';
+  lyrics: Array<Maybe<Lyrics>>;
+  users: Array<Maybe<User>>;
+};
+
+export type SignInResult = {
+  __typename?: 'SignInResult';
+  token: Scalars['String']['output'];
+};
+
+export type SignUpInput = {
+  artistName: Scalars['String']['input'];
+  email: Scalars['String']['input'];
+  locale?: InputMaybe<Scalars['String']['input']>;
+  location?: InputMaybe<Scalars['String']['input']>;
+  password: Scalars['String']['input'];
+  platform?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SignUpResult = {
+  __typename?: 'SignUpResult';
+  token: Scalars['String']['output'];
+};
+
+export type Text = {
+  __typename?: 'Text';
+  id?: Maybe<Scalars['String']['output']>;
+  index: Scalars['Int']['output'];
+  likeCount?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  line: Scalars['String']['output'];
+  meaning?: Maybe<Meaning>;
+};
+
+export type TextInput = {
+  index: Scalars['Int']['input'];
+  line: Scalars['String']['input'];
+};
+
+export type UpdateUserInput = {
+  artistName?: InputMaybe<Scalars['String']['input']>;
+  bio?: InputMaybe<Scalars['String']['input']>;
+  experience?: InputMaybe<Scalars['String']['input']>;
+  firstName?: InputMaybe<Scalars['String']['input']>;
+  lastName?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type User = {
+  __typename?: 'User';
+  artistName: Scalars['String']['output'];
+  ban?: Maybe<Scalars['String']['output']>;
+  bio?: Maybe<Scalars['String']['output']>;
+  createdAt: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  experience: Scalars['String']['output'];
+  firstName?: Maybe<Scalars['String']['output']>;
+  hasNotificationsEnabled: Scalars['Boolean']['output'];
+  id?: Maybe<Scalars['String']['output']>;
+  interestedIn: Array<Maybe<Scalars['String']['output']>>;
+  lastActivity?: Maybe<Scalars['String']['output']>;
+  lastName?: Maybe<Scalars['String']['output']>;
+  lastSignIn?: Maybe<Scalars['String']['output']>;
+  locale: Scalars['String']['output'];
+  location?: Maybe<Scalars['String']['output']>;
+  mode?: Maybe<Scalars['String']['output']>;
+  password: Scalars['String']['output'];
+  picture?: Maybe<Scalars['String']['output']>;
+  platform?: Maybe<Scalars['String']['output']>;
+  points?: Maybe<Scalars['Int']['output']>;
+  role: Scalars['String']['output'];
+  searchHistory: Array<Maybe<Scalars['String']['output']>>;
+  subscribers: Array<Maybe<Scalars['String']['output']>>;
+  viewCount: Scalars['Int']['output'];
+};
+
+export type LikeMutationVariables = Exact<{
+  lyricsId: Scalars['String']['input'];
+}>;
+
+
+export type LikeMutation = { __typename?: 'Mutation', like: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
+
+export type DislikeMutationVariables = Exact<{
+  lyricsId: Scalars['String']['input'];
+}>;
+
+
+export type DislikeMutation = { __typename?: 'Mutation', dislike: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
+
+export type IncreaseViewCountMutationVariables = Exact<{
+  lyricsId: Scalars['String']['input'];
+}>;
+
+
+export type IncreaseViewCountMutation = { __typename?: 'Mutation', increaseViewCount: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
+
+export type GetLyricsByUserIdQueryVariables = Exact<{
+  userId: Scalars['String']['input'];
+}>;
+
+
+export type GetLyricsByUserIdQuery = { __typename?: 'Query', getLyricsByUserId: Array<{ __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> }> };
+
+export type GetLyricsQueryVariables = Exact<{
+  lyricsId: Scalars['String']['input'];
+}>;
+
+
+export type GetLyricsQuery = { __typename?: 'Query', getLyrics?: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
+
+export type GetLikedLyricsByUserIdQueryVariables = Exact<{
+  userId: Scalars['String']['input'];
+}>;
+
+
+export type GetLikedLyricsByUserIdQuery = { __typename?: 'Query', getLikedLyricsByUserId: Array<{ __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> }> };
+
+export type SearchQueryVariables = Exact<{
+  term: Scalars['String']['input'];
+}>;
+
+
+export type SearchQuery = { __typename?: 'Query', search: { __typename?: 'SearchResult', users: Array<{ __typename?: 'User', id?: string, firstName?: string, lastName?: string, picture?: string, artistName: string, points?: number }>, lyrics: Array<{ __typename?: 'Lyrics', userId: string, title: string, id?: string, picture: string, likes: Array<string>, dislikes: Array<string>, categories: Array<string>, text: Array<{ __typename?: 'Text', line: string }> }> } };
+
+export type MutationMutationVariables = Exact<{
+  password: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+}>;
+
+
+export type MutationMutation = { __typename?: 'Mutation', signIn?: { __typename?: 'SignInResult', token: string } };
+
+export type SignUpMutationVariables = Exact<{
+  signUpInput: SignUpInput;
+}>;
+
+
+export type SignUpMutation = { __typename?: 'Mutation', signUp?: { __typename?: 'SignUpResult', token: string } };
+
+export type UpdateUserMutationVariables = Exact<{
+  args?: InputMaybe<UpdateUserInput>;
+}>;
+
+
+export type UpdateUserMutation = { __typename?: 'Mutation', updateUser?: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number } };
+
+export type DeleteUserMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DeleteUserMutation = { __typename?: 'Mutation', deleteUser?: boolean };
+
+export type SubscribeMutationVariables = Exact<{
+  userId: Scalars['String']['input'];
+}>;
+
+
+export type SubscribeMutation = { __typename?: 'Mutation', subscribe: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number } };
+
+export type GetMeQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetMeQuery = { __typename?: 'Query', getMe: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number } };
+
+export type GetUserByLyricsIdQueryVariables = Exact<{
+  lyricsId: Scalars['String']['input'];
+}>;
+
+
+export type GetUserByLyricsIdQuery = { __typename?: 'Query', getUserByLyricsId: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number } };
+
+export type GetUserByIdQueryVariables = Exact<{
+  userId: Scalars['String']['input'];
+}>;
+
+
+export type GetUserByIdQuery = { __typename?: 'Query', getUserById?: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number } };
+
+export type LyricsFragmentFragment = { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> };
+
+export type UserFragmentFragment = { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number };

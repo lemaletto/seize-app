@@ -1,0 +1,223 @@
+import {useEffect, useState} from 'react';
+import tw from 'twrnc';
+import {View, TouchableOpacity} from 'react-native';
+import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
+import {useNavigation} from '@react-navigation/native';
+import {trigger} from 'react-native-haptic-feedback';
+import {Text, Card, Avatar, Button} from '../../../theme/components';
+import {RootNavigationProp} from '../../../types';
+import {
+  Comment,
+  DislikeMutation,
+  DislikeMutationVariables,
+  LikeMutation,
+  LikeMutationVariables,
+  Lyrics,
+  User,
+} from '../../../generated';
+import {useMutation} from '@apollo/client';
+import {DISLIKE, LIKE} from '../../lyrics';
+import {useToast, useActionSheet} from '../../../context';
+import {useMe} from '../../../hooks';
+
+type Props = {
+  lyrics: Lyrics;
+  user: User;
+};
+const LyricsPreview = ({lyrics, user}: Props) => {
+  const navigation = useNavigation<RootNavigationProp>();
+  const {showActionSheet, hideActionSheet} = useActionSheet();
+  const {display} = useToast();
+  // optional
+  const options = {
+    enableVibrateFallback: true,
+    ignoreAndroidSystemSettings: false,
+  };
+
+  const [activeComments, setActiveComments] = useState<Comment[]>(
+    lyrics.comments
+  );
+
+  const {me} = useMe();
+
+  const [like, {loading: likeLoading}] = useMutation<
+    LikeMutation,
+    LikeMutationVariables
+  >(LIKE);
+
+  const [dislike, {loading: dislikeLoading}] = useMutation<
+    DislikeMutation,
+    DislikeMutationVariables
+  >(DISLIKE);
+
+  const handleLike = async () => {
+    try {
+      trigger('impactLight', options);
+      await like({
+        variables: {
+          lyricsId: lyrics.id || '',
+        },
+      });
+
+      display('success', 'You liked this lyrics');
+    } catch (error) {
+      display('error', 'An Error Occured', 'Please try later');
+    }
+  };
+
+  const handleDislike = async () => {
+    trigger('impactLight', options);
+    try {
+      await dislike({
+        variables: {
+          lyricsId: lyrics.id || '',
+        },
+      });
+
+      display('success', 'You disliked this lyrics');
+    } catch (error) {
+      display('error', 'An Error Occured', 'Please try later');
+    }
+  };
+
+  const openThreeDotMenu = () => {
+    showActionSheet(
+      <Button
+        onPress={() => {
+          alert('reported');
+          hideActionSheet();
+        }}
+      />,
+      () => {}
+    );
+  };
+
+  useEffect(() => {
+    let intervalId: NodeJS.Timeout;
+    if (activeComments.length > 1) {
+      intervalId = setInterval(async () => {
+        setActiveComments((prev) => {
+          const commentsExceptFirst = prev.filter((_, index) => index !== 0);
+          return [...commentsExceptFirst, prev[0]];
+        });
+      }, 1000);
+    }
+    return () => clearInterval(intervalId);
+  }, []);
+
+  const renderComments = () => {
+    return (
+      // todo - animate thi
+      <Animated.View
+        entering={FadeIn}
+        exiting={FadeOut}
+        style={tw`flex-row items-center gap-2`}
+      >
+        <Avatar user={user} size={5} />
+        <Text numberOfLines={1}>{activeComments[0].comment}</Text>
+      </Animated.View>
+    );
+  };
+
+  return (
+    <View>
+      {/* HEADER */}
+      <View style={tw`flex-row items-center mb-2`}>
+        <View style={tw`flex-1 flex-row items-center`}>
+          <TouchableOpacity
+            onPress={() =>
+              navigation.navigate('ProfileScreen', {
+                data: {
+                  userId: user.id,
+                },
+              })
+            }
+            activeOpacity={0.1}
+            style={tw`mr-2`}
+          >
+            <Avatar user={user} />
+          </TouchableOpacity>
+          <Text
+            type="MontserratThin"
+            onPress={() =>
+              navigation.navigate('ProfileScreen', {data: {userId: user}})
+            }
+          >
+            {user.artistName}
+          </Text>
+          <Text style="mx-2">•</Text>
+          <Text
+            onPress={() =>
+              navigation.navigate('LyricsScreen', {
+                data: {
+                  lyricsId: lyrics.id,
+                },
+              })
+            }
+          >
+            {lyrics.title.length > 30
+              ? `${lyrics.title.substring(0, 30)}...`
+              : lyrics.title}
+          </Text>
+        </View>
+        <Button
+          iconSize={10}
+          icon="threeDots"
+          variant="ghost"
+          style="w-8 h-8"
+          onPress={openThreeDotMenu}
+        />
+      </View>
+      {/* BODY */}
+      <Card
+        onPress={() =>
+          navigation.navigate('LyricsScreen', {
+            data: {
+              lyricsId: lyrics.id,
+            },
+          })
+        }
+        text={lyrics.text[0].line}
+        image={lyrics.picture}
+        style="mb-3"
+        type="body"
+        size="lg"
+      />
+      {/* FOOTER */}
+      <View style={tw`flex-row items-center gap-3 mx-2`}>
+        <View style={tw`flex-row items-center gap-3`}>
+          <Button
+            active={lyrics.likes.includes(me.id || '')}
+            style="w-9 h-8"
+            variant="ghost"
+            onPress={handleLike}
+            icon="chevronUp"
+            loading={likeLoading || dislikeLoading}
+            text={`${lyrics.likes.length}`}
+          />
+          <Button
+            active={lyrics.dislikes.includes(me.id || '')}
+            style="w-9  h-8"
+            variant="ghost"
+            onPress={handleDislike}
+            icon="chevronDown"
+            loading={likeLoading || dislikeLoading}
+            text={`${lyrics.dislikes.length}`}
+          />
+        </View>
+        <View style={tw`flex-row items-center gap-1`}>
+          <Button
+            style="w-9"
+            variant="ghost"
+            onPress={() => {}}
+            icon="commentOutline"
+          />
+          <Text type="MontserratThin">{lyrics.comments.length}</Text>
+        </View>
+        <View>{activeComments.length > 0 && renderComments()}</View>
+      </View>
+    </View>
+  );
+};
+
+export default LyricsPreview;

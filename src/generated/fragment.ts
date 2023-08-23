@@ -1,0 +1,64 @@
+import gql from 'graphql-tag';
+
+const LyricsFragment = gql`
+  fragment LyricsFragment on Lyrics {
+    id
+    userId
+    title
+    text {
+      id
+      index
+      line
+      likeCount
+      meaning {
+        id
+        description
+        userId
+      }
+    }
+    picture
+    likes
+    dislikes
+    comments {
+      id
+      userId
+      comment
+    }
+    shares
+    createdAt
+    categories
+    score
+    viewedCount
+    soundtrack
+  }
+`;
+
+const UserFragment = gql`
+  fragment UserFragment on User {
+    id
+    firstName
+    lastName
+    email
+    password
+    role
+    picture
+    artistName
+    subscribers
+    platform
+    location
+    createdAt
+    bio
+    interestedIn
+    points
+    lastSignIn
+    lastActivity
+    searchHistory
+    hasNotificationsEnabled
+    locale
+    experience
+    ban
+    viewCount
+  }
+`;
+
+export {LyricsFragment, UserFragment};

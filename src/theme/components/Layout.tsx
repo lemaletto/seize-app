@@ -1,0 +1,85 @@
+import {LinearGradient} from 'react-native-linear-gradient';
+import {Image, View, StyleSheet} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import tw from 'twrnc';
+
+enum LayoutVariant {
+  primary = 'primary',
+  secondary = 'secondary',
+}
+
+type Props = {
+  variant: `${LayoutVariant}`;
+  children: React.ReactElement;
+  image?: string;
+  style?: string;
+};
+
+const Layout = ({variant, image, children, style}: Props) => {
+  const {bottom} = useSafeAreaInsets();
+  const getGradientColorByVariant = () => {
+    switch (variant) {
+      case 'primary':
+        return ['#21212139', '#21212155', '#2121218b', '#212121e6', '#212121'];
+      case 'secondary':
+        return ['#0F1112'];
+    }
+  };
+
+  const getContainerStyleByVariant = () => {
+    switch (variant) {
+      case 'primary':
+        return '#212121';
+      default:
+        return '#0F1112';
+    }
+  };
+  return (
+    <View
+      style={tw`flex-1 pb-[${bottom + 50}] ${
+        style || ''
+      } bg-[${getContainerStyleByVariant()}]`}>
+      {image ? (
+        <View style={styles.container__img}>
+          <Image
+            source={{uri: image}}
+            style={tw`h-full`}
+            resizeMode="cover"
+            blurRadius={10}
+          />
+          <LinearGradient
+            start={{x: 0.5, y: 0}}
+            colors={['transparent', ...getGradientColorByVariant()]}
+            style={tw.style(styles.container__img__layer, ' h-full')}
+          />
+        </View>
+      ) : (
+        <></>
+      )}
+      {children}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container__img: {
+    position: 'relative',
+    height: '30%',
+  },
+  container__img__layer: {
+    position: 'absolute',
+    bottom: '0%',
+    width: '100%',
+    height: '100%',
+    zIndex: 10,
+    linearGradient: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 5,
+      height: 200,
+      width: 350,
+    },
+  },
+});
+
+export default Layout;

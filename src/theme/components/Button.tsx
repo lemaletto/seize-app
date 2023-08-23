@@ -1,0 +1,123 @@
+import {
+  TouchableOpacity,
+  Image,
+  View,
+  ActivityIndicator,
+  GestureResponderEvent,
+  ButtonProps,
+} from 'react-native';
+import Icon from './icons/Icon';
+import Text from './Text';
+import tw from 'twrnc';
+import {LinearGradient} from 'react-native-linear-gradient';
+import {IconVariant} from './icons/iconDefinition';
+
+enum ButtonVariant {
+  primary = 'primary',
+  secondary = 'secondary',
+  danger = 'danger',
+  info = 'info',
+  quiet = 'quiet',
+  ghost = 'ghost',
+  gradientPrimary = 'gradientPrimary',
+  gradientSecondary = 'gradientSecondary',
+}
+
+type Props = {
+  variant?: `${ButtonVariant}`;
+  icon?: keyof typeof IconVariant;
+  onPress: (e?: GestureResponderEvent) => void;
+  style?: string;
+  image?: string;
+  text?: string;
+  loading?: boolean;
+  active?: boolean;
+  iconSize?: number;
+} & Partial<ButtonProps>;
+
+const Button = ({
+  variant = 'primary',
+  icon,
+  onPress,
+  style,
+  image,
+  text,
+  active,
+  loading,
+  iconSize,
+  ...props
+}: Props) => {
+  const getGradientColorByVariant = () => {
+    switch (variant) {
+      case 'quiet':
+        return ['#f9f9f914', '#f9f9f914'];
+      case 'gradientPrimary':
+        return ['#060FE9', '#615eff'];
+      case 'gradientSecondary':
+        return ['#313131', '#0c0c0c'];
+      case 'ghost':
+        return ['transparent', 'transparent'];
+      case 'secondary':
+        return ['#c1bde8', '#c1bde8'];
+      case 'danger':
+        return ['#c32121', '#c32121'];
+      case 'primary':
+      default:
+        return ['#615eff', '#615eff'];
+    }
+  };
+
+  const getGradientStyleByVariant = () => {
+    switch (variant) {
+      case 'quiet':
+        return 'border-gray-800';
+      case 'gradientPrimary':
+        return '';
+      case 'gradientSecondary':
+        return '';
+      case 'secondary':
+        return 'text-black';
+      case 'primary':
+      default:
+        return '';
+    }
+  };
+
+  return (
+    <TouchableOpacity
+      style={tw`w-full h-10 overflow-hidden ${style || ''}`}
+      onPress={onPress}
+      {...props}>
+      <LinearGradient
+        start={{x: 1, y: 0.1}}
+        end={{x: 0.1, y: 0.9}}
+        locations={[0.3, 0.9]}
+        colors={getGradientColorByVariant()}
+        style={tw`w-full h-full rounded-lg flex-row flex-row p-2 ${getGradientStyleByVariant()}`}>
+        {image && !loading && (
+          <Image
+            resizeMode="cover"
+            style={tw`h-full w-full`}
+            source={{uri: image}}
+          />
+        )}
+        <View style={tw`w-full flex-row justify-center items-center gap-2`}>
+          {icon && !loading && (
+            <Icon
+              name={icon}
+              size={iconSize}
+              color={active ? '#615eff' : 'white'}
+            />
+          )}
+          {text && (
+            <View style={tw`h-full items-center justify-center`}>
+              {loading ? <ActivityIndicator /> : <Text>{text}</Text>}
+            </View>
+          )}
+        </View>
+      </LinearGradient>
+    </TouchableOpacity>
+  );
+};
+
+export default Button;

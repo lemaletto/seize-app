@@ -1,0 +1,16 @@
+overwrite: true
+schema:
+  - http://localhost:3030/graphql:
+      headers:
+        api-key: 'malet'
+documents: 'src/**/*.{ts,tsx}'
+generates:
+  src/generated/graphql.tsx:
+    plugins:
+      - 'typescript'
+      - 'typescript-operations'
+    config:
+      maybeValue: T
+  ./graphql.schema.json:
+    plugins:
+      - 'introspection'

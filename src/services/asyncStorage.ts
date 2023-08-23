@@ -1,0 +1,36 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+enum StorageKey {
+  Token = 'token',
+  FirstConnection = 'firstConnection',
+}
+
+const getData = async (type: string) => {
+  try {
+    return await AsyncStorage.getItem(type);
+  } catch (error) {
+    throw error;
+  }
+};
+
+const removeData = async (type: string) => {
+  try {
+    return await AsyncStorage.removeItem(type);
+  } catch (error) {
+    throw error;
+  }
+};
+
+const storeData = async (type: string, value: string) => {
+  try {
+    const data = await getData(type);
+    if (data) {
+      await removeData(type);
+    }
+    await AsyncStorage.setItem(type, value);
+  } catch (error) {
+    throw error;
+  }
+};
+
+export {storeData, getData, removeData};
