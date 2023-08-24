@@ -1,5 +1,12 @@
 import {View} from 'react-native';
-import {Input, Text, Button, Layout, HideKeyboard} from '../theme/components';
+import {
+  Input,
+  Text,
+  Button,
+  Layout,
+  HideKeyboard,
+  Gutter,
+} from '../theme/components';
 import {COLORFUL_IMG} from '../theme/constant';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../types';
@@ -18,20 +25,26 @@ const LoginScreen = () => {
     name: '',
   });
 
-  const [signIn, {data, error, loading}] = useMutation(SIGN_IN);
+  const [signIn, {data, loading}] = useMutation(SIGN_IN);
   const [getMe] = useLazyQuery<GetMeQuery>(GET_ME);
   const {setIsLoggedIn} = useAuthContext();
   const {display} = useToast();
 
   const navigation = useNavigation<RootNavigationProp>();
 
+  // TODO - handle loading state and ERROR
   const login = async () => {
-    await signIn({
-      variables: {
-        name: credential.name,
-        password: credential.password,
-      },
-    });
+    try {
+      await signIn({
+        variables: {
+          name: credential.name,
+          password: credential.password,
+        },
+      });
+    } catch (error) {
+      const err = error as Error;
+      display('error', err.message);
+    }
   };
 
   const changeText = (text: string, name?: keyof MutationSignInArgs) => {
@@ -56,24 +69,15 @@ const LoginScreen = () => {
     })();
   }, [data]);
 
-  useEffect(() => {
-    if (error) {
-      display(
-        'error',
-        'une erreur est survenue',
-        'veuillez réessayer plus tard',
-      );
-    }
-  }, [error]);
-
   return (
     <Layout variant="primary" image={COLORFUL_IMG}>
       <HideKeyboard>
-        <View style={tw`w-10/12 mx-auto`}>
+        <Gutter>
           <Text style={`font-bold text-2xl`} type="semiBold">
             Welcome Back !
           </Text>
-          <View style={tw`mt-10 w-full gap-5`}>
+          {/* // todo - add spacer */}
+          <View style={tw`mt-10 w-full`}>
             <Input
               value={credential.name}
               onChangeText={t => changeText(t, 'name')}
@@ -86,7 +90,7 @@ const LoginScreen = () => {
               value={credential.password}
               title="Mot de passe"
               type="password"
-              placeholder="****"
+              placeholder="*******"
             />
             <Button
               loading={loading}
@@ -115,7 +119,7 @@ const LoginScreen = () => {
               />
             </View>
           </View>
-        </View>
+        </Gutter>
       </HideKeyboard>
     </Layout>
   );

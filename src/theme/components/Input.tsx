@@ -37,7 +37,7 @@ const Input = ({
   const getFontWeight = () => {
     switch (variant) {
       case 'secondary':
-        return '900';
+        return '800';
       case 'primary':
       default:
         return '400';
