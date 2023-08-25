@@ -18,12 +18,14 @@ import {GET_LYRICS_BY_USERID} from '../features/lyrics';
 import {
   GetLyricsByUserIdQuery,
   GetLyricsByUserIdQueryVariables,
+  Lyrics,
 } from '../generated';
 import {Fallback} from '../shared/components';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../types';
 import {useMe} from '../hooks';
 
+// todo - transform this to flatlist
 const ProfileScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
   const {display} = useToast();
@@ -44,8 +46,8 @@ const ProfileScreen = () => {
     },
   );
 
-  const lyrics = useMemo(() => {
-    return lyricsData?.getLyricsByUserId;
+  const lyrics = useMemo<Lyrics[]>(() => {
+    return lyricsData?.getLyricsByUserId as Lyrics[];
   }, [lyricsData?.getLyricsByUserId]);
 
   const renderLyrics = () => {
@@ -114,7 +116,7 @@ const ProfileScreen = () => {
                 <Fallback
                   loading={getMeLoading}
                   children={
-                    <Text type="bold" style=" text-2xl">
+                    <Text type="semiBold" style=" text-2xl">
                       {me?.artistName}
                     </Text>
                   }

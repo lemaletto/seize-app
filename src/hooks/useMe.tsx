@@ -9,7 +9,7 @@ const useMe = () => {
   const {display} = useToast();
 
   const me = useMemo<User>(() => {
-    return data?.getMe as User;
+    return data?.getMe || ({} as User);
   }, [data?.getMe]);
 
   useEffect(() => {

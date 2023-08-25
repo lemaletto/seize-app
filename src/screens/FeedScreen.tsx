@@ -1,17 +1,31 @@
-import {useCallback, useState} from 'react';
+import {useCallback, useEffect, useMemo, useState} from 'react';
 import {View, ScrollView, RefreshControl} from 'react-native';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
-import {Recommended, LyricsPreview} from '../features/feed/components';
+import {LyricsPreview, Recommended} from '../features/feed/components';
 import {profilesRecommended} from '../mock/data';
-import {Gutter, Layout, Card, Text} from '../theme/components';
-import {COLORFUL_IMG} from '../theme/constant';
+import {Gutter, Layout, Card, Text, Skeleton} from '../theme/components';
 import {RootNavigationProp} from '../types';
+import {useLazyQuery} from '@apollo/client';
+import {imgs} from '../theme/image';
+import {
+  GetFeedQuery,
+  GetFeedQueryVariables,
+  GetFeedResponse,
+} from '../generated';
+import {GET_FEED} from '../features/feed';
+import {useToast} from '../context';
 
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
+  const {display} = useToast();
+  const [refreshing, setRefreshing] = useState<boolean>(false);
+  const [limit, setLimit] = useState<number>(20);
 
-  const [refreshing, setRefreshing] = useState(false);
+  const [getFeed, {data: getFeedData, loading: feedLoading}] = useLazyQuery<
+    GetFeedQuery,
+    GetFeedQueryVariables
+  >(GET_FEED);
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
@@ -27,6 +41,48 @@ const FeedScreen = () => {
       return () => {};
     }, []),
   );
+
+  useEffect(() => {
+    (async () => {
+      try {
+        await getFeed({
+          variables: {
+            limit,
+          },
+        });
+      } catch (error) {
+        display('error', 'An Error Occured', 'Please try later');
+      }
+    })();
+  }, []);
+
+  const feedData = useMemo(() => {
+    return getFeedData?.getFeed as GetFeedResponse[];
+  }, [getFeedData?.getFeed]);
+
+  const renderLyrics = () => {
+    if (feedLoading) {
+      return [1, 2, 3, 4].map(item => (
+        <Skeleton height={200} width="100%" key={item} />
+      ));
+    }
+
+    if (!feedData || feedData.length === 0) {
+      return (
+        <View style={tw`items-center h-full gap-10`}>
+          <Text>Start by adding new people !</Text>
+        </View>
+      );
+    }
+
+    return feedData.map(({lyrics, user}, index) =>
+      lyrics && user ? (
+        <LyricsPreview user={user} lyrics={lyrics} key={index} />
+      ) : (
+        <></>
+      ),
+    );
+  };
 
   return (
     <Layout variant="secondary">
@@ -46,9 +102,10 @@ const FeedScreen = () => {
               <View style={tw`mt-10`}>
                 <View>
                   <Card
+                    image={imgs.dark_room}
+                    sideImage
                     onPress={() => navigation.navigate('WriteScreen')}
                     text="ÉCRIRE"
-                    image={COLORFUL_IMG}
                   />
                 </View>
               </View>
@@ -58,13 +115,7 @@ const FeedScreen = () => {
             <Text type="bold" style="text-2xl mb-10">
               Top Lyrics
             </Text>
-            <View>
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((item, index) => (
-                <View key={index} style={tw`mb-10`}>
-                  {/* <LyricsPreview /> */}
-                </View>
-              ))}
-            </View>
+            <View style={tw`gap-6`}>{renderLyrics()}</View>
           </View>
         </ScrollView>
       </Gutter>

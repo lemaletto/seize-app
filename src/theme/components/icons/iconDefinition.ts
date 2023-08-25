@@ -64,7 +64,7 @@ export const IconVariant = {
     type: 'entypo',
   },
   addPerson: {
-    name: 'ios-person-add-outline',
+    name: 'person-add-outline',
     type: 'ionicon',
   },
   removePerson: {
@@ -77,11 +77,11 @@ export const IconVariant = {
   },
 
   chevronDown: {
-    name: 'ios-chevron-down',
+    name: 'arrow-down',
     type: 'ionicon',
   },
   chevronUp: {
-    name: 'ios-chevron-up',
+    name: 'arrow-up',
     type: 'ionicon',
   },
   playOutline: {

@@ -30,6 +30,12 @@ export type CreateLyricsInput = {
   userId: Scalars['String']['input'];
 };
 
+export type GetFeedResponse = {
+  __typename?: 'GetFeedResponse';
+  lyrics?: Maybe<Lyrics>;
+  user?: Maybe<User>;
+};
+
 export type Lyrics = {
   __typename?: 'Lyrics';
   categories: Array<Maybe<Scalars['String']['output']>>;
@@ -39,7 +45,7 @@ export type Lyrics = {
   id?: Maybe<Scalars['String']['output']>;
   likes: Array<Maybe<Scalars['String']['output']>>;
   picture: Scalars['String']['output'];
-  restricted?: Maybe<Scalars['Boolean']['output']>;
+  restricted: Scalars['Boolean']['output'];
   score: Scalars['Int']['output'];
   shares: Array<Maybe<Scalars['String']['output']>>;
   soundtrack?: Maybe<Scalars['String']['output']>;
@@ -153,6 +159,7 @@ export type Query = {
   anything?: Maybe<Scalars['Boolean']['output']>;
   getAllLyrics: Array<Maybe<Lyrics>>;
   getAllUsers: Array<Maybe<User>>;
+  getFeed: Array<Maybe<GetFeedResponse>>;
   getLikedLyricsByUserId: Array<Maybe<Lyrics>>;
   getLyrics?: Maybe<Lyrics>;
   getLyricsByUserId: Array<Maybe<Lyrics>>;
@@ -160,6 +167,11 @@ export type Query = {
   getUserById?: Maybe<User>;
   getUserByLyricsId: User;
   search: SearchResult;
+};
+
+
+export type QueryGetFeedArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -266,6 +278,13 @@ export type User = {
   subscribers: Array<Maybe<Scalars['String']['output']>>;
   viewCount: Scalars['Int']['output'];
 };
+
+export type GetFeedQueryVariables = Exact<{
+  limit?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type GetFeedQuery = { __typename?: 'Query', getFeed: Array<{ __typename?: 'GetFeedResponse', lyrics?: { __typename?: 'Lyrics', id?: string, title: string }, user?: { __typename?: 'User', bio?: string, ban?: string, artistName: string } }> };
 
 export type LikeMutationVariables = Exact<{
   lyricsId: Scalars['String']['input'];

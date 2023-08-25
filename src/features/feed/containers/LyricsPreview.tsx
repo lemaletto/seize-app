@@ -113,7 +113,11 @@ const LyricsPreview = ({lyrics, user}: Props) => {
         exiting={FadeOut}
         style={tw`flex-row items-center gap-2`}>
         <Avatar user={user} size={5} />
-        <Text numberOfLines={1}>{activeComments[0].comment}</Text>
+        <Text numberOfLines={1}>
+          {activeComments[0].comment.length < 30
+            ? activeComments[0].comment
+            : `${activeComments[0].comment.substring(0, 15)}...`}
+        </Text>
       </Animated.View>
     );
   };

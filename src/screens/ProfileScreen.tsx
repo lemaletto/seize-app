@@ -19,6 +19,7 @@ import {
   GetLyricsByUserIdQuery,
   GetLyricsByUserIdQueryVariables,
   GetUserByIdQuery,
+  Lyrics,
   SubscribeMutation,
   SubscribeMutationVariables,
 } from '../generated';
@@ -71,8 +72,8 @@ const ProfileScreen = () => {
     },
   );
 
-  const lyrics = useMemo(() => {
-    return getLyricsByUserIdData?.getLyricsByUserId;
+  const lyrics = useMemo<Lyrics[]>(() => {
+    return getLyricsByUserIdData?.getLyricsByUserId as Lyrics[];
   }, [getLyricsByUserIdData?.getLyricsByUserId]);
 
   const amountLike = useMemo<number>(() => {
@@ -172,6 +173,7 @@ const ProfileScreen = () => {
                       : 'primary'
                   }
                   loading={subscribeLoading}
+                  iconSize={13}
                   icon={
                     user?.subscribers.includes(me.id || '')
                       ? 'removePerson'

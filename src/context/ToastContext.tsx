@@ -12,7 +12,7 @@ type ContextProps = {
 };
 
 const ToastContext = createContext<ContextProps>({
-  display: (type) => {},
+  display: (type: ToastType) => {},
 });
 
 const ToastContextProvider = ({children}: {children: ReactNode}) => {
@@ -30,7 +30,7 @@ const ToastContextProvider = ({children}: {children: ReactNode}) => {
     () => ({
       display,
     }),
-    [toastComponent]
+    [toastComponent],
   );
 
   return (

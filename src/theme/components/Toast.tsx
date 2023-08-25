@@ -79,7 +79,7 @@ const Toast = ({type, title, message}: Props) => {
         },
         style,
       ]}>
-      <Text style="text-white mb-1" type="bold">
+      <Text style="text-white mb-1" type="semiBold">
         {title}
       </Text>
       {message && <Text style="text-white text-xs">{message}</Text>}

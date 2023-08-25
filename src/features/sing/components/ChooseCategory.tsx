@@ -1,6 +1,6 @@
 import React from 'react';
 import {ScrollView, View} from 'react-native';
-import {Layout, Text, StepTitle, SimpleCard} from '../../../theme/components';
+import {Layout, Text} from '../../../theme/components';
 import tw from 'twrnc';
 import {COLORFUL_IMG} from '../../../theme/constant';
 import {lyricsCategories} from '../../../mock/data';
@@ -18,20 +18,10 @@ const ChooseCategory = ({setCurrentStep}: Props) => {
     <Layout variant="secondary">
       <ScrollView style={tw`mt-10`}>
         <View style={tw`w-11/12 mx-auto mt-10`}>
-          <StepTitle purpleText="mood" lightText="Find your"></StepTitle>
           <Text type="mid" style="mt-3">
             1. Choose a Category
           </Text>
-          <View style={tw`mt-5`}>
-            {lyricsCategories.map((item, id) => (
-              <SimpleCard
-                key={id}
-                onPress={() => nextStep()}
-                image={{uri: COLORFUL_IMG, style: 'opacity-60'}}
-                text={{style: 'text-center text-sm', content: item.name}}
-                size="Small"></SimpleCard>
-            ))}
-          </View>
+          <View style={tw`mt-5`}></View>
         </View>
       </ScrollView>
     </Layout>
