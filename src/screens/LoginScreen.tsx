@@ -32,7 +32,17 @@ const LoginScreen = () => {
 
   const navigation = useNavigation<RootNavigationProp>();
 
-  // TODO - handle loading state and ERROR
+  const errorMessage = (error: Error) => {
+    const reg = new RegExp(/Network request failed/, 'g');
+    const regError = error.message.match(reg);
+
+    if (regError && regError[0] === 'Network request failed') {
+      return 'Vérifiez votre connection internet !';
+    }
+
+    return 'Veuillez réessayer plus tard';
+  };
+
   const login = async () => {
     try {
       await signIn({
@@ -43,7 +53,7 @@ const LoginScreen = () => {
       });
     } catch (error) {
       const err = error as Error;
-      display('error', err.message);
+      display('error', 'Une Erreur est survenue', errorMessage(err));
     }
   };
 
@@ -76,8 +86,7 @@ const LoginScreen = () => {
           <Text style={`font-bold text-2xl`} type="semiBold">
             Welcome Back !
           </Text>
-          {/* // todo - add spacer */}
-          <View style={tw`mt-10 w-full`}>
+          <View style={tw`mt-10 w-full gap-4`}>
             <Input
               value={credential.name}
               onChangeText={t => changeText(t, 'name')}
