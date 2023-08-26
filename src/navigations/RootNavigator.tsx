@@ -10,6 +10,7 @@ import {
   LoadingScreen,
   ProfileScreen,
   SettingsScreen,
+  SplashScreen,
 } from '../screens';
 import HomeScreen from '../screens/HomeScreen';
 import {useAuthContext} from '../context';
@@ -32,8 +33,8 @@ const RootNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={hiddenHeader}
-      initialRouteName={isLoggedIn ? 'HomeScreen' : 'LoginScreen'}
-    >
+      initialRouteName="SplashScreen">
+      <Stack.Screen name="SplashScreen" component={SplashScreen} />
       {isLoggedIn ? (
         <Stack.Group>
           <Stack.Screen name="HomeScreen" component={HomeScreen} />

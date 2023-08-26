@@ -2,11 +2,10 @@ import React, {
   ReactNode,
   createContext,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from 'react';
-import {client, getData} from '../services';
+import {client} from '../services';
 import {removeData} from '../services/asyncStorage';
 
 type ContextProps = {
@@ -24,15 +23,6 @@ const AuthContext = createContext<ContextProps>({
 const AuthContextProvider = ({children}: {children: ReactNode}) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  useEffect(() => {
-    (async () => {
-      const token = await getData('token');
-      if (token) {
-        setIsLoggedIn(true);
-      }
-    })();
-  }, []);
-
   const logout = async () => {
     await client.clearStore();
     await removeData('token');
@@ -45,7 +35,7 @@ const AuthContextProvider = ({children}: {children: ReactNode}) => {
       setIsLoggedIn,
       logout,
     }),
-    [isLoggedIn]
+    [isLoggedIn],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

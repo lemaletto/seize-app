@@ -21,6 +21,7 @@ enum ButtonVariant {
   ghost = 'ghost',
   gradientPrimary = 'gradientPrimary',
   gradientSecondary = 'gradientSecondary',
+  outlined = 'outlined',
 }
 
 type Props = {
@@ -61,6 +62,8 @@ const Button = ({
         return ['#c1bde8', '#c1bde8'];
       case 'danger':
         return ['#c32121', '#c32121'];
+      case 'outlined':
+        return ['transparent', 'transparent'];
       case 'primary':
       default:
         return ['#615eff', '#615eff'];
@@ -77,6 +80,8 @@ const Button = ({
         return '';
       case 'secondary':
         return 'text-black';
+      case 'outlined':
+        return 'border border-white';
       case 'primary':
       default:
         return '';

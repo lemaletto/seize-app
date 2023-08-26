@@ -1,0 +1,42 @@
+import React, {useEffect} from 'react';
+import {View, SafeAreaView} from 'react-native';
+import tw from 'twrnc';
+import {Button, Text} from '../theme/components';
+import {getData} from '../services';
+import {useAuthContext} from '../context';
+
+const SplashScreen = () => {
+  const {setIsLoggedIn} = useAuthContext();
+
+  useEffect(() => {
+    (async () => {
+      const token = await getData('token');
+      if (token) {
+        setIsLoggedIn(true);
+      }
+    })();
+  }, []);
+
+  return (
+    <SafeAreaView style={tw`flex-1 w-full h-full bg-[#060815] items-center`}>
+      <View style={tw`mt-auto items-center justify-center gap-6`}>
+        <Text type="semiBold" style="text-[40px]">
+          Seize
+        </Text>
+        <Button
+          variant="outlined"
+          style="w-7/12"
+          onPress={() => {}}
+          text="Start writing"
+        />
+      </View>
+
+      <View style={tw`mt-auto items-center flex-row gap-1`}>
+        <Text>An app from</Text>
+        <Text style="text-purple-300">malet</Text>
+      </View>
+    </SafeAreaView>
+  );
+};
+
+export default SplashScreen;

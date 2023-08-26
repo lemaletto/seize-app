@@ -29,7 +29,7 @@ const Layout = ({variant, image, children, style}: Props) => {
   const getContainerStyleByVariant = () => {
     switch (variant) {
       case 'primary':
-        return '#212121';
+        return '#060815';
       default:
         return '#0F1112';
     }

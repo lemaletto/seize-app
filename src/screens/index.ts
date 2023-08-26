@@ -12,6 +12,7 @@ import WriteScreen from './WriteScreen';
 import SearchScreen from './SearchScreen';
 import ProfileScreen from './ProfileScreen';
 import SettingsScreen from './SettingsScreen';
+import SplashScreen from './SplashScreen';
 
 export {
   CtaScreen,
@@ -28,4 +29,5 @@ export {
   SearchScreen,
   ProfileScreen,
   SettingsScreen,
+  SplashScreen,
 };
