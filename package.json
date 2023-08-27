@@ -7,6 +7,7 @@
     "ios": "react-native run-ios --simulator='iPhone 14'",
     "start": "react-native start",
     "test": "jest",
+    "build": "tsc",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "generate": "graphql-codegen --config codegen.yml",
     "build:android": "cd android && ./gradlew clean --stacktrace",

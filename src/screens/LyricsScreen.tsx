@@ -13,6 +13,7 @@ import {
   GetUserByLyricsIdQueryVariables,
   IncreaseViewCountMutation,
   IncreaseViewCountMutationVariables,
+  Lyrics,
 } from '../generated';
 import {useEffect, useMemo} from 'react';
 import {useToast} from '../context';
@@ -52,8 +53,8 @@ const LyricsScreen = () => {
     return getUserByLyricsIdData?.getUserByLyricsId;
   }, [getUserByLyricsIdData?.getUserByLyricsId]);
 
-  const lyrics = useMemo(() => {
-    return getLyricsByIdData?.getLyrics;
+  const lyrics = useMemo<Lyrics>(() => {
+    return getLyricsByIdData?.getLyrics as Lyrics;
   }, [getLyricsByIdData?.getLyrics]);
 
   const goBack = () => {

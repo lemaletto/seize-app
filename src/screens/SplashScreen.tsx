@@ -1,12 +1,15 @@
 import React, {useEffect} from 'react';
 import {View, SafeAreaView} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
 import {Button, Text} from '../theme/components';
 import {getData} from '../services';
 import {useAuthContext} from '../context';
+import {RootNavigationProp} from '../types';
 
 const SplashScreen = () => {
   const {setIsLoggedIn} = useAuthContext();
+  const navigation = useNavigation<RootNavigationProp>();
 
   useEffect(() => {
     (async () => {
@@ -26,7 +29,7 @@ const SplashScreen = () => {
         <Button
           variant="outlined"
           style="w-7/12"
-          onPress={() => {}}
+          onPress={() => navigation.navigate('LoginScreen')}
           text="Start writing"
         />
       </View>

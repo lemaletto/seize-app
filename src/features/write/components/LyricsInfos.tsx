@@ -14,7 +14,7 @@ type Props = {
 
 const LyricsInfos = ({setCurrentStep}: Props) => {
   const navigation = useNavigation<RootNavigationProp>();
-  const [lyricsInfos, setLyricsInfos] = useState({} as Partial<any>);
+  const [lyricsInfos, setLyricsInfos] = useState<any>({});
   return (
     <SafeAreaView>
       <Image
@@ -39,7 +39,7 @@ const LyricsInfos = ({setCurrentStep}: Props) => {
           </View>
           {/* Body */}
           <View style={tw`mb-5`}>
-            <LyricsText shrink />
+            <LyricsText lyrics={lyricsInfos} shrink />
           </View>
           <LyricsOptions />
           {/* Footer */}

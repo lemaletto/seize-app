@@ -9,8 +9,8 @@ import Animated, {
 } from 'react-native-reanimated';
 
 type Props = {
-  width?: number | string;
-  height?: number | string;
+  width?: number | `${number}%`;
+  height?: number | `${number}%`;
 };
 const Skeleton = ({width = 200, height = 15}: Props) => {
   const opacity = useSharedValue(1);
@@ -23,10 +23,10 @@ const Skeleton = ({width = 200, height = 15}: Props) => {
         }),
         withTiming(1, {
           duration: 1000,
-        })
+        }),
       ),
       Infinity,
-      true
+      true,
     );
   }, []);
 

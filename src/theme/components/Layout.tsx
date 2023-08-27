@@ -20,7 +20,13 @@ const Layout = ({variant, image, children, style}: Props) => {
   const getGradientColorByVariant = () => {
     switch (variant) {
       case 'primary':
-        return ['#21212139', '#21212155', '#2121218b', '#212121e6', '#212121'];
+        return [
+          '#0f11123d',
+          '#0f11124a',
+          '#0f111265',
+          '#0f111277',
+          '#0f111287',
+        ];
       case 'secondary':
         return ['#0F1112'];
     }
