@@ -34,7 +34,6 @@ const RootNavigator = () => {
     <Stack.Navigator
       screenOptions={hiddenHeader}
       initialRouteName="SplashScreen">
-      <Stack.Screen name="SplashScreen" component={SplashScreen} />
       {isLoggedIn ? (
         <Stack.Group>
           <Stack.Screen name="HomeScreen" component={HomeScreen} />
@@ -61,6 +60,7 @@ const RootNavigator = () => {
           <Stack.Screen name="GetStartedScreen" component={GetStartedScreen} />
         </Stack.Group>
       )}
+      <Stack.Screen name="SplashScreen" component={SplashScreen} />
     </Stack.Navigator>
   );
 };

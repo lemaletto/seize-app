@@ -29,7 +29,7 @@ const SplashScreen = () => {
         <Button
           variant="outlined"
           style="w-7/12"
-          onPress={() => navigation.navigate('LoginScreen')}
+          onPress={() => navigation.replace('LoginScreen')}
           text="Start writing"
         />
       </View>

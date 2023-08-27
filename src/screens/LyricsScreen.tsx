@@ -9,16 +9,14 @@ import {GET_LYRICS_BY_ID, INCREASE_VIEW_COUNT} from '../features/lyrics';
 import {
   GetLyricsQuery,
   GetLyricsQueryVariables,
-  GetUserByLyricsIdQuery,
-  GetUserByLyricsIdQueryVariables,
   IncreaseViewCountMutation,
   IncreaseViewCountMutationVariables,
   Lyrics,
+  User,
 } from '../generated';
 import {useEffect, useMemo} from 'react';
 import {useToast} from '../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {GET_USER_BY_LYRICS_ID} from '../features/user';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
@@ -42,19 +40,12 @@ const LyricsScreen = () => {
     {data: getLyricsByIdData, loading: getLyricsByIdLoading},
   ] = useLazyQuery<GetLyricsQuery, GetLyricsQueryVariables>(GET_LYRICS_BY_ID);
 
-  const [
-    getUserByLyricsId,
-    {data: getUserByLyricsIdData, error: getUserByLyricsIdError},
-  ] = useLazyQuery<GetUserByLyricsIdQuery, GetUserByLyricsIdQueryVariables>(
-    GET_USER_BY_LYRICS_ID,
-  );
-
-  const user = useMemo(() => {
-    return getUserByLyricsIdData?.getUserByLyricsId;
-  }, [getUserByLyricsIdData?.getUserByLyricsId]);
-
   const lyrics = useMemo<Lyrics>(() => {
-    return getLyricsByIdData?.getLyrics as Lyrics;
+    return getLyricsByIdData?.getLyrics.lyrics as Lyrics;
+  }, [getLyricsByIdData?.getLyrics]);
+
+  const user = useMemo<User>(() => {
+    return getLyricsByIdData?.getLyrics.user as User;
   }, [getLyricsByIdData?.getLyrics]);
 
   const goBack = () => {
@@ -72,20 +63,12 @@ const LyricsScreen = () => {
         if (lyricsId) {
           increaseViewCount({variables: {lyricsId}});
           await getLyricsById({variables: {lyricsId}});
-          await getUserByLyricsId({variables: {lyricsId}});
         }
       } catch (error) {
         display('error', 'Error getting the lyrics', 'Please try later');
       }
     })();
   }, []);
-
-  useEffect(() => {
-    if (getUserByLyricsIdError) {
-      display('error', 'An error occured', 'please try later');
-      goBack();
-    }
-  }, [getUserByLyricsIdError]);
 
   const renderText = () => {
     if (getLyricsByIdLoading) {
@@ -126,7 +109,7 @@ const LyricsScreen = () => {
           />
           <View style={tw`w-8/12 mx-auto mb-5`}>
             <Text type="semiBold" style="text-2xl text-center">
-              {user?.artistName}
+              {user.artistName}
             </Text>
             <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#6e6e6e]`} />
             <Text type="thin" style="text-xl text-center">

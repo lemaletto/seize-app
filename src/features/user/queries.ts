@@ -10,15 +10,6 @@ const GET_ME = gql`
   ${UserFragment}
 `;
 
-const GET_USER_BY_LYRICS_ID = gql`
-  query GetUserByLyricsId($lyricsId: String!) {
-    getUserByLyricsId(lyricsId: $lyricsId) {
-      ...UserFragment
-    }
-  }
-  ${UserFragment}
-`;
-
 const GET_USER_BY_ID = gql`
   query GetUserById($userId: String!) {
     getUserById(userId: $userId) {
@@ -28,4 +19,4 @@ const GET_USER_BY_ID = gql`
   ${UserFragment}
 `;
 
-export {GET_ME, GET_USER_BY_LYRICS_ID, GET_USER_BY_ID};
+export {GET_ME, GET_USER_BY_ID};

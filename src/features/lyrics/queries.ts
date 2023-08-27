@@ -1,5 +1,5 @@
 import gql from 'graphql-tag';
-import {LyricsFragment} from '../../generated';
+import {LyricsFragment, UserFragment} from '../../generated';
 
 const GET_LYRICS_BY_USERID = gql`
   query GetLyricsByUserId($userId: String!) {
@@ -13,10 +13,16 @@ const GET_LYRICS_BY_USERID = gql`
 const GET_LYRICS_BY_ID = gql`
   query GetLyrics($lyricsId: String!) {
     getLyrics(lyricsId: $lyricsId) {
-      ...LyricsFragment
+      lyrics {
+        ...LyricsFragment
+      }
+      user {
+        ...UserFragment
+      }
     }
   }
   ${LyricsFragment}
+  ${UserFragment}
 `;
 
 const GET_LIKED_LYRICS_BY_USERID = gql`
