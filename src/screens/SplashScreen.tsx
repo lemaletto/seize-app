@@ -13,6 +13,7 @@ const SplashScreen = () => {
 
   useEffect(() => {
     (async () => {
+      // todo - animate splashscreen here
       const token = await getData('token');
       if (token) {
         setIsLoggedIn(true);

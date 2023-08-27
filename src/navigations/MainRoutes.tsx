@@ -9,10 +9,7 @@ const MainRoutes = () => {
   useEffect(() => {
     const ac = new AbortController();
 
-    setTimeout(() => {
-      // todo - here animations
-      SplashScreen.hide();
-    }, 3000);
+    SplashScreen.hide();
 
     return function cleanup() {
       ac.abort();
