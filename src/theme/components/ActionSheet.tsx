@@ -16,18 +16,15 @@ const ActionSheetComponent = ({visible, hideActionSheet, children}: Props) => {
       animationType="slide"
       transparent
       visible={visible}
-      onRequestClose={hideActionSheet}
-    >
+      onRequestClose={hideActionSheet}>
       <TouchableOpacity
         activeOpacity={1}
         onPress={hideActionSheet}
-        style={tw`h-full w-full z-10`}
-      >
+        style={tw`h-full w-full z-10`}>
         <TouchableOpacity
           activeOpacity={1}
-          onPress={(e) => e.stopPropagation()}
-          style={tw`bg-black rounded-t-lg z-20 h-1/2 pt-5 pb-10 absolute bottom-0 left-0 w-full`}
-        >
+          onPress={e => e.stopPropagation()}
+          style={tw`bg-black rounded-t-lg z-20 h-1/2 pt-5 pb-10 absolute bottom-0 left-0 w-full`}>
           <View>
             <Gutter>
               <View style={tw`h-10 items-end mb-5`}>
@@ -38,7 +35,7 @@ const ActionSheetComponent = ({visible, hideActionSheet, children}: Props) => {
                   style="absolute top-0 w-1/5"
                 />
               </View>
-              <View style={tw`flex-1 bg-purple-400`}>{children}</View>
+              <View style={tw`flex-1`}>{children}</View>
             </Gutter>
           </View>
         </TouchableOpacity>

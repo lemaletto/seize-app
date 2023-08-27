@@ -83,8 +83,13 @@ const LyricsPreview = ({lyrics, user}: Props) => {
   const openThreeDotMenu = () => {
     showActionSheet(
       <Button
+        text="Signaler"
         onPress={() => {
-          alert('reported');
+          display(
+            'info',
+            'Your submission has been requested',
+            'We will review in the following days',
+          );
           hideActionSheet();
         }}
       />,
