@@ -75,6 +75,7 @@ const LoginScreen = () => {
         navigation.navigate('GetStartedScreen');
       } else {
         setIsLoggedIn(true);
+        navigation.replace('HomeScreen');
       }
     })();
   }, [data]);

@@ -16,6 +16,7 @@ const SplashScreen = () => {
       const token = await getData('token');
       if (token) {
         setIsLoggedIn(true);
+        navigation.replace('HomeScreen');
       }
     })();
   }, []);
