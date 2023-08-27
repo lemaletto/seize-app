@@ -1,4 +1,4 @@
-import {StyleSheet, View} from 'react-native';
+import {View} from 'react-native';
 import {Button, Text, Layout} from '../theme/components';
 import {COLORFUL_IMG} from '../theme/constant';
 import tw from 'twrnc';
@@ -38,24 +38,5 @@ const GetStarted = () => {
     </Layout>
   );
 };
-
-const styles = StyleSheet.create({
-  img: {},
-  container__img: {},
-  container__img__layer: {
-    position: 'absolute',
-    bottom: '0%',
-    width: '100%',
-    height: '100%',
-    zIndex: 10,
-    linearGradient: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 5,
-      height: 200,
-      width: 350,
-    },
-  },
-});
 
 export default GetStarted;

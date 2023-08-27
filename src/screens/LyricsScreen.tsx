@@ -42,11 +42,11 @@ const LyricsScreen = () => {
 
   const lyrics = useMemo<Lyrics>(() => {
     return getLyricsByIdData?.getLyrics.lyrics as Lyrics;
-  }, [getLyricsByIdData?.getLyrics]);
+  }, [getLyricsByIdData?.getLyrics.lyrics]);
 
-  const user = useMemo<User>(() => {
-    return getLyricsByIdData?.getLyrics.user as User;
-  }, [getLyricsByIdData?.getLyrics]);
+  const user = useMemo<User | null>(() => {
+    return getLyricsByIdData?.getLyrics.user as User | null;
+  }, [getLyricsByIdData?.getLyrics.user]);
 
   const goBack = () => {
     const canGoBack = navigation.canGoBack();
@@ -56,6 +56,8 @@ const LyricsScreen = () => {
     }
     navigation.goBack();
   };
+
+  // todo - handle error here
 
   useEffect(() => {
     (async () => {
@@ -109,7 +111,7 @@ const LyricsScreen = () => {
           />
           <View style={tw`w-8/12 mx-auto mb-5`}>
             <Text type="semiBold" style="text-2xl text-center">
-              {user.artistName}
+              {user?.artistName}
             </Text>
             <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#6e6e6e]`} />
             <Text type="thin" style="text-xl text-center">
