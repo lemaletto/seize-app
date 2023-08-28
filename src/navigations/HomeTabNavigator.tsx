@@ -15,13 +15,13 @@ const HomeTabNavigator = () => {
   const Tab = createBottomTabNavigator();
 
   const screenOptions: (
-    props: ScreenOptionProps
+    props: ScreenOptionProps,
   ) => BottomTabNavigationOptions = ({route}) => ({
-    tabBarIcon: (props) => <HomeIcons {...props} route={route} />,
+    tabBarIcon: props => <HomeIcons {...props} route={route} />,
     tabBarStyle: {
       position: 'absolute',
       bottom: 0,
-      backgroundColor: '#1b1b1b',
+      backgroundColor: '#060815',
       borderTopColor: 'transparent',
       borderTopLeftRadius: 20,
       borderTopRightRadius: 20,
@@ -39,7 +39,7 @@ const HomeTabNavigator = () => {
     <Tab.Navigator screenOptions={screenOptions}>
       <Tab.Screen
         listeners={{
-          tabPress: (e) => {
+          tabPress: e => {
             // console.log(e);
           },
         }}

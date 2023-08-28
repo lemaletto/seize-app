@@ -28,7 +28,7 @@ const Layout = ({variant, image, children, style}: Props) => {
           '#0f111287',
         ];
       case 'secondary':
-        return ['#0F1112'];
+        return ['#060815'];
     }
   };
 
@@ -37,7 +37,7 @@ const Layout = ({variant, image, children, style}: Props) => {
       case 'primary':
         return '#060815';
       default:
-        return '#0F1112';
+        return '#010507';
     }
   };
   return (

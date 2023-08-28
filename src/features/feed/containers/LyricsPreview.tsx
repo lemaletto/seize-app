@@ -1,7 +1,14 @@
 import {useEffect, useState} from 'react';
 import tw from 'twrnc';
 import {View, TouchableOpacity} from 'react-native';
-import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
+import Animated, {
+  FadeIn,
+  FadeOut,
+  useAnimatedStyle,
+  useSharedValue,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 import {useNavigation} from '@react-navigation/native';
 import {trigger} from 'react-native-haptic-feedback';
 import {Text, Card, Avatar, Button} from '../../../theme/components';
@@ -37,6 +44,14 @@ const LyricsPreview = ({lyrics, user}: Props) => {
   const [activeComments, setActiveComments] = useState<Comment[]>(
     lyrics.comments,
   );
+
+  const activeCommentTranformValue = useSharedValue(-10);
+  const activeCommentOpacityValue = useSharedValue(0);
+
+  const commentAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{translateY: activeCommentTranformValue.value}],
+    opacity: activeCommentOpacityValue.value,
+  }));
 
   const {me} = useMe();
 
@@ -105,18 +120,23 @@ const LyricsPreview = ({lyrics, user}: Props) => {
           const commentsExceptFirst = prev.filter((_, index) => index !== 0);
           return [...commentsExceptFirst, prev[0]];
         });
-      }, 1000);
+        activeCommentTranformValue.value = withSequence(
+          withTiming(0, {duration: 1500}),
+          withTiming(-10, {duration: 1500}),
+        );
+        activeCommentOpacityValue.value = withSequence(
+          withTiming(1, {duration: 1500}),
+          withTiming(0, {duration: 1500}),
+        );
+      }, 3000);
     }
     return () => clearInterval(intervalId);
   }, []);
 
   const renderComments = () => {
     return (
-      // todo - animate thi
       <Animated.View
-        entering={FadeIn}
-        exiting={FadeOut}
-        style={tw`flex-row items-center gap-2`}>
+        style={[commentAnimatedStyle, tw`flex-row items-center gap-2`]}>
         <Avatar user={user} size={5} />
         <Text numberOfLines={1}>
           {activeComments[0].comment.length < 30
@@ -202,7 +222,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
           />
           <Button
             active={lyrics.dislikes.includes(me.id || '')}
-            style="w-9  h-8"
+            style="w-9 h-8"
             variant="ghost"
             onPress={handleDislike}
             icon="chevronDown"
