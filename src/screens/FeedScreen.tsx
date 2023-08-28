@@ -112,7 +112,7 @@ const FeedScreen = () => {
             </View>
           </View>
           <View style={tw`mt-10`}>
-            <Text type="bold" style="text-2xl mb-10">
+            <Text type="semiBold" style="text-2xl mb-10">
               Top Lyrics
             </Text>
             <View style={tw`gap-6`}>{renderLyrics()}</View>

@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-
+import tw from 'twrnc';
 import Animated, {
   withTiming,
   withRepeat,
@@ -11,8 +11,9 @@ import Animated, {
 type Props = {
   width?: number | `${number}%`;
   height?: number | `${number}%`;
+  style?: string;
 };
-const Skeleton = ({width = 200, height = 15}: Props) => {
+const Skeleton = ({width = 200, height = 15, style}: Props) => {
   const opacity = useSharedValue(1);
 
   useEffect(() => {
@@ -47,6 +48,7 @@ const Skeleton = ({width = 200, height = 15}: Props) => {
           borderRadius: 5,
         },
         animatedStyle,
+        tw`${style || ''}`,
       ]}
     />
   );
