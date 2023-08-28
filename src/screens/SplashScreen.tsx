@@ -66,6 +66,7 @@ const SplashScreen = () => {
     mentionValue.value = withDelay(1000, withTiming(0));
     mentionShadowValue.value = withDelay(900, withTiming(1));
 
+    // todo - show button value if not auth
     buttonValue.value = withDelay(1500, withTiming(0));
     buttonShadowValue.value = withDelay(1400, withTiming(1));
     shineValue.value = withDelay(

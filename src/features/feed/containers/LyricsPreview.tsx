@@ -167,7 +167,11 @@ const LyricsPreview = ({lyrics, user}: Props) => {
           <Text
             type="thin"
             onPress={() =>
-              navigation.navigate('ProfileScreen', {data: {userId: user}})
+              user.id === me.id
+                ? navigation.navigate('UserScreen')
+                : navigation.navigate('ProfileScreen', {
+                    data: {userId: user.id},
+                  })
             }>
             {user.artistName}
           </Text>

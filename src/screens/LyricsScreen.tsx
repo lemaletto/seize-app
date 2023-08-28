@@ -114,7 +114,7 @@ const LyricsScreen = () => {
               {user?.artistName}
             </Text>
             <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#6e6e6e]`} />
-            <Text type="thin" style="text-xl text-center">
+            <Text type="light" style="text-xl text-center">
               {lyrics?.title}
             </Text>
           </View>

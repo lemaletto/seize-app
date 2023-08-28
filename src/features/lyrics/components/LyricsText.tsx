@@ -26,7 +26,7 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
             <>
               {id <= THRESHOLD ? (
                 <View style={tw`mb-5`}>
-                  <Text type="bold" style="text-xl">
+                  <Text type="dark" style="text-xl">
                     {item.line}
                   </Text>
                 </View>
@@ -34,7 +34,7 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
                 <>
                   {id === sampleLyrics.length - 1 && (
                     <Text
-                      type="bold"
+                      type="dark"
                       style="text-xl mb-5"
                       onPress={toggleExpand}>
                       ...
@@ -45,7 +45,7 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
             </>
           ) : (
             <View style={tw`mb-5`}>
-              <Text type="bold" style="text-xl">
+              <Text type="dark" style="text-xl">
                 {item.line}
               </Text>
             </View>
