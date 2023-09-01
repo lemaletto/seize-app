@@ -25,6 +25,8 @@ import {imgs} from '../../../theme/image';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Text as TextModel} from '../../../generated';
 import {storeData} from '../../../services';
+import {useActionSheet} from '../../../context';
+import WriteMachineActions, {ActionSelectionType} from './WriteMachineActions';
 
 type Props = {
   setCurrentStep: React.Dispatch<React.SetStateAction<number>>;
@@ -36,6 +38,7 @@ const TypeWriter = ({setCurrentStep}: Props) => {
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
 
   const navigation = useNavigation<RootNavigationProp>();
+  const {showActionSheet, hideActionSheet} = useActionSheet();
 
   // TODO handle this
   const [title, setTitle] = useState<string>('');
@@ -286,6 +289,28 @@ const TypeWriter = ({setCurrentStep}: Props) => {
     ));
   };
 
+  const handleActions = (type: ActionSelectionType) => {
+    switch (type) {
+      case 'draft':
+        console.log('draft');
+        break;
+      case 'image':
+        console.log('image');
+        break;
+      case 'music':
+        console.log('music');
+        break;
+      default:
+        return;
+    }
+
+    hideActionSheet();
+  };
+
+  const openCTA = () => {
+    showActionSheet(<WriteMachineActions actions={handleActions} />);
+  };
+
   //#region Template
   return (
     <>
@@ -302,17 +327,13 @@ const TypeWriter = ({setCurrentStep}: Props) => {
           <ScrollView showsVerticalScrollIndicator={false}>
             {/* Header */}
             <View style={tw`mt-[${topInset}px]`}>
-              <View style={tw`mb-5 flex-row items-center gap-3`}>
+              <View style={tw`mb-5 flex-row justify-end items-center`}>
                 <Button
-                  style="flex-1 rounded-lg"
+                  iconSize={15}
+                  style="w-9 h-9 rounded-full"
                   variant="quiet"
-                  onPress={() => {}}
-                  icon="musicalNote"
-                />
-                <Button
-                  style="flex-1 rounded-lg"
-                  onPress={() => {}}
-                  icon="photo"
+                  onPress={openCTA}
+                  icon="threeDots"
                 />
               </View>
 
