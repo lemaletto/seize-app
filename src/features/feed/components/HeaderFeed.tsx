@@ -45,12 +45,6 @@ const FeedHeader = () => {
               )
             }
           />
-          <Button
-            style="h-9 w-9 rounded-full"
-            variant="quiet"
-            icon="libraryOutline"
-            onPress={() => {}}
-          />
         </View>
       </View>
     </View>

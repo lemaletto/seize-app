@@ -1,5 +1,4 @@
-import LyricsMachine from '../features/write/components/LyricsMachine';
-import LyricsInfos from '../features/write/components/LyricsInfos';
+import {TypeWriter, LyricsInfos} from '../features/write/components';
 import {useState} from 'react';
 import {View} from 'react-native';
 import {WriteStepsEnum} from '../features/write/steps';
@@ -10,7 +9,7 @@ const WriteScreen = () => {
   const renderWriteBySteps = () => {
     switch (currentStep) {
       case WriteStepsEnum.WriteASeize:
-        return <LyricsMachine setCurrentStep={setCurrentStep} />;
+        return <TypeWriter setCurrentStep={setCurrentStep} />;
       case WriteStepsEnum.SelectInfos:
         return <LyricsInfos setCurrentStep={setCurrentStep} />;
       default:

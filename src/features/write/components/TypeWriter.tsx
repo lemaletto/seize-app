@@ -30,7 +30,7 @@ type Props = {
   setCurrentStep: React.Dispatch<React.SetStateAction<number>>;
 };
 
-const LyricsMachine = ({setCurrentStep}: Props) => {
+const TypeWriter = ({setCurrentStep}: Props) => {
   // TODO move this to a different component
   // TODO useReducer for clean code
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
@@ -358,4 +358,4 @@ const LyricsMachine = ({setCurrentStep}: Props) => {
   //#endregion
 };
 
-export default LyricsMachine;
+export default TypeWriter;
