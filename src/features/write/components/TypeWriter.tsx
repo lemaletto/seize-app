@@ -10,9 +10,7 @@ import {
 import {View} from 'react-native';
 import tw from 'twrnc';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../../../types';
-import {sampleLyrics} from '../../../mock/data';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {
   Text,
   Button,
@@ -22,29 +20,27 @@ import {
   Skeleton,
 } from '../../../theme/components';
 import {imgs} from '../../../theme/image';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Text as TextModel} from '../../../generated';
+import {
+  CreateLyricsInput,
+  Text as TextModel,
+  TextInput as GQLTextInput,
+} from '../../../generated';
 import {storeData} from '../../../services';
 import {useActionSheet} from '../../../context';
 import WriteMachineActions, {ActionSelectionType} from './WriteMachineActions';
 
 type Props = {
   setCurrentStep: React.Dispatch<React.SetStateAction<number>>;
+  setText: React.Dispatch<React.SetStateAction<CreateLyricsInput>>;
+  currentText: CreateLyricsInput;
 };
 
-const TypeWriter = ({setCurrentStep}: Props) => {
+const TypeWriter = ({setCurrentStep, setText, currentText}: Props) => {
   // TODO move this to a different component
   // TODO useReducer for clean code
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
 
-  const navigation = useNavigation<RootNavigationProp>();
   const {showActionSheet, hideActionSheet} = useActionSheet();
-
-  // TODO handle this
-  const [title, setTitle] = useState<string>('');
-
-  // * this keeps track of the different errors that occur
-  const [error, setError] = useState<boolean>(false);
 
   // * this keep track the TextInputs references
   const [refs, setRefs] = useState<RefObject<TextInput>[]>([React.createRef()]);
@@ -53,27 +49,28 @@ const TypeWriter = ({setCurrentStep}: Props) => {
   const [canMove, setCanMove] = useState<boolean>(false);
 
   // * this track the current line focused
-  const [line, setLine] = useState<TextModel>({
-    index: 0,
-    line: '',
-  });
+  const [line, setLine] = useState<TextModel>(currentText.text[0]);
 
-  const [draftTextLoading, setDraftTextLoading] = useState(true);
+  const [draftTextLoading, setDraftTextLoading] = useState(false);
 
-  // * this corresponds to the whole line written
-  const [currentText, setCurrentText] = useState([{...line}] as TextModel[]);
   //#endregion
 
+  const setCurrentTextValue = (
+    key: keyof CreateLyricsInput,
+    value: string | number | GQLTextInput[],
+  ) => {
+    setText(prev => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
   //#region Handlers
-  /**
-   * @name submit
-   * @description
-   * steps:
-   *  - get the next index to check if the next input value is empty
-   *  - then whether add a new line or do nothing
-   *  - then focus on the next line
-   * @returns {void}
-   */
+
+  //steps:
+  //  - get the next index to check if the next input value is empty
+  //  - then whether add a new line or do nothing
+  //  - then focus on the next line
   const submit = (): void => {
     const nextKey = getNextKey();
     const isNextLineExisting = existNextLine(nextKey);
@@ -87,7 +84,7 @@ const TypeWriter = ({setCurrentStep}: Props) => {
   const getNextKey = (): number => line.index + 1;
 
   const existNextLine = (index: number): boolean =>
-    currentText.some(item => item.index === index);
+    currentText.text.some(item => item.index === index);
 
   const focusLineByKey = (nextKey: number): void => {
     const refEl = refs[nextKey];
@@ -98,30 +95,30 @@ const TypeWriter = ({setCurrentStep}: Props) => {
   };
 
   const renderCurrentText = (newLine: TextModel): void => {
-    setCurrentText(prev => {
-      const newTexts = prev.map(item => {
-        if (item.index === newLine.index) {
-          return {
-            ...item,
-            line: newLine.line,
-          };
-        }
+    const newTexts: GQLTextInput[] = currentText.text.map(item => {
+      if (item.index === newLine.index) {
         return {
           ...item,
+          line: newLine.line,
         };
-      });
-      return [...newTexts];
+      }
+      return {
+        ...item,
+      };
     });
+
+    setCurrentTextValue('text', newTexts as GQLTextInput[]);
   };
 
   const addNextLine = (nextKey: number): void => {
-    setCurrentText(prev => [
-      ...prev,
+    const newLines = [
+      ...currentText.text,
       {
         index: nextKey,
         line: '',
       },
-    ]);
+    ];
+    setCurrentTextValue('text', newLines);
   };
 
   const selectCurrentLine = (index: number, line: string): void => {
@@ -132,7 +129,6 @@ const TypeWriter = ({setCurrentStep}: Props) => {
   };
 
   const changeText = (line: string, index: number): void => {
-    setError(false);
     const newLine = {line, index} as TextModel;
 
     setLine(() => ({
@@ -143,18 +139,16 @@ const TypeWriter = ({setCurrentStep}: Props) => {
   };
 
   const formatText = () => {
-    setCurrentText(prev => {
-      return prev.map(item => ({
-        ...item,
-        line: item.line.trim(),
-      }));
-    });
+    const formattedText = currentText.text.map(item => ({
+      ...item,
+      line: item.line.trim(),
+    }));
+    setCurrentTextValue('text', formattedText);
   };
 
   const saveTextAs = async (action: 'draft' | 'complete'): Promise<void> => {
     switch (action) {
       case 'draft':
-        console.log(title);
         formatText();
         await saveAsDraft();
         break;
@@ -167,25 +161,25 @@ const TypeWriter = ({setCurrentStep}: Props) => {
     try {
       setCurrentStep(prev => prev++);
     } catch (error) {
-      setError(true);
       throw error;
     }
   };
 
   const removeLine = () => {
-    if (line.line !== '' || currentText.length === 1) return;
-    setCurrentText(prev => {
-      const newText = prev.filter(item => item.index !== line.index);
+    if (line.line !== '' || currentText.text.length === 1) return;
+    const filteredLines = currentText.text.filter(
+      item => item.index !== line.index,
+    );
 
-      const formatted = newText.map((item, index) => {
-        return {
-          ...item,
-          index: index,
-        };
-      });
-
-      return [...formatted];
+    const newLines = filteredLines.map((item, index) => {
+      return {
+        ...item,
+        index: index,
+      };
     });
+
+    setCurrentTextValue('text', newLines);
+
     setCanMove(true);
   };
 
@@ -205,40 +199,16 @@ const TypeWriter = ({setCurrentStep}: Props) => {
       const randoUUID = Date.now();
       await storeData(`draft-${randoUUID}-v`, jsonText);
     } catch (error) {
-      setError(true);
       throw error;
     }
   };
 
   const changeTitle = (text: string) => {
-    setTitle(text);
+    setCurrentTextValue('title', text);
   };
   //#endregion
 
   //#region  useEffects
-
-  /**
-   * * init the current line
-   * * get the last one from the storage
-   * * if null, start a new one
-   */
-  useEffect(() => {
-    const getLastDraftTextFromStorage = async () => {
-      setDraftTextLoading(true);
-      const draftTitle = `draft-${title}-v`;
-      await new Promise(res => setTimeout(res, 4000));
-      const draftText = await AsyncStorage.getItem(draftTitle);
-      if (!draftText) {
-        setCurrentText([...sampleLyrics]);
-        setDraftTextLoading(false);
-        return;
-      }
-      const parsedDraftText = JSON.parse(draftText);
-      setCurrentText([...parsedDraftText]);
-      setDraftTextLoading(false);
-    };
-    getLastDraftTextFromStorage().catch(console.error);
-  }, []);
 
   useEffect(() => {
     if (!canMove) return;
@@ -251,13 +221,13 @@ const TypeWriter = ({setCurrentStep}: Props) => {
   useEffect(() => {
     setRefs(() => {
       let newRefs = [] as RefObject<TextInput>[];
-      for (let i = 0; i < currentText.length; i++) {
+      for (let i = 0; i < currentText.text.length; i++) {
         newRefs = [...newRefs, React.createRef()];
       }
       return newRefs;
     });
     setCanMove(true);
-  }, [currentText.length]);
+  }, [currentText.text]);
   //#endregion
 
   const renderText = () => {
@@ -272,7 +242,7 @@ const TypeWriter = ({setCurrentStep}: Props) => {
       );
     }
 
-    return currentText.map((item, index) => (
+    return currentText.text.map((item, index) => (
       <Input
         variant="secondary"
         key={index}
@@ -343,7 +313,7 @@ const TypeWriter = ({setCurrentStep}: Props) => {
               <View style={tw`my-2`}>
                 <Input
                   variant="tertiary"
-                  value={title}
+                  value={currentText.title}
                   onChangeText={changeTitle}
                   key="line"
                   placeholder="Votre titre..."

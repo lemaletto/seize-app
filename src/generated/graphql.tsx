@@ -27,7 +27,6 @@ export type CreateLyricsInput = {
   soundtrack?: InputMaybe<Scalars['String']['input']>;
   text: Array<InputMaybe<TextInput>>;
   title: Scalars['String']['input'];
-  userId: Scalars['String']['input'];
 };
 
 export type GetFeedResponse = {

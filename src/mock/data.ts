@@ -65,40 +65,4 @@ export const sampleLyrics = [
     index: 4,
     line: 'ah non jai rien oublié',
   },
-  {
-    index: 5,
-    line: 'ah non jai rien oublié',
-  },
-  {
-    index: 6,
-    line: 'ah non jai rien oublié',
-  },
-  {
-    index: 7,
-    line: 'ah non jai rien oublié',
-  },
-  {
-    index: 8,
-    line: 'ah non jai rien oublié',
-  },
-  {
-    index: 9,
-    line: 'ah non jai rien oublié',
-  },
-  {
-    index: 10,
-    line: 'ah non jai rien oublié',
-  },
-  {
-    index: 11,
-    line: 'ah non jai rien oublié',
-  },
-  {
-    index: 12,
-    line: 'ah non jai rien oublié',
-  },
-  {
-    index: 13,
-    line: 'ah non jai rien oublié',
-  },
 ];
