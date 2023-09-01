@@ -1,0 +1,80 @@
+import React from 'react';
+import {
+  Easing,
+  runOnJS,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated';
+
+type Props = {
+  onDidAnimated: () => Promise<void>;
+};
+
+const useSplashScreen = ({onDidAnimated}: Props) => {
+  const titleShadowValue = useSharedValue(0);
+  const buttonShadowValue = useSharedValue(0);
+  const mentionShadowValue = useSharedValue(0);
+
+  const titleValue = useSharedValue(-10);
+  const buttonValue = useSharedValue(-10);
+  const mentionValue = useSharedValue(-10);
+  const shineValue = useSharedValue(-100);
+
+  const titleAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{translateY: titleValue.value}],
+    opacity: titleShadowValue.value,
+  }));
+
+  const buttonAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{translateY: buttonValue.value}],
+    opacity: buttonShadowValue.value,
+  }));
+
+  const mentionAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{translateY: mentionValue.value}],
+    opacity: mentionShadowValue.value,
+  }));
+
+  const shineAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{rotateZ: '0deg'}, {translateX: shineValue.value}],
+    shadowColor: '#ffffff',
+    shadowOffset: {width: 0, height: 0},
+    shadowOpacity: 1,
+    shadowRadius: 3,
+  }));
+
+  const animateElements = () => {
+    titleValue.value = withDelay(500, withTiming(0));
+    titleShadowValue.value = withDelay(400, withTiming(1));
+
+    mentionValue.value = withDelay(1000, withTiming(0));
+    mentionShadowValue.value = withDelay(900, withTiming(1));
+
+    // todo - show button value if not auth
+    buttonValue.value = withDelay(1500, withTiming(0));
+    buttonShadowValue.value = withDelay(1400, withTiming(1));
+    shineValue.value = withDelay(
+      2000,
+      withTiming(
+        300,
+        {
+          duration: 1000,
+          easing: Easing.ease,
+        },
+        () => runOnJS(onDidAnimated)(),
+      ),
+    );
+  };
+
+  return {
+    titleAnimatedStyle,
+    buttonAnimatedStyle,
+    shineAnimatedStyle,
+    mentionAnimatedStyle,
+    animateElements,
+  };
+};
+
+export default useSplashScreen;

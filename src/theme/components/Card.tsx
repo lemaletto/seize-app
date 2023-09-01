@@ -88,13 +88,16 @@ const Card = ({
             blurRadius={10}
             borderRadius={6}
             style={tw.style(
-              `h-full w-full z-20 absolute left-0 top-0`,
               sideImage
                 ? {
-                    transform:
-                      'rotate(50deg) translateX(100px)  translateY(-150px)',
+                    transform: [
+                      {translateX: 190},
+                      {translateY: -30},
+                      {rotate: '50deg'},
+                    ],
                   }
                 : {},
+              `h-full w-full z-20 absolute left-0 top-0`,
             )}
           />
         )}

@@ -14,10 +14,10 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {LyricsPreview} from '../features/feed/components';
 import {useToast} from '../context';
 import {useQuery} from '@apollo/client';
-import {GET_LYRICS_BY_USERID} from '../features/lyrics';
+import {GET_ALL_LYRICS_BY_USERID} from '../features/lyrics';
 import {
-  GetLyricsByUserIdQuery,
-  GetLyricsByUserIdQueryVariables,
+  GetAllLyricsByUserIdQuery,
+  GetAllLyricsByUserIdQueryVariables,
   Lyrics,
 } from '../generated';
 import {Fallback} from '../shared/components';
@@ -37,8 +37,8 @@ const ProfileScreen = () => {
     data: lyricsData,
     loading: lyricsLoading,
     error: lyricsError,
-  } = useQuery<GetLyricsByUserIdQuery, GetLyricsByUserIdQueryVariables>(
-    GET_LYRICS_BY_USERID,
+  } = useQuery<GetAllLyricsByUserIdQuery, GetAllLyricsByUserIdQueryVariables>(
+    GET_ALL_LYRICS_BY_USERID,
     {
       variables: {
         userId: me?.id || '',
@@ -47,8 +47,8 @@ const ProfileScreen = () => {
   );
 
   const lyrics = useMemo<Lyrics[]>(() => {
-    return lyricsData?.getLyricsByUserId as Lyrics[];
-  }, [lyricsData?.getLyricsByUserId]);
+    return lyricsData?.getAllLyricsByUserId as Lyrics[];
+  }, [lyricsData?.getAllLyricsByUserId]);
 
   const renderLyrics = () => {
     if (lyricsLoading) {
@@ -99,7 +99,7 @@ const ProfileScreen = () => {
           <View>
             {/* Header */}
             <View style={tw`w-full items-center mt-[${topInset}px]`}>
-              <View style={tw`flex-row justify-end w-full`}>
+              <View style={tw`flex-1 flex-row justify-end w-full`}>
                 <Button
                   variant="quiet"
                   icon="settings"
@@ -109,10 +109,14 @@ const ProfileScreen = () => {
                   style="rounded-full w-1/5"
                 />
               </View>
-              <View style={tw` rounded-full overflow-hidden`}>
-                <Avatar size={30} user={me} />
+              <View style={tw`flex-1 rounded-full overflow-hidden`}>
+                <Fallback
+                  style="rounded-full h-30 w-30"
+                  loading={getMeLoading}
+                  children={<Avatar size={30} user={me} />}
+                />
               </View>
-              <View style={tw`mt-4 items-center gap-4 flex-1`}>
+              <View style={tw`flex-1 mt-4 items-center gap-4 flex-1`}>
                 <Fallback
                   loading={getMeLoading}
                   children={

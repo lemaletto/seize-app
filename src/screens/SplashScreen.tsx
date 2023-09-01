@@ -1,86 +1,43 @@
 import React, {useEffect} from 'react';
+import {useLazyQuery} from '@apollo/client';
 import {View, SafeAreaView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
+import Animated from 'react-native-reanimated';
 import tw from 'twrnc';
 import {Button, Text} from '../theme/components';
 import {getData} from '../services';
-import {useAuthContext} from '../context';
+import {useAuthContext, useToast} from '../context';
 import {RootNavigationProp} from '../types';
-import Animated, {
-  Easing,
-  runOnJS,
-  useAnimatedStyle,
-  useSharedValue,
-  withDelay,
-  withTiming,
-} from 'react-native-reanimated';
+import {GET_ME} from '../features/user';
+import {GetMeQuery} from '../generated';
+import {useSplashScreen} from '../features/splashScreen';
 
 const SplashScreen = () => {
-  const {setIsLoggedIn} = useAuthContext();
+  const {setIsLoggedIn, logout} = useAuthContext();
+  // ! temp fix error handling
+  const [getMe] = useLazyQuery<GetMeQuery>(GET_ME, {errorPolicy: 'all'});
   const navigation = useNavigation<RootNavigationProp>();
-
-  const titleShadowValue = useSharedValue(0);
-  const buttonShadowValue = useSharedValue(0);
-  const mentionShadowValue = useSharedValue(0);
-
-  const titleValue = useSharedValue(-10);
-  const buttonValue = useSharedValue(-10);
-  const mentionValue = useSharedValue(-10);
-  const shineValue = useSharedValue(-100);
-
-  const titleAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{translateY: titleValue.value}],
-    opacity: titleShadowValue.value,
-  }));
-
-  const buttonAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{translateY: buttonValue.value}],
-    opacity: buttonShadowValue.value,
-  }));
-
-  const mentionAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{translateY: mentionValue.value}],
-    opacity: mentionShadowValue.value,
-  }));
-
-  const shineAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{rotateZ: '0deg'}, {translateX: shineValue.value}],
-    shadowColor: '#ffffff',
-    shadowOffset: {width: 0, height: 0},
-    shadowOpacity: 1,
-    shadowRadius: 3,
-  }));
+  const {display} = useToast();
 
   const didAnimated = async () => {
     const token = await getData('token');
-    if (token) {
-      setIsLoggedIn(true);
-      navigation.replace('HomeScreen');
+    if (!token) return;
+    const {data, error} = await getMe();
+    if (!data && error) {
+      display('error', 'An Error Occured', 'Your have been disconnected');
+      return await logout();
     }
+    await getMe();
+    setIsLoggedIn(true);
   };
 
-  const animateElements = () => {
-    titleValue.value = withDelay(500, withTiming(0));
-    titleShadowValue.value = withDelay(400, withTiming(1));
-
-    mentionValue.value = withDelay(1000, withTiming(0));
-    mentionShadowValue.value = withDelay(900, withTiming(1));
-
-    // todo - show button value if not auth
-    buttonValue.value = withDelay(1500, withTiming(0));
-    buttonShadowValue.value = withDelay(1400, withTiming(1));
-    shineValue.value = withDelay(
-      2000,
-      withTiming(
-        300,
-        {
-          duration: 1000,
-          easing: Easing.ease,
-        },
-        () => runOnJS(didAnimated)(),
-      ),
-    );
-  };
+  const {
+    animateElements,
+    mentionAnimatedStyle,
+    buttonAnimatedStyle,
+    shineAnimatedStyle,
+    titleAnimatedStyle,
+  } = useSplashScreen({onDidAnimated: didAnimated});
 
   useEffect(() => {
     (() => {
@@ -128,8 +85,6 @@ const SplashScreen = () => {
           style={[mentionAnimatedStyle, tw` items-center flex-row gap-1`]}>
           <Text>An app from</Text>
           <Text style="text-purple-300">malet</Text>
-          <Text>and</Text>
-          <Text style="text-purple-300">emma</Text>
         </Animated.View>
       </View>
     </SafeAreaView>

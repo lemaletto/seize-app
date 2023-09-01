@@ -38,8 +38,8 @@ export type GetFeedResponse = {
 
 export type GetLyricsResponse = {
   __typename?: 'GetLyricsResponse';
-  lyrics: Lyrics;
-  user: User;
+  lyrics?: Maybe<Lyrics>;
+  user?: Maybe<User>;
 };
 
 export type Lyrics = {
@@ -164,15 +164,20 @@ export type Query = {
   __typename?: 'Query';
   anything?: Maybe<Scalars['Boolean']['output']>;
   getAllLyrics: Array<Maybe<Lyrics>>;
+  getAllLyricsByUserId: Array<Maybe<Lyrics>>;
   getAllUsers: Array<Maybe<User>>;
   getFeed: Array<Maybe<GetFeedResponse>>;
   getLikedLyricsByUserId: Array<Maybe<Lyrics>>;
   getLyrics: GetLyricsResponse;
-  getLyricsByUserId: Array<Maybe<Lyrics>>;
   getMe: User;
   getUserById?: Maybe<User>;
   getUserByLyricsId: User;
   search: SearchResult;
+};
+
+
+export type QueryGetAllLyricsByUserIdArgs = {
+  userId: Scalars['String']['input'];
 };
 
 
@@ -188,11 +193,6 @@ export type QueryGetLikedLyricsByUserIdArgs = {
 
 export type QueryGetLyricsArgs = {
   lyricsId: Scalars['String']['input'];
-};
-
-
-export type QueryGetLyricsByUserIdArgs = {
-  userId: Scalars['String']['input'];
 };
 
 
@@ -313,19 +313,19 @@ export type IncreaseViewCountMutationVariables = Exact<{
 
 export type IncreaseViewCountMutation = { __typename?: 'Mutation', increaseViewCount: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
 
-export type GetLyricsByUserIdQueryVariables = Exact<{
+export type GetAllLyricsByUserIdQueryVariables = Exact<{
   userId: Scalars['String']['input'];
 }>;
 
 
-export type GetLyricsByUserIdQuery = { __typename?: 'Query', getLyricsByUserId: Array<{ __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> }> };
+export type GetAllLyricsByUserIdQuery = { __typename?: 'Query', getAllLyricsByUserId: Array<{ __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> }> };
 
 export type GetLyricsQueryVariables = Exact<{
   lyricsId: Scalars['String']['input'];
 }>;
 
 
-export type GetLyricsQuery = { __typename?: 'Query', getLyrics: { __typename?: 'GetLyricsResponse', lyrics: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> }, user: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number } } };
+export type GetLyricsQuery = { __typename?: 'Query', getLyrics: { __typename?: 'GetLyricsResponse', lyrics?: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> }, user?: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number } } };
 
 export type GetLikedLyricsByUserIdQueryVariables = Exact<{
   userId: Scalars['String']['input'];
@@ -379,13 +379,6 @@ export type GetMeQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export type GetMeQuery = { __typename?: 'Query', getMe: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number } };
-
-export type GetUserByLyricsIdQueryVariables = Exact<{
-  lyricsId: Scalars['String']['input'];
-}>;
-
-
-export type GetUserByLyricsIdQuery = { __typename?: 'Query', getUserByLyricsId: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number } };
 
 export type GetUserByIdQueryVariables = Exact<{
   userId: Scalars['String']['input'];

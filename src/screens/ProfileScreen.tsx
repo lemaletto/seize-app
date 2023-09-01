@@ -14,11 +14,12 @@ import {useMutation, useQuery} from '@apollo/client';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {LyricsPreview} from '../features/feed/components';
-import {GET_LYRICS_BY_USERID} from '../features/lyrics';
+import {GET_ALL_LYRICS_BY_USERID} from '../features/lyrics';
 import {
-  GetLyricsByUserIdQuery,
-  GetLyricsByUserIdQueryVariables,
+  GetAllLyricsByUserIdQuery,
+  GetAllLyricsByUserIdQueryVariables,
   GetUserByIdQuery,
+  GetUserByIdQueryVariables,
   Lyrics,
   SubscribeMutation,
   SubscribeMutationVariables,
@@ -41,14 +42,11 @@ const ProfileScreen = () => {
     data: getUserByIdData,
     loading: getUserByIdLoading,
     error: getUserByIdError,
-  } = useQuery<GetUserByIdQuery, GetLyricsByUserIdQueryVariables>(
-    GET_USER_BY_ID,
-    {
-      variables: {
-        userId: route.params.data.userId,
-      },
+  } = useQuery<GetUserByIdQuery, GetUserByIdQueryVariables>(GET_USER_BY_ID, {
+    variables: {
+      userId: route.params.data.userId,
     },
-  );
+  });
 
   const [subscribe, {loading: subscribeLoading}] = useMutation<
     SubscribeMutation,
@@ -63,8 +61,8 @@ const ProfileScreen = () => {
     data: getLyricsByUserIdData,
     loading: getLyricsByUserIdLoading,
     error: getLyricsByUserIdError,
-  } = useQuery<GetLyricsByUserIdQuery, GetLyricsByUserIdQueryVariables>(
-    GET_LYRICS_BY_USERID,
+  } = useQuery<GetAllLyricsByUserIdQuery, GetAllLyricsByUserIdQueryVariables>(
+    GET_ALL_LYRICS_BY_USERID,
     {
       variables: {
         userId: user?.id || '',
@@ -73,8 +71,8 @@ const ProfileScreen = () => {
   );
 
   const lyrics = useMemo<Lyrics[]>(() => {
-    return getLyricsByUserIdData?.getLyricsByUserId as Lyrics[];
-  }, [getLyricsByUserIdData?.getLyricsByUserId]);
+    return getLyricsByUserIdData?.getAllLyricsByUserId as Lyrics[];
+  }, [getLyricsByUserIdData?.getAllLyricsByUserId]);
 
   const amountLike = useMemo<number>(() => {
     return (

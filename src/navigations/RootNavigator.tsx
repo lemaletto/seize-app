@@ -55,12 +55,12 @@ const RootNavigator = () => {
         </Stack.Group>
       ) : (
         <Stack.Group screenOptions={gestureDisabled}>
+          <Stack.Screen name="SplashScreen" component={SplashScreen} />
           <Stack.Screen name="RegisterScreen" component={RegisterScreen} />
           <Stack.Screen name="LoginScreen" component={LoginScreen} />
           <Stack.Screen name="GetStartedScreen" component={GetStartedScreen} />
         </Stack.Group>
       )}
-      <Stack.Screen name="SplashScreen" component={SplashScreen} />
     </Stack.Navigator>
   );
 };

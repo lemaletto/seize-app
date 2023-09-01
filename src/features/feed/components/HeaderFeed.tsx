@@ -59,7 +59,7 @@ const FeedHeader = () => {
 
 const styles = StyleSheet.create({
   shadow: {
-    shadowColor: '#0c0c23',
+    shadowColor: '#060611',
     shadowOffset: {width: 0, height: 10},
     shadowOpacity: 0.7,
     shadowRadius: 10,
