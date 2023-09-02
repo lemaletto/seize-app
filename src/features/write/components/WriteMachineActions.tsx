@@ -1,5 +1,5 @@
 import React from 'react';
-import {ScrollView, View} from 'react-native';
+import {View} from 'react-native';
 import tw from 'twrnc';
 import {Button, Text} from '../../../theme/components';
 
@@ -11,7 +11,7 @@ type Props = {
 
 const WriteMachineActions = ({actions}: Props) => {
   return (
-    <ScrollView showsVerticalScrollIndicator={false}>
+    <View>
       <View style={tw`gap-6`}>
         <View style={tw`gap-2`}>
           <Button
@@ -50,7 +50,7 @@ const WriteMachineActions = ({actions}: Props) => {
           <Text>ou ajouter une image random !</Text>
         </View>
       </View>
-    </ScrollView>
+    </View>
   );
 };
 

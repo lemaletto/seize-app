@@ -83,7 +83,11 @@ const TypeWriter = () => {
   };
 
   const openCTA = () => {
-    showActionSheet(<WriteMachineActions actions={handleActions} />);
+    showActionSheet(
+      <WriteMachineActions actions={handleActions} />,
+      undefined,
+      {height: 'xl'},
+    );
   };
 
   const renderHeader = () => {

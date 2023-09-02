@@ -9,8 +9,16 @@ import React, {
 
 import {ActionSheet} from '../theme/components';
 
+type ActionSheetOptions = {
+  height: 'sm' | 'md' | 'xl';
+};
+
 type ContextProps = {
-  showActionSheet: (component: JSX.Element, cb?: () => void) => void;
+  showActionSheet: (
+    component: JSX.Element,
+    cb?: () => void,
+    options?: ActionSheetOptions,
+  ) => void;
   hideActionSheet: () => void;
 };
 
@@ -22,13 +30,22 @@ const ActionSheetContext = createContext<ContextProps>({
 const ActionSheetProvider = ({children}: {children: ReactNode}) => {
   const [visible, setVisible] = useState(false);
   const [actionSheetComponent, setActionSheetComponent] = useState<ReactNode>(
-    <></>
+    <></>,
   );
   const hideActionSheetRef = useRef<() => void | undefined>();
+  const [height, setHeight] = useState<'sm' | 'md' | 'xl'>('md');
 
-  const showActionSheet = (component: JSX.Element, onClose?: () => void) => {
+  const showActionSheet = (
+    component: JSX.Element,
+    onClose?: () => void,
+    options?: ActionSheetOptions,
+  ) => {
     if (onClose) {
       hideActionSheetRef.current = onClose;
+    }
+
+    if (options) {
+      setHeight(options.height);
     }
 
     setVisible(true);
@@ -41,6 +58,7 @@ const ActionSheetProvider = ({children}: {children: ReactNode}) => {
       hideActionSheetRef.current = undefined;
     }
 
+    setHeight('md');
     setVisible(false);
     setActionSheetComponent(<></>);
   };
@@ -50,12 +68,15 @@ const ActionSheetProvider = ({children}: {children: ReactNode}) => {
       showActionSheet,
       hideActionSheet,
     }),
-    [visible]
+    [visible],
   );
 
   return (
     <ActionSheetContext.Provider value={value}>
-      <ActionSheet hideActionSheet={hideActionSheet} visible={visible}>
+      <ActionSheet
+        height={height}
+        hideActionSheet={hideActionSheet}
+        visible={visible}>
         <>{actionSheetComponent}</>
       </ActionSheet>
       {children}

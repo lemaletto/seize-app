@@ -8,9 +8,26 @@ type Props = {
   visible: boolean;
   hideActionSheet: () => void;
   children: JSX.Element;
+  height?: 'sm' | 'md' | 'xl';
 };
 
-const ActionSheetComponent = ({visible, hideActionSheet, children}: Props) => {
+const ActionSheetComponent = ({
+  visible,
+  hideActionSheet,
+  children,
+  height = 'md',
+}: Props) => {
+  const getHeight = () => {
+    switch (height) {
+      case 'sm':
+        return 'h-1/3';
+      case 'xl':
+        return 'h-3/4';
+      case 'md':
+      default:
+        return 'h-1/2';
+    }
+  };
   return (
     <Modal
       animationType="slide"
@@ -24,7 +41,7 @@ const ActionSheetComponent = ({visible, hideActionSheet, children}: Props) => {
         <TouchableOpacity
           activeOpacity={1}
           onPress={e => e.stopPropagation()}
-          style={tw`bg-black rounded-t-lg z-20 h-1/2 pt-5 pb-10 absolute bottom-0 left-0 w-full`}>
+          style={tw`bg-black rounded-t-lg z-20 ${getHeight()} pt-5 pb-10 absolute bottom-0 left-0 w-full`}>
           <View>
             <Gutter>
               <View style={tw`h-10 items-end mb-5`}>
