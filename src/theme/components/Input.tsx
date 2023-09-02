@@ -9,60 +9,61 @@ enum InputVariant {
   tertiary = 'tertiary',
 }
 type Props = {
+  ref?: any;
   title?: string;
   type?: 'password' | 'text';
   variant?: `${InputVariant}`;
   style?: string;
 } & Omit<TextInputProps, 'style'>;
 
-const Input = ({
-  variant = 'primary',
-  title,
-  style,
-  type = 'text',
-  ...props
-}: Props) => {
-  const getInputStyle = () => {
-    switch (variant) {
-      case 'primary':
-        return 'bg-[#2424249a] text-[16px] px-3';
-      case 'tertiary':
-        return 'bg-[#ffffff2d] text-[16px] px-3';
-      case 'secondary':
-      default:
-        return 'bg-transparent text-[20px]';
-    }
-  };
+const Input = React.forwardRef<any, Props>(
+  (
+    {variant = 'primary', title, style, type = 'text', ...props}: Props,
+    ref,
+  ): JSX.Element => {
+    const getInputStyle = () => {
+      switch (variant) {
+        case 'primary':
+          return 'bg-[#2424249a] text-[16px] px-3';
+        case 'tertiary':
+          return 'bg-[#ffffff2d] text-[16px] px-3';
+        case 'secondary':
+        default:
+          return 'bg-transparent text-[20px]';
+      }
+    };
 
-  const getFontWeight = () => {
-    switch (variant) {
-      case 'secondary':
-        return '800';
-      case 'primary':
-      default:
-        return '400';
-    }
-  };
+    const getFontWeight = () => {
+      switch (variant) {
+        case 'secondary':
+          return '800';
+        case 'primary':
+        default:
+          return '400';
+      }
+    };
 
-  return (
-    <View>
-      {title && (
-        <Text style={`mb-2 text-sm `} type="light">
-          {title}
-        </Text>
-      )}
-      <TextInput
-        autoCapitalize="none"
-        placeholderTextColor="#ffffff42"
-        secureTextEntry={type === 'password'}
-        style={tw.style(
-          {fontFamily: 'Montserrat', fontWeight: getFontWeight()},
-          `${getInputStyle()} py-2 rounded-md text-white ${style || ''}`,
+    return (
+      <View>
+        {title && (
+          <Text style={`mb-2 text-sm `} type="light">
+            {title}
+          </Text>
         )}
-        {...props}
-      />
-    </View>
-  );
-};
+        <TextInput
+          ref={ref}
+          autoCapitalize="none"
+          placeholderTextColor="#ffffff42"
+          secureTextEntry={type === 'password'}
+          style={tw.style(
+            {fontFamily: 'Montserrat', fontWeight: getFontWeight()},
+            `${getInputStyle()} py-2 rounded-md text-white ${style || ''}`,
+          )}
+          {...props}
+        />
+      </View>
+    );
+  },
+);
 
 export default Input;

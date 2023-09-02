@@ -7,13 +7,10 @@ import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../../../types';
 import {DEFAULT_PERSON} from '../../../theme/constant';
 import {CreateLyricsInput, Lyrics} from '../../../generated';
+import {useTypeWriterContext} from '../contexts';
 
-type Props = {
-  setCurrentStep: React.Dispatch<React.SetStateAction<number>>;
-  currentText: CreateLyricsInput;
-};
-
-const LyricsInfos = ({setCurrentStep, currentText}: Props) => {
+const LyricsInfos = () => {
+  const {lyricsInput, previousStep} = useTypeWriterContext();
   const navigation = useNavigation<RootNavigationProp>();
   return (
     <SafeAreaView>
@@ -32,7 +29,7 @@ const LyricsInfos = ({setCurrentStep, currentText}: Props) => {
             icon="chevronBack"
             style="w-10 rounded-full"
             variant="ghost"
-            onPress={() => setCurrentStep(prev => prev - 1)}
+            onPress={previousStep}
           />
           <View style={tw`w-8/12 mx-auto mb-20`}>
             <Text type="semiBold" style="text-2xl text-center">
@@ -45,7 +42,7 @@ const LyricsInfos = ({setCurrentStep, currentText}: Props) => {
           </View>
           {/* Body */}
           <View style={tw`mb-5`}>
-            <LyricsText lyrics={currentText as Lyrics} shrink />
+            <LyricsText lyrics={lyricsInput as Lyrics} shrink />
           </View>
           <LyricsOptions />
           {/* Footer */}

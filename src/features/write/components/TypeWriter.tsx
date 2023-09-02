@@ -1,12 +1,5 @@
-import React, {RefObject, useState, useEffect} from 'react';
-import {
-  NativeSyntheticEvent,
-  ScrollView,
-  TextInput,
-  TextInputKeyPressEventData,
-  Image,
-  Dimensions,
-} from 'react-native';
+import React from 'react';
+import {Image, Dimensions, FlatList} from 'react-native';
 import {View} from 'react-native';
 import tw from 'twrnc';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -20,182 +13,33 @@ import {
   Skeleton,
 } from '../../../theme/components';
 import {imgs} from '../../../theme/image';
-import {
-  CreateLyricsInput,
-  Text as TextModel,
-  TextInput as GQLTextInput,
-} from '../../../generated';
 import {storeData} from '../../../services';
 import {useActionSheet} from '../../../context';
 import WriteMachineActions, {ActionSelectionType} from './WriteMachineActions';
+import {useTypeWriter} from '../hooks';
+import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
+import {useTypeWriterContext} from '../contexts';
 
-type Props = {
-  setCurrentStep: React.Dispatch<React.SetStateAction<number>>;
-  setText: React.Dispatch<React.SetStateAction<CreateLyricsInput>>;
-  currentText: CreateLyricsInput;
-};
-
-const TypeWriter = ({setCurrentStep, setText, currentText}: Props) => {
-  // TODO move this to a different component
-  // TODO useReducer for clean code
+const TypeWriter = () => {
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
+  const {lyricsInput, setCurrentLyricsInput, nextStep} = useTypeWriterContext();
 
   const {showActionSheet, hideActionSheet} = useActionSheet();
-
-  // * this keep track the TextInputs references
-  const [refs, setRefs] = useState<RefObject<TextInput>[]>([React.createRef()]);
-
-  // * this handle whenever the focus should change
-  const [canMove, setCanMove] = useState<boolean>(false);
-
-  // * this track the current line focused
-  const [line, setLine] = useState<TextModel>(currentText.text[0]);
-
-  const [draftTextLoading, setDraftTextLoading] = useState(false);
-
-  //#endregion
-
-  const setCurrentTextValue = (
-    key: keyof CreateLyricsInput,
-    value: string | number | GQLTextInput[],
-  ) => {
-    setText(prev => ({
-      ...prev,
-      [key]: value,
-    }));
-  };
-
-  //#region Handlers
-
-  //steps:
-  //  - get the next index to check if the next input value is empty
-  //  - then whether add a new line or do nothing
-  //  - then focus on the next line
-  const submit = (): void => {
-    const nextKey = getNextKey();
-    const isNextLineExisting = existNextLine(nextKey);
-    if (!isNextLineExisting) {
-      addNextLine(nextKey);
-      return;
-    }
-    focusLineByKey(nextKey);
-  };
-
-  const getNextKey = (): number => line.index + 1;
-
-  const existNextLine = (index: number): boolean =>
-    currentText.text.some(item => item.index === index);
-
-  const focusLineByKey = (nextKey: number): void => {
-    const refEl = refs[nextKey];
-    if (!refEl) return;
-    const inputElement = refs[nextKey].current;
-    if (!inputElement) return;
-    inputElement.focus();
-  };
-
-  const renderCurrentText = (newLine: TextModel): void => {
-    const newTexts: GQLTextInput[] = currentText.text.map(item => {
-      if (item.index === newLine.index) {
-        return {
-          ...item,
-          line: newLine.line,
-        };
-      }
-      return {
-        ...item,
-      };
-    });
-
-    setCurrentTextValue('text', newTexts as GQLTextInput[]);
-  };
-
-  const addNextLine = (nextKey: number): void => {
-    const newLines = [
-      ...currentText.text,
-      {
-        index: nextKey,
-        line: '',
-      },
-    ];
-    setCurrentTextValue('text', newLines);
-  };
-
-  const selectCurrentLine = (index: number, line: string): void => {
-    setLine(() => ({
-      line,
-      index,
-    }));
-  };
-
-  const changeText = (line: string, index: number): void => {
-    const newLine = {line, index} as TextModel;
-
-    setLine(() => ({
-      index,
-      line: line.length === 0 ? '' : line,
-    }));
-    renderCurrentText(newLine);
-  };
-
-  const formatText = () => {
-    const formattedText = currentText.text.map(item => ({
-      ...item,
-      line: item.line.trim(),
-    }));
-    setCurrentTextValue('text', formattedText);
-  };
-
-  const saveTextAs = async (action: 'draft' | 'complete'): Promise<void> => {
-    switch (action) {
-      case 'draft':
-        formatText();
-        await saveAsDraft();
-        break;
-      case 'complete':
-        await complete();
-    }
-  };
+  const {editLine, handleKeyPressed, nextLine, selectLine, textLines, refs} =
+    useTypeWriter({lyricsInputText: lyricsInput.text});
 
   const complete = async (): Promise<void> => {
     try {
-      setCurrentStep(prev => prev++);
+      setCurrentLyricsInput('text', textLines);
+      nextStep();
     } catch (error) {
       throw error;
     }
   };
 
-  const removeLine = () => {
-    if (line.line !== '' || currentText.text.length === 1) return;
-    const filteredLines = currentText.text.filter(
-      item => item.index !== line.index,
-    );
-
-    const newLines = filteredLines.map((item, index) => {
-      return {
-        ...item,
-        index: index,
-      };
-    });
-
-    setCurrentTextValue('text', newLines);
-
-    setCanMove(true);
-  };
-
-  const handleKeyPressed = (
-    e: NativeSyntheticEvent<TextInputKeyPressEventData>,
-  ) => {
-    const keyPressed = e.nativeEvent.key;
-    switch (keyPressed) {
-      case 'Backspace':
-        removeLine();
-    }
-  };
-
-  const saveAsDraft = async () => {
+  const saveDraft = async () => {
     try {
-      const jsonText = JSON.stringify(currentText);
+      const jsonText = JSON.stringify(lyricsInput);
       const randoUUID = Date.now();
       await storeData(`draft-${randoUUID}-v`, jsonText);
     } catch (error) {
@@ -204,59 +48,7 @@ const TypeWriter = ({setCurrentStep, setText, currentText}: Props) => {
   };
 
   const changeTitle = (text: string) => {
-    setCurrentTextValue('title', text);
-  };
-  //#endregion
-
-  //#region  useEffects
-
-  useEffect(() => {
-    if (!canMove) return;
-    const index = getNextKey();
-
-    focusLineByKey(index);
-    setCanMove(false);
-  }, [canMove, line.index]);
-
-  useEffect(() => {
-    setRefs(() => {
-      let newRefs = [] as RefObject<TextInput>[];
-      for (let i = 0; i < currentText.text.length; i++) {
-        newRefs = [...newRefs, React.createRef()];
-      }
-      return newRefs;
-    });
-    setCanMove(true);
-  }, [currentText.text]);
-  //#endregion
-
-  const renderText = () => {
-    if (draftTextLoading) {
-      return (
-        <View style={tw`w-full gap-3`}>
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(item => {
-            const random = Math.floor((Math.random() + 1) * 50);
-            return <Skeleton width={`${random}%`} height={40} key={item} />;
-          })}
-        </View>
-      );
-    }
-
-    return currentText.text.map((item, index) => (
-      <Input
-        variant="secondary"
-        key={index}
-        onFocus={() => selectCurrentLine(index, item.line)}
-        placeholder="enter line here"
-        onChangeText={line => changeText(line, index)}
-        onSubmitEditing={submit}
-        blurOnSubmit={false}
-        value={item.line}
-        placeholderTextColor="#a5b5bd"
-        onKeyPress={handleKeyPressed}
-        autoCorrect={false}
-      />
-    ));
+    setCurrentLyricsInput('title', text);
   };
 
   const handleActions = (type: ActionSelectionType) => {
@@ -281,7 +73,58 @@ const TypeWriter = ({setCurrentStep, setText, currentText}: Props) => {
     showActionSheet(<WriteMachineActions actions={handleActions} />);
   };
 
-  //#region Template
+  const renderHeader = () => {
+    return (
+      <View style={tw`mt-[${topInset - 10}px] gap-3`}>
+        <View style={tw`flex-row justify-end items-center`}>
+          <Button
+            iconSize={15}
+            style="w-9 h-9 rounded-full"
+            variant="quiet"
+            onPress={openCTA}
+            icon="threeDots"
+          />
+        </View>
+
+        <Text type="semiBold" style="text-2xl text-center">
+          pop_smoke
+        </Text>
+        <View style={tw`mt-2 mb-10`}>
+          <Input
+            variant="tertiary"
+            value={lyricsInput.title}
+            onChangeText={changeTitle}
+            key="line"
+            placeholder="Votre titre..."
+          />
+        </View>
+      </View>
+    );
+  };
+
+  const renderFooter = () => {
+    return (
+      <View
+        style={tw`flex-row gap-3 items-center justify-center mt-10 mb-[${
+          bottomInset + 70
+        }]`}>
+        <Button
+          variant="quiet"
+          onPress={saveDraft}
+          text="Enregistrer"
+          style="rounded-xl flex-1"
+        />
+
+        <Button
+          variant="primary"
+          onPress={complete}
+          text="GO"
+          style="rounded-xl flex-1"
+        />
+      </View>
+    );
+  };
+
   return (
     <>
       <Image
@@ -294,59 +137,41 @@ const TypeWriter = ({setCurrentStep, setText, currentText}: Props) => {
       />
       <Gutter>
         <HideKeyboard>
-          <ScrollView showsVerticalScrollIndicator={false}>
-            {/* Header */}
-            <View style={tw`mt-[${topInset}px]`}>
-              <View style={tw`mb-5 flex-row justify-end items-center`}>
-                <Button
-                  iconSize={15}
-                  style="w-9 h-9 rounded-full"
-                  variant="quiet"
-                  onPress={openCTA}
-                  icon="threeDots"
-                />
-              </View>
-
-              <Text type="semiBold" style="text-2xl text-center">
-                pop_smoke
-              </Text>
-              <View style={tw`my-2`}>
-                <Input
-                  variant="tertiary"
-                  value={currentText.title}
-                  onChangeText={changeTitle}
-                  key="line"
-                  placeholder="Votre titre..."
-                />
-              </View>
-            </View>
-            {/* Body */}
-            <View style={tw`my-5`}>{renderText()}</View>
-            {/* Footer - Buttons */}
-            <View
-              style={tw`flex-row gap-3 items-center justify-center mb-[${
-                bottomInset + 70
-              }]`}>
-              <Button
-                variant="gradientSecondary"
-                onPress={() => saveTextAs('draft')}
-                text="Enregistrer"
-                style="rounded-xl flex-1"
-              />
-
-              <Button
-                variant="gradientPrimary"
-                onPress={() => setCurrentStep(prev => prev + 1)}
-                text="GO"
-                style="rounded-xl flex-1"
+          <View style={tw`flex-1`}>
+            <View style={tw`my-5 flex-1`}>
+              <FlatList
+                showsVerticalScrollIndicator={false}
+                scrollEnabled
+                ListFooterComponent={renderFooter()}
+                ListHeaderComponent={renderHeader()}
+                data={textLines}
+                keyExtractor={lineItem =>
+                  `${lineItem?.index || Math.floor(Math.random() * 1000)}`
+                }
+                renderItem={({item: lineItem}) => (
+                  <Animated.View entering={FadeIn} exiting={FadeOut}>
+                    <Input
+                      ref={refs[lineItem.index]}
+                      variant="secondary"
+                      onFocus={() => selectLine(lineItem.index)}
+                      placeholder="enter line here"
+                      onChangeText={line => editLine(line, lineItem.index)}
+                      onSubmitEditing={nextLine}
+                      blurOnSubmit={false}
+                      value={lineItem.line}
+                      placeholderTextColor="#a5b5bd"
+                      onKeyPress={handleKeyPressed}
+                      autoCorrect={false}
+                    />
+                  </Animated.View>
+                )}
               />
             </View>
-          </ScrollView>
+          </View>
         </HideKeyboard>
       </Gutter>
     </>
   );
-  //#endregion
 };
 
 export default TypeWriter;
