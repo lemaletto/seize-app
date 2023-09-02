@@ -2,7 +2,6 @@ import React from 'react';
 import {Dimensions, FlatList} from 'react-native';
 import {View} from 'react-native';
 import tw from 'twrnc';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {
   Text,
@@ -10,10 +9,9 @@ import {
   Input,
   Gutter,
   HideKeyboard,
-  Skeleton,
 } from '../../../theme/components';
 import {storeData} from '../../../services';
-import {useActionSheet} from '../../../context';
+import {useActionSheet, useToast} from '../../../context';
 import WriteMachineActions, {ActionSelectionType} from './WriteMachineActions';
 import {useTypeWriter} from '../hooks';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
@@ -29,6 +27,7 @@ const TypeWriter = () => {
   const {showActionSheet, hideActionSheet} = useActionSheet();
   const {editLine, handleKeyPressed, nextLine, selectLine, textLines, refs} =
     useTypeWriter({lyricsInputText: lyricsInput.text});
+  const {display} = useToast();
   const {me} = useMe();
 
   const complete = async (): Promise<void> => {
@@ -36,7 +35,7 @@ const TypeWriter = () => {
       setCurrentLyricsInput('text', textLines);
       nextStep();
     } catch (error) {
-      throw error;
+      display('error', 'An Error Occured', 'Please try later');
     }
   };
 
@@ -45,8 +44,13 @@ const TypeWriter = () => {
       const jsonText = JSON.stringify(lyricsInput);
       const randoUUID = Date.now();
       await storeData(`draft-${randoUUID}-v`, jsonText);
+      display(
+        'success',
+        'Draft has been saved',
+        'You can select your drafts inside the menu on the top',
+      );
     } catch (error) {
-      throw error;
+      display('error', 'Error saving drafts', 'Please try later');
     }
   };
 
@@ -85,6 +89,10 @@ const TypeWriter = () => {
       undefined,
       {height: 'xl'},
     );
+  };
+
+  const getDisabledState = () => {
+    return textLines.length <= 5 || lyricsInput.title.length === 0;
   };
 
   const renderHeader = () => {
@@ -147,7 +155,11 @@ const TypeWriter = () => {
                 ListHeaderComponent={renderHeader()}
                 data={textLines}
                 keyExtractor={lineItem =>
-                  `${lineItem?.index || Math.floor(Math.random() * 1000)}`
+                  `${
+                    lineItem?.index !== undefined
+                      ? lineItem?.index
+                      : Math.floor(Math.random() * 1000)
+                  }`
                 }
                 renderItem={({item: lineItem}) => (
                   <Animated.View entering={FadeIn} exiting={FadeOut}>
@@ -173,7 +185,7 @@ const TypeWriter = () => {
                 bottomInset + 70
               }]`}>
               <Button
-                disabled={textLines.length <= 5}
+                disabled={getDisabledState()}
                 variant="quiet"
                 onPress={saveDraft}
                 text="Enregistrer"
@@ -181,7 +193,7 @@ const TypeWriter = () => {
               />
 
               <Button
-                disabled={textLines.length <= 5}
+                disabled={getDisabledState()}
                 variant="primary"
                 onPress={complete}
                 text="GO"
