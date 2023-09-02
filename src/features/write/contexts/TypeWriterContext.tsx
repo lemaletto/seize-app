@@ -44,11 +44,11 @@ const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
     useState<CreateLyricsInput>(DEFAULT_DATA);
 
   const nextStep = () => {
-    setCurrentStep(prev => prev++);
+    setCurrentStep(prev => ++prev);
   };
 
   const previousStep = () => {
-    setCurrentStep(prev => prev--);
+    setCurrentStep(prev => --prev);
   };
 
   const setCurrentLyricsInput = (
@@ -60,6 +60,8 @@ const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
       [key]: value,
     }));
   };
+
+  console.log(currentStep);
 
   const value = useMemo(
     () => ({

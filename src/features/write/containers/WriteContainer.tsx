@@ -3,6 +3,7 @@ import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {LyricsInfos, TypeWriter} from '../components';
 import {WriteStepsEnum} from '../steps';
 import {useTypeWriterContext} from '../contexts/TypeWriterContext';
+import {View} from 'react-native';
 
 const WriteContainer = () => {
   const {currentStep} = useTypeWriterContext();
@@ -10,19 +11,23 @@ const WriteContainer = () => {
   const renderWriteBySteps = () => {
     switch (currentStep) {
       case WriteStepsEnum.WriteASeize:
-        return <TypeWriter />;
+        return (
+          <Animated.View entering={FadeIn} exiting={FadeOut}>
+            <TypeWriter />
+          </Animated.View>
+        );
       case WriteStepsEnum.SelectInfos:
-        return <LyricsInfos />;
+        return (
+          <Animated.View entering={FadeIn} exiting={FadeOut}>
+            <LyricsInfos />
+          </Animated.View>
+        );
       default:
         return <></>;
     }
   };
 
-  return (
-    <Animated.View entering={FadeIn} exiting={FadeOut}>
-      {renderWriteBySteps()}
-    </Animated.View>
-  );
+  return <View>{renderWriteBySteps()}</View>;
 };
 
 export default WriteContainer;
