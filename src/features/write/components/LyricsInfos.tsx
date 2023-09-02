@@ -73,7 +73,7 @@ const LyricsInfos = () => {
         animate={{opacity: 0.9}}
         transition={{
           type: 'timing',
-          duration: 350,
+          duration: 200,
         }}
       />
       <ScrollView showsVerticalScrollIndicator={false} style={tw`h-full`}>

@@ -1,8 +1,8 @@
 import React from 'react';
 import {useMemo, useState} from 'react';
+import tw from 'twrnc';
 import {sampleLyrics} from '../../../mock/data';
 import {View} from 'react-native';
-import tw from 'twrnc';
 import {Text} from '../../../theme/components';
 import {Lyrics} from '../../../generated';
 
@@ -11,8 +11,8 @@ type Props = {
   shrink?: boolean;
 };
 const LyricsText = ({lyrics, shrink = false}: Props) => {
-  const THRESHOLD = useMemo(() => 3, []);
-  const [expand, setExpand] = useState(shrink);
+  const THRESHOLD = useMemo<number>(() => 3, []);
+  const [expand, setExpand] = useState<boolean>(shrink);
 
   const toggleExpand = () => {
     setExpand(prev => !prev);
@@ -32,7 +32,7 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
                 </View>
               ) : (
                 <>
-                  {id === sampleLyrics.length - 1 && (
+                  {id === lyrics.text.length - 1 && (
                     <Text
                       type="dark"
                       style="text-xl mb-5"

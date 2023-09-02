@@ -15,6 +15,9 @@ const useTypeWriter = ({lyricsInputText}: Props) => {
   const [refs, setRefs] = useState<RefObject<TextInput>[]>([]);
   // to avoid creating unused ref when editing
   const [canCreateRefs, setCanCreateRefs] = useState<boolean>(true);
+  const [canMoveCursor, setCanMoveCursor] = useState<
+    'prev' | 'next' | undefined
+  >(undefined);
 
   const [focusedLineIndex, setFocusedLineIndex] = useState<number>(
     lyricsInputText[0].index,
@@ -44,6 +47,7 @@ const useTypeWriter = ({lyricsInputText}: Props) => {
 
     setCanCreateRefs(true);
 
+    setCanMoveCursor('next');
     // manually focus on the next line using refs
     const element = getElementByIndex(focusedLineIndex + 1);
     if (!element) return;
@@ -69,9 +73,8 @@ const useTypeWriter = ({lyricsInputText}: Props) => {
     setTextLines(newLines);
     setFocusedLineIndex(prev => prev--);
     setCanCreateRefs(true);
-    // const element = getElementByIndex(focusedLineIndex - 1);
-    // if (!element) return;
-    // element.focus();
+
+    setCanMoveCursor('prev');
   };
 
   const handleKeyPressed = (
@@ -99,11 +102,22 @@ const useTypeWriter = ({lyricsInputText}: Props) => {
 
   useEffect(() => {
     if (!canCreateRefs) return;
-    const refsCreatedArray = Array.from([...textLines]).map(() =>
+    const refsCreatedArray = Array.from(textLines).map(() =>
       React.createRef<TextInput>(),
     );
     setRefs(refsCreatedArray);
   }, [textLines, canCreateRefs]);
+
+  useEffect(() => {
+    if (canMoveCursor) {
+      setCanMoveCursor(undefined);
+      const element = getElementByIndex(
+        canMoveCursor === 'prev' ? focusedLineIndex - 1 : focusedLineIndex + 1,
+      );
+      if (!element) return;
+      element.focus();
+    }
+  }, [refs]);
 
   return {
     nextLine,

@@ -3,6 +3,7 @@ import {Dimensions, FlatList} from 'react-native';
 import {View} from 'react-native';
 import tw from 'twrnc';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {
   Text,
   Button,
@@ -14,7 +15,6 @@ import {storeData} from '../../../services';
 import {useActionSheet, useToast} from '../../../context';
 import WriteMachineActions, {ActionSelectionType} from './WriteMachineActions';
 import {useTypeWriter} from '../hooks';
-import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {useTypeWriterContext} from '../contexts';
 import {MotiImage} from 'moti';
 import {generateRandomImage, getImageFromGallery} from '../utils';
@@ -42,8 +42,8 @@ const TypeWriter = () => {
   const saveDraft = async () => {
     try {
       const jsonText = JSON.stringify(lyricsInput);
-      const randoUUID = Date.now();
-      await storeData(`draft-${randoUUID}-v`, jsonText);
+      const randomUUID = Date.now();
+      await storeData(`draft-${randomUUID}-v`, jsonText);
       display(
         'success',
         'Draft has been saved',
@@ -70,8 +70,8 @@ const TypeWriter = () => {
         }
         break;
       case 'randomImage':
-        const res = await generateRandomImage();
-        setCurrentLyricsInput('picture', res?.links?.download || '');
+        const imageGenerated = await generateRandomImage();
+        setCurrentLyricsInput('picture', imageGenerated || '');
         break;
       case 'music':
         console.log('music');
@@ -142,7 +142,7 @@ const TypeWriter = () => {
         animate={{opacity: 0.9}}
         transition={{
           type: 'timing',
-          duration: 350,
+          duration: 200,
         }}
       />
       <Gutter>
@@ -167,7 +167,7 @@ const TypeWriter = () => {
                       ref={refs[lineItem.index]}
                       variant="secondary"
                       onFocus={() => selectLine(lineItem.index)}
-                      placeholder="enter line here"
+                      placeholder="Enter your line bitch"
                       onChangeText={line => editLine(line, lineItem.index)}
                       onSubmitEditing={nextLine}
                       blurOnSubmit={false}

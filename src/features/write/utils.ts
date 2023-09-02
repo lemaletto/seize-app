@@ -5,14 +5,15 @@ const generateRandomImage = async () => {
     const res = await fetch(
       'https://api.unsplash.com/photos/random?client_id=Zz6UKZJ1lWKXmTsHvmfJobp0XQlL4_aFct5TQ6FTIVA',
       {
-        method: 'GET', // *GET, POST, PUT, DELETE, etc.
+        method: 'GET',
         headers: {
           'Content-Type': 'application/json',
         },
       },
     );
 
-    return await res.json();
+    const json = await res.json();
+    return (json?.links?.download as string) || '';
   } catch (error) {
     throw error;
   }
