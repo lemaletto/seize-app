@@ -22,7 +22,7 @@ const LoadingScreen = () => {
     <Layout variant="primary" image={COLORFUL_IMG}>
       <View style={tw`w-10/12 mx-auto flex-1`}>
         <Text
-          type="bold"
+          type="dark"
           style={`text-center text-white font-bold text-[30px] tracking-wide`}>
           Seize
         </Text>

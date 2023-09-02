@@ -1,62 +1,123 @@
 import React from 'react';
-import {View, ScrollView, Image, SafeAreaView, Dimensions} from 'react-native';
-import {Button, Text} from '../../../theme/components';
+import {View, ScrollView, Dimensions} from 'react-native';
+import {Button, Gutter, Text} from '../../../theme/components';
 import tw from 'twrnc';
 import {LyricsOptions, LyricsText} from '../../lyrics/components';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../../../types';
 import {DEFAULT_PERSON} from '../../../theme/constant';
-import {CreateLyricsInput, Lyrics} from '../../../generated';
+import {
+  CreateLyricsMutation,
+  CreateLyricsMutationVariables,
+  Lyrics,
+} from '../../../generated';
 import {useTypeWriterContext} from '../contexts';
+import {MotiImage} from 'moti';
+import {useMe} from '../../../hooks';
+import {useActionSheet, useToast} from '../../../context';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {useMutation} from '@apollo/client';
+import {CREATE_LYRICS} from '../../lyrics';
 
 const LyricsInfos = () => {
   const {lyricsInput, previousStep} = useTypeWriterContext();
   const navigation = useNavigation<RootNavigationProp>();
+  const {showActionSheet} = useActionSheet();
+  const {top: topInset} = useSafeAreaInsets();
+  const {display} = useToast();
+  const {me} = useMe();
+  const [createLyrics, {loading}] = useMutation<
+    CreateLyricsMutation,
+    CreateLyricsMutationVariables
+  >(CREATE_LYRICS);
+
+  const openAboutLyricsActionSheet = () => {
+    showActionSheet(<LyricsOptions />);
+  };
+
+  const shareLyrics = async () => {
+    try {
+      // todo - handle error input
+      await createLyrics({
+        variables: {
+          lyrics: lyricsInput,
+        },
+      });
+
+      navigation.navigate('LoadingScreen');
+    } catch (error) {
+      console.log(error);
+      display(
+        'error',
+        'An Error Occured',
+        'Try sharing your masterpiece later',
+      );
+    }
+  };
+
   return (
-    <SafeAreaView>
-      <Image
+    <>
+      <View
+        style={tw`absolute h-[${
+          Dimensions.get('window').height
+        }px] w-full top-0 left-0 bg-black`}
+      />
+      <MotiImage
         source={{uri: DEFAULT_PERSON}}
         resizeMode="cover"
         blurRadius={20}
         style={tw`absolute w-full h-[${
           Dimensions.get('window').height
-        }px] top-0 left-0 opacity-90`}
+        }px] top-0 left-0`}
+        from={{opacity: 0}}
+        animate={{opacity: 0.9}}
+        transition={{
+          type: 'timing',
+          duration: 350,
+        }}
       />
-      <ScrollView horizontal={false} style={tw`h-full`}>
-        <View style={tw`w-11/12 mx-auto mb-20`}>
-          {/* Header */}
-          <Button
-            icon="chevronBack"
-            style="w-10 rounded-full"
-            variant="ghost"
-            onPress={previousStep}
-          />
-          <View style={tw`w-8/12 mx-auto mb-20`}>
-            <Text type="semiBold" style="text-2xl text-center">
-              pop_smoke
-            </Text>
-            <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#6e6e6e]`} />
-            <Text type="bold" style="text-2xl">
-              La vie que je mène
-            </Text>
-          </View>
-          {/* Body */}
-          <View style={tw`mb-5`}>
-            <LyricsText lyrics={lyricsInput as Lyrics} shrink />
-          </View>
-          <LyricsOptions />
-          {/* Footer */}
-          <View>
+      <ScrollView showsVerticalScrollIndicator={false} style={tw`h-full`}>
+        <Gutter>
+          <View style={tw`mb-20 mt-[${topInset - 10}px] `}>
+            {/* Header */}
             <Button
-              variant="gradientPrimary"
-              onPress={() => navigation.navigate('LoadingScreen')}
-              text="SHARE"
-              style="rounded-lg"
+              icon="chevronBack"
+              style="w-10 rounded-full"
+              variant="ghost"
+              onPress={previousStep}
             />
+            <View style={tw`items-center mb-10`}>
+              <Text type="semiBold" style="text-2xl mb-3 text-center">
+                {me.artistName}
+              </Text>
+              <Text type="light" style="text-xl">
+                {lyricsInput.title}
+              </Text>
+            </View>
+            {/* Body */}
+            <View style={tw`mb-5`}>
+              <LyricsText lyrics={lyricsInput as Lyrics} shrink />
+            </View>
+            {/* Footer */}
+            <View style={tw`gap-3 mb-10`}>
+              <Button
+                disabled={loading}
+                variant="quiet"
+                text="About the lyrics"
+                onPress={openAboutLyricsActionSheet}
+              />
+              <Button
+                loading={loading}
+                variant="primary"
+                onPress={shareLyrics}
+                text="SHARE"
+                style="rounded-lg"
+              />
+            </View>
           </View>
-        </View>
+        </Gutter>
       </ScrollView>
-    </SafeAreaView>
+    </>
   );
 };
 

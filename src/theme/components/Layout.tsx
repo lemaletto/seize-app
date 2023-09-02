@@ -24,8 +24,8 @@ const Layout = ({variant, image, children, style}: Props) => {
           '#0f11123d',
           '#0f11124a',
           '#0f111265',
-          '#0f111277',
-          '#0f111287',
+          '#0f111244',
+          '#040607de',
         ];
       case 'secondary':
         return ['#060815'];
@@ -35,7 +35,7 @@ const Layout = ({variant, image, children, style}: Props) => {
   const getContainerStyleByVariant = () => {
     switch (variant) {
       case 'primary':
-        return '#060815';
+        return '#040607';
       default:
         return '#010507';
     }

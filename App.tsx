@@ -9,6 +9,7 @@ import {
   ActionSheetProvider,
 } from './src/context';
 import 'react-native-gesture-handler';
+import 'react-native-reanimated';
 
 const App = () => {
   return (

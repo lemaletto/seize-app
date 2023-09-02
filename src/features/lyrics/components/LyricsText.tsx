@@ -20,14 +20,14 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
 
   return (
     <View>
-      {lyrics.text.map((item, id) => (
+      {lyrics.text.map((textItem, id) => (
         <View key={id}>
-          {shrink && expand ? (
+          {expand ? (
             <>
               {id <= THRESHOLD ? (
                 <View style={tw`mb-5`}>
                   <Text type="dark" style="text-xl">
-                    {item.line}
+                    {textItem.line}
                   </Text>
                 </View>
               ) : (
@@ -46,7 +46,7 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
           ) : (
             <View style={tw`mb-5`}>
               <Text type="dark" style="text-xl">
-                {item.line}
+                {textItem.line}
               </Text>
             </View>
           )}

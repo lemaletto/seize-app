@@ -28,4 +28,13 @@ const INCREASE_VIEW_COUNT = gql`
   ${LyricsFragment}
 `;
 
-export {LIKE, DISLIKE, INCREASE_VIEW_COUNT};
+const CREATE_LYRICS = gql`
+  mutation CreateLyrics($lyrics: CreateLyricsInput) {
+    createLyrics(lyrics: $lyrics) {
+      ...LyricsFragment
+    }
+  }
+  ${LyricsFragment}
+`;
+
+export {LIKE, DISLIKE, INCREASE_VIEW_COUNT, CREATE_LYRICS};

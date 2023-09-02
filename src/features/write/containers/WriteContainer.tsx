@@ -4,6 +4,7 @@ import {LyricsInfos, TypeWriter} from '../components';
 import {WriteStepsEnum} from '../steps';
 import {useTypeWriterContext} from '../contexts/TypeWriterContext';
 import {View} from 'react-native';
+import {MotiView} from 'moti';
 
 const WriteContainer = () => {
   const {currentStep} = useTypeWriterContext();
@@ -12,15 +13,15 @@ const WriteContainer = () => {
     switch (currentStep) {
       case WriteStepsEnum.WriteASeize:
         return (
-          <Animated.View entering={FadeIn} exiting={FadeOut}>
+          <MotiView entering={FadeIn} exiting={FadeOut}>
             <TypeWriter />
-          </Animated.View>
+          </MotiView>
         );
       case WriteStepsEnum.SelectInfos:
         return (
-          <Animated.View entering={FadeIn} exiting={FadeOut}>
+          <MotiView entering={FadeIn} exiting={FadeOut}>
             <LyricsInfos />
-          </Animated.View>
+          </MotiView>
         );
       default:
         return <></>;

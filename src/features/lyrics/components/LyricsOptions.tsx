@@ -1,21 +1,10 @@
 import React from 'react';
-import {Text, Badge, Button} from '../../../theme/components';
-import {View, TextInput, TouchableOpacity} from 'react-native';
+import {Text, Badge} from '../../../theme/components';
+import {View, TouchableOpacity} from 'react-native';
 import tw from 'twrnc';
 import {ScrollView} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../../../types';
 
 const LyricsOptions = () => {
-  const navigation = useNavigation<RootNavigationProp>();
-  const options = [
-    {
-      placeholder: '130',
-      maxLength: 3,
-      text: 'BPM',
-    },
-  ];
-
   const moods = [
     {
       name: 'Love',
@@ -34,75 +23,28 @@ const LyricsOptions = () => {
     },
   ];
 
-  const genre = [
-    {
-      name: 'Drill',
-    },
-    {
-      name: 'Emotional',
-    },
-    {
-      name: 'Boom Bap',
-    },
-    {
-      name: 'Jersey',
-    },
-    {
-      name: 'Disco',
-    },
-    {
-      name: 'Pop',
-    },
-  ];
-
-  const sendLyrics = () => {
-    navigation.navigate('LoadingScreen');
-  };
   return (
     <View>
-      <Text type="bold" style="text-2xl mb-5 text-center">
+      <Text type="regular" style="text-xl mb-5 text-center">
         About your lyrics
       </Text>
-      {options.map((item, id) => (
-        <View style={tw`flex-row mb-5 items-center`} key={id}>
-          <TextInput
-            placeholder={item.placeholder}
-            style={tw`text-xl bg-white text-black font-bold items-center w-15 mr-4 pb-1 rounded-md px-3`}
-            maxLength={item.maxLength}
-          />
-          <Text style="text-xl">{item.text}</Text>
-        </View>
-      ))}
-
-      <View style={tw` mb-5`}>
-        <Text type="bold" style="text-2xl">
-          Moods
+      <View style={tw`gap-2 mb-5`}>
+        <Text type="light" style="text-[17px]">
+          Tags
         </Text>
+        <View style={tw`flex-row items-center gap-1`}>
+          <Text type="extraLight" style="text-[14px]">
+            Ajouter des tags pour exprimer votre
+          </Text>
+          <Text type="extraLight" style="text-purple-200 text-[14px]">
+            mood
+          </Text>
+        </View>
         <ScrollView
           horizontal
-          style={tw`flex-row mt-3 `}
+          style={tw`flex-row`}
           showsHorizontalScrollIndicator={false}>
           {moods.map((item, id) => (
-            <TouchableOpacity style={tw`mr-2`} key={id}>
-              <Badge
-                text={item.name}
-                style="text-xl"
-                state="Default"
-                textStyle="text-sm"
-              />
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
-      </View>
-      <View style={tw` mb-10`}>
-        <Text type="bold" style="text-2xl">
-          Genre
-        </Text>
-        <ScrollView
-          horizontal
-          style={tw`flex-row mt-3 `}
-          showsHorizontalScrollIndicator={false}>
-          {genre.map((item, id) => (
             <TouchableOpacity style={tw`mr-2`} key={id}>
               <Badge
                 text={item.name}

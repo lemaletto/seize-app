@@ -19,6 +19,7 @@ import WriteMachineActions, {ActionSelectionType} from './WriteMachineActions';
 import {useTypeWriter} from '../hooks';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {useTypeWriterContext} from '../contexts';
+import {MotiImage} from 'moti';
 
 const TypeWriter = () => {
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
@@ -127,13 +128,24 @@ const TypeWriter = () => {
 
   return (
     <>
-      <Image
+      <View
+        style={tw`absolute h-[${
+          Dimensions.get('window').height
+        }px] w-full top-0 left-0 bg-black`}
+      />
+      <MotiImage
         source={imgs.seize_background}
         resizeMode="cover"
         blurRadius={20}
         style={tw`absolute  h-[${
           Dimensions.get('window').height
-        }px] w-full top-0 left-0 opacity-70`}
+        }px] w-full top-0 left-0`}
+        from={{opacity: 0}}
+        animate={{opacity: 0.9}}
+        transition={{
+          type: 'timing',
+          duration: 350,
+        }}
       />
       <Gutter>
         <HideKeyboard>

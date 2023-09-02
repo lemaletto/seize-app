@@ -24,6 +24,7 @@
     "@types/react-native-elements": "^0.18.0",
     "graphql": "^16.8.0",
     "graphql-tag": "^2.12.6",
+    "moti": "^0.26.0",
     "react": "18.2.0",
     "react-native": "0.72.0",
     "react-native-elements": "^3.4.3",

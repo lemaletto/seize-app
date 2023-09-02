@@ -13,7 +13,7 @@ const Badge = ({text, style, state, textStyle}: Props) => {
   return (
     <View
       style={tw`px-2 py-1 ${
-        state === 'Active' ? 'bg-[#7D7AFF]' : 'bg-[#C2B9F0]'
+        state === 'Active' ? 'bg-[#7D7AFF]' : 'bg-[#f9f9f914]'
       } rounded-xl ${style ?? ''}`}>
       <Text type="mid" style={`text-[12px] ${textStyle ?? ''}`}>
         {text}

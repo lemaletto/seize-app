@@ -116,7 +116,11 @@ const Button = ({
           )}
           {text && (
             <View style={tw`h-full items-center justify-center`}>
-              {loading ? <ActivityIndicator /> : <Text>{text}</Text>}
+              {loading ? (
+                <ActivityIndicator color="white" />
+              ) : (
+                <Text>{text}</Text>
+              )}
             </View>
           )}
         </View>
