@@ -35,9 +35,3 @@ export type RootNavigationProp = StackNavigationProp<
 >;
 
 export type RootParamProp = RouteProp<ParamListBase> & {params: {data: any}};
-
-export interface SectionsType {
-  title: string;
-  contentDisplayed: string;
-  isActive: boolean;
-}

@@ -1,8 +1,9 @@
 import React from 'react';
-import {TouchableOpacity, Image, View, ImageSourcePropType} from 'react-native';
+import {TouchableOpacity, View, ImageSourcePropType} from 'react-native';
 import Text from './Text';
 import tw from 'twrnc';
 import LinearGradient from 'react-native-linear-gradient';
+import {MotiImage} from 'moti';
 
 enum CardSize {
   Sm = 'sm',
@@ -59,7 +60,7 @@ const Card = ({
   const getTextStyleByType = () => {
     switch (type) {
       case 'body':
-        return 'text-lg';
+        return 'text-[15px]';
       case 'title':
       default:
         return 'text-xl';
@@ -82,7 +83,13 @@ const Card = ({
       <View
         style={tw`w-full h-full flex-row justify-center items-center rounded-lg overflow-hidden`}>
         {image && (
-          <Image
+          <MotiImage
+            from={{opacity: 0}}
+            animate={{opacity: 0.9}}
+            transition={{
+              type: 'timing',
+              duration: 350,
+            }}
             source={getImage()}
             resizeMode="cover"
             blurRadius={10}
@@ -97,7 +104,7 @@ const Card = ({
                     ],
                   }
                 : {},
-              `h-full w-full z-20 absolute left-0 top-0`,
+              `h-full w-full z-10 absolute left-0 top-0`,
             )}
           />
         )}
@@ -110,7 +117,7 @@ const Card = ({
         />
         <Text
           type={getFontByType()}
-          style={`text-center w-10/12 ${getTextStyleByType()}`}>
+          style={`z-30 w-8/12 text-center absolute ${getTextStyleByType()}`}>
           {text}
         </Text>
       </View>

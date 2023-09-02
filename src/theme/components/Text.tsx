@@ -34,6 +34,15 @@ const Text = ({
   onPress,
   ...props
 }: Props) => {
+  const EXCLUDED_FF = [
+    'extralight',
+    'thin',
+    'regular',
+    'semiBold',
+    'dark',
+    'bold',
+    'mid',
+  ];
   const getFontWeight = () => {
     switch (type) {
       case 'extraLight':
@@ -58,7 +67,10 @@ const Text = ({
     <RnText
       {...props}
       style={tw.style(
-        {fontFamily: 'Montserrat', fontWeight: getFontWeight()},
+        {
+          fontFamily: EXCLUDED_FF.includes(type) ? 'Montserrat' : 'Asar',
+          fontWeight: getFontWeight(),
+        },
         `text-white ${style ? style : ''}`,
       )}
       onPress={onPress}>

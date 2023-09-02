@@ -23,6 +23,8 @@
 		824172153BCA40B1B8FB75D7 /* MontserratBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = EA0F298C74FD44919D6DD8D6 /* MontserratBold.otf */; };
 		C8C9AA04FF8A4D5194AF2A1E /* MontserratLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = 2BB2E14EB6784FB5A41BA419 /* MontserratLight.otf */; };
 		CEF0C0232A969EC200DD3689 /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = CEF0C0222A969EC200DD3689 /* Fonts */; };
+		CEF3B1A42AA36AD400A2CC27 /* AlexBrush.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5E96A03F5AB842A391F80749 /* AlexBrush.ttf */; };
+		CEF3B1A52AA36ADA00A2CC27 /* Asar.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AC5AAA5FDE9E4452A1D2D63C /* Asar.ttf */; };
 		D1302DE43F2241189F72361A /* MontserratExtraBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = D4BDFB428BAB42F39DBE3024 /* MontserratExtraBold.otf */; };
 /* End PBXBuildFile section */
 
@@ -292,6 +294,8 @@
 				D1302DE43F2241189F72361A /* MontserratExtraBold.otf in Resources */,
 				1DA235E6ABC54D70B5DAA449 /* MontserratExtraLight.otf in Resources */,
 				C8C9AA04FF8A4D5194AF2A1E /* MontserratLight.otf in Resources */,
+				CEF3B1A42AA36AD400A2CC27 /* AlexBrush.ttf in Resources */,
+				CEF3B1A52AA36ADA00A2CC27 /* Asar.ttf in Resources */,
 				6EB2DED5223A49FD9D3EF54A /* MontserratMedium.otf in Resources */,
 				3581F47D8AB44A4BA4D575DA /* MontserratRegular.otf in Resources */,
 				5C39D83BA3014B5189B8A7EF /* MontserratSemiBold.otf in Resources */,
