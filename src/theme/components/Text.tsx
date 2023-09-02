@@ -35,13 +35,14 @@ const Text = ({
   ...props
 }: Props) => {
   const EXCLUDED_FF = [
-    'extralight',
+    'extraLight',
     'thin',
     'regular',
     'semiBold',
     'dark',
     'bold',
     'mid',
+    'light',
   ];
   const getFontWeight = () => {
     switch (type) {

@@ -34,6 +34,7 @@ type Props = {
   loading?: boolean;
   active?: boolean;
   iconSize?: number;
+  disabled?: boolean;
 } & Partial<ButtonProps>;
 
 const Button = ({
@@ -46,6 +47,7 @@ const Button = ({
   active,
   loading,
   iconSize,
+  disabled,
   ...props
 }: Props) => {
   const getGradientColorByVariant = () => {
@@ -90,6 +92,7 @@ const Button = ({
 
   return (
     <TouchableOpacity
+      disabled={disabled}
       style={tw`w-full h-10 overflow-hidden ${style || ''}`}
       onPress={onPress}
       {...props}>
@@ -97,8 +100,12 @@ const Button = ({
         start={{x: 1, y: 0.1}}
         end={{x: 0.1, y: 0.9}}
         locations={[0.3, 0.9]}
-        colors={getGradientColorByVariant()}
-        style={tw`w-full h-full rounded-lg flex-row flex-row p-2 ${getGradientStyleByVariant()}`}>
+        colors={
+          !disabled ? getGradientColorByVariant() : ['#00000043', '#0000002a']
+        }
+        style={tw`w-full h-full rounded-lg ${
+          disabled ? 'bg-transparent' : ''
+        } flex-row flex-row p-2 ${getGradientStyleByVariant()}`}>
         {image && !loading && (
           <Image
             resizeMode="cover"
@@ -119,7 +126,7 @@ const Button = ({
               {loading ? (
                 <ActivityIndicator color="white" />
               ) : (
-                <Text>{text}</Text>
+                <Text style={`${disabled ? 'text-gray-500' : ''}`}>{text}</Text>
               )}
             </View>
           )}

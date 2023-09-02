@@ -19,8 +19,8 @@ import {useTypeWriter} from '../hooks';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {useTypeWriterContext} from '../contexts';
 import {MotiImage} from 'moti';
-import {generateRandomImage} from '../utils';
-import {launchImageLibrary} from 'react-native-image-picker';
+import {generateRandomImage, getImageFromGallery} from '../utils';
+import {useMe} from '../../../hooks';
 
 const TypeWriter = () => {
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
@@ -29,6 +29,7 @@ const TypeWriter = () => {
   const {showActionSheet, hideActionSheet} = useActionSheet();
   const {editLine, handleKeyPressed, nextLine, selectLine, textLines, refs} =
     useTypeWriter({lyricsInputText: lyricsInput.text});
+  const {me} = useMe();
 
   const complete = async (): Promise<void> => {
     try {
@@ -59,13 +60,9 @@ const TypeWriter = () => {
         console.log('draft');
         break;
       case 'image':
-        const imageFromLib = await launchImageLibrary({
-          mediaType: 'photo',
-          selectionLimit: 1,
-          includeBase64: false,
-        });
-        if (imageFromLib.assets && imageFromLib.assets[0].uri) {
-          setCurrentLyricsInput('picture', imageFromLib.assets[0].uri);
+        const imageFromLib = await getImageFromGallery();
+        if (imageFromLib) {
+          setCurrentLyricsInput('picture', imageFromLib);
         }
         break;
       case 'randomImage':
@@ -76,7 +73,7 @@ const TypeWriter = () => {
         console.log('music');
         break;
       default:
-        return;
+        break;
     }
 
     hideActionSheet();
@@ -104,7 +101,7 @@ const TypeWriter = () => {
         </View>
 
         <Text type="semiBold" style="text-2xl text-center">
-          pop_smoke
+          {me.artistName}
         </Text>
         <View style={tw`mt-2 mb-10`}>
           <Input
@@ -176,6 +173,7 @@ const TypeWriter = () => {
                 bottomInset + 70
               }]`}>
               <Button
+                disabled={textLines.length <= 5}
                 variant="quiet"
                 onPress={saveDraft}
                 text="Enregistrer"
@@ -183,6 +181,7 @@ const TypeWriter = () => {
               />
 
               <Button
+                disabled={textLines.length <= 5}
                 variant="primary"
                 onPress={complete}
                 text="GO"

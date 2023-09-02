@@ -1,3 +1,5 @@
+import {launchImageLibrary} from 'react-native-image-picker';
+
 const generateRandomImage = async () => {
   try {
     const res = await fetch(
@@ -16,4 +18,19 @@ const generateRandomImage = async () => {
   }
 };
 
-export {generateRandomImage};
+const getImageFromGallery = async () => {
+  try {
+    const imageFromLib = await launchImageLibrary({
+      mediaType: 'photo',
+      selectionLimit: 1,
+    });
+    if (imageFromLib.assets && imageFromLib.assets[0].uri) {
+      return imageFromLib.assets[0].uri;
+    }
+    return null;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export {generateRandomImage, getImageFromGallery};

@@ -17,6 +17,7 @@ import {
 import {useEffect, useMemo} from 'react';
 import {useToast} from '../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {MotiImage} from 'moti';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
@@ -94,13 +95,24 @@ const LyricsScreen = () => {
 
   return (
     <View>
-      <Image
+      <View
+        style={tw`absolute h-[${
+          Dimensions.get('window').height
+        }px] w-full top-0 left-0 bg-black`}
+      />
+      <MotiImage
         source={{uri: lyrics?.picture}}
         resizeMode="cover"
         blurRadius={20}
         style={tw`absolute w-full h-[${
           Dimensions.get('window').height
         }px] top-0 left-0 opacity-90`}
+        from={{opacity: 0}}
+        animate={{opacity: 0.9}}
+        transition={{
+          type: 'timing',
+          duration: 350,
+        }}
       />
       <ScrollView horizontal={false} style={tw`h-full`}>
         <View style={tw`w-11/12 mx-auto  mt-[${topInset}px]`}>
