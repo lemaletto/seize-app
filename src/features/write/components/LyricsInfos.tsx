@@ -5,7 +5,6 @@ import tw from 'twrnc';
 import {LyricsOptions, LyricsText} from '../../lyrics/components';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../../../types';
-import {DEFAULT_PERSON} from '../../../theme/constant';
 import {
   CreateLyricsMutation,
   CreateLyricsMutationVariables,
@@ -38,6 +37,7 @@ const LyricsInfos = () => {
   const shareLyrics = async () => {
     try {
       // todo - handle error input
+      // todo - send image to aws s3
       await createLyrics({
         variables: {
           lyrics: lyricsInput,
@@ -63,7 +63,7 @@ const LyricsInfos = () => {
         }px] w-full top-0 left-0 bg-black`}
       />
       <MotiImage
-        source={{uri: DEFAULT_PERSON}}
+        source={{uri: lyricsInput.picture}}
         resizeMode="cover"
         blurRadius={20}
         style={tw`absolute w-full h-[${

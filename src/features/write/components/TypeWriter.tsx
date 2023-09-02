@@ -1,5 +1,5 @@
 import React from 'react';
-import {Image, Dimensions, FlatList} from 'react-native';
+import {Dimensions, FlatList} from 'react-native';
 import {View} from 'react-native';
 import tw from 'twrnc';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -12,7 +12,6 @@ import {
   HideKeyboard,
   Skeleton,
 } from '../../../theme/components';
-import {imgs} from '../../../theme/image';
 import {storeData} from '../../../services';
 import {useActionSheet} from '../../../context';
 import WriteMachineActions, {ActionSelectionType} from './WriteMachineActions';
@@ -20,6 +19,8 @@ import {useTypeWriter} from '../hooks';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {useTypeWriterContext} from '../contexts';
 import {MotiImage} from 'moti';
+import {generateRandomImage} from '../utils';
+import {launchImageLibrary} from 'react-native-image-picker';
 
 const TypeWriter = () => {
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
@@ -52,13 +53,24 @@ const TypeWriter = () => {
     setCurrentLyricsInput('title', text);
   };
 
-  const handleActions = (type: ActionSelectionType) => {
+  const handleActions = async (type: ActionSelectionType) => {
     switch (type) {
       case 'draft':
         console.log('draft');
         break;
       case 'image':
-        console.log('image');
+        const imageFromLib = await launchImageLibrary({
+          mediaType: 'photo',
+          selectionLimit: 1,
+          includeBase64: false,
+        });
+        if (imageFromLib.assets && imageFromLib.assets[0].uri) {
+          setCurrentLyricsInput('picture', imageFromLib.assets[0].uri);
+        }
+        break;
+      case 'randomImage':
+        const res = await generateRandomImage();
+        setCurrentLyricsInput('picture', res?.links?.download || '');
         break;
       case 'music':
         console.log('music');
@@ -103,29 +115,6 @@ const TypeWriter = () => {
     );
   };
 
-  const renderFooter = () => {
-    return (
-      <View
-        style={tw`flex-row gap-3 items-center justify-center mt-10 mb-[${
-          bottomInset + 70
-        }]`}>
-        <Button
-          variant="quiet"
-          onPress={saveDraft}
-          text="Enregistrer"
-          style="rounded-xl flex-1"
-        />
-
-        <Button
-          variant="primary"
-          onPress={complete}
-          text="GO"
-          style="rounded-xl flex-1"
-        />
-      </View>
-    );
-  };
-
   return (
     <>
       <View
@@ -134,7 +123,7 @@ const TypeWriter = () => {
         }px] w-full top-0 left-0 bg-black`}
       />
       <MotiImage
-        source={imgs.seize_background}
+        source={{uri: lyricsInput.picture}}
         resizeMode="cover"
         blurRadius={20}
         style={tw`absolute  h-[${
@@ -154,7 +143,6 @@ const TypeWriter = () => {
               <FlatList
                 showsVerticalScrollIndicator={false}
                 scrollEnabled
-                ListFooterComponent={renderFooter()}
                 ListHeaderComponent={renderHeader()}
                 data={textLines}
                 keyExtractor={lineItem =>
@@ -177,6 +165,24 @@ const TypeWriter = () => {
                     />
                   </Animated.View>
                 )}
+              />
+            </View>
+            <View
+              style={tw`flex-row gap-3 items-center justify-center mt-10 mb-[${
+                bottomInset + 70
+              }]`}>
+              <Button
+                variant="quiet"
+                onPress={saveDraft}
+                text="Enregistrer"
+                style="rounded-xl flex-1"
+              />
+
+              <Button
+                variant="primary"
+                onPress={complete}
+                text="GO"
+                style="rounded-xl flex-1"
               />
             </View>
           </View>

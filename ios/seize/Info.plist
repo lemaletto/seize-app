@@ -51,6 +51,8 @@
 		</array>
 		<key>UIViewControllerBasedStatusBarAppearance</key>
 		<false />
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Allow access to the photo library for selecting images</string>
 		<key>UIAppFonts</key>
 		<array>
 			<string>MontserratBlack.otf</string>
