@@ -14,7 +14,10 @@ const LoadingScreen = () => {
     setTimeout(async () => {
       setLoading(false);
       await new Promise(res => setTimeout(res, 2000));
-      navigation.navigate('FeedScreen');
+      navigation.reset({
+        index: 0,
+        routes: [{name: 'HomeScreen'}],
+      });
     }, 3000);
   }, []);
 
