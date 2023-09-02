@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {View, ScrollView, RefreshControl} from 'react-native';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
 import {LyricsPreview, Recommended} from '../features/feed/components';
 import {profilesRecommended} from '../mock/data';
@@ -25,34 +25,31 @@ const FeedScreen = () => {
   const [getFeed, {data: getFeedData, loading: feedLoading}] = useLazyQuery<
     GetFeedQuery,
     GetFeedQueryVariables
-  >(GET_FEED);
+  >(GET_FEED, {fetchPolicy: 'network-only'});
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
-    // todo - refresh feeds here
-    setTimeout(() => {
+    setTimeout(async () => {
+      await fetchFeed();
       setRefreshing(false);
     }, 2000);
   }, []);
 
-  useFocusEffect(
-    useCallback(() => {
-      // todo - refresh feeds here
-      return () => {};
-    }, []),
-  );
+  const fetchFeed = async () => {
+    try {
+      await getFeed({
+        variables: {
+          limit,
+        },
+      });
+    } catch (error) {
+      display('error', 'An Error Occured', 'Please try later');
+    }
+  };
 
   useEffect(() => {
     (async () => {
-      try {
-        await getFeed({
-          variables: {
-            limit,
-          },
-        });
-      } catch (error) {
-        display('error', 'An Error Occured', 'Please try later');
-      }
+      await fetchFeed();
     })();
   }, []);
 
