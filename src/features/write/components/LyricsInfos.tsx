@@ -16,7 +16,7 @@ import {useMe} from '../../../hooks';
 import {useActionSheet, useToast} from '../../../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useMutation} from '@apollo/client';
-import {CREATE_LYRICS} from '../../lyrics';
+import {CREATE_LYRICS, GET_ALL_LYRICS_BY_USERID} from '../../lyrics';
 
 const LyricsInfos = () => {
   const {lyricsInput, previousStep} = useTypeWriterContext();
@@ -42,6 +42,9 @@ const LyricsInfos = () => {
         variables: {
           lyrics: lyricsInput,
         },
+        refetchQueries: [
+          {query: GET_ALL_LYRICS_BY_USERID, variables: {userId: me.id}},
+        ],
       });
 
       navigation.navigate('LoadingScreen');

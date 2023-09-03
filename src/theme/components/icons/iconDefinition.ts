@@ -128,4 +128,8 @@ export const IconVariant = {
     name: 'user',
     type: 'feather',
   },
+  trash: {
+    name: 'trash',
+    type: 'feather',
+  },
 };

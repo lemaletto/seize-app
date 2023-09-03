@@ -37,7 +37,7 @@ const LoginScreen = () => {
     const regError = error.message.match(reg);
 
     if (regError && regError[0] === 'Network request failed') {
-      return 'Vérifiez votre connection internet !';
+      return 'Vérifiez votre connexion internet !';
     }
 
     return 'Veuillez réessayer plus tard';

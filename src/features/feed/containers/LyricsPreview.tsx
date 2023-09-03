@@ -2,8 +2,6 @@ import {useEffect, useState} from 'react';
 import tw from 'twrnc';
 import {View, TouchableOpacity} from 'react-native';
 import Animated, {
-  FadeIn,
-  FadeOut,
   useAnimatedStyle,
   useSharedValue,
   withSequence,
@@ -15,17 +13,28 @@ import {Text, Card, Avatar, Button} from '../../../theme/components';
 import {RootNavigationProp} from '../../../types';
 import {
   Comment,
+  DeleteLyricsMutation,
+  DeleteLyricsMutationVariables,
   DislikeMutation,
   DislikeMutationVariables,
+  GetAllLyricsByUserIdQuery,
+  GetAllLyricsByUserIdQueryVariables,
   LikeMutation,
   LikeMutationVariables,
   Lyrics,
   User,
 } from '../../../generated';
 import {useMutation} from '@apollo/client';
-import {DISLIKE, LIKE} from '../../lyrics';
+import {
+  DELETE_LYRICS,
+  DISLIKE,
+  GET_ALL_LYRICS_BY_USERID,
+  LIKE,
+} from '../../lyrics';
 import {useToast, useActionSheet} from '../../../context';
 import {useMe} from '../../../hooks';
+import LyricsPreviewActionSheet from '../components/LyricsPreviewActionSheet';
+import {client} from '../../../services';
 
 type Props = {
   lyrics: Lyrics;
@@ -65,6 +74,11 @@ const LyricsPreview = ({lyrics, user}: Props) => {
     DislikeMutationVariables
   >(DISLIKE);
 
+  const [deleteLyrics, {loading: deleteLyricsLoading}] = useMutation<
+    DeleteLyricsMutation,
+    DeleteLyricsMutationVariables
+  >(DELETE_LYRICS);
+
   const handleLike = async () => {
     try {
       trigger('impactLight', options);
@@ -95,20 +109,60 @@ const LyricsPreview = ({lyrics, user}: Props) => {
     }
   };
 
+  const handleDeleteLyrics = async () => {
+    trigger('impactLight', options);
+    try {
+      const {data} = await deleteLyrics({
+        variables: {
+          lyricsId: lyrics.id || '',
+        },
+      });
+
+      const deletedLyricsId = data?.deleteLyrics;
+
+      if (deletedLyricsId) {
+        const lyricsFromCache = client.readQuery<
+          GetAllLyricsByUserIdQuery,
+          GetAllLyricsByUserIdQueryVariables
+        >({
+          query: GET_ALL_LYRICS_BY_USERID,
+          variables: {
+            userId: me.id || '',
+          },
+        });
+        const updatedLyrics =
+          lyricsFromCache?.getAllLyricsByUserId.filter(
+            lyricsItem => lyricsItem.id !== deletedLyricsId,
+          ) || [];
+
+        client.writeQuery<
+          GetAllLyricsByUserIdQuery,
+          GetAllLyricsByUserIdQueryVariables
+        >({
+          query: GET_ALL_LYRICS_BY_USERID,
+          variables: {
+            userId: me?.id || '',
+          },
+          data: {
+            getAllLyricsByUserId: updatedLyrics,
+          },
+        });
+      }
+
+      display('success', 'You deleted this lyrics');
+      hideActionSheet();
+    } catch (error) {
+      display('error', 'An Error Occured', 'Please try later');
+    }
+  };
+
   const openThreeDotMenu = () => {
     showActionSheet(
-      <Button
-        text="Signaler"
-        onPress={() => {
-          display(
-            'info',
-            'Your submission has been requested',
-            'We will review in the following days',
-          );
-          hideActionSheet();
-        }}
+      <LyricsPreviewActionSheet
+        onDeleteLyrics={handleDeleteLyrics}
+        onReportLyrics={() => alert('thanks for your feedback')}
+        lyricsUserId={lyrics.userId}
       />,
-      () => {},
     );
   };
 

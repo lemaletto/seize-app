@@ -37,4 +37,10 @@ const CREATE_LYRICS = gql`
   ${LyricsFragment}
 `;
 
-export {LIKE, DISLIKE, INCREASE_VIEW_COUNT, CREATE_LYRICS};
+const DELETE_LYRICS = gql`
+  mutation DeleteLyrics($lyricsId: String!) {
+    deleteLyrics(lyricsId: $lyricsId)
+  }
+`;
+
+export {LIKE, DISLIKE, INCREASE_VIEW_COUNT, CREATE_LYRICS, DELETE_LYRICS};

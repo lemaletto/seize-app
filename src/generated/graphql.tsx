@@ -319,6 +319,13 @@ export type CreateLyricsMutationVariables = Exact<{
 
 export type CreateLyricsMutation = { __typename?: 'Mutation', createLyrics: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
 
+export type DeleteLyricsMutationVariables = Exact<{
+  lyricsId: Scalars['String']['input'];
+}>;
+
+
+export type DeleteLyricsMutation = { __typename?: 'Mutation', deleteLyrics: string };
+
 export type GetAllLyricsByUserIdQueryVariables = Exact<{
   userId: Scalars['String']['input'];
 }>;
