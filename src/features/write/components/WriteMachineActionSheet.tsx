@@ -9,7 +9,7 @@ type Props = {
   actions: (type: ActionSelectionType) => void;
 };
 
-const WriteMachineActions = ({actions}: Props) => {
+const WriteMachineActionSheet = ({actions}: Props) => {
   return (
     <View>
       <View style={tw`gap-6`}>
@@ -54,4 +54,4 @@ const WriteMachineActions = ({actions}: Props) => {
   );
 };
 
-export default WriteMachineActions;
+export default WriteMachineActionSheet;

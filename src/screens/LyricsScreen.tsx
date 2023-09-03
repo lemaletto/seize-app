@@ -1,4 +1,8 @@
-import {View, Image, Dimensions, ScrollView} from 'react-native';
+import {View, Dimensions, ScrollView} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {MotiImage} from 'moti';
+import LinearGradient from 'react-native-linear-gradient';
+import {useEffect, useMemo} from 'react';
 import tw from 'twrnc';
 import {Skeleton, Text} from '../theme/components';
 import {LyricsHeader, LyricsText} from '../features/lyrics/components';
@@ -14,10 +18,7 @@ import {
   Lyrics,
   User,
 } from '../generated';
-import {useEffect, useMemo} from 'react';
 import {useToast} from '../context';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {MotiImage} from 'moti';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
@@ -95,7 +96,8 @@ const LyricsScreen = () => {
 
   return (
     <View>
-      <View
+      <LinearGradient
+        colors={['#1f1e1e', '#0e0c0f']}
         style={tw`absolute h-[${
           Dimensions.get('window').height
         }px] w-full top-0 left-0 bg-black`}
@@ -106,12 +108,14 @@ const LyricsScreen = () => {
         blurRadius={20}
         style={tw`absolute w-full h-[${
           Dimensions.get('window').height
-        }px] top-0 left-0 opacity-90`}
+        }px] top-0 left-0`}
         from={{opacity: 0}}
         animate={{opacity: 0.9}}
         transition={{
-          type: 'timing',
-          duration: 200,
+          opacity: {
+            type: 'timing',
+            duration: 300,
+          },
         }}
       />
       <ScrollView horizontal={false} style={tw`h-full`}>

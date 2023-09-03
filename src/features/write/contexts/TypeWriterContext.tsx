@@ -12,6 +12,7 @@ type ContextProps = {
   currentStep: number;
   nextStep: () => void;
   previousStep: () => void;
+  reset: (overrideData?: CreateLyricsInput) => void;
   lyricsInput: CreateLyricsInput;
   setCurrentLyricsInput: (
     key: keyof CreateLyricsInput,
@@ -29,6 +30,7 @@ const TypeWriterContext = createContext<ContextProps>({
   nextStep: () => {},
   previousStep: () => {},
   setCurrentLyricsInput: () => {},
+  reset: () => {},
 });
 
 const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
@@ -51,6 +53,10 @@ const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
     setCurrentStep(prev => --prev);
   };
 
+  const reset = (overrideDate?: CreateLyricsInput) => {
+    setLyricsInput(overrideDate || DEFAULT_DATA);
+  };
+
   const setCurrentLyricsInput = (
     key: keyof CreateLyricsInput,
     value: string | number | GQLTextInput[],
@@ -68,6 +74,7 @@ const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
       nextStep,
       lyricsInput,
       setCurrentLyricsInput,
+      reset,
     }),
     [lyricsInput, currentStep],
   );

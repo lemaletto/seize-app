@@ -13,16 +13,21 @@ import {
 } from '../../../theme/components';
 import {storeData} from '../../../services';
 import {useActionSheet, useToast} from '../../../context';
-import WriteMachineActions, {ActionSelectionType} from './WriteMachineActions';
+import WriteMachineActionSheet, {
+  ActionSelectionType,
+} from './WriteMachineActionSheet';
+import DraftActionSheet from './DraftActionSheet';
 import {useTypeWriter} from '../hooks';
 import {useTypeWriterContext} from '../contexts';
 import {MotiImage} from 'moti';
 import {generateRandomImage, getImageFromGallery} from '../utils';
 import {useMe} from '../../../hooks';
+import {CreateLyricsInput} from '../../../generated';
 
 const TypeWriter = () => {
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
-  const {lyricsInput, setCurrentLyricsInput, nextStep} = useTypeWriterContext();
+  const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
+    useTypeWriterContext();
 
   const {showActionSheet, hideActionSheet} = useActionSheet();
   const {editLine, handleKeyPressed, nextLine, selectLine, textLines, refs} =
@@ -41,7 +46,7 @@ const TypeWriter = () => {
 
   const saveDraft = async () => {
     try {
-      const jsonText = JSON.stringify(lyricsInput);
+      const jsonText = JSON.stringify({...lyricsInput, text: textLines});
       const randomUUID = Date.now();
       await storeData(`draft-${randomUUID}-v`, jsonText);
       display(
@@ -61,8 +66,10 @@ const TypeWriter = () => {
   const handleActions = async (type: ActionSelectionType) => {
     switch (type) {
       case 'draft':
-        console.log('draft');
-        break;
+        hideActionSheet();
+        await new Promise(res => setTimeout(res, 750));
+        openDraftActionSheet();
+        return;
       case 'image':
         const imageFromLib = await getImageFromGallery();
         if (imageFromLib) {
@@ -85,7 +92,20 @@ const TypeWriter = () => {
 
   const openCTA = () => {
     showActionSheet(
-      <WriteMachineActions actions={handleActions} />,
+      <WriteMachineActionSheet actions={handleActions} />,
+      undefined,
+      {height: 'xl'},
+    );
+  };
+
+  const selectDraft = (draft: CreateLyricsInput) => {
+    reset(draft);
+    hideActionSheet();
+  };
+
+  const openDraftActionSheet = () => {
+    showActionSheet(
+      <DraftActionSheet onSelectDraft={selectDraft} />,
       undefined,
       {height: 'xl'},
     );

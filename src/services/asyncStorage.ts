@@ -33,4 +33,12 @@ const storeData = async (type: string, value: string) => {
   }
 };
 
-export {storeData, getData, removeData};
+const getAllKeys = async () => {
+  try {
+    return await AsyncStorage.getAllKeys();
+  } catch (error) {
+    throw error;
+  }
+};
+
+export {storeData, getData, removeData, getAllKeys};
