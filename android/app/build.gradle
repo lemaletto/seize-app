@@ -64,9 +64,9 @@ def jscFlavor = 'org.webkit:android-jsc:+'
 android {
     ndkVersion rootProject.ext.ndkVersion
     compileSdkVersion rootProject.ext.compileSdkVersion
-    namespace "com.rndiffapp"
+    namespace "com.seize"
     defaultConfig {
-        applicationId "com.rndiffapp"
+        applicationId "com.seize"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -95,6 +95,7 @@ android {
 }
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
+    implementation project(':react-native-splash-screen')
     implementation("com.facebook.react:react-android")
     implementation project(':react-native-vector-icons')
     debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}")
