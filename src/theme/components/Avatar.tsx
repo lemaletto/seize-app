@@ -1,23 +1,27 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Image, View} from 'react-native';
 import tw from 'twrnc';
 import {User} from '../../generated';
 import Text from './Text';
 import Icon from './icons/Icon';
 import {LinearGradient} from 'react-native-linear-gradient';
+import {FallbackImage} from '../../shared/components';
 
 type Props = {
   user?: User;
   size?: number;
 };
 const Avatar = ({user, size = 10}: Props) => {
+  const [loading, setLoading] = useState(false);
   return (
     <View style={tw`w-${size} h-${size} overflow-hidden rounded-full`}>
       {user?.picture ? (
-        <Image
-          source={{uri: user?.picture}}
-          style={tw`h-full w-full`}
+        <FallbackImage
+          image={user?.picture}
+          style="h-full w-full"
           resizeMode="cover"
+          loading={loading}
+          setLoading={setLoading}
         />
       ) : (
         <View style={tw`w-full h-full rounded-full bg-[#393939] `}>

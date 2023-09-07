@@ -144,11 +144,11 @@ const ProfileScreen = () => {
                 />
               </View>
               <Avatar size={30} user={user} />
-              <View style={tw`gap-2 flex-1 mt-4`}>
+              <View style={tw`gap-2 flex-1 mt-4 items-center`}>
                 <Fallback
                   loading={getUserByIdLoading}
                   children={
-                    <Text type="bold" style=" text-2xl">
+                    <Text type="semiBold" style="text-2xl">
                       {user?.artistName}
                     </Text>
                   }

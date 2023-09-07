@@ -1,44 +1,49 @@
-import {View, ScrollView, TouchableWithoutFeedback, Image} from 'react-native';
+import {View, ScrollView, TouchableOpacity} from 'react-native';
 import tw from 'twrnc';
-import {COLORFUL_IMG} from '../../../theme/constant';
-import {Text} from '../../../theme/components';
+import {Avatar, Text} from '../../../theme/components';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../../../types';
+import {GetRecommendedProfileQuery, User} from '../../../generated';
+import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
+import {Fallback} from '../../../shared/components';
 
 type Props = {
-  recommended: {name: string; uri?: string; id?: string}[];
+  recommended: GetRecommendedProfileQuery['getRecommendedProfile'];
+  loading: boolean;
 };
-const Recommended = ({recommended}: Props) => {
+const Recommended = ({recommended, loading}: Props) => {
   const navigation = useNavigation<RootNavigationProp>();
-  const goToProfile = () => {
+  const goToProfile = (userId: string) => {
     navigation.navigate('ProfileScreen', {
-      data: 'dada',
+      data: {
+        userId: userId,
+      },
     });
   };
   return (
     <View>
-      <Text type="semiBold" style="text-[18px] w-11/12 mx-auto">
+      <Text type="semiBold" style="text-[18px]">
         Recommandé
       </Text>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={tw`flex-row mt-4`}>
-        {recommended.map((item, id) => (
-          <TouchableWithoutFeedback
-            style={tw`items-center mx-2`}
-            key={id}
-            onPress={goToProfile}>
-            <View style={tw`flex-col items-center mx-1`}>
-              <Image
-                source={{uri: COLORFUL_IMG}}
-                style={tw`rounded-full w-25 h-25`}
-              />
-              <Text type="light" style="mt-2 text-[12px]">
-                {item.name}
-              </Text>
-            </View>
-          </TouchableWithoutFeedback>
+        style={tw`mt-4`}>
+        {recommended.map((profile, id) => (
+          <Animated.View entering={FadeIn} exiting={FadeOut} key={id}>
+            <TouchableOpacity
+              style={tw`items-center`}
+              onPress={() => profile.id && goToProfile(profile.id)}>
+              <View style={tw`flex-col items-center mx-2 gap-2`}>
+                <Avatar user={profile as User} size={25} />
+                <Fallback style="flex-0 w-22" loading={loading}>
+                  <Text type="light" style="text-[12px]">
+                    {profile.artistName}
+                  </Text>
+                </Fallback>
+              </View>
+            </TouchableOpacity>
+          </Animated.View>
         ))}
       </ScrollView>
     </View>

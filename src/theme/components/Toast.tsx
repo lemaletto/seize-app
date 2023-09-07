@@ -24,7 +24,7 @@ const Toast = ({type, title, message}: Props) => {
   const [mounted, setMounted] = useState(false);
 
   const config = {
-    duration: 500,
+    duration: 250,
     easing: Easing.ease,
   };
 
@@ -50,15 +50,11 @@ const Toast = ({type, title, message}: Props) => {
     setMounted(true);
     setTimeout(() => {
       setMounted(false);
-    }, 1500);
+    }, 2000);
   }, []);
 
   useEffect(() => {
-    if (mounted) {
-      top.value = withTiming(topInset - 30);
-    } else {
-      top.value = withTiming(-INITIAL_TOP_VALUE);
-    }
+    top.value = withTiming(mounted ? topInset - 30 : -INITIAL_TOP_VALUE);
   }, [mounted]);
 
   return (

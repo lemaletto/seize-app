@@ -12,8 +12,10 @@ import {
   GetFeedQuery,
   GetFeedQueryVariables,
   GetFeedResponse,
+  GetRecommendedProfileQuery,
+  GetRecommendedProfileQueryVariables,
 } from '../generated';
-import {GET_FEED} from '../features/feed';
+import {GET_FEED, GET_RECOMMENDED_PROFILE} from '../features/feed';
 import {useToast} from '../context';
 
 const FeedScreen = () => {
@@ -27,10 +29,19 @@ const FeedScreen = () => {
     GetFeedQueryVariables
   >(GET_FEED, {fetchPolicy: 'network-only'});
 
+  const [
+    getRecommendedProfile,
+    {data: getRecommendedProfileData, loading: getRecommendedProfileLoading},
+  ] = useLazyQuery<
+    GetRecommendedProfileQuery,
+    GetRecommendedProfileQueryVariables
+  >(GET_RECOMMENDED_PROFILE, {fetchPolicy: 'network-only'});
+
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     setTimeout(async () => {
       await fetchFeed();
+      await fetchRecommendedProfile();
       setRefreshing(false);
     }, 2000);
   }, []);
@@ -47,15 +58,28 @@ const FeedScreen = () => {
     }
   };
 
+  const fetchRecommendedProfile = async () => {
+    try {
+      await getRecommendedProfile();
+    } catch (error) {
+      display('error', 'An Error Occured', 'Please try later');
+    }
+  };
+
   useEffect(() => {
     (async () => {
       await fetchFeed();
+      await fetchRecommendedProfile();
     })();
   }, []);
 
   const feedData = useMemo(() => {
     return getFeedData?.getFeed as GetFeedResponse[];
   }, [getFeedData?.getFeed]);
+
+  const recommendedData = useMemo(() => {
+    return getRecommendedProfileData?.getRecommendedProfile || [];
+  }, [getRecommendedProfileData?.getRecommendedProfile]);
 
   const renderLyrics = () => {
     if (feedLoading) {
@@ -95,7 +119,12 @@ const FeedScreen = () => {
           }>
           <View style={tw`mt-10`}>
             <View>
-              <Recommended recommended={profilesRecommended} />
+              {recommendedData.length > 0 && (
+                <Recommended
+                  loading={getRecommendedProfileLoading}
+                  recommended={recommendedData}
+                />
+              )}
               <View style={tw`mt-10`}>
                 <View>
                   <Card

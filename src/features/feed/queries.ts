@@ -16,4 +16,16 @@ const GET_FEED = gql`
   ${UserFragment}
 `;
 
-export {GET_FEED};
+const GET_RECOMMENDED_PROFILE = gql`
+  query GetRecommendedProfile {
+    getRecommendedProfile {
+      id
+      artistName
+      picture
+      firstName
+      lastName
+    }
+  }
+`;
+
+export {GET_FEED, GET_RECOMMENDED_PROFILE};

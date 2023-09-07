@@ -6,6 +6,7 @@ import {LyricsOptions, LyricsText} from '../../lyrics/components';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../../../types';
 import {
+  CreateLyricsInput,
   CreateLyricsMutation,
   CreateLyricsMutationVariables,
   Lyrics,
@@ -40,7 +41,7 @@ const LyricsInfos = () => {
       // todo - send image to aws s3
       await createLyrics({
         variables: {
-          lyrics: lyricsInput,
+          lyrics: lyricsInput as CreateLyricsInput,
         },
         refetchQueries: [
           {query: GET_ALL_LYRICS_BY_USERID, variables: {userId: me.id}},
