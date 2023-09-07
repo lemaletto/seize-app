@@ -222,7 +222,7 @@ const TypeWriter = () => {
                       ref={refs[lineItem.index]}
                       variant="secondary"
                       onFocus={() => selectLine(lineItem.index)}
-                      placeholder="Enter your line bitch"
+                      placeholder="Enter your line here"
                       onChangeText={line => editLine(line, lineItem.index)}
                       onSubmitEditing={nextLine}
                       blurOnSubmit={false}

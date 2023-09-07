@@ -29,10 +29,10 @@ const Avatar = ({user, size = 10}: Props) => {
             start={{x: 1, y: 0.1}}
             end={{x: 0.1, y: 0.9}}
             locations={[0.3, 0.9]}
-            colors={['#211dee', '#615eff']}
+            colors={['#282774', '#1b1a4a']}
             style={tw`w-full h-full rounded-lg flex-row items-center justify-center`}>
             {user?.firstName && user?.lastName ? (
-              <Text type="bold" style="uppercase text-xl">
+              <Text type="bold" style={`uppercase text-[${size}px]`}>
                 {user?.firstName[0]} {user?.lastName[0]}
               </Text>
             ) : (

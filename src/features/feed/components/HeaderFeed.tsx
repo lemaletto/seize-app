@@ -23,16 +23,17 @@ const FeedHeader = () => {
         colors={['#282774', '#060611']}
         style={tw`w-full h-30 bottom-0 absolute`}
       />
-      <View style={tw`w-11/12 mx-auto flex-row items-center justify-between`}>
-        <View style={tw.style(`flex-row items-center flex-1`)}>
+      <View
+        style={tw`w-11/12 mx-auto flex-row items-center gap-10 justify-between`}>
+        <View style={tw.style(`flex-row items-center flex-1 flex-1`)}>
           <Fallback style="flex-1" loading={loading}>
-            <Text type="semiBold" style="text-3xl h-full">
+            <Text type="semiBold" style="text-3xl h-full" numberOfLines={1}>
               {me.artistName}
             </Text>
           </Fallback>
           <Icon name="pen" style="text-sm text-white ml-2" />
         </View>
-        <View style={tw`flex-row items-end gap-4 flex-1 justify-end`}>
+        <View style={tw`flex-row items-end gap-4  justify-end`}>
           <Button
             style="h-9 w-9 rounded-full"
             variant="quiet"

@@ -120,8 +120,11 @@ const ProfileScreen = () => {
                 <Fallback
                   loading={getMeLoading}
                   children={
-                    <Text type="semiBold" style=" text-2xl">
-                      {me?.artistName}
+                    <Text
+                      type="semiBold"
+                      numberOfLines={1}
+                      style="mx-4 text-2xl">
+                      {me.artistName}
                     </Text>
                   }
                 />

@@ -1,5 +1,6 @@
 import React from 'react';
 import {Skeleton} from '../../theme/components';
+import Animated, {FadeOut} from 'react-native-reanimated';
 
 type Props = {
   children: JSX.Element;
@@ -10,7 +11,9 @@ type Props = {
 };
 const Fallback = ({loading, children, width, height, style}: Props) => {
   return loading ? (
-    <Skeleton style={style} width={width} height={height} />
+    <Animated.View exiting={FadeOut}>
+      <Skeleton style={style} width={width} height={height} />
+    </Animated.View>
   ) : (
     <>{children}</>
   );

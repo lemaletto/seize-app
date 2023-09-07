@@ -228,7 +228,9 @@ const LyricsPreview = ({lyrics, user}: Props) => {
                     data: {userId: user.id},
                   })
             }>
-            {user.artistName}
+            {user.artistName.length > 20
+              ? `${user.artistName.substring(0, 20)}...`
+              : user.artistName}
           </Text>
           <Text style="mx-2">•</Text>
           <Text

@@ -31,9 +31,9 @@ const Toast = ({type, title, message}: Props) => {
   const getBackgroundColorByType = () => {
     switch (type) {
       case 'info':
-        return '#282774';
+        return '#060611';
       case 'success':
-        return '#00D2A0';
+        return '#282774';
       case 'warning':
         return '#c83d3b';
       case 'error':
