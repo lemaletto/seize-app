@@ -155,6 +155,16 @@ const SettingsScreen = () => {
             </Text>
 
             <View style={tw`gap-2`}>
+              <Text>Votre nom d'artiste</Text>
+              <Input
+                disabled
+                style="text-sm"
+                value={userData.artistName || ''}
+                onChangeText={t => updateUserData('artistName', t)}
+              />
+            </View>
+
+            <View style={tw`gap-2`}>
               <Text>Nom</Text>
               <Input
                 style="text-sm"
@@ -168,14 +178,6 @@ const SettingsScreen = () => {
                 style="text-sm"
                 value={userData.firstName}
                 onChangeText={t => updateUserData('firstName', t)}
-              />
-            </View>
-            <View style={tw`gap-2`}>
-              <Text>Votre nom d'artiste</Text>
-              <Input
-                style="text-sm"
-                value={userData.artistName || ''}
-                onChangeText={t => updateUserData('artistName', t)}
               />
             </View>
 

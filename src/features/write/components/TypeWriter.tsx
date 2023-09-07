@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Dimensions, FlatList} from 'react-native';
 import {View} from 'react-native';
 import tw from 'twrnc';
@@ -11,7 +11,7 @@ import {
   Gutter,
   HideKeyboard,
 } from '../../../theme/components';
-import {storeData} from '../../../services';
+import {client} from '../../../services';
 import {useActionSheet, useToast} from '../../../context';
 import WriteMachineActionSheet, {
   ActionSelectionType,
@@ -19,16 +19,29 @@ import WriteMachineActionSheet, {
 import DraftActionSheet from './DraftActionSheet';
 import {useTypeWriter} from '../hooks';
 import {useTypeWriterContext} from '../contexts';
-import {MotiImage} from 'moti';
 import {generateRandomImage, getImageFromGallery} from '../utils';
 import {useMe} from '../../../hooks';
-import {CreateLyricsInput} from '../../../generated';
+import {
+  AddDraftInput,
+  AddDraftMutation,
+  AddDraftMutationVariables,
+  CreateLyricsInput,
+  Draft,
+  GetMeQuery,
+} from '../../../generated';
+import {useMutation} from '@apollo/client';
+import {ADD_DRAFT, GET_ME} from '../../user';
+import {FallbackImage} from '../../../shared/components';
 
 const TypeWriter = () => {
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
     useTypeWriterContext();
-
+  const [imageLoading, setImageLoading] = useState(false);
+  const [addDraft, {loading: addDraftLoading}] = useMutation<
+    AddDraftMutation,
+    AddDraftMutationVariables
+  >(ADD_DRAFT);
   const {showActionSheet, hideActionSheet} = useActionSheet();
   const {editLine, handleKeyPressed, nextLine, selectLine, textLines, refs} =
     useTypeWriter({lyricsInputText: lyricsInput.text});
@@ -46,9 +59,26 @@ const TypeWriter = () => {
 
   const saveDraft = async () => {
     try {
-      const jsonText = JSON.stringify({...lyricsInput, text: textLines});
-      const randomUUID = Date.now();
-      await storeData(`draft-${randomUUID}-v`, jsonText);
+      const {data} = await addDraft({
+        variables: {
+          lyrics: {
+            ...(lyricsInput as AddDraftInput),
+            createdAt: new Date().toUTCString(),
+          },
+        },
+      });
+
+      const drafts = data?.addDraft?.drafts || [];
+
+      client.writeQuery<GetMeQuery>({
+        query: GET_ME,
+        data: {
+          getMe: {
+            ...me,
+            drafts,
+          },
+        },
+      });
       display(
         'success',
         'Draft has been saved',
@@ -98,8 +128,8 @@ const TypeWriter = () => {
     );
   };
 
-  const selectDraft = (draft: CreateLyricsInput) => {
-    reset(draft);
+  const selectDraft = (draft: Draft) => {
+    reset(draft as unknown as CreateLyricsInput);
     hideActionSheet();
   };
 
@@ -111,8 +141,17 @@ const TypeWriter = () => {
     );
   };
 
-  const getDisabledState = () => {
+  const getSavedDisabledState = () => {
     return textLines.length <= 5 || lyricsInput.title.length === 0;
+  };
+
+  const getDraftDisabledState = () => {
+    return (
+      !!!lyricsInput.title ||
+      addDraftLoading ||
+      textLines.length === 0 ||
+      textLines[0].line === ''
+    );
   };
 
   const renderHeader = () => {
@@ -151,19 +190,15 @@ const TypeWriter = () => {
           Dimensions.get('window').height
         }px] w-full top-0 left-0 bg-black`}
       />
-      <MotiImage
-        source={{uri: lyricsInput.picture}}
+      <FallbackImage
+        image={lyricsInput.picture}
         resizeMode="cover"
         blurRadius={20}
-        style={tw`absolute  h-[${
+        style={`absolute  h-[${
           Dimensions.get('window').height
         }px] w-full top-0 left-0`}
-        from={{opacity: 0}}
-        animate={{opacity: 0.9}}
-        transition={{
-          type: 'timing',
-          duration: 200,
-        }}
+        loading={imageLoading}
+        setLoading={setImageLoading}
       />
       <Gutter>
         <HideKeyboard>
@@ -205,7 +240,8 @@ const TypeWriter = () => {
                 bottomInset + 70
               }]`}>
               <Button
-                disabled={getDisabledState()}
+                disabled={getDraftDisabledState()}
+                loading={addDraftLoading}
                 variant="quiet"
                 onPress={saveDraft}
                 text="Enregistrer"
@@ -213,7 +249,7 @@ const TypeWriter = () => {
               />
 
               <Button
-                disabled={getDisabledState()}
+                disabled={getSavedDisabledState()}
                 variant="primary"
                 onPress={complete}
                 text="GO"

@@ -13,12 +13,20 @@ type Props = {
   title?: string;
   type?: 'password' | 'text';
   variant?: `${InputVariant}`;
+  disabled?: boolean;
   style?: string;
 } & Omit<TextInputProps, 'style'>;
 
 const Input = React.forwardRef<any, Props>(
   (
-    {variant = 'primary', title, style, type = 'text', ...props}: Props,
+    {
+      variant = 'primary',
+      title,
+      style,
+      disabled,
+      type = 'text',
+      ...props
+    }: Props,
     ref,
   ): JSX.Element => {
     const getInputStyle = () => {
@@ -53,11 +61,14 @@ const Input = React.forwardRef<any, Props>(
         <TextInput
           ref={ref}
           autoCapitalize="none"
+          editable={!disabled}
           placeholderTextColor="#ffffff42"
           secureTextEntry={type === 'password'}
           style={tw.style(
             {fontFamily: 'Montserrat', fontWeight: getFontWeight()},
-            `${getInputStyle()} py-2 rounded-md text-white ${style || ''}`,
+            `${getInputStyle()} ${
+              disabled ? 'bg-[#000000e1]' : ''
+            } py-2 rounded-md text-white ${style || ''}`,
           )}
           {...props}
         />

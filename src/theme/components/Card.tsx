@@ -1,9 +1,11 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {TouchableOpacity, View, ImageSourcePropType} from 'react-native';
 import Text from './Text';
 import tw from 'twrnc';
 import LinearGradient from 'react-native-linear-gradient';
 import {MotiImage} from 'moti';
+import Skeleton from './Skeleton';
+import {FallbackImage} from '../../shared/components';
 
 enum CardSize {
   Sm = 'sm',
@@ -21,6 +23,7 @@ type Props = {
   size?: `${CardSize}`;
   type?: 'title' | 'body';
   sideImage?: boolean;
+  bottomText?: string;
 };
 const Card = ({
   onPress,
@@ -28,9 +31,11 @@ const Card = ({
   text,
   style,
   sideImage,
+  bottomText,
   size = 'md',
   type = 'title',
 }: Props) => {
+  const [loading, setLoading] = useState(false);
   const getCardSize = () => {
     switch (size) {
       case 'sm':
@@ -74,8 +79,6 @@ const Card = ({
     return image || '';
   };
 
-  getImage();
-
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -83,29 +86,15 @@ const Card = ({
       <View
         style={tw`w-full h-full flex-row justify-center items-center rounded-lg overflow-hidden`}>
         {image && (
-          <MotiImage
-            from={{opacity: 0}}
-            animate={{opacity: 0.9}}
-            transition={{
-              type: 'timing',
-              duration: 200,
-            }}
-            source={getImage()}
+          <FallbackImage
+            sideImage={sideImage}
+            image={image}
             resizeMode="cover"
             blurRadius={10}
             borderRadius={6}
-            style={tw.style(
-              sideImage
-                ? {
-                    transform: [
-                      {translateX: 190},
-                      {translateY: -30},
-                      {rotate: '50deg'},
-                    ],
-                  }
-                : {},
-              `h-full w-full z-10 absolute left-0 top-0`,
-            )}
+            style={`h-full w-full z-10 absolute left-0 top-0`}
+            loading={loading}
+            setLoading={setLoading}
           />
         )}
         <LinearGradient
@@ -120,6 +109,11 @@ const Card = ({
           style={`z-30 w-8/12 text-center absolute ${getTextStyleByType()}`}>
           {text}
         </Text>
+        {bottomText && (
+          <Text type="extraLight" style="absolute right-2 bottom-2 z-30">
+            {bottomText}
+          </Text>
+        )}
       </View>
     </TouchableOpacity>
   );

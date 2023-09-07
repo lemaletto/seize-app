@@ -82,7 +82,9 @@ const Toast = ({type, title, message}: Props) => {
       <Text style="text-white mb-1" type="semiBold">
         {title}
       </Text>
-      {message && <Text style="text-white text-xs">{message}</Text>}
+      {message && (
+        <Text style="text-white text-center text-xs w-10/12">{message}</Text>
+      )}
     </Animated.View>
   );
 };

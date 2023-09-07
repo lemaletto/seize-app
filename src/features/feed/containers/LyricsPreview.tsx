@@ -159,6 +159,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
   const openThreeDotMenu = () => {
     showActionSheet(
       <LyricsPreviewActionSheet
+        loading={deleteLyricsLoading}
         onDeleteLyrics={handleDeleteLyrics}
         onReportLyrics={() => alert('thanks for your feedback')}
         lyricsUserId={lyrics.userId}
@@ -287,17 +288,15 @@ const LyricsPreview = ({lyrics, user}: Props) => {
             loading={likeLoading || dislikeLoading}
             text={`${lyrics.dislikes.length}`}
           />
-        </View>
-        <View style={tw`flex-row items-center gap-1`}>
           <Button
             style="w-9"
             variant="ghost"
             onPress={() => {}}
             icon="commentOutline"
+            text={`${lyrics.comments.length}`}
           />
-          <Text type="thin">{lyrics.comments.length}</Text>
+          <View>{activeComments.length > 0 && renderComments()}</View>
         </View>
-        <View>{activeComments.length > 0 && renderComments()}</View>
       </View>
     </View>
   );

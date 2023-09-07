@@ -1,40 +1,18 @@
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import {FlatList, View} from 'react-native';
 import {dayjs} from '../../../services';
 import tw from 'twrnc';
 import {Card, Text} from '../../../theme/components';
-import {CreateLyricsInput} from '../../../generated';
-import {getAllKeys, getData} from '../../../services';
+import {Draft} from '../../../generated';
+import {useMe} from '../../../hooks';
 
 type Props = {
-  onSelectDraft: (item: CreateLyricsInput) => void;
+  onSelectDraft: (item: Draft) => void;
 };
 
 const DraftActionSheet = ({onSelectDraft}: Props) => {
-  const [drafts, setDrafts] = useState<(CreateLyricsInput & {date: string})[]>(
-    [],
-  );
-
-  useEffect(() => {
-    (async () => {
-      const res: (CreateLyricsInput & {date: string})[] = [];
-      const keys = await getAllKeys();
-      const draftKeys = keys.filter(
-        key => key.match(/draft/)?.length || 0 >= 1,
-      );
-
-      for (const draftKey of draftKeys) {
-        const data = await getData(draftKey);
-        data &&
-          res.push({
-            ...JSON.parse(data),
-            date: draftKey.split('-')[1] || `${Date.now()}`,
-          });
-      }
-
-      setDrafts(res);
-    })();
-  }, []);
+  const {me} = useMe();
+  const [drafts, setDrafts] = useState<Draft[]>(me.drafts || []);
 
   return (
     <View style={tw`flex-1`}>
@@ -43,7 +21,7 @@ const DraftActionSheet = ({onSelectDraft}: Props) => {
         scrollEnabled
         showsVerticalScrollIndicator={false}
         data={drafts}
-        keyExtractor={lineItem => lineItem.title}
+        keyExtractor={(_, index) => `${index}`}
         ListHeaderComponent={() => (
           <Text type="semiBold" style="text-[20px] mb-9">
             Vos brouillons
@@ -54,14 +32,13 @@ const DraftActionSheet = ({onSelectDraft}: Props) => {
           <View style={tw`gap-2`}>
             <Card
               onPress={() => {
-                const {date, ...rest} = item;
-                onSelectDraft(rest);
+                onSelectDraft(item);
               }}
               text={item.title}
               size="sm"
               image={item.picture || ''}
+              bottomText={`le ${dayjs(item.createdAt).format('DD MM YYYY')}`}
             />
-            <Text>enregistré le {dayjs(item.date).format('DD MM YYYY')}</Text>
           </View>
         )}
       />

@@ -58,6 +58,16 @@ const UserFragment = gql`
     experience
     ban
     viewCount
+    drafts {
+      createdAt
+      picture
+      soundtrack
+      text {
+        index
+        line
+      }
+      title
+    }
   }
 `;
 

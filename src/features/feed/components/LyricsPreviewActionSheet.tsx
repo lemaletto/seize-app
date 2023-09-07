@@ -8,11 +8,13 @@ type Props = {
   onDeleteLyrics: () => void;
   onReportLyrics: () => void;
   lyricsUserId: string;
+  loading: boolean;
 };
 const LyricsPreviewActionSheet = ({
   onDeleteLyrics,
   onReportLyrics,
   lyricsUserId,
+  loading,
 }: Props) => {
   const {me} = useMe();
   return (
@@ -23,6 +25,8 @@ const LyricsPreviewActionSheet = ({
       {lyricsUserId === me.id ? (
         <View style={tw`gap-2`}>
           <Button
+            disabled={loading}
+            loading={loading}
             onPress={onDeleteLyrics}
             text="Delete this"
             variant="danger"

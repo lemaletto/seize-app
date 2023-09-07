@@ -41,4 +41,13 @@ const SUBSCRIBE = gql`
   ${UserFragment}
 `;
 
-export {UPDATE_USER, SIGN_IN, SIGN_UP, DELETE_USER, SUBSCRIBE};
+const ADD_DRAFT = gql`
+  mutation AddDraft($lyrics: AddDraftInput!) {
+    addDraft(lyrics: $lyrics) {
+      ...UserFragment
+    }
+  }
+  ${UserFragment}
+`;
+
+export {UPDATE_USER, SIGN_IN, SIGN_UP, DELETE_USER, SUBSCRIBE, ADD_DRAFT};

@@ -11,6 +11,8 @@
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "generate": "graphql-codegen --config codegen.yml",
     "build:android": "cd android && ./gradlew clean --stacktrace",
+    "clean:android": "cd android && ./gradlew clean",
+    "clean:ios": "rm -rf ios/Pods && cd ios && pod install",
     "clean": "watchman watch-del-all && killall -9 node && rm -rf yarn.lock node_modules ios/Pods ios/Podfile.lock android/app/build && yarn && cd ios && pod update && cd .. && yarn start -- --reset-cache"
   },
   "dependencies": {

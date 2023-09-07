@@ -6,14 +6,18 @@ import React, {
   useState,
 } from 'react';
 import {sampleLyrics} from '../../../mock/data';
-import {CreateLyricsInput, TextInput as GQLTextInput} from '../../../generated';
+import {
+  CreateLyricsInput,
+  Draft,
+  TextInput as GQLTextInput,
+} from '../../../generated';
 
 type ContextProps = {
   currentStep: number;
   nextStep: () => void;
   previousStep: () => void;
-  reset: (overrideData?: CreateLyricsInput) => void;
-  lyricsInput: CreateLyricsInput;
+  reset: (overrideData?: CreateLyricsInput | Draft) => void;
+  lyricsInput: CreateLyricsInput | Draft;
   setCurrentLyricsInput: (
     key: keyof CreateLyricsInput,
     value: string | number | GQLTextInput[],
@@ -42,8 +46,9 @@ const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
   };
 
   const [currentStep, setCurrentStep] = useState<number>(0);
-  const [lyricsInput, setLyricsInput] =
-    useState<CreateLyricsInput>(DEFAULT_DATA);
+  const [lyricsInput, setLyricsInput] = useState<CreateLyricsInput | Draft>(
+    DEFAULT_DATA,
+  );
 
   const nextStep = () => {
     setCurrentStep(prev => ++prev);
@@ -53,7 +58,7 @@ const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
     setCurrentStep(prev => --prev);
   };
 
-  const reset = (overrideDate?: CreateLyricsInput) => {
+  const reset = (overrideDate?: CreateLyricsInput | Draft) => {
     setLyricsInput(overrideDate || DEFAULT_DATA);
   };
 

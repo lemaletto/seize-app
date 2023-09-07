@@ -1,0 +1,65 @@
+import {ImageProps, ImageSourcePropType} from 'react-native';
+import React from 'react';
+import {MotiImage} from 'moti';
+import tw from 'twrnc';
+import {Skeleton} from '../../theme/components';
+
+type Props = {
+  loading: boolean;
+  setLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  image?: string | any;
+  style?: string;
+  sideImage?: boolean;
+} & Omit<ImageProps, 'source' | 'style'>;
+const FallbackImage = ({
+  setLoading,
+  loading,
+  image,
+  style,
+  sideImage,
+  ...props
+}: Props) => {
+  const getImage = (): ImageSourcePropType => {
+    if (image && JSON.stringify(image).match(/http/)) {
+      return {uri: image};
+    }
+    return image || '';
+  };
+
+  return (
+    <>
+      <MotiImage
+        {...props}
+        onLoadStart={() => {
+          setLoading(true);
+        }}
+        onLoadEnd={() => {
+          setLoading(false);
+        }}
+        source={getImage()}
+        resizeMode="cover"
+        style={tw.style(
+          sideImage
+            ? {
+                transform: [
+                  {translateX: 190},
+                  {translateY: -30},
+                  {rotate: '50deg'},
+                ],
+              }
+            : {},
+          `${style ? style : ''}`,
+        )}
+        from={{opacity: 0}}
+        animate={{opacity: 0.9}}
+        transition={{
+          type: 'timing',
+          duration: 200,
+        }}
+      />
+      {loading && <Skeleton style={` ${style ? style : ''}`} />}
+    </>
+  );
+};
+
+export default FallbackImage;
