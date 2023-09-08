@@ -1,5 +1,7 @@
-import React, {useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {Dimensions, FlatList} from 'react-native';
+import DocumentPicker from 'react-native-document-picker';
+import Sound from 'react-native-sound';
 import {View} from 'react-native';
 import tw from 'twrnc';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -46,7 +48,23 @@ const TypeWriter = () => {
   const {editLine, handleKeyPressed, nextLine, selectLine, textLines, refs} =
     useTypeWriter({lyricsInputText: lyricsInput.text});
   const {display} = useToast();
+  const [soundLink, setSoundLink] = useState('');
   const {me} = useMe();
+
+  const handleDocumentSelection = useCallback(async () => {
+    try {
+      const response = await DocumentPicker.pick({
+        presentationStyle: 'fullScreen',
+        type: [DocumentPicker.types.audio],
+      });
+      if (response[0] && response[0].uri) {
+        setSoundLink(response[0].uri);
+      }
+    } catch (err) {
+      display('warning', 'An Error Occured', 'Cannot add this instrumental');
+      console.warn(err);
+    }
+  }, []);
 
   const complete = async (): Promise<void> => {
     try {
@@ -111,7 +129,7 @@ const TypeWriter = () => {
         setCurrentLyricsInput('picture', imageGenerated || '');
         break;
       case 'music':
-        console.log('music');
+        await handleDocumentSelection();
         break;
       default:
         break;
@@ -182,6 +200,26 @@ const TypeWriter = () => {
       </View>
     );
   };
+
+  useEffect(() => {
+    if (soundLink) {
+      const sound = new Sound(soundLink, '', error => {
+        if (error) {
+          console.log('Sound initialization error:', error);
+          return;
+        }
+        sound.play(success => {
+          if (success) {
+            console.log('Sound played successfully');
+            // todo - add this soundlink to s3
+            setCurrentLyricsInput('soundtrack', soundLink);
+            return;
+          }
+          console.log('Sound playback failed');
+        });
+      });
+    }
+  }, [soundLink]);
 
   return (
     <>
