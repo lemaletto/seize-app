@@ -59,9 +59,11 @@ const TypeWriter = () => {
       if (response[0] && response[0].uri) {
         setSoundLink(response[0].uri);
       }
-    } catch (err) {
+    } catch (err: any) {
+      if (err?.message && err.message.includes('canceled the document')) {
+        return;
+      }
       display('warning', 'An Error Occured', 'Cannot add this instrumental');
-      console.warn(err);
     }
   }, []);
 
@@ -231,7 +233,7 @@ const TypeWriter = () => {
         image={lyricsInput.picture}
         resizeMode="cover"
         blurRadius={20}
-        style={`absolute  h-[${
+        style={`absolute h-[${
           Dimensions.get('window').height
         }px] w-full top-0 left-0`}
         loading={imageLoading}
