@@ -182,6 +182,49 @@
       },
       {
         "kind": "INPUT_OBJECT",
+        "name": "CommentInput",
+        "description": null,
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "comment",
+            "description": null,
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "lyricsId",
+            "description": null,
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
         "name": "CreateLyricsInput",
         "description": null,
         "fields": null,
@@ -953,6 +996,35 @@
             "deprecationReason": null
           },
           {
+            "name": "addComment",
+            "description": null,
+            "args": [
+              {
+                "name": "commentInput",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "CommentInput",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              }
+            ],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Lyrics",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "addDraft",
             "description": null,
             "args": [
@@ -1080,13 +1152,9 @@
               }
             ],
             "type": {
-              "kind": "NON_NULL",
-              "name": null,
-              "ofType": {
-                "kind": "OBJECT",
-                "name": "Lyrics",
-                "ofType": null
-              }
+              "kind": "OBJECT",
+              "name": "Lyrics",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -1178,13 +1246,9 @@
               }
             ],
             "type": {
-              "kind": "NON_NULL",
-              "name": null,
-              "ofType": {
-                "kind": "OBJECT",
-                "name": "Lyrics",
-                "ofType": null
-              }
+              "kind": "OBJECT",
+              "name": "Lyrics",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -1223,13 +1287,9 @@
               }
             ],
             "type": {
-              "kind": "NON_NULL",
-              "name": null,
-              "ofType": {
-                "kind": "OBJECT",
-                "name": "Lyrics",
-                "ofType": null
-              }
+              "kind": "OBJECT",
+              "name": "Lyrics",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -1256,13 +1316,9 @@
               }
             ],
             "type": {
-              "kind": "NON_NULL",
-              "name": null,
-              "ofType": {
-                "kind": "OBJECT",
-                "name": "Lyrics",
-                "ofType": null
-              }
+              "kind": "OBJECT",
+              "name": "Lyrics",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -1289,13 +1345,9 @@
               }
             ],
             "type": {
-              "kind": "NON_NULL",
-              "name": null,
-              "ofType": {
-                "kind": "OBJECT",
-                "name": "Lyrics",
-                "ofType": null
-              }
+              "kind": "OBJECT",
+              "name": "Lyrics",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null

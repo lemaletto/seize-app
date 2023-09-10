@@ -30,6 +30,11 @@ export type Comment = {
   userId: Scalars['String']['output'];
 };
 
+export type CommentInput = {
+  comment: Scalars['String']['input'];
+  lyricsId: Scalars['String']['input'];
+};
+
 export type CreateLyricsInput = {
   hashtags: Array<InputMaybe<Scalars['String']['input']>>;
   picture: Scalars['String']['input'];
@@ -100,15 +105,16 @@ export type MeaningInput = {
 export type Mutation = {
   __typename?: 'Mutation';
   acceptMeaning: Lyrics;
+  addComment?: Maybe<Lyrics>;
   addDraft?: Maybe<User>;
   addMeaning: Lyrics;
-  createLyrics: Lyrics;
+  createLyrics?: Maybe<Lyrics>;
   deleteLyrics: Scalars['String']['output'];
-  deleteMeaning: Lyrics;
+  deleteMeaning?: Maybe<Lyrics>;
   deleteUser?: Maybe<Scalars['Boolean']['output']>;
-  dislike: Lyrics;
-  increaseViewCount: Lyrics;
-  like: Lyrics;
+  dislike?: Maybe<Lyrics>;
+  increaseViewCount?: Maybe<Lyrics>;
+  like?: Maybe<Lyrics>;
   signIn?: Maybe<SignInResult>;
   signUp?: Maybe<SignUpResult>;
   subscribe?: Maybe<User>;
@@ -122,6 +128,11 @@ export type MutationAcceptMeaningArgs = {
   lineIndex?: InputMaybe<Scalars['Int']['input']>;
   lyricsId: Scalars['String']['input'];
   userId: Scalars['String']['input'];
+};
+
+
+export type MutationAddCommentArgs = {
+  commentInput: CommentInput;
 };
 
 
@@ -334,28 +345,28 @@ export type LikeMutationVariables = Exact<{
 }>;
 
 
-export type LikeMutation = { __typename?: 'Mutation', like: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
+export type LikeMutation = { __typename?: 'Mutation', like?: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
 
 export type DislikeMutationVariables = Exact<{
   lyricsId: Scalars['String']['input'];
 }>;
 
 
-export type DislikeMutation = { __typename?: 'Mutation', dislike: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
+export type DislikeMutation = { __typename?: 'Mutation', dislike?: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
 
 export type IncreaseViewCountMutationVariables = Exact<{
   lyricsId: Scalars['String']['input'];
 }>;
 
 
-export type IncreaseViewCountMutation = { __typename?: 'Mutation', increaseViewCount: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
+export type IncreaseViewCountMutation = { __typename?: 'Mutation', increaseViewCount?: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
 
 export type CreateLyricsMutationVariables = Exact<{
   lyrics?: InputMaybe<CreateLyricsInput>;
 }>;
 
 
-export type CreateLyricsMutation = { __typename?: 'Mutation', createLyrics: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
+export type CreateLyricsMutation = { __typename?: 'Mutation', createLyrics?: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
 
 export type DeleteLyricsMutationVariables = Exact<{
   lyricsId: Scalars['String']['input'];
@@ -363,6 +374,13 @@ export type DeleteLyricsMutationVariables = Exact<{
 
 
 export type DeleteLyricsMutation = { __typename?: 'Mutation', deleteLyrics: string };
+
+export type AddCommentMutationVariables = Exact<{
+  commentInput: CommentInput;
+}>;
+
+
+export type AddCommentMutation = { __typename?: 'Mutation', addComment?: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string }> } };
 
 export type GetAllLyricsByUserIdQueryVariables = Exact<{
   userId: Scalars['String']['input'];
