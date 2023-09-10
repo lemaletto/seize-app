@@ -215,6 +215,7 @@ export type Query = {
   getRecommendedProfile: Array<Maybe<User>>;
   getUserById?: Maybe<User>;
   getUserByLyricsId: User;
+  getVersionGuard: Scalars['Int']['output'];
   search: SearchResult;
 };
 
@@ -463,6 +464,11 @@ export type GetUserByIdQueryVariables = Exact<{
 
 
 export type GetUserByIdQuery = { __typename?: 'Query', getUserById?: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number, drafts: Array<{ __typename?: 'Draft', createdAt: string, picture?: string, soundtrack?: string, title: string, text: Array<{ __typename?: 'DraftText', index: number, line: string }> }> } };
+
+export type GetVersionGuardQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetVersionGuardQuery = { __typename?: 'Query', getVersionGuard: number };
 
 export type LyricsFragmentFragment = { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, createdAt?: string, likes: Array<string> }> };
 

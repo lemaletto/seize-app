@@ -282,7 +282,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
         <View style={tw`flex-row items-center gap-3`}>
           <Button
             active={lyrics.likes.includes(me.id || '')}
-            style="w-9 h-8"
+            style="flex-1"
             variant="ghost"
             onPress={handleLike}
             icon="chevronUp"
@@ -291,7 +291,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
           />
           <Button
             active={lyrics.dislikes.includes(me.id || '')}
-            style="w-9 h-8"
+            style="flex-1"
             variant="ghost"
             onPress={handleDislike}
             icon="chevronDown"
@@ -299,13 +299,15 @@ const LyricsPreview = ({lyrics, user}: Props) => {
             text={`${lyrics.dislikes.length}`}
           />
           <Button
-            style="w-9"
+            style="flex-1"
             variant="ghost"
             onPress={openCommentsActionSheet}
             icon="commentOutline"
             text={`${lyrics.comments.length}`}
           />
-          <View>{activeComments.length > 0 && renderComments()}</View>
+          <View style={tw`flex-4`}>
+            {activeComments.length > 0 && renderComments()}
+          </View>
         </View>
       </View>
     </View>

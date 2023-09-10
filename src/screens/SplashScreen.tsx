@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import {useLazyQuery} from '@apollo/client';
+import {useLazyQuery, useQuery} from '@apollo/client';
 import {View, SafeAreaView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Animated from 'react-native-reanimated';
@@ -8,21 +8,27 @@ import {Button, Text} from '../theme/components';
 import {getData} from '../services';
 import {useAuthContext, useToast} from '../context';
 import {RootNavigationProp} from '../types';
-import {GET_ME} from '../features/user';
-import {GetMeQuery} from '../generated';
+import {GET_ME, GET_VERSION_GUARD} from '../features/user';
+import {GetMeQuery, GetVersionGuardQuery} from '../generated';
 import {useSplashScreen} from '../features/splashScreen';
 import VersionGuard from './VersionGuard';
+import {version as appVersion} from '../../package.json';
 
 const SplashScreen = () => {
-  const VERSION = 2;
-
   const {setIsLoggedIn, logout} = useAuthContext();
-  // ! temp fix error handling
   const [getMe] = useLazyQuery<GetMeQuery>(GET_ME, {errorPolicy: 'all'});
   const navigation = useNavigation<RootNavigationProp>();
   const {display} = useToast();
+  const {data: getVersionGuardData} =
+    useQuery<GetVersionGuardQuery>(GET_VERSION_GUARD);
 
   const didAnimated = async () => {
+    if (
+      parseInt(appVersion.split('.').join('')) <
+      (getVersionGuardData?.getVersionGuard || 1)
+    ) {
+      return;
+    }
     const token = await getData('token');
     if (!token) return;
     const {data, error} = await getMe();
@@ -48,7 +54,10 @@ const SplashScreen = () => {
     })();
   }, []);
 
-  if (VERSION <= 1) {
+  if (
+    parseInt(appVersion.split('.').join('')) <
+    (getVersionGuardData?.getVersionGuard || 1)
+  ) {
     return <VersionGuard />;
   }
 

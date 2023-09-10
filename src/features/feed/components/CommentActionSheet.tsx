@@ -58,6 +58,7 @@ const CommentActionSheet = ({comments, lyricsId}: Props) => {
           }
           ItemSeparatorComponent={() => <View style={tw`h-3`} />}
           showsVerticalScrollIndicator={false}
+          scrollEnabled
           data={commentsData}
           keyExtractor={() => (Math.random() * 1000).toString()}
           renderItem={({item}) => (

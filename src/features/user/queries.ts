@@ -19,4 +19,10 @@ const GET_USER_BY_ID = gql`
   ${UserFragment}
 `;
 
-export {GET_ME, GET_USER_BY_ID};
+const GET_VERSION_GUARD = gql`
+  query GetVersionGuard {
+    getVersionGuard
+  }
+`;
+
+export {GET_ME, GET_USER_BY_ID, GET_VERSION_GUARD};
