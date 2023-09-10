@@ -13,6 +13,7 @@ import SearchScreen from './SearchScreen';
 import ProfileScreen from './ProfileScreen';
 import SettingsScreen from './SettingsScreen';
 import SplashScreen from './SplashScreen';
+import VersionGuard from './VersionGuard';
 
 export {
   CtaScreen,
@@ -30,4 +31,5 @@ export {
   ProfileScreen,
   SettingsScreen,
   SplashScreen,
+  VersionGuard,
 };

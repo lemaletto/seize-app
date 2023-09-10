@@ -1,27 +1,37 @@
-import React from 'react';
-import {Text, Badge} from '../../../theme/components';
-import {View, TouchableOpacity} from 'react-native';
+import React, {useState} from 'react';
+import {Text, Badge, Input} from '../../../theme/components';
+import {
+  View,
+  TouchableOpacity,
+  NativeSyntheticEvent,
+  TextInputSubmitEditingEventData,
+} from 'react-native';
 import tw from 'twrnc';
 import {ScrollView} from 'react-native';
 
-const LyricsOptions = () => {
-  const moods = [
-    {
-      name: 'Love',
-    },
-    {
-      name: 'Emotional',
-    },
-    {
-      name: 'Dance',
-    },
-    {
-      name: 'Ego Trip',
-    },
-    {
-      name: 'Boom Bap',
-    },
-  ];
+type Props = {
+  onSelectHashTags: (moodName: string) => void;
+};
+
+const LyricsOptions = ({onSelectHashTags}: Props) => {
+  const [tags, setTags] = useState<string[]>([]);
+  const [currentTag, setCurrentTag] = useState<string>('');
+
+  const addTags = (
+    e: NativeSyntheticEvent<TextInputSubmitEditingEventData>,
+  ) => {
+    e.preventDefault();
+    if (!currentTag) return;
+    setTags(prev => [...prev, currentTag]);
+    setCurrentTag('');
+    onSelectHashTags(currentTag);
+  };
+
+  const removeTag = (tag: string) => {
+    setTags(prev =>
+      prev.filter(t => t.trim().toLowerCase() !== tag.trim().toLowerCase()),
+    );
+  };
 
   return (
     <View>
@@ -40,21 +50,34 @@ const LyricsOptions = () => {
             mood
           </Text>
         </View>
-        <ScrollView
-          horizontal
-          style={tw`flex-row`}
-          showsHorizontalScrollIndicator={false}>
-          {moods.map((item, id) => (
-            <TouchableOpacity style={tw`mr-2`} key={id}>
-              <Badge
-                text={item.name}
-                style="text-xl"
-                state="Default"
-                textStyle="text-sm"
-              />
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
+        <View style={tw`gap-3`}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={tw`flex-row gap-2`}>
+            {tags.map((tag, id) => (
+              <TouchableOpacity
+                style={tw`mr-2`}
+                key={id}
+                onPress={() => removeTag(tag)}>
+                <Badge
+                  text={tag}
+                  style="text-xl"
+                  state="Active"
+                  textStyle="text-sm"
+                />
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+          <View>
+            <Input
+              maxLength={20}
+              value={currentTag}
+              onChangeText={t => setCurrentTag(t)}
+              onSubmitEditing={addTags}
+            />
+          </View>
+        </View>
       </View>
     </View>
   );

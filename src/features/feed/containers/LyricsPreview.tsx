@@ -35,6 +35,7 @@ import {useToast, useActionSheet} from '../../../context';
 import {useMe} from '../../../hooks';
 import LyricsPreviewActionSheet from '../components/LyricsPreviewActionSheet';
 import {client} from '../../../services';
+import {CommentActionSheet} from '../components';
 
 type Props = {
   lyrics: Lyrics;
@@ -192,7 +193,6 @@ const LyricsPreview = ({lyrics, user}: Props) => {
     return (
       <Animated.View
         style={[commentAnimatedStyle, tw`flex-row items-center gap-2`]}>
-        <Avatar user={user} size={5} />
         <Text numberOfLines={1}>
           {activeComments[0].comment.length < 30
             ? activeComments[0].comment
@@ -200,6 +200,10 @@ const LyricsPreview = ({lyrics, user}: Props) => {
         </Text>
       </Animated.View>
     );
+  };
+
+  const openCommentsActionSheet = () => {
+    showActionSheet(<CommentActionSheet comments={lyrics.comments} />);
   };
 
   return (
@@ -293,7 +297,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
           <Button
             style="w-9"
             variant="ghost"
-            onPress={() => {}}
+            onPress={openCommentsActionSheet}
             icon="commentOutline"
             text={`${lyrics.comments.length}`}
           />

@@ -43,4 +43,20 @@ const DELETE_LYRICS = gql`
   }
 `;
 
-export {LIKE, DISLIKE, INCREASE_VIEW_COUNT, CREATE_LYRICS, DELETE_LYRICS};
+const ADD_COMMENT = gql`
+  mutation AddComment($commentInput: CommentInput!) {
+    addComment(commentInput: $commentInput) {
+      ...LyricsFragment
+    }
+  }
+  ${LyricsFragment}
+`;
+
+export {
+  LIKE,
+  DISLIKE,
+  INCREASE_VIEW_COUNT,
+  CREATE_LYRICS,
+  DELETE_LYRICS,
+  ADD_COMMENT,
+};

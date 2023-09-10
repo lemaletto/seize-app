@@ -1,5 +1,11 @@
 import React from 'react';
-import {Modal, TouchableOpacity, View} from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import tw from 'twrnc';
 import Gutter from './Gutter';
 import Button from './Button';
@@ -52,7 +58,11 @@ const ActionSheetComponent = ({
                   style="absolute top-0 w-1/5"
                 />
               </View>
-              <View style={tw`flex-1`}>{children}</View>
+              <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={{flex: 1}}>
+                {children}
+              </KeyboardAvoidingView>
             </Gutter>
           </View>
         </TouchableOpacity>

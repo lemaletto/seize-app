@@ -5,8 +5,8 @@ import {
   View,
   NativeSyntheticEvent,
   NativeScrollEvent,
+  SafeAreaView,
 } from 'react-native';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import tw from 'twrnc';
 import {useNavigation} from '@react-navigation/native';
 import {Picker} from '@react-native-picker/picker';
@@ -26,7 +26,6 @@ import {useMe} from '../hooks';
 
 const SettingsScreen = () => {
   const {logout} = useAuthContext();
-  const {top: topInset} = useSafeAreaInsets();
   const navigation = useNavigation<RootNavigationProp>();
 
   const {me} = useMe();
@@ -113,114 +112,121 @@ const SettingsScreen = () => {
   return (
     <Layout variant="secondary">
       <Gutter>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          scrollEventThrottle={16}
-          onScroll={onScroll}>
-          <View style={tw`w-full mt-[${topInset}px]`}>
-            <View style={tw`flex-row justify-end mb-4`}>
+        <SafeAreaView>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            scrollEventThrottle={16}
+            onScroll={onScroll}>
+            <View style={tw`w-full`}>
+              <View style={tw`flex-row justify-end mb-4`}>
+                <Button
+                  variant="ghost"
+                  icon="cross"
+                  onPress={() => {
+                    navigation.goBack();
+                  }}
+                  style="rounded-full w-1/5"
+                />
+              </View>
+            </View>
+            <View style={tw`items-center mb-4`}>
+              <Avatar user={me} size={30} />
+            </View>
+            <View style={tw`gap-4`}>
+              <Text type="semiBold" style="text-xl">
+                Votre compte
+              </Text>
+              <View style={tw`gap-2 flex-row items-center`}>
+                <Text>Compteur de vue :</Text>
+                <Text type="light">{me?.viewCount}</Text>
+              </View>
+              {/* // todo - percentage ratio de like / dislike */}
+              <View style={tw`gap-2 flex-row items-center`}>
+                <Text>Nombre de subs :</Text>
+                <Text type="light">{me?.subscribers.length}</Text>
+              </View>
+              <View style={tw`gap-2 flex-row items-center`}>
+                <Text>Nombre de points :</Text>
+                <Text type="light">{me?.points}</Text>
+              </View>
+
+              <Text type="semiBold" style="text-xl mt-4">
+                Modifier vos informations
+              </Text>
+
+              <View style={tw`gap-2`}>
+                <Text>Votre nom d'artiste</Text>
+                <Input
+                  disabled
+                  style="text-sm"
+                  value={userData.artistName || ''}
+                  onChangeText={t => updateUserData('artistName', t)}
+                />
+              </View>
+
+              <View style={tw`gap-2`}>
+                <Text>Nom</Text>
+                <Input
+                  style="text-sm"
+                  value={userData.lastName}
+                  onChangeText={t => updateUserData('lastName', t)}
+                />
+              </View>
+              <View style={tw`gap-2`}>
+                <Text>Prénom</Text>
+                <Input
+                  style="text-sm"
+                  value={userData.firstName}
+                  onChangeText={t => updateUserData('firstName', t)}
+                />
+              </View>
+
+              <View style={tw`gap-2`}>
+                <Text>Bio</Text>
+                <Input
+                  multiline
+                  style="h-32 text-sm"
+                  maxLength={100}
+                  value={userData.bio}
+                  onChangeText={t => updateUserData('bio', t)}
+                />
+              </View>
+
+              <View style={tw`gap-2`}>
+                <Text>Experience</Text>
+                <Picker
+                  itemStyle={{
+                    color: 'white',
+                    height: 100,
+                    fontSize: 16,
+                  }}
+                  selectedValue={userData.experience}
+                  onValueChange={value => updateUserData('experience', value)}>
+                  <Picker.Item label="newbies" value="newbies" />
+                  <Picker.Item label="amateur" value="amateur" />
+                  <Picker.Item label="experimented" value="experimented" />
+                </Picker>
+              </View>
               <Button
-                variant="ghost"
-                icon="cross"
-                onPress={() => {
-                  navigation.goBack();
-                }}
-                style="rounded-full w-1/5"
+                variant="primary"
+                onPress={save}
+                icon="check"
+                text="Save"
+              />
+              <Button
+                variant="quiet"
+                onPress={logout}
+                icon="logout"
+                text="Ciao"
+              />
+              <Button
+                variant="danger"
+                onPress={deleteAccount}
+                text="Delete my account"
               />
             </View>
-          </View>
-          <View style={tw`items-center mb-4`}>
-            <Avatar user={me} size={30} />
-          </View>
-          <View style={tw`gap-4`}>
-            <Text type="semiBold" style="text-xl">
-              Votre compte
-            </Text>
-            <View style={tw`gap-2 flex-row items-center`}>
-              <Text>Compteur de vue :</Text>
-              <Text type="light">{me?.viewCount}</Text>
-            </View>
-            {/* // todo - percentage ratio de like / dislike */}
-            <View style={tw`gap-2 flex-row items-center`}>
-              <Text>Nombre de subs :</Text>
-              <Text type="light">{me?.subscribers.length}</Text>
-            </View>
-            <View style={tw`gap-2 flex-row items-center`}>
-              <Text>Nombre de points :</Text>
-              <Text type="light">{me?.points}</Text>
-            </View>
-
-            <Text type="semiBold" style="text-xl mt-4">
-              Modifier vos informations
-            </Text>
-
-            <View style={tw`gap-2`}>
-              <Text>Votre nom d'artiste</Text>
-              <Input
-                disabled
-                style="text-sm"
-                value={userData.artistName || ''}
-                onChangeText={t => updateUserData('artistName', t)}
-              />
-            </View>
-
-            <View style={tw`gap-2`}>
-              <Text>Nom</Text>
-              <Input
-                style="text-sm"
-                value={userData.lastName}
-                onChangeText={t => updateUserData('lastName', t)}
-              />
-            </View>
-            <View style={tw`gap-2`}>
-              <Text>Prénom</Text>
-              <Input
-                style="text-sm"
-                value={userData.firstName}
-                onChangeText={t => updateUserData('firstName', t)}
-              />
-            </View>
-
-            <View style={tw`gap-2`}>
-              <Text>Bio</Text>
-              <Input
-                multiline
-                style="h-32 text-sm"
-                maxLength={100}
-                value={userData.bio}
-                onChangeText={t => updateUserData('bio', t)}
-              />
-            </View>
-
-            <View style={tw`gap-2`}>
-              <Text>Experience</Text>
-              <Picker
-                itemStyle={{
-                  color: 'white',
-                  height: 100,
-                  fontSize: 16,
-                }}
-                selectedValue={userData.experience}
-                onValueChange={value => updateUserData('experience', value)}>
-                <Picker.Item label="newbies" value="newbies" />
-                <Picker.Item label="amateur" value="amateur" />
-                <Picker.Item label="experimented" value="experimented" />
-              </Picker>
-            </View>
-            <Button variant="primary" onPress={save} icon="check" text="Save" />
-            <Button
-              variant="quiet"
-              onPress={logout}
-              icon="logout"
-              text="Ciao"
-            />
-            <Button
-              variant="danger"
-              onPress={deleteAccount}
-              text="Delete my account"
-            />
-          </View>
-        </ScrollView>
+          </ScrollView>
+        </SafeAreaView>
       </Gutter>
     </Layout>
   );

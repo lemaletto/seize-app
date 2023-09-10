@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useState} from 'react';
-import {Dimensions, FlatList} from 'react-native';
+import {Dimensions, FlatList, SafeAreaView} from 'react-native';
 import DocumentPicker from 'react-native-document-picker';
 import Sound from 'react-native-sound';
 import {View} from 'react-native';
@@ -24,7 +24,6 @@ import {useTypeWriterContext} from '../contexts';
 import {generateRandomImage, getImageFromGallery} from '../utils';
 import {useMe} from '../../../hooks';
 import {
-  AddDraftInput,
   AddDraftMutation,
   AddDraftMutationVariables,
   CreateLyricsInput,
@@ -36,7 +35,7 @@ import {ADD_DRAFT, GET_ME} from '../../user';
 import {FallbackImage} from '../../../shared/components';
 
 const TypeWriter = () => {
-  const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
+  const {bottom: bottomInset} = useSafeAreaInsets();
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
     useTypeWriterContext();
   const [imageLoading, setImageLoading] = useState(false);
@@ -80,7 +79,7 @@ const TypeWriter = () => {
       const {data} = await addDraft({
         variables: {
           lyrics: {
-            ...(lyricsInput as AddDraftInput),
+            ...(lyricsInput as CreateLyricsInput),
             createdAt: new Date().toUTCString(),
           },
         },
@@ -174,7 +173,7 @@ const TypeWriter = () => {
 
   const renderHeader = () => {
     return (
-      <View style={tw`mt-[${topInset - 10}px] gap-3`}>
+      <View style={tw`gap-3`}>
         <View style={tw`flex-row justify-end items-center`}>
           <Button
             iconSize={15}
@@ -240,61 +239,63 @@ const TypeWriter = () => {
       />
       <Gutter>
         <HideKeyboard>
-          <View style={tw`flex-1`}>
-            <View style={tw`my-5 flex-1`}>
-              <FlatList
-                showsVerticalScrollIndicator={false}
-                scrollEnabled
-                ListHeaderComponent={renderHeader()}
-                data={textLines}
-                keyExtractor={lineItem =>
-                  `${
-                    lineItem?.index !== undefined
-                      ? lineItem?.index
-                      : Math.floor(Math.random() * 1000)
-                  }`
-                }
-                renderItem={({item: lineItem}) => (
-                  <Animated.View entering={FadeIn} exiting={FadeOut}>
-                    <Input
-                      ref={refs[lineItem.index]}
-                      variant="secondary"
-                      onFocus={() => selectLine(lineItem.index)}
-                      placeholder="Enter your line here"
-                      onChangeText={line => editLine(line, lineItem.index)}
-                      onSubmitEditing={nextLine}
-                      blurOnSubmit={false}
-                      value={lineItem.line}
-                      placeholderTextColor="#a5b5bd"
-                      onKeyPress={handleKeyPressed}
-                      autoCorrect={false}
-                    />
-                  </Animated.View>
-                )}
-              />
-            </View>
-            <View
-              style={tw`flex-row gap-3 items-center justify-center mt-10 mb-[${
-                bottomInset + 70
-              }]`}>
-              <Button
-                disabled={getDraftDisabledState()}
-                loading={addDraftLoading}
-                variant="quiet"
-                onPress={saveDraft}
-                text="Enregistrer"
-                style="rounded-xl flex-1"
-              />
+          <SafeAreaView style={tw`flex-1`}>
+            <View style={tw`flex-1 gap-3`}>
+              <View style={tw`flex-1`}>
+                <FlatList
+                  showsVerticalScrollIndicator={false}
+                  scrollEnabled
+                  ListHeaderComponent={renderHeader()}
+                  data={textLines}
+                  keyExtractor={lineItem =>
+                    `${
+                      lineItem?.index !== undefined
+                        ? lineItem?.index
+                        : Math.floor(Math.random() * 1000)
+                    }`
+                  }
+                  renderItem={({item: lineItem}) => (
+                    <Animated.View entering={FadeIn} exiting={FadeOut}>
+                      <Input
+                        ref={refs[lineItem.index]}
+                        variant="secondary"
+                        onFocus={() => selectLine(lineItem.index)}
+                        placeholder="Enter your line here"
+                        onChangeText={line => editLine(line, lineItem.index)}
+                        onSubmitEditing={nextLine}
+                        blurOnSubmit={false}
+                        value={lineItem.line}
+                        placeholderTextColor="#a5b5bd"
+                        onKeyPress={handleKeyPressed}
+                        autoCorrect={false}
+                      />
+                    </Animated.View>
+                  )}
+                />
+              </View>
+              <View
+                style={tw`flex-row mb-[${
+                  bottomInset + 20
+                }px] gap-3 items-center justify-center`}>
+                <Button
+                  disabled={getDraftDisabledState()}
+                  loading={addDraftLoading}
+                  variant="quiet"
+                  onPress={saveDraft}
+                  text="Enregistrer"
+                  style="rounded-xl flex-1"
+                />
 
-              <Button
-                disabled={getSavedDisabledState()}
-                variant="primary"
-                onPress={complete}
-                text="GO"
-                style="rounded-xl flex-1"
-              />
+                <Button
+                  disabled={getSavedDisabledState()}
+                  variant="primary"
+                  onPress={complete}
+                  text="GO"
+                  style="rounded-xl flex-1"
+                />
+              </View>
             </View>
-          </View>
+          </SafeAreaView>
         </HideKeyboard>
       </Gutter>
     </>

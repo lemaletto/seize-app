@@ -42,9 +42,7 @@ const Layout = ({variant, image, children, style}: Props) => {
   };
   return (
     <View
-      style={tw`flex-1 pb-[${bottom + 50}] ${
-        style || ''
-      } bg-[${getContainerStyleByVariant()}]`}>
+      style={tw`flex-1 ${style || ''} bg-[${getContainerStyleByVariant()}]`}>
       {image ? (
         <View style={styles.container__img}>
           <Image

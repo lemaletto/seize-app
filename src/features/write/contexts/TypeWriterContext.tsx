@@ -17,10 +17,10 @@ type ContextProps = {
   nextStep: () => void;
   previousStep: () => void;
   reset: (overrideData?: CreateLyricsInput | Draft) => void;
-  lyricsInput: CreateLyricsInput | Draft;
+  lyricsInput: CreateLyricsInput;
   setCurrentLyricsInput: (
     key: keyof CreateLyricsInput,
-    value: string | number | GQLTextInput[],
+    value: string | number | GQLTextInput[] | string[],
   ) => void;
 };
 
@@ -30,6 +30,7 @@ const TypeWriterContext = createContext<ContextProps>({
     picture: '',
     text: [],
     title: '',
+    hashtags: [],
   },
   nextStep: () => {},
   previousStep: () => {},
@@ -38,17 +39,17 @@ const TypeWriterContext = createContext<ContextProps>({
 });
 
 const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
-  const DEFAULT_DATA: CreateLyricsInput = {
+  const DEFAULT_DATA: CreateLyricsInput | Draft = {
     picture:
       'https://images.unsplash.com/photo-1586347639523-4cc67074e916?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3387&q=80',
     text: sampleLyrics,
     title: '',
+    hashtags: [],
   };
 
   const [currentStep, setCurrentStep] = useState<number>(0);
-  const [lyricsInput, setLyricsInput] = useState<CreateLyricsInput | Draft>(
-    DEFAULT_DATA,
-  );
+  const [lyricsInput, setLyricsInput] =
+    useState<CreateLyricsInput>(DEFAULT_DATA);
 
   const nextStep = () => {
     setCurrentStep(prev => ++prev);
@@ -59,12 +60,15 @@ const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
   };
 
   const reset = (overrideDate?: CreateLyricsInput | Draft) => {
-    setLyricsInput(overrideDate || DEFAULT_DATA);
+    setLyricsInput(
+      (overrideDate as CreateLyricsInput) ||
+        (DEFAULT_DATA as CreateLyricsInput),
+    );
   };
 
   const setCurrentLyricsInput = (
     key: keyof CreateLyricsInput,
-    value: string | number | GQLTextInput[],
+    value: string | number | GQLTextInput[] | string[],
   ) => {
     setLyricsInput(prev => ({
       ...prev,

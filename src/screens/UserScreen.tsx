@@ -27,7 +27,7 @@ import {useMe} from '../hooks';
 
 // todo - transform this to flatlist
 const ProfileScreen = () => {
-  const {top: topInset} = useSafeAreaInsets();
+  const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
   const {display} = useToast();
   const navigation = useNavigation<RootNavigationProp>();
 
@@ -95,7 +95,9 @@ const ProfileScreen = () => {
   return (
     <Layout variant="secondary">
       <Gutter>
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          style={tw`mb-[${bottomInset + 50}]`}>
           <View>
             {/* Header */}
             <View style={tw`w-full items-center mt-[${topInset}px]`}>

@@ -31,6 +31,7 @@ export type Comment = {
 };
 
 export type CreateLyricsInput = {
+  hashtags: Array<InputMaybe<Scalars['String']['input']>>;
   picture: Scalars['String']['input'];
   soundtrack?: InputMaybe<Scalars['String']['input']>;
   text: Array<InputMaybe<TextInput>>;
@@ -70,6 +71,7 @@ export type Lyrics = {
   comments: Array<Maybe<Comment>>;
   createdAt: Scalars['String']['output'];
   dislikes: Array<Maybe<Scalars['String']['output']>>;
+  hashtags: Array<Maybe<Scalars['String']['output']>>;
   id?: Maybe<Scalars['String']['output']>;
   likes: Array<Maybe<Scalars['String']['output']>>;
   picture: Scalars['String']['output'];
@@ -325,7 +327,7 @@ export type GetFeedQuery = { __typename?: 'Query', getFeed: Array<{ __typename?:
 export type GetRecommendedProfileQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetRecommendedProfileQuery = { __typename?: 'Query', getRecommendedProfile: Array<{ __typename?: 'User', id?: string, artistName: string, picture?: string }> };
+export type GetRecommendedProfileQuery = { __typename?: 'Query', getRecommendedProfile: Array<{ __typename?: 'User', id?: string, artistName: string, picture?: string, firstName?: string, lastName?: string }> };
 
 export type LikeMutationVariables = Exact<{
   lyricsId: Scalars['String']['input'];

@@ -3,7 +3,6 @@ import {View, ScrollView, RefreshControl} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
 import {LyricsPreview, Recommended} from '../features/feed/components';
-import {profilesRecommended} from '../mock/data';
 import {Gutter, Layout, Card, Text, Skeleton} from '../theme/components';
 import {RootNavigationProp} from '../types';
 import {useLazyQuery} from '@apollo/client';
@@ -17,10 +16,12 @@ import {
 } from '../generated';
 import {GET_FEED, GET_RECOMMENDED_PROFILE} from '../features/feed';
 import {useToast} from '../context';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
   const {display} = useToast();
+  const {bottom} = useSafeAreaInsets();
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [limit, setLimit] = useState<number>(20);
 
@@ -109,6 +110,7 @@ const FeedScreen = () => {
     <Layout variant="secondary">
       <Gutter>
         <ScrollView
+          style={tw`mb-[${bottom + 50}]`}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl

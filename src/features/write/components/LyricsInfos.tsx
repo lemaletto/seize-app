@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, ScrollView, Dimensions} from 'react-native';
 import {Button, Gutter, Text} from '../../../theme/components';
 import tw from 'twrnc';
@@ -20,7 +20,9 @@ import {useMutation} from '@apollo/client';
 import {CREATE_LYRICS, GET_ALL_LYRICS_BY_USERID} from '../../lyrics';
 
 const LyricsInfos = () => {
-  const {lyricsInput, previousStep} = useTypeWriterContext();
+  const {lyricsInput, previousStep, setCurrentLyricsInput} =
+    useTypeWriterContext();
+  const [hashtags, setHashtags] = useState([...(lyricsInput.hashtags || '')]);
   const navigation = useNavigation<RootNavigationProp>();
   const {showActionSheet} = useActionSheet();
   const {top: topInset} = useSafeAreaInsets();
@@ -31,9 +33,21 @@ const LyricsInfos = () => {
     CreateLyricsMutationVariables
   >(CREATE_LYRICS);
 
-  const openAboutLyricsActionSheet = () => {
-    showActionSheet(<LyricsOptions />);
+  const onSetHashtags = (moodName: string) => {
+    if (hashtags.includes(moodName)) {
+      setHashtags(prev => prev.filter(it => it !== moodName));
+      return;
+    }
+    setHashtags(prev => [...prev, moodName]);
   };
+
+  const openAboutLyricsActionSheet = () => {
+    showActionSheet(<LyricsOptions onSelectHashTags={onSetHashtags} />);
+  };
+
+  useEffect(() => {
+    setCurrentLyricsInput('hashtags', [...hashtags]);
+  }, [hashtags]);
 
   const shareLyrics = async () => {
     try {

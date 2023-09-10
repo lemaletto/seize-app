@@ -17,6 +17,7 @@ import {SEARCH, SearchLyrics, SearchUser} from '../features/search';
 import {Lyrics, SearchQuery, SearchQueryVariables, User} from '../generated';
 import {useToast} from '../context';
 import {useMe} from '../hooks';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 const SearchScreen = () => {
   const [searchText, setSearchText] = useState('');
@@ -31,6 +32,7 @@ const SearchScreen = () => {
   const [search, {error}] = useLazyQuery<SearchQuery, SearchQueryVariables>(
     SEARCH,
   );
+  const {bottom} = useSafeAreaInsets();
   const {display} = useToast();
   const timeoutRef = useRef<NodeJS.Timeout>();
   const {me} = useMe();
@@ -180,7 +182,9 @@ const SearchScreen = () => {
                 value={searchText}
               />
             </View>
-            <ScrollView showsVerticalScrollIndicator={false}>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              style={tw`mb-[${bottom + 20}]`}>
               {renderHeader()}
               <View style={tw`gap-5`}>{renderResult()}</View>
             </ScrollView>

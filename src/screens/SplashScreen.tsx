@@ -11,8 +11,11 @@ import {RootNavigationProp} from '../types';
 import {GET_ME} from '../features/user';
 import {GetMeQuery} from '../generated';
 import {useSplashScreen} from '../features/splashScreen';
+import VersionGuard from './VersionGuard';
 
 const SplashScreen = () => {
+  const VERSION = 2;
+
   const {setIsLoggedIn, logout} = useAuthContext();
   // ! temp fix error handling
   const [getMe] = useLazyQuery<GetMeQuery>(GET_ME, {errorPolicy: 'all'});
@@ -44,6 +47,10 @@ const SplashScreen = () => {
       animateElements();
     })();
   }, []);
+
+  if (VERSION <= 1) {
+    return <VersionGuard />;
+  }
 
   return (
     <SafeAreaView style={tw`flex-1 w-full h-full bg-[#060815] items-center`}>

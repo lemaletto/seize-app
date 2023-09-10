@@ -17,7 +17,7 @@ const GetStarted = () => {
     <Layout variant="primary" image={COLORFUL_IMG}>
       <View style={tw`w-10/12 mx-auto flex-1`}>
         <Text
-          type="bold"
+          type="semiBold"
           style="text-center text-white font-bold text-[30px] tracking-wide">
           Seize
         </Text>
@@ -27,7 +27,6 @@ const GetStarted = () => {
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores
           excepturi sed assumenda
         </Text>
-
         <Button
           text="Get Started"
           onPress={start}
