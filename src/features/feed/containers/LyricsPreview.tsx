@@ -203,7 +203,11 @@ const LyricsPreview = ({lyrics, user}: Props) => {
   };
 
   const openCommentsActionSheet = () => {
-    showActionSheet(<CommentActionSheet comments={lyrics.comments} />);
+    showActionSheet(
+      <CommentActionSheet comments={lyrics.comments} />,
+      undefined,
+      {height: 'xl'},
+    );
   };
 
   return (
