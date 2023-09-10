@@ -1,13 +1,52 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {FlatList, View} from 'react-native';
 import tw from 'twrnc';
 import {Input, Text} from '../../../theme/components';
-import {Comment} from '../../../generated';
+import {
+  AddCommentMutation,
+  AddCommentMutationVariables,
+  Comment,
+} from '../../../generated';
+import {useMutation} from '@apollo/client';
+import {ADD_COMMENT} from '../../lyrics';
+import {useToast} from '../../../context';
+import {dayjs} from '../../../lib';
 
 type Props = {
   comments: Comment[];
+  lyricsId?: string;
 };
-const CommentActionSheet = ({comments}: Props) => {
+const CommentActionSheet = ({comments, lyricsId}: Props) => {
+  const {display} = useToast();
+  const [comment, setComment] = useState('');
+  const [commentsData, setCommentsData] = useState(comments);
+  const [addComment] = useMutation<
+    AddCommentMutation,
+    AddCommentMutationVariables
+  >(ADD_COMMENT);
+
+  const saveComment = async () => {
+    try {
+      if (!lyricsId) {
+        throw new Error();
+      }
+      const {data} = await addComment({
+        variables: {
+          commentInput: {
+            comment,
+            lyricsId,
+          },
+        },
+      });
+      const newComments = (data?.addComment?.comments as Comment[]) || [];
+      setComment('');
+      setCommentsData(newComments);
+      display('success', 'Your comment has been added');
+    } catch (error) {
+      display('error', 'AHHH');
+    }
+  };
+
   return (
     <View style={tw`gap-3 flex-1`}>
       <View style={tw`flex-1 gap-3`}>
@@ -19,12 +58,27 @@ const CommentActionSheet = ({comments}: Props) => {
           }
           ItemSeparatorComponent={() => <View style={tw`h-3`} />}
           showsVerticalScrollIndicator={false}
-          data={comments}
+          data={commentsData}
           keyExtractor={() => (Math.random() * 1000).toString()}
-          renderItem={({item}) => <Text>{item.comment}</Text>}
+          renderItem={({item}) => (
+            <View style={tw`justify-between gap-1`}>
+              <Text style="">{item.comment}</Text>
+              <Text type="extraLight" style="text-[13px]">
+                {dayjs(item.createdAt || Date.now()).fromNow()}
+              </Text>
+            </View>
+          )}
         />
       </View>
-      <Input placeholder="Votre commentaire" />
+      <Input
+        onSubmitEditing={async e => {
+          e.preventDefault();
+          await saveComment();
+        }}
+        value={comment}
+        onChangeText={t => setComment(t)}
+        placeholder="Votre commentaire"
+      />
     </View>
   );
 };

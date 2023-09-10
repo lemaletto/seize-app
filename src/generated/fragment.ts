@@ -23,6 +23,8 @@ const LyricsFragment = gql`
       id
       userId
       comment
+      createdAt
+      likes
     }
     shares
     createdAt

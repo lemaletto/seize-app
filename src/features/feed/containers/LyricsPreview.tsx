@@ -204,7 +204,7 @@ const LyricsPreview = ({lyrics, user}: Props) => {
 
   const openCommentsActionSheet = () => {
     showActionSheet(
-      <CommentActionSheet comments={lyrics.comments} />,
+      <CommentActionSheet lyricsId={lyrics.id} comments={lyrics.comments} />,
       undefined,
       {height: 'xl'},
     );
