@@ -25,7 +25,7 @@ const LoginScreen = () => {
     name: '',
   });
 
-  const [signIn, {data, loading}] = useMutation(SIGN_IN);
+  const [signIn, {data, loading, error}] = useMutation(SIGN_IN);
   const [getMe] = useLazyQuery<GetMeQuery>(GET_ME);
   const {setIsLoggedIn} = useAuthContext();
   const {display} = useToast();
@@ -44,17 +44,12 @@ const LoginScreen = () => {
   };
 
   const login = async () => {
-    try {
-      await signIn({
-        variables: {
-          name: credential.name,
-          password: credential.password,
-        },
-      });
-    } catch (error) {
-      const err = error as Error;
-      display('error', 'Une Erreur est survenue', errorMessage(err));
-    }
+    await signIn({
+      variables: {
+        name: credential.name,
+        password: credential.password,
+      },
+    });
   };
 
   const changeText = (text: string, name?: keyof MutationSignInArgs) => {
@@ -79,6 +74,12 @@ const LoginScreen = () => {
       }
     })();
   }, [data]);
+
+  useEffect(() => {
+    if (error) {
+      display('error', 'Une Erreur est survenue', errorMessage(error));
+    }
+  }, [error]);
 
   return (
     <Layout variant="primary" image={COLORFUL_IMG}>

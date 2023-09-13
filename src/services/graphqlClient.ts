@@ -25,6 +25,14 @@ const authLink = setContext(async (_, {headers}) => {
 const client = new ApolloClient({
   cache: new InMemoryCache(),
   link: from([authLink, httpLink]),
+  defaultOptions: {
+    mutate: {
+      errorPolicy: 'all',
+    },
+    query: {
+      errorPolicy: 'all',
+    },
+  },
 });
 
 export default client;
