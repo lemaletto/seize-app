@@ -55,8 +55,6 @@ const SplashScreen = () => {
     })();
   }, []);
 
-  console.log(process.env);
-
   if (
     parseInt(appVersion.split('.').join('')) <
     (getVersionGuardData?.getVersionGuard || 1)
