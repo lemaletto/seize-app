@@ -13,6 +13,7 @@ import {GetMeQuery, GetVersionGuardQuery} from '../generated';
 import {useSplashScreen} from '../features/splashScreen';
 import VersionGuard from './VersionGuard';
 import {version as appVersion} from '../../package.json';
+import {UNSPLASH_ACCESS_KEY} from '@env';
 
 const SplashScreen = () => {
   const {setIsLoggedIn, logout} = useAuthContext();
@@ -53,6 +54,8 @@ const SplashScreen = () => {
       animateElements();
     })();
   }, []);
+
+  console.log(process.env);
 
   if (
     parseInt(appVersion.split('.').join('')) <

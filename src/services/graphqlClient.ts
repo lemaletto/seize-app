@@ -6,9 +6,10 @@ import {
 } from '@apollo/client';
 import {setContext} from '@apollo/client/link/context';
 import {getData} from './asyncStorage';
+import {ENV, GRAPHQL_ENDPOINT_ENVS} from '../config';
 
 const httpLink = createHttpLink({
-  uri: 'http://localhost:3030/graphql',
+  uri: GRAPHQL_ENDPOINT_ENVS[ENV],
 });
 
 const authLink = setContext(async (_, {headers}) => {

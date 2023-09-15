@@ -1,9 +1,10 @@
 import {launchImageLibrary} from 'react-native-image-picker';
+import {UNSPLASH_ACCESS_KEY} from '@env';
 
 const generateRandomImage = async () => {
   try {
     const res = await fetch(
-      'https://api.unsplash.com/photos/random?client_id=Zz6UKZJ1lWKXmTsHvmfJobp0XQlL4_aFct5TQ6FTIVA',
+      `https://api.unsplash.com/photos/random?client_id=${UNSPLASH_ACCESS_KEY}`,
       {
         method: 'GET',
         headers: {
