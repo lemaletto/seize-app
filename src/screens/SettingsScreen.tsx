@@ -48,8 +48,6 @@ const SettingsScreen = () => {
 
   const [deleteUser] = useMutation<DeleteUserMutation>(DELETE_USER);
 
-  const [picture, setPicture] = useState('');
-
   const {display} = useToast();
 
   const save = async () => {
@@ -119,7 +117,6 @@ const SettingsScreen = () => {
     const imageUrl = await getImageFromGallery();
     if (imageUrl) {
       updateUserData('picture', imageUrl);
-      setPicture(imageUrl);
       const url = await uploadImage(imageUrl, me.id || Date.now().toString());
       client.cache.writeQuery<GetMeQuery>({
         query: GET_ME,
