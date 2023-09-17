@@ -48,6 +48,8 @@ const TypeWriter = () => {
     useTypeWriter({lyricsInputText: lyricsInput.text});
   const {display} = useToast();
   const [soundLink, setSoundLink] = useState('');
+  const [sound, setSound] = useState<Sound>();
+  const [isPlaying, setIsPlaying] = useState(false);
   const {me} = useMe();
 
   const handleDocumentSelection = useCallback(async () => {
@@ -173,6 +175,32 @@ const TypeWriter = () => {
     );
   };
 
+  const playOrPause = () => {
+    if (!sound) {
+      return;
+    }
+
+    setIsPlaying(sound.isPlaying());
+    if (sound.isPlaying()) {
+      sound.pause();
+      return;
+    }
+
+    sound.play();
+  };
+
+  const resetSound = () => {
+    if (!sound) {
+      return;
+    }
+
+    sound.stop(() => {
+      // Note: If you want to play a sound after stopping and rewinding it,
+      // it is important to call play() in a callback.
+      sound.play();
+    });
+  };
+
   const renderHeader = () => {
     return (
       <View style={tw`gap-3`}>
@@ -186,9 +214,29 @@ const TypeWriter = () => {
           />
         </View>
 
-        <Text type="semiBold" style="text-2xl text-center">
-          {me.artistName}
-        </Text>
+        <View style={tw`flex-row`}>
+          {soundLink && (
+            <Button
+              variant="ghost"
+              onPress={resetSound}
+              style="flex-1"
+              icon="skipBack"
+            />
+          )}
+
+          <Text type="semiBold" style="text-2xl flex-1 text-center">
+            {me.artistName}
+          </Text>
+
+          {soundLink && (
+            <Button
+              variant="ghost"
+              onPress={playOrPause}
+              style="flex-1"
+              icon={isPlaying ? 'playOutline' : 'pause'}
+            />
+          )}
+        </View>
         <View style={tw`mt-2 mb-10`}>
           <Input
             variant="tertiary"
@@ -218,6 +266,7 @@ const TypeWriter = () => {
           }
           console.log('Sound playback failed');
         });
+        setSound(sound);
       });
     }
   }, [soundLink]);
@@ -230,6 +279,13 @@ const TypeWriter = () => {
         }px] w-full top-0 left-0 bg-black`}
       />
       <FallbackImage
+        onError={() => {
+          display(
+            'error',
+            'Impossible de récupérer cette image',
+            'Veuillez en sélectionner une autre',
+          );
+        }}
         image={lyricsInput.picture}
         resizeMode="cover"
         blurRadius={20}

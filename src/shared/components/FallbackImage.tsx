@@ -10,6 +10,7 @@ type Props = {
   image?: string | any;
   style?: string;
   sideImage?: boolean;
+  onError?: () => void;
 } & Omit<ImageProps, 'source' | 'style'>;
 const FallbackImage = ({
   setLoading,
@@ -17,6 +18,7 @@ const FallbackImage = ({
   image,
   style,
   sideImage,
+  onError,
   ...props
 }: Props) => {
   const getImage = (): ImageSourcePropType => {
@@ -36,6 +38,7 @@ const FallbackImage = ({
         onLoadEnd={() => {
           setLoading(false);
         }}
+        onError={onError}
         source={getImage()}
         resizeMode="cover"
         style={tw.style(

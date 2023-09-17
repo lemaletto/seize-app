@@ -157,10 +157,29 @@ const SearchScreen = () => {
         {renderLyrics()}
         {renderUsers()}
         {!users.length && !lyrics.length && !loading && searchText && (
-          <Text type="semiBold" style="text-center text-xl">
-            No result
-          </Text>
+          <>
+            <Text type="semiBold" style="text-center text-xl">
+              No result
+            </Text>
+          </>
         )}
+        {me.searchHistory.length > 0 &&
+          !searchText &&
+          !loading &&
+          me.searchHistory.map((searchH, index) =>
+            index < 4 ? (
+              <Text
+                onPress={() => {
+                  setSearchText(searchH);
+                  setCanSearch(true);
+                }}
+                key={index}>
+                {searchH}
+              </Text>
+            ) : (
+              <></>
+            ),
+          )}
       </>
     );
   };

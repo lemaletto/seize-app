@@ -132,4 +132,12 @@ export const IconVariant = {
     name: 'trash',
     type: 'feather',
   },
+  pause: {
+    name: 'pause',
+    type: 'antdesign',
+  },
+  skipBack: {
+    name: 'skip-back',
+    type: 'feather',
+  },
 };

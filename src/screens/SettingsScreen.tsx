@@ -6,6 +6,7 @@ import {
   NativeSyntheticEvent,
   NativeScrollEvent,
   SafeAreaView,
+  TouchableOpacity,
 } from 'react-native';
 import tw from 'twrnc';
 import {useNavigation} from '@react-navigation/native';
@@ -23,6 +24,8 @@ import {useMutation} from '@apollo/client';
 import {DELETE_USER, GET_ME, UPDATE_USER} from '../features/user';
 import {client} from '../services';
 import {useMe} from '../hooks';
+import {getImageFromGallery} from '../features/write';
+import {uploadImage} from '../lib';
 
 const SettingsScreen = () => {
   const {logout} = useAuthContext();
@@ -31,11 +34,12 @@ const SettingsScreen = () => {
   const {me} = useMe();
 
   const [userData, setUserData] = useState<UpdateUserInput>({
-    artistName: me?.artistName || '',
-    bio: me?.bio || '',
-    experience: me?.experience || 'newbies',
-    firstName: me?.firstName || '',
-    lastName: me?.lastName || '',
+    artistName: me.artistName || '',
+    bio: me.bio || '',
+    experience: me.experience || 'newbies',
+    firstName: me.firstName || '',
+    lastName: me.lastName || '',
+    picture: me.picture || undefined,
   });
   const [updateUser] = useMutation<
     UpdateUserMutation,
@@ -43,6 +47,8 @@ const SettingsScreen = () => {
   >(UPDATE_USER);
 
   const [deleteUser] = useMutation<DeleteUserMutation>(DELETE_USER);
+
+  const [picture, setPicture] = useState('');
 
   const {display} = useToast();
 
@@ -109,6 +115,24 @@ const SettingsScreen = () => {
     }));
   };
 
+  const updatePP = async () => {
+    const imageUrl = await getImageFromGallery();
+    if (imageUrl) {
+      updateUserData('picture', imageUrl);
+      setPicture(imageUrl);
+      const url = await uploadImage(imageUrl, me.id || Date.now().toString());
+      client.cache.writeQuery<GetMeQuery>({
+        query: GET_ME,
+        data: {
+          getMe: {
+            ...me,
+            picture: url,
+          },
+        },
+      });
+    }
+  };
+
   return (
     <Layout variant="secondary">
       <Gutter>
@@ -130,7 +154,9 @@ const SettingsScreen = () => {
               </View>
             </View>
             <View style={tw`items-center mb-4`}>
-              <Avatar user={me} size={30} />
+              <TouchableOpacity onPress={updatePP}>
+                <Avatar user={me} size={30} />
+              </TouchableOpacity>
             </View>
             <View style={tw`gap-4`}>
               <Text type="semiBold" style="text-xl">
