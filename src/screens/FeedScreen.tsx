@@ -226,7 +226,7 @@ const FeedScreen = () => {
               <Text type="semiBold" style="text-2xl mb-10">
                 Top Line of the day
               </Text>
-
+              {/*// todo -  put this in another component */}
               {renderTopLikedLyrics()}
             </View>
           </Gutter>

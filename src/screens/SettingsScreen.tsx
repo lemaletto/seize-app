@@ -25,7 +25,7 @@ import {DELETE_USER, GET_ME, UPDATE_USER} from '../features/user';
 import {client} from '../services';
 import {useMe} from '../hooks';
 import {getImageFromGallery} from '../features/write';
-import {uploadImage} from '../lib';
+import {uploadImageFromURI} from '../lib';
 
 const SettingsScreen = () => {
   const {logout} = useAuthContext();
@@ -118,7 +118,10 @@ const SettingsScreen = () => {
       const imageUrl = await getImageFromGallery();
       if (imageUrl) {
         updateUserData('picture', imageUrl);
-        const url = await uploadImage(imageUrl, me.id || Date.now().toString());
+        const url = await uploadImageFromURI(
+          imageUrl,
+          me.id || Date.now().toString(),
+        );
         client.cache.writeQuery<GetMeQuery>({
           query: GET_ME,
           data: {

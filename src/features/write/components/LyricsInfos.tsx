@@ -18,6 +18,7 @@ import {useActionSheet, useToast} from '../../../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useMutation} from '@apollo/client';
 import {CREATE_LYRICS, GET_ALL_LYRICS_BY_USERID} from '../../lyrics';
+import {uploadImageFromURI} from '../../../lib';
 
 const LyricsInfos = () => {
   const {lyricsInput, previousStep, setCurrentLyricsInput} =
@@ -53,6 +54,7 @@ const LyricsInfos = () => {
     try {
       // todo - handle error input
       // todo - send image to aws s3
+      await uploadImageFromURI(lyricsInput.picture, me.id || '');
       await createLyrics({
         variables: {
           lyrics: lyricsInput as CreateLyricsInput,

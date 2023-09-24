@@ -7,7 +7,7 @@ const s3 = new S3({
   region: 'your-region',
 });
 
-const uploadImage = async (uri: string, userId: string) => {
+const uploadImageFromURI = async (uri: string, userId: string) => {
   const response = await fetch(uri);
   const blob = await response.blob();
   const date = Date.now();
@@ -36,4 +36,4 @@ const getUrlFromBucket = (fileName: string) => {
   return `https://seize-content.s3.eu-west-3.amazonaws.com/${fileName}`;
 };
 
-export {uploadImage};
+export {uploadImageFromURI};
