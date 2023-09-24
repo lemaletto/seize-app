@@ -195,9 +195,11 @@ const TypeWriter = () => {
     }
 
     sound.stop(() => {
+      setIsPlaying(true);
       // Note: If you want to play a sound after stopping and rewinding it,
       // it is important to call play() in a callback.
       sound.play();
+      sound.pause();
     });
   };
 
