@@ -22,7 +22,7 @@ const Recommended = ({recommended, loading}: Props) => {
   };
   return (
     <View>
-      <Text type="semiBold" style="text-[18px]">
+      <Text type="semiBold" style="text-[18px] mx-4">
         Recommandé
       </Text>
       <ScrollView

@@ -176,9 +176,7 @@ const SearchScreen = () => {
                 key={index}>
                 {searchH}
               </Text>
-            ) : (
-              <></>
-            ),
+            ) : null,
           )}
       </>
     );

@@ -114,19 +114,27 @@ const SettingsScreen = () => {
   };
 
   const updatePP = async () => {
-    const imageUrl = await getImageFromGallery();
-    if (imageUrl) {
-      updateUserData('picture', imageUrl);
-      const url = await uploadImage(imageUrl, me.id || Date.now().toString());
-      client.cache.writeQuery<GetMeQuery>({
-        query: GET_ME,
-        data: {
-          getMe: {
-            ...me,
-            picture: url,
+    try {
+      const imageUrl = await getImageFromGallery();
+      if (imageUrl) {
+        updateUserData('picture', imageUrl);
+        const url = await uploadImage(imageUrl, me.id || Date.now().toString());
+        client.cache.writeQuery<GetMeQuery>({
+          query: GET_ME,
+          data: {
+            getMe: {
+              ...me,
+              picture: url,
+            },
           },
-        },
-      });
+        });
+      }
+    } catch (error) {
+      display(
+        'error',
+        'Your picture cannot be uploaded...',
+        'Please try another one',
+      );
     }
   };
 

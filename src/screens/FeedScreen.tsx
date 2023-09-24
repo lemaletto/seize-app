@@ -9,14 +9,20 @@ import {useLazyQuery} from '@apollo/client';
 import {imgs} from '../theme/image';
 import {
   GetFeedQuery,
-  GetFeedQueryVariables,
   GetFeedResponse,
   GetRecommendedProfileQuery,
-  GetRecommendedProfileQueryVariables,
+  GetTopLikedLyricsQuery,
+  GetUserByIdQuery,
+  GetUserByIdQueryVariables,
 } from '../generated';
-import {GET_FEED, GET_RECOMMENDED_PROFILE} from '../features/feed';
+import {
+  GET_FEED,
+  GET_RECOMMENDED_PROFILE,
+  GET_TOP_LIKED_LYRICS,
+} from '../features/feed';
 import {useToast} from '../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {GET_USER_BY_ID} from '../features/user';
 
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
@@ -24,25 +30,34 @@ const FeedScreen = () => {
   const {bottom} = useSafeAreaInsets();
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [limit, setLimit] = useState<number>(20);
+  const [topLikedUserName, setTopLikedUserName] = useState('');
 
-  const [getFeed, {data: getFeedData, loading: feedLoading}] = useLazyQuery<
-    GetFeedQuery,
-    GetFeedQueryVariables
-  >(GET_FEED, {fetchPolicy: 'network-only'});
+  const [getFeed, {data: getFeedData, loading: feedLoading}] =
+    useLazyQuery<GetFeedQuery>(GET_FEED, {fetchPolicy: 'network-only'});
+
+  const [
+    getTopLikedLyrics,
+    {data: getTopLikedLyricsData, loading: getTopLikedLyricsLoading},
+  ] = useLazyQuery<GetTopLikedLyricsQuery>(GET_TOP_LIKED_LYRICS);
 
   const [
     getRecommendedProfile,
     {data: getRecommendedProfileData, loading: getRecommendedProfileLoading},
-  ] = useLazyQuery<
-    GetRecommendedProfileQuery,
-    GetRecommendedProfileQueryVariables
-  >(GET_RECOMMENDED_PROFILE, {fetchPolicy: 'network-only'});
+  ] = useLazyQuery<GetRecommendedProfileQuery>(GET_RECOMMENDED_PROFILE, {
+    fetchPolicy: 'network-only',
+  });
+
+  const [getUserById] = useLazyQuery<
+    GetUserByIdQuery,
+    GetUserByIdQueryVariables
+  >(GET_USER_BY_ID);
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     setTimeout(async () => {
       await fetchFeed();
       await fetchRecommendedProfile();
+      await getTopLikedLyrics();
       setRefreshing(false);
     }, 2000);
   }, []);
@@ -67,10 +82,19 @@ const FeedScreen = () => {
     }
   };
 
+  const fetchTopLikedLyrics = async () => {
+    try {
+      await getTopLikedLyrics();
+    } catch (error) {
+      display('error', 'An Error Occured', 'Please try later');
+    }
+  };
+
   useEffect(() => {
     (async () => {
       await fetchFeed();
       await fetchRecommendedProfile();
+      await fetchTopLikedLyrics();
     })();
   }, []);
 
@@ -81,6 +105,10 @@ const FeedScreen = () => {
   const recommendedData = useMemo(() => {
     return getRecommendedProfileData?.getRecommendedProfile || [];
   }, [getRecommendedProfileData?.getRecommendedProfile]);
+
+  const topLikedLyrics = useMemo(() => {
+    return getTopLikedLyricsData?.getTopLikedLyrics || null;
+  }, [getTopLikedLyricsData?.getTopLikedLyrics]);
 
   const renderLyrics = () => {
     if (feedLoading) {
@@ -106,47 +134,101 @@ const FeedScreen = () => {
     );
   };
 
+  useEffect(() => {
+    (async () => {
+      if (topLikedLyrics) {
+        const {data} = await getUserById({
+          variables: {userId: topLikedLyrics.userId},
+        });
+        const topLikedLyricsUserNameData =
+          data?.getUserById?.artistName || 'Unknown artist...';
+        setTopLikedUserName(topLikedLyricsUserNameData);
+      }
+    })();
+  }, [topLikedLyrics]);
+
   return (
     <Layout variant="secondary">
-      <Gutter>
-        <ScrollView
-          style={tw`mb-[${bottom + 50}]`}
-          showsVerticalScrollIndicator={false}
-          refreshControl={
-            <RefreshControl
-              tintColor="#fff"
-              refreshing={refreshing}
-              onRefresh={onRefresh}
-            />
-          }>
-          <View style={tw`mt-10`}>
-            <View>
-              {recommendedData.length > 0 && (
-                <Recommended
-                  loading={getRecommendedProfileLoading}
-                  recommended={recommendedData}
-                />
-              )}
-              <View style={tw`mt-10`}>
-                <View>
-                  <Card
-                    image={imgs.dark_room}
-                    sideImage
-                    onPress={() => navigation.navigate('WriteScreen')}
-                    text="ÉCRIRE"
-                  />
+      <ScrollView
+        style={tw`mb-[${bottom + 50}]`}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            tintColor="#fff"
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+          />
+        }>
+        <View style={tw`mt-10`}>
+          <View>
+            {recommendedData.length > 0 && (
+              <Recommended
+                loading={getRecommendedProfileLoading}
+                recommended={recommendedData}
+              />
+            )}
+            <View style={tw`flex-1`}>
+              <Gutter>
+                <View style={tw`mt-10`}>
+                  <View>
+                    <Card
+                      image={imgs.dark_room}
+                      sideImage
+                      onPress={() => navigation.navigate('WriteScreen')}
+                      text="ÉCRIRE"
+                    />
+                  </View>
                 </View>
-              </View>
+              </Gutter>
             </View>
           </View>
-          <View style={tw`mt-10`}>
-            <Text type="semiBold" style="text-2xl mb-10">
-              Top Lyrics
-            </Text>
-            <View style={tw`gap-6`}>{renderLyrics()}</View>
-          </View>
-        </ScrollView>
-      </Gutter>
+        </View>
+
+        <View style={tw`flex-1`}>
+          <Gutter>
+            {topLikedLyrics && (
+              <View style={tw`mt-10`}>
+                <Text type="semiBold" style="text-2xl mb-10">
+                  Top Line of the day
+                </Text>
+                <View style={tw`gap-6`}>
+                  <Text style="text-center" type="AlexBrush">
+                    {topLikedLyrics.text[0].line} - {topLikedLyrics.title}
+                  </Text>
+                  <View style={tw`flex-row gap-1 justify-center`}>
+                    <Text style="" type="AlexBrush">
+                      by
+                    </Text>
+                    <Text
+                      onPress={() => {
+                        navigation.navigate('ProfileScreen', {
+                          data: {
+                            userId: topLikedLyrics.userId,
+                          },
+                        });
+                      }}
+                      style="text-[#7D7AFF]"
+                      type="AlexBrush">
+                      {topLikedUserName}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            )}
+          </Gutter>
+        </View>
+
+        <View style={tw`flex-1`}>
+          <Gutter>
+            <View style={tw`mt-10`}>
+              <Text type="semiBold" style="text-2xl mb-10">
+                Top Lyrics
+              </Text>
+              <View style={tw`gap-6`}>{renderLyrics()}</View>
+            </View>
+          </Gutter>
+        </View>
+      </ScrollView>
     </Layout>
   );
 };

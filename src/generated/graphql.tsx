@@ -80,6 +80,7 @@ export type Lyrics = {
   hashtags: Array<Maybe<Scalars['String']['output']>>;
   id?: Maybe<Scalars['String']['output']>;
   likes: Array<Maybe<Scalars['String']['output']>>;
+  locale: Scalars['String']['output'];
   picture: Scalars['String']['output'];
   restricted: Scalars['Boolean']['output'];
   score: Scalars['Int']['output'];
@@ -213,6 +214,7 @@ export type Query = {
   getLyrics: GetLyricsResponse;
   getMe: User;
   getRecommendedProfile: Array<Maybe<User>>;
+  getTopLikedLyrics?: Maybe<Lyrics>;
   getUserById?: Maybe<User>;
   getUserByLyricsId: User;
   getVersionGuard: Scalars['Int']['output'];
@@ -342,6 +344,11 @@ export type GetRecommendedProfileQueryVariables = Exact<{ [key: string]: never; 
 
 
 export type GetRecommendedProfileQuery = { __typename?: 'Query', getRecommendedProfile: Array<{ __typename?: 'User', id?: string, artistName: string, picture?: string, firstName?: string, lastName?: string }> };
+
+export type GetTopLikedLyricsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetTopLikedLyricsQuery = { __typename?: 'Query', getTopLikedLyrics?: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, restricted: boolean, hashtags: Array<string>, locale: string, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, likes: Array<string>, createdAt?: string }> } };
 
 export type LikeMutationVariables = Exact<{
   lyricsId: Scalars['String']['input'];
