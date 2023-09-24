@@ -23,6 +23,7 @@ import {
 import {useToast} from '../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {GET_USER_BY_ID} from '../features/user';
+import {useMe} from '../hooks';
 
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
@@ -31,6 +32,7 @@ const FeedScreen = () => {
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [limit, setLimit] = useState<number>(20);
   const [topLikedUserName, setTopLikedUserName] = useState('');
+  const {me} = useMe();
 
   const [getFeed, {data: getFeedData, loading: feedLoading}] =
     useLazyQuery<GetFeedQuery>(GET_FEED, {fetchPolicy: 'network-only'});
@@ -134,6 +136,48 @@ const FeedScreen = () => {
     );
   };
 
+  const renderTopLikedLyrics = () => {
+    if (getTopLikedLyricsLoading) {
+      return <Skeleton height={10} width="100%" />;
+    }
+
+    if (topLikedLyrics) {
+      return (
+        <View style={tw`gap-6 flex-1`}>
+          <Text style="text-center" type="AlexBrush">
+            {topLikedLyrics.text[0].line} - {topLikedLyrics.title}
+          </Text>
+          <View style={tw`flex-row gap-1 justify-center`}>
+            <Text style="" type="AlexBrush">
+              by
+            </Text>
+            <Text
+              onPress={() => {
+                if (me.id === topLikedLyrics.userId) {
+                  navigation.navigate('UserScreen');
+                } else {
+                  navigation.navigate('ProfileScreen', {
+                    data: {
+                      userId: topLikedLyrics.userId,
+                    },
+                  });
+                }
+              }}
+              style="text-[#7D7AFF]"
+              type="AlexBrush">
+              {me.id === topLikedLyrics.userId ? 'me' : topLikedUserName}
+            </Text>
+          </View>
+        </View>
+      );
+    }
+    return (
+      <Text type="AlexBrush" style="text-center">
+        No one yet, be the one !
+      </Text>
+    );
+  };
+
   useEffect(() => {
     (async () => {
       if (topLikedLyrics) {
@@ -160,61 +204,31 @@ const FeedScreen = () => {
           />
         }>
         <View style={tw`mt-10`}>
+          {recommendedData.length > 0 && (
+            <Recommended
+              loading={getRecommendedProfileLoading}
+              recommended={recommendedData}
+            />
+          )}
           <View>
-            {recommendedData.length > 0 && (
-              <Recommended
-                loading={getRecommendedProfileLoading}
-                recommended={recommendedData}
-              />
-            )}
-            <View style={tw`flex-1`}>
-              <Gutter>
-                <View style={tw`mt-10`}>
-                  <View>
-                    <Card
-                      image={imgs.dark_room}
-                      sideImage
-                      onPress={() => navigation.navigate('WriteScreen')}
-                      text="ÉCRIRE"
-                    />
-                  </View>
-                </View>
-              </Gutter>
-            </View>
+            <Card
+              image={imgs.dark_room}
+              sideImage
+              onPress={() => navigation.navigate('WriteScreen')}
+              text="ÉCRIRE"
+            />
           </View>
         </View>
 
         <View style={tw`flex-1`}>
           <Gutter>
-            {topLikedLyrics && (
-              <View style={tw`mt-10`}>
-                <Text type="semiBold" style="text-2xl mb-10">
-                  Top Line of the day
-                </Text>
-                <View style={tw`gap-6`}>
-                  <Text style="text-center" type="AlexBrush">
-                    {topLikedLyrics.text[0].line} - {topLikedLyrics.title}
-                  </Text>
-                  <View style={tw`flex-row gap-1 justify-center`}>
-                    <Text style="" type="AlexBrush">
-                      by
-                    </Text>
-                    <Text
-                      onPress={() => {
-                        navigation.navigate('ProfileScreen', {
-                          data: {
-                            userId: topLikedLyrics.userId,
-                          },
-                        });
-                      }}
-                      style="text-[#7D7AFF]"
-                      type="AlexBrush">
-                      {topLikedUserName}
-                    </Text>
-                  </View>
-                </View>
-              </View>
-            )}
+            <View style={tw`mt-10`}>
+              <Text type="semiBold" style="text-2xl mb-10">
+                Top Line of the day
+              </Text>
+
+              {renderTopLikedLyrics()}
+            </View>
           </Gutter>
         </View>
 
