@@ -54,7 +54,7 @@ const Text = ({
         ...st,
         textShadowColor: 'rgba(255, 255, 255, 0.546)',
         textShadowOffset: {width: 0, height: 1},
-        textShadowRadius: 10,
+        textShadowRadius: 7,
       };
     }
     return {
