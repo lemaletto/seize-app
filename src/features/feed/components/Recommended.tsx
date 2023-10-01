@@ -6,6 +6,7 @@ import {RootNavigationProp} from '../../../types';
 import {GetRecommendedProfileQuery, User} from '../../../generated';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {Fallback} from '../../../shared/components';
+import {useMe} from '../../../hooks';
 
 type Props = {
   recommended: GetRecommendedProfileQuery['getRecommendedProfile'];
@@ -13,7 +14,11 @@ type Props = {
 };
 const Recommended = ({recommended, loading}: Props) => {
   const navigation = useNavigation<RootNavigationProp>();
+  const {me} = useMe();
   const goToProfile = (userId: string) => {
+    if (me.id === userId) {
+      return navigation.navigate('UserScreen');
+    }
     navigation.navigate('ProfileScreen', {
       data: {
         userId: userId,
