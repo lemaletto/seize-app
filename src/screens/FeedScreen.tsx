@@ -1,8 +1,12 @@
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {Fragment, useCallback, useEffect, useMemo, useState} from 'react';
 import {View, ScrollView, RefreshControl} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
-import {LyricsPreview, Recommended} from '../features/feed/components';
+import {
+  LyricsPreview,
+  Recommended,
+  TopLikedLyrics,
+} from '../features/feed/components';
 import {Gutter, Layout, Card, Text, Skeleton} from '../theme/components';
 import {RootNavigationProp} from '../types';
 import {useLazyQuery} from '@apollo/client';
@@ -12,8 +16,6 @@ import {
   GetFeedResponse,
   GetRecommendedProfileQuery,
   GetTopLikedLyricsQuery,
-  GetUserByIdQuery,
-  GetUserByIdQueryVariables,
 } from '../generated';
 import {
   GET_FEED,
@@ -22,8 +24,6 @@ import {
 } from '../features/feed';
 import {useToast} from '../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {GET_USER_BY_ID} from '../features/user';
-import {useMe} from '../hooks';
 
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
@@ -31,28 +31,36 @@ const FeedScreen = () => {
   const {bottom} = useSafeAreaInsets();
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [limit, setLimit] = useState<number>(20);
-  const [topLikedUserName, setTopLikedUserName] = useState('');
-  const {me} = useMe();
 
-  const [getFeed, {data: getFeedData, loading: feedLoading}] =
-    useLazyQuery<GetFeedQuery>(GET_FEED, {fetchPolicy: 'network-only'});
+  const [getFeed, {data: getFeedData, loading: feedLoading, error: feedError}] =
+    useLazyQuery<GetFeedQuery>(GET_FEED, {
+      fetchPolicy: 'network-only',
+      errorPolicy: 'all',
+    });
 
   const [
     getTopLikedLyrics,
-    {data: getTopLikedLyricsData, loading: getTopLikedLyricsLoading},
-  ] = useLazyQuery<GetTopLikedLyricsQuery>(GET_TOP_LIKED_LYRICS);
+    {
+      data: getTopLikedLyricsData,
+      loading: getTopLikedLyricsLoading,
+      error: getTopLikedLyricsError,
+    },
+  ] = useLazyQuery<GetTopLikedLyricsQuery>(GET_TOP_LIKED_LYRICS, {
+    fetchPolicy: 'network-only',
+    errorPolicy: 'all',
+  });
 
   const [
     getRecommendedProfile,
-    {data: getRecommendedProfileData, loading: getRecommendedProfileLoading},
+    {
+      data: getRecommendedProfileData,
+      loading: getRecommendedProfileLoading,
+      error: getRecommendedProfileError,
+    },
   ] = useLazyQuery<GetRecommendedProfileQuery>(GET_RECOMMENDED_PROFILE, {
     fetchPolicy: 'network-only',
+    errorPolicy: 'all',
   });
-
-  const [getUserById] = useLazyQuery<
-    GetUserByIdQuery,
-    GetUserByIdQueryVariables
-  >(GET_USER_BY_ID);
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
@@ -100,8 +108,14 @@ const FeedScreen = () => {
     })();
   }, []);
 
+  useEffect(() => {
+    if (getRecommendedProfileError || feedError || getTopLikedLyricsError) {
+      display('error', 'Something wrong happened...');
+    }
+  }, [getRecommendedProfileError, feedError, getTopLikedLyricsError]);
+
   const feedData = useMemo(() => {
-    return getFeedData?.getFeed as GetFeedResponse[];
+    return (getFeedData?.getFeed || []) as GetFeedResponse[];
   }, [getFeedData?.getFeed]);
 
   const recommendedData = useMemo(() => {
@@ -131,7 +145,7 @@ const FeedScreen = () => {
       lyrics && user ? (
         <LyricsPreview user={user} lyrics={lyrics} key={index} />
       ) : (
-        <></>
+        <Fragment key={index} />
       ),
     );
   };
@@ -141,34 +155,12 @@ const FeedScreen = () => {
       return <Skeleton height={10} width="100%" />;
     }
 
-    if (topLikedLyrics) {
+    if (topLikedLyrics && topLikedLyrics.lyrics) {
       return (
-        <View style={tw`gap-6 flex-1`}>
-          <Text style="text-center" type="AlexBrush">
-            {topLikedLyrics.text[0].line} - {topLikedLyrics.title}
-          </Text>
-          <View style={tw`flex-row gap-1 justify-center`}>
-            <Text style="" type="AlexBrush">
-              by
-            </Text>
-            <Text
-              onPress={() => {
-                if (me.id === topLikedLyrics.userId) {
-                  navigation.navigate('UserScreen');
-                } else {
-                  navigation.navigate('ProfileScreen', {
-                    data: {
-                      userId: topLikedLyrics.userId,
-                    },
-                  });
-                }
-              }}
-              style="text-[#7D7AFF]"
-              type="AlexBrush">
-              {me.id === topLikedLyrics.userId ? 'me' : topLikedUserName}
-            </Text>
-          </View>
-        </View>
+        <TopLikedLyrics
+          lyrics={topLikedLyrics.lyrics}
+          user={topLikedLyrics.user}
+        />
       );
     }
     return (
@@ -177,19 +169,6 @@ const FeedScreen = () => {
       </Text>
     );
   };
-
-  useEffect(() => {
-    (async () => {
-      if (topLikedLyrics) {
-        const {data} = await getUserById({
-          variables: {userId: topLikedLyrics.userId},
-        });
-        const topLikedLyricsUserNameData =
-          data?.getUserById?.artistName || 'Unknown artist...';
-        setTopLikedUserName(topLikedLyricsUserNameData);
-      }
-    })();
-  }, [topLikedLyrics]);
 
   return (
     <Layout variant="secondary">
@@ -226,7 +205,6 @@ const FeedScreen = () => {
               <Text type="semiBold" style="text-2xl mb-10">
                 Top Line of the day
               </Text>
-              {/*// todo -  put this in another component */}
               {renderTopLikedLyrics()}
             </View>
           </Gutter>

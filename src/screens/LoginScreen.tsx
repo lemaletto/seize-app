@@ -26,7 +26,7 @@ const LoginScreen = () => {
   });
 
   const [signIn, {data, loading, error}] = useMutation(SIGN_IN);
-  const [getMe] = useLazyQuery<GetMeQuery>(GET_ME);
+  const [getMe, {data: getMeData}] = useLazyQuery<GetMeQuery>(GET_ME);
   const {setIsLoggedIn} = useAuthContext();
   const {display} = useToast();
 
@@ -65,13 +65,6 @@ const LoginScreen = () => {
       if (!data) return;
       await storeData('token', data.signIn.token);
       await getMe();
-      const firstConnectionChecked = await getData('firstConnection');
-      if (!firstConnectionChecked) {
-        navigation.navigate('GetStartedScreen');
-      } else {
-        setIsLoggedIn(true);
-        navigation.replace('HomeScreen');
-      }
     })();
   }, [data]);
 
@@ -80,6 +73,20 @@ const LoginScreen = () => {
       display('error', 'Une Erreur est survenue', errorMessage(error));
     }
   }, [error]);
+
+  useEffect(() => {
+    (async () => {
+      if (getMeData && getMeData.getMe) {
+        const firstConnectionChecked = await getData('firstConnection');
+        if (!firstConnectionChecked) {
+          navigation.navigate('GetStartedScreen');
+        } else {
+          setIsLoggedIn(true);
+          navigation.replace('HomeScreen');
+        }
+      }
+    })();
+  }, [getMeData]);
 
   return (
     <Layout variant="primary" image={COLORFUL_IMG}>

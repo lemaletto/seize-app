@@ -32,6 +32,9 @@ const LyricsFragment = gql`
     score
     viewedCount
     soundtrack
+    hashtags
+    locale
+    restricted
   }
 `;
 

@@ -31,41 +31,16 @@ const GET_RECOMMENDED_PROFILE = gql`
 const GET_TOP_LIKED_LYRICS = gql`
   query GetTopLikedLyrics {
     getTopLikedLyrics {
-      id
-      userId
-      title
-      text {
-        id
-        index
-        line
-        likeCount
-        meaning {
-          id
-          description
-          userId
-        }
+      lyrics {
+        ...LyricsFragment
       }
-      picture
-      likes
-      dislikes
-      comments {
-        id
-        userId
-        comment
-        likes
-        createdAt
+      user {
+        ...UserFragment
       }
-      shares
-      createdAt
-      categories
-      score
-      viewedCount
-      soundtrack
-      restricted
-      hashtags
-      locale
     }
   }
+  ${LyricsFragment}
+  ${UserFragment}
 `;
 
 export {GET_FEED, GET_RECOMMENDED_PROFILE, GET_TOP_LIKED_LYRICS};

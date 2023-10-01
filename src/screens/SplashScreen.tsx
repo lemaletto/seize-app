@@ -13,7 +13,6 @@ import {GetMeQuery, GetVersionGuardQuery} from '../generated';
 import {useSplashScreen} from '../features/splashScreen';
 import VersionGuard from './VersionGuard';
 import {version as appVersion} from '../../package.json';
-import {UNSPLASH_ACCESS_KEY} from '@env';
 
 const SplashScreen = () => {
   const {setIsLoggedIn, logout} = useAuthContext();
