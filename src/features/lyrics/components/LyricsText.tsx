@@ -1,7 +1,6 @@
 import React from 'react';
 import {useMemo, useState} from 'react';
 import tw from 'twrnc';
-import {sampleLyrics} from '../../../mock/data';
 import {View} from 'react-native';
 import {Text} from '../../../theme/components';
 import {Lyrics} from '../../../generated';
@@ -45,7 +44,7 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
             </>
           ) : (
             <View style={tw`mb-5`}>
-              <Text type="dark" style="text-xl">
+              <Text type="dark" style="text-xl text-white">
                 {textItem.line}
               </Text>
             </View>

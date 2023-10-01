@@ -39,13 +39,20 @@ const TypeWriter = () => {
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
     useTypeWriterContext();
   const [imageLoading, setImageLoading] = useState(false);
-  const [addDraft, {loading: addDraftLoading}] = useMutation<
-    AddDraftMutation,
-    AddDraftMutationVariables
-  >(ADD_DRAFT);
+  const [addDraft, {loading: addDraftLoading, error: addDraftError}] =
+    useMutation<AddDraftMutation, AddDraftMutationVariables>(ADD_DRAFT, {
+      errorPolicy: 'all',
+    });
   const {showActionSheet, hideActionSheet} = useActionSheet();
-  const {editLine, handleKeyPressed, nextLine, selectLine, textLines, refs} =
-    useTypeWriter({lyricsInputText: lyricsInput.text});
+  const {
+    editLine,
+    handleKeyPressed,
+    nextLine,
+    selectLine,
+    setTextLines,
+    textLines,
+    refs,
+  } = useTypeWriter({lyricsInputText: lyricsInput.text});
   const {display} = useToast();
   const [soundLink, setSoundLink] = useState('');
   const [sound, setSound] = useState<Sound>();
@@ -80,11 +87,13 @@ const TypeWriter = () => {
 
   const saveDraft = async () => {
     try {
+      const {hashtags, ...rest} = lyricsInput;
       const {data} = await addDraft({
         variables: {
           lyrics: {
-            ...(lyricsInput as CreateLyricsInput),
+            ...rest,
             createdAt: new Date().toUTCString(),
+            text: textLines,
           },
         },
       });
@@ -150,6 +159,7 @@ const TypeWriter = () => {
   };
 
   const selectDraft = (draft: Draft) => {
+    setTextLines(draft.text);
     reset(draft as unknown as CreateLyricsInput);
     hideActionSheet();
   };
@@ -202,6 +212,12 @@ const TypeWriter = () => {
       sound.pause();
     });
   };
+
+  useEffect(() => {
+    if (addDraftError) {
+      display('error', 'Cannot add this draft', 'Please try later');
+    }
+  }, [addDraftError]);
 
   const renderHeader = () => {
     return (

@@ -25,12 +25,14 @@ type Props = {
   style?: string;
   children: React.ReactNode | string;
   type?: `${TextDefinitions}`;
+  shadow?: boolean;
   onPress?: (e?: NativeSyntheticEvent<NativeTouchEvent>) => void;
 } & Omit<TextProps, 'style'>;
 const Text = ({
   style,
   children,
   type = 'regular',
+  shadow,
   onPress,
   ...props
 }: Props) => {
@@ -44,6 +46,24 @@ const Text = ({
     'mid',
     'light',
   ];
+
+  const getStyle = () => {
+    let st = {};
+    if (shadow) {
+      st = {
+        ...st,
+        textShadowColor: 'rgba(255, 255, 255, 0.546)',
+        textShadowOffset: {width: 0, height: 1},
+        textShadowRadius: 10,
+      };
+    }
+    return {
+      ...st,
+      fontFamily: EXCLUDED_FF.includes(type) ? 'Montserrat' : 'Asar',
+      fontWeight: getFontWeight(),
+    };
+  };
+
   const getFontWeight = () => {
     switch (type) {
       case 'extraLight':
@@ -67,13 +87,7 @@ const Text = ({
   return (
     <RnText
       {...props}
-      style={tw.style(
-        {
-          fontFamily: EXCLUDED_FF.includes(type) ? 'Montserrat' : 'Asar',
-          fontWeight: getFontWeight(),
-        },
-        `text-white ${style ? style : ''}`,
-      )}
+      style={tw.style(getStyle(), `text-white ${style ? style : ''}`)}
       onPress={onPress}>
       {children}
     </RnText>

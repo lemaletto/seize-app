@@ -18,6 +18,8 @@ import {Lyrics, SearchQuery, SearchQueryVariables, User} from '../generated';
 import {useToast} from '../context';
 import {useMe} from '../hooks';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {client} from '../services';
+import {GET_ME} from '../features/user';
 
 const SearchScreen = () => {
   const [searchText, setSearchText] = useState('');
@@ -123,6 +125,13 @@ const SearchScreen = () => {
         if (users?.length) {
           setUsers(users as User[]);
         }
+
+        client.writeQuery({
+          query: GET_ME,
+          data: {
+            getMe: {...me, searchHistory: [searchText, ...me.searchHistory]},
+          },
+        });
 
         setLoading(false);
       }

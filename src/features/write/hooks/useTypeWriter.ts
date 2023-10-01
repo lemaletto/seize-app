@@ -126,6 +126,7 @@ const useTypeWriter = ({lyricsInputText}: Props) => {
     handleKeyPressed,
     refs,
     textLines,
+    setTextLines,
   };
 };
 
