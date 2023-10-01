@@ -5,7 +5,11 @@ import LinearGradient from 'react-native-linear-gradient';
 import {useEffect, useMemo} from 'react';
 import tw from 'twrnc';
 import {Skeleton, Text} from '../theme/components';
-import {LyricsHeader, LyricsText} from '../features/lyrics/components';
+import {
+  LyricsHeader,
+  LyricsText,
+  MeaningActionSheet,
+} from '../features/lyrics/components';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {RootNavigationProp, RootParamProp} from '../types';
 import {useLazyQuery, useMutation} from '@apollo/client';
@@ -18,7 +22,7 @@ import {
   Lyrics,
   User,
 } from '../generated';
-import {useToast} from '../context';
+import {useActionSheet, useToast} from '../context';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
@@ -31,6 +35,7 @@ const LyricsScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
 
   const {display} = useToast();
+  const {showActionSheet} = useActionSheet();
 
   const [increaseViewCount] = useMutation<
     IncreaseViewCountMutation,
@@ -40,7 +45,9 @@ const LyricsScreen = () => {
   const [
     getLyricsById,
     {data: getLyricsByIdData, loading: getLyricsByIdLoading},
-  ] = useLazyQuery<GetLyricsQuery, GetLyricsQueryVariables>(GET_LYRICS_BY_ID);
+  ] = useLazyQuery<GetLyricsQuery, GetLyricsQueryVariables>(GET_LYRICS_BY_ID, {
+    errorPolicy: 'all',
+  });
 
   const lyrics = useMemo<Lyrics>(() => {
     return getLyricsByIdData?.getLyrics.lyrics as Lyrics;
@@ -59,7 +66,20 @@ const LyricsScreen = () => {
     navigation.goBack();
   };
 
-  // todo - handle error here
+  const handleMeaning = (lineIndex: number) => {
+    const currentLine = lyrics.text[lineIndex];
+    if (!currentLine) {
+      return;
+    }
+
+    if (currentLine.meaning) {
+      return;
+    }
+
+    return showActionSheet(
+      <MeaningActionSheet lyricsId={lyricsId || ''} line={currentLine} />,
+    );
+  };
 
   useEffect(() => {
     (async () => {
@@ -87,7 +107,7 @@ const LyricsScreen = () => {
     }
 
     if (lyrics) {
-      return <LyricsText lyrics={lyrics} />;
+      return <LyricsText onSelectLine={handleMeaning} lyrics={lyrics} />;
     }
     return <></>;
   };

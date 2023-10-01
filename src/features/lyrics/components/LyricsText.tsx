@@ -8,8 +8,9 @@ import {Lyrics} from '../../../generated';
 type Props = {
   lyrics: Lyrics;
   shrink?: boolean;
+  onSelectLine?: (index: number) => void;
 };
-const LyricsText = ({lyrics, shrink = false}: Props) => {
+const LyricsText = ({lyrics, shrink = false, onSelectLine}: Props) => {
   const THRESHOLD = useMemo<number>(() => 3, []);
   const [expand, setExpand] = useState<boolean>(shrink);
 
@@ -25,7 +26,13 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
             <>
               {id <= THRESHOLD ? (
                 <View style={tw`mb-5`}>
-                  <Text type="dark" style="text-xl">
+                  <Text
+                    shadow={!!textItem.meaning?.accepted}
+                    type="dark"
+                    style="text-xl"
+                    onPress={() =>
+                      onSelectLine && onSelectLine(textItem.index)
+                    }>
                     {textItem.line}
                   </Text>
                 </View>
@@ -44,7 +51,11 @@ const LyricsText = ({lyrics, shrink = false}: Props) => {
             </>
           ) : (
             <View style={tw`mb-5`}>
-              <Text type="dark" style="text-xl text-white">
+              <Text
+                type="dark"
+                shadow={!!textItem.meaning?.accepted}
+                style="text-xl text-white"
+                onPress={() => onSelectLine && onSelectLine(textItem.index)}>
                 {textItem.line}
               </Text>
             </View>

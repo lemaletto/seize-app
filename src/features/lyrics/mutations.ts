@@ -52,6 +52,23 @@ const ADD_COMMENT = gql`
   ${LyricsFragment}
 `;
 
+const ADD_MEANING = gql`
+  mutation AddMeaning(
+    $lyricsId: String!
+    $lineIndex: Int!
+    $description: String!
+  ) {
+    addMeaning(
+      lyricsId: $lyricsId
+      lineIndex: $lineIndex
+      description: $description
+    ) {
+      ...LyricsFragment
+    }
+  }
+  ${LyricsFragment}
+`;
+
 export {
   LIKE,
   DISLIKE,
@@ -59,4 +76,5 @@ export {
   CREATE_LYRICS,
   DELETE_LYRICS,
   ADD_COMMENT,
+  ADD_MEANING,
 };

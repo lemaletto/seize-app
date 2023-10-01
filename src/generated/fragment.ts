@@ -14,6 +14,7 @@ const LyricsFragment = gql`
         id
         description
         userId
+        accepted
       }
     }
     picture
