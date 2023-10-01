@@ -10,6 +10,7 @@ type Props = {
   onSelectDraft: (item: Draft) => void;
 };
 
+// todo - handle delete drafts
 const DraftActionSheet = ({onSelectDraft}: Props) => {
   const {me} = useMe();
   const [drafts, setDrafts] = useState<Draft[]>(me.drafts || []);
@@ -27,7 +28,7 @@ const DraftActionSheet = ({onSelectDraft}: Props) => {
             Vos brouillons
           </Text>
         )}
-        ItemSeparatorComponent={() => <View style={tw`h-9`} />}
+        ItemSeparatorComponent={() => <View style={tw`h-3`} />}
         renderItem={({item}) => (
           <View style={tw`gap-2`}>
             <Card

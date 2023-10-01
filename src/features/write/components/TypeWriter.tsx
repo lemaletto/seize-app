@@ -33,6 +33,7 @@ import {
 import {useMutation} from '@apollo/client';
 import {ADD_DRAFT, GET_ME} from '../../user';
 import {FallbackImage} from '../../../shared/components';
+import {uploadImageFromURI} from '../../../lib';
 
 const TypeWriter = () => {
   const {bottom: bottomInset} = useSafeAreaInsets();
@@ -87,13 +88,17 @@ const TypeWriter = () => {
 
   const saveDraft = async () => {
     try {
-      const {hashtags, ...rest} = lyricsInput;
+      //@ts-ignore
+      const {hashtags, __typename, ...rest} = lyricsInput;
+      const picture = await uploadImageFromURI(rest.picture, me.id || '');
+
       const {data} = await addDraft({
         variables: {
           lyrics: {
             ...rest,
             createdAt: new Date().toUTCString(),
-            text: textLines,
+            text: textLines.map(tL => ({line: tL.line, index: tL.index})),
+            picture,
           },
         },
       });
@@ -215,6 +220,7 @@ const TypeWriter = () => {
 
   useEffect(() => {
     if (addDraftError) {
+      console.log(addDraftError);
       display('error', 'Cannot add this draft', 'Please try later');
     }
   }, [addDraftError]);

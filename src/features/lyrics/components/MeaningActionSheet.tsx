@@ -18,6 +18,7 @@ type Props = {
   line: SeizeText;
   lyricsId: string;
 };
+// todo - handle delete meaning
 const MeaningActionSheet = ({line, lyricsId}: Props) => {
   const [meaning, setMeaning] = useState('');
   const {display} = useToast();
