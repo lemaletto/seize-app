@@ -21,10 +21,10 @@ type Props = {
 const MeaningActionSheet = ({line, lyricsId}: Props) => {
   const [meaning, setMeaning] = useState('');
   const {display} = useToast();
-  const [addMeaning, {error, loading, data}] = useMutation<
-    AddMeaningMutation,
-    AddMeaningMutationVariables
-  >(ADD_MEANING);
+  const [
+    addMeaning,
+    {error: addMeaningError, loading: addMeaningLoading, data: addMeaningData},
+  ] = useMutation<AddMeaningMutation, AddMeaningMutationVariables>(ADD_MEANING);
 
   const [
     acceptMeaning,
@@ -53,18 +53,18 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
   };
 
   useEffect(() => {
-    if (error) {
+    if (addMeaningError) {
       display('error', 'Cannot add this meaning..', 'please try later');
     }
 
     if (acceptMeaningError) {
       display('error', 'Cannot accept this meaning..', 'please try later');
     }
-  }, [error, acceptMeaningError]);
+  }, [addMeaningError, acceptMeaningError]);
 
   useEffect(() => {
-    if (data) {
-      if (data.addMeaning.text[line.index]?.meaning?.accepted) {
+    if (addMeaningData) {
+      if (addMeaningData.addMeaning.text[line.index]?.meaning?.accepted) {
         return display('success', 'Your meaning is now visible to everyone !');
       }
       display(
@@ -77,7 +77,7 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
     if (acceptMeaningData) {
       return display('success', 'The meaning is now visible to everyone !');
     }
-  }, [data, acceptMeaningData]);
+  }, [addMeaningData, acceptMeaningData]);
 
   const handleAcceptMeaning = async () => {
     hideActionSheet();
@@ -124,8 +124,8 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
         </Text>
         <Input onChangeText={t => setMeaning(t)} multiline style="h-8/12" />
         <Button
-          disabled={loading}
-          loading={loading}
+          disabled={addMeaningLoading}
+          loading={addMeaningLoading}
           style="absolute bottom-0"
           onPress={handleMeaning}
           variant="outlined"
