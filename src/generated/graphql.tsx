@@ -136,7 +136,6 @@ export type MutationAcceptMeaningArgs = {
   accepted: Scalars['Boolean']['input'];
   lineIndex?: InputMaybe<Scalars['Int']['input']>;
   lyricsId: Scalars['String']['input'];
-  userId: Scalars['String']['input'];
 };
 
 
@@ -405,6 +404,15 @@ export type AddMeaningMutationVariables = Exact<{
 
 
 export type AddMeaningMutation = { __typename?: 'Mutation', addMeaning: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, hashtags: Array<string>, locale: string, restricted: boolean, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string, accepted: boolean } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, createdAt?: string, likes: Array<string> }> } };
+
+export type AcceptMeaningMutationVariables = Exact<{
+  lyricsId: Scalars['String']['input'];
+  accepted: Scalars['Boolean']['input'];
+  lineIndex?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type AcceptMeaningMutation = { __typename?: 'Mutation', acceptMeaning: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, hashtags: Array<string>, locale: string, restricted: boolean, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string, accepted: boolean } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, createdAt?: string, likes: Array<string> }> } };
 
 export type GetAllLyricsByUserIdQueryVariables = Exact<{
   userId: Scalars['String']['input'];

@@ -1,6 +1,8 @@
 import {View} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {
+  AcceptMeaningMutation,
+  AcceptMeaningMutationVariables,
   AddMeaningMutation,
   AddMeaningMutationVariables,
   Text as SeizeText,
@@ -8,8 +10,9 @@ import {
 import {Button, Input, Text} from '../../../theme/components';
 import tw from 'twrnc';
 import {useMutation} from '@apollo/client';
-import {ADD_MEANING} from '../mutations';
+import {ACCEPT_MEANING, ADD_MEANING} from '../mutations';
 import {useActionSheet, useToast} from '../../../context';
+import {useMe} from '../../../hooks';
 
 type Props = {
   line: SeizeText;
@@ -22,6 +25,19 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
     AddMeaningMutation,
     AddMeaningMutationVariables
   >(ADD_MEANING);
+
+  const [
+    acceptMeaning,
+    {
+      error: acceptMeaningError,
+      loading: acceptMeaningLoading,
+      data: acceptMeaningData,
+    },
+  ] = useMutation<AcceptMeaningMutation, AcceptMeaningMutationVariables>(
+    ACCEPT_MEANING,
+  );
+
+  const {me} = useMe();
 
   const {hideActionSheet} = useActionSheet();
 
@@ -40,7 +56,11 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
     if (error) {
       display('error', 'Cannot add this meaning..', 'please try later');
     }
-  }, [error]);
+
+    if (acceptMeaningError) {
+      display('error', 'Cannot accept this meaning..', 'please try later');
+    }
+  }, [error, acceptMeaningError]);
 
   useEffect(() => {
     if (data) {
@@ -53,29 +73,74 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
         'Wait until what the author decides',
       );
     }
-  }, [data]);
+
+    if (acceptMeaningData) {
+      return display('success', 'The meaning is now visible to everyone !');
+    }
+  }, [data, acceptMeaningData]);
+
+  const handleAcceptMeaning = async () => {
+    hideActionSheet();
+    await acceptMeaning({
+      variables: {
+        accepted: true,
+        lyricsId,
+        lineIndex: line.index,
+      },
+    });
+  };
+
+  const renderMeaning = () => {
+    if (
+      line.meaning &&
+      !line.meaning.accepted &&
+      line.meaning.userId !== me.id
+    ) {
+      return (
+        <View style={tw`gap-2`}>
+          <Text style="mb-4 text-[12px]" type="thin">
+            Visible aux autres utilisateurs uniquement sur votre approbation
+          </Text>
+          <Text style="mb-5">{line.meaning.description}</Text>
+          <Button
+            text="Accepter"
+            variant="outlined"
+            onPress={handleAcceptMeaning}
+            loading={acceptMeaningLoading}
+            disabled={acceptMeaningLoading}
+          />
+        </View>
+      );
+    }
+
+    return (
+      <>
+        <Text style="mb-4 text-[12px]" type="thin">
+          Ce sera visible aux autres utilisateurs uniquement sur approbation de
+          l'auteur
+        </Text>
+        <Text shadow style="mb-10">
+          {line.line}
+        </Text>
+        <Input onChangeText={t => setMeaning(t)} multiline style="h-8/12" />
+        <Button
+          disabled={loading}
+          loading={loading}
+          style="absolute bottom-0"
+          onPress={handleMeaning}
+          variant="outlined"
+          text="Proposer ma signification"
+        />
+      </>
+    );
+  };
 
   return (
     <View style={tw`flex-1`}>
       <Text style="mb-2 text-xl" type="semiBold">
-        Ajouter votre signication au texte
+        Signication au texte
       </Text>
-      <Text style="mb-4 text-[12px]" type="thin">
-        Ce sera visible aux autres utilisateurs uniquement sur approbation de
-        l'auteur
-      </Text>
-      <Text shadow style="mb-10">
-        {line.line}
-      </Text>
-      <Input onChangeText={t => setMeaning(t)} multiline style="h-8/12" />
-      <Button
-        disabled={loading}
-        loading={loading}
-        style="absolute bottom-0"
-        onPress={handleMeaning}
-        variant="outlined"
-        text="Proposer ma signification"
-      />
+      {renderMeaning()}
     </View>
   );
 };

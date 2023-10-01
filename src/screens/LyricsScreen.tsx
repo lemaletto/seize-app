@@ -72,7 +72,7 @@ const LyricsScreen = () => {
       return;
     }
 
-    if (currentLine.meaning) {
+    if (currentLine.meaning?.accepted) {
       return;
     }
 

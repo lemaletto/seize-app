@@ -69,6 +69,23 @@ const ADD_MEANING = gql`
   ${LyricsFragment}
 `;
 
+const ACCEPT_MEANING = gql`
+  mutation AcceptMeaning(
+    $lyricsId: String!
+    $accepted: Boolean!
+    $lineIndex: Int
+  ) {
+    acceptMeaning(
+      lyricsId: $lyricsId
+      accepted: $accepted
+      lineIndex: $lineIndex
+    ) {
+      ...LyricsFragment
+    }
+  }
+  ${LyricsFragment}
+`;
+
 export {
   LIKE,
   DISLIKE,
@@ -77,4 +94,5 @@ export {
   DELETE_LYRICS,
   ADD_COMMENT,
   ADD_MEANING,
+  ACCEPT_MEANING,
 };
