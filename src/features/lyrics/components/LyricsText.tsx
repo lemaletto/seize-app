@@ -63,7 +63,7 @@ const LyricsText = ({lyrics, shrink = false, onSelectLine}: Props) => {
                 onClose={() => setOpen(false)}
                 visible={open}
                 withOverlay
-                popover={<Text>{textItem.meaning?.id}</Text>}>
+                popover={<Text>{textItem.meaning?.description}</Text>}>
                 <Text
                   type="dark"
                   shadow={!!textItem.meaning?.accepted}
