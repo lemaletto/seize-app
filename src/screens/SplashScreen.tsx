@@ -16,7 +16,7 @@ import {version as appVersion} from '../../package.json';
 
 const SplashScreen = () => {
   const {setIsLoggedIn, logout} = useAuthContext();
-  const [getMe] = useLazyQuery<GetMeQuery>(GET_ME, {errorPolicy: 'all'});
+  const [getMe] = useLazyQuery<GetMeQuery>(GET_ME);
   const navigation = useNavigation<RootNavigationProp>();
   const {display} = useToast();
   const {data: getVersionGuardData} =

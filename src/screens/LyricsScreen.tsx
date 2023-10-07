@@ -45,9 +45,7 @@ const LyricsScreen = () => {
   const [
     getLyricsById,
     {data: getLyricsByIdData, loading: getLyricsByIdLoading},
-  ] = useLazyQuery<GetLyricsQuery, GetLyricsQueryVariables>(GET_LYRICS_BY_ID, {
-    errorPolicy: 'all',
-  });
+  ] = useLazyQuery<GetLyricsQuery, GetLyricsQueryVariables>(GET_LYRICS_BY_ID);
 
   const lyrics = useMemo<Lyrics>(() => {
     return getLyricsByIdData?.getLyrics.lyrics as Lyrics;

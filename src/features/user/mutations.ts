@@ -50,4 +50,29 @@ const ADD_DRAFT = gql`
   ${UserFragment}
 `;
 
-export {UPDATE_USER, SIGN_IN, SIGN_UP, DELETE_USER, SUBSCRIBE, ADD_DRAFT};
+const DELETE_DRAFT = gql`
+  mutation DeleteDraft($draftId: String!) {
+    deleteDraft(draftId: $draftId) {
+      drafts {
+        picture
+        createdAt
+        soundtrack
+        title
+        text {
+          index
+          line
+        }
+      }
+    }
+  }
+`;
+
+export {
+  UPDATE_USER,
+  SIGN_IN,
+  SIGN_UP,
+  DELETE_USER,
+  SUBSCRIBE,
+  ADD_DRAFT,
+  DELETE_DRAFT,
+};

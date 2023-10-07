@@ -32,34 +32,23 @@ const FeedScreen = () => {
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [limit, setLimit] = useState<number>(20);
 
-  const [getFeed, {data: getFeedData, loading: feedLoading, error: feedError}] =
+  const [getFeed, {data: getFeedData, loading: feedLoading}] =
     useLazyQuery<GetFeedQuery>(GET_FEED, {
       fetchPolicy: 'network-only',
-      errorPolicy: 'all',
     });
 
   const [
     getTopLikedLyrics,
-    {
-      data: getTopLikedLyricsData,
-      loading: getTopLikedLyricsLoading,
-      error: getTopLikedLyricsError,
-    },
+    {data: getTopLikedLyricsData, loading: getTopLikedLyricsLoading},
   ] = useLazyQuery<GetTopLikedLyricsQuery>(GET_TOP_LIKED_LYRICS, {
     fetchPolicy: 'network-only',
-    errorPolicy: 'all',
   });
 
   const [
     getRecommendedProfile,
-    {
-      data: getRecommendedProfileData,
-      loading: getRecommendedProfileLoading,
-      error: getRecommendedProfileError,
-    },
+    {data: getRecommendedProfileData, loading: getRecommendedProfileLoading},
   ] = useLazyQuery<GetRecommendedProfileQuery>(GET_RECOMMENDED_PROFILE, {
     fetchPolicy: 'network-only',
-    errorPolicy: 'all',
   });
 
   const onRefresh = useCallback(() => {
@@ -80,7 +69,7 @@ const FeedScreen = () => {
         },
       });
     } catch (error) {
-      display('error', 'An Error Occured', 'Please try later');
+      display('error', 'An Error Occured...');
     }
   };
 
@@ -88,7 +77,7 @@ const FeedScreen = () => {
     try {
       await getRecommendedProfile();
     } catch (error) {
-      display('error', 'An Error Occured', 'Please try later');
+      display('error', 'An Error Occured...');
     }
   };
 
@@ -96,7 +85,7 @@ const FeedScreen = () => {
     try {
       await getTopLikedLyrics();
     } catch (error) {
-      display('error', 'An Error Occured', 'Please try later');
+      display('error', 'An Error Occured...');
     }
   };
 
@@ -107,12 +96,6 @@ const FeedScreen = () => {
       await fetchTopLikedLyrics();
     })();
   }, []);
-
-  useEffect(() => {
-    if (getRecommendedProfileError || feedError || getTopLikedLyricsError) {
-      display('error', 'Something wrong happened...');
-    }
-  }, [getRecommendedProfileError, feedError, getTopLikedLyricsError]);
 
   const feedData = useMemo(() => {
     return (getFeedData?.getFeed || []) as GetFeedResponse[];

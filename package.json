@@ -16,7 +16,7 @@
     "clean": "watchman watch-del-all && killall -9 node && rm -rf yarn.lock node_modules ios/Pods ios/Podfile.lock android/app/build && yarn && cd ios && pod update && cd .. && yarn start -- --reset-cache"
   },
   "dependencies": {
-    "@apollo/client": "^3.8.1",
+    "@apollo/client": "3.7.9",
     "@react-native-async-storage/async-storage": "^1.19.2",
     "@react-native-picker/picker": "^2.5.0",
     "@react-navigation/bottom-tabs": "^6.5.8",

@@ -24,8 +24,6 @@ const SearchLyrics = ({lyrics, onPress}: Props) => {
       </View>
       <View style={tw`flex-4 ml-2 justify-between`}>
         <View style={tw`flex-row items-center`}>
-          <Text type="thin">pop_smoke</Text>
-          <Text style="mx-2">•</Text>
           <Text>
             {lyrics.title.length > 16
               ? `${lyrics.title.substring(0, 16)}...`

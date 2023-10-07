@@ -41,9 +41,7 @@ const TypeWriter = () => {
     useTypeWriterContext();
   const [imageLoading, setImageLoading] = useState(false);
   const [addDraft, {loading: addDraftLoading, error: addDraftError}] =
-    useMutation<AddDraftMutation, AddDraftMutationVariables>(ADD_DRAFT, {
-      errorPolicy: 'all',
-    });
+    useMutation<AddDraftMutation, AddDraftMutationVariables>(ADD_DRAFT);
   const {showActionSheet, hideActionSheet} = useActionSheet();
   const {
     editLine,
@@ -88,14 +86,16 @@ const TypeWriter = () => {
 
   const saveDraft = async () => {
     try {
-      //@ts-ignore
-      const {hashtags, __typename, ...rest} = lyricsInput;
-      const picture = await uploadImageFromURI(rest.picture, me.id || '');
+      const picture = await uploadImageFromURI(
+        lyricsInput.picture,
+        me.id || '',
+      );
 
       const {data} = await addDraft({
         variables: {
           lyrics: {
-            ...rest,
+            title: lyricsInput.title,
+            soundtrack: lyricsInput.soundtrack,
             createdAt: new Date().toUTCString(),
             text: textLines.map(tL => ({line: tL.line, index: tL.index})),
             picture,

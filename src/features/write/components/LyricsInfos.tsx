@@ -29,10 +29,10 @@ const LyricsInfos = () => {
   const {top: topInset} = useSafeAreaInsets();
   const {display} = useToast();
   const {me} = useMe();
-  const [createLyrics, {data, loading, error}] = useMutation<
+  const [createLyrics, {data, loading}] = useMutation<
     CreateLyricsMutation,
     CreateLyricsMutationVariables
-  >(CREATE_LYRICS, {errorPolicy: 'all'});
+  >(CREATE_LYRICS);
 
   const onSetHashtags = (moodName: string) => {
     if (hashtags.includes(moodName)) {
@@ -52,21 +52,29 @@ const LyricsInfos = () => {
 
   const shareLyrics = async () => {
     try {
-      // todo - handle error input
-      // todo - send image to aws s3
-      //@ts-ignore
-      const {__typename, createdAt, ...rest} = lyricsInput;
-      await uploadImageFromURI(lyricsInput.picture, me.id || '');
+      const picture = await uploadImageFromURI(
+        lyricsInput.picture,
+        me.id || '',
+      );
       await createLyrics({
         variables: {
-          lyrics: rest as CreateLyricsInput,
+          lyrics: {
+            hashtags: lyricsInput.hashtags,
+            picture,
+            title: lyricsInput.title,
+            soundtrack: lyricsInput.soundtrack,
+            text: lyricsInput.text.map(text => ({
+              index: text.index,
+              line: text.line,
+            })),
+          },
         },
         refetchQueries: [
           {query: GET_ALL_LYRICS_BY_USERID, variables: {userId: me.id}},
         ],
       });
     } catch (error) {
-      console.error(error);
+      display('error', 'Cannot add this lyrics', 'Please try later');
     }
   };
 
@@ -75,13 +83,6 @@ const LyricsInfos = () => {
       navigation.navigate('LoadingScreen');
     }
   }, [data]);
-
-  useEffect(() => {
-    if (error) {
-      console.log(error);
-      display('error', 'Cannot add this lyrics', 'Please try later');
-    }
-  }, [error]);
 
   return (
     <>

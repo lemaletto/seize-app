@@ -118,6 +118,7 @@ export type Mutation = {
   addDraft?: Maybe<User>;
   addMeaning: Lyrics;
   createLyrics?: Maybe<Lyrics>;
+  deleteDraft?: Maybe<User>;
   deleteLyrics: Scalars['String']['output'];
   deleteMeaning?: Maybe<Lyrics>;
   deleteUser?: Maybe<Scalars['Boolean']['output']>;
@@ -158,6 +159,11 @@ export type MutationAddMeaningArgs = {
 
 export type MutationCreateLyricsArgs = {
   lyrics?: InputMaybe<CreateLyricsInput>;
+};
+
+
+export type MutationDeleteDraftArgs = {
+  draftId: Scalars['String']['input'];
 };
 
 
@@ -482,6 +488,13 @@ export type AddDraftMutationVariables = Exact<{
 
 
 export type AddDraftMutation = { __typename?: 'Mutation', addDraft?: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number, drafts: Array<{ __typename?: 'Draft', createdAt: string, picture?: string, soundtrack?: string, title: string, text: Array<{ __typename?: 'DraftText', index: number, line: string }> }> } };
+
+export type DeleteDraftMutationVariables = Exact<{
+  draftId: Scalars['String']['input'];
+}>;
+
+
+export type DeleteDraftMutation = { __typename?: 'Mutation', deleteDraft?: { __typename?: 'User', drafts: Array<{ __typename?: 'Draft', picture?: string, createdAt: string, soundtrack?: string, title: string, text: Array<{ __typename?: 'DraftText', index: number, line: string }> }> } };
 
 export type GetMeQueryVariables = Exact<{ [key: string]: never; }>;
 
