@@ -10,20 +10,23 @@ import {
 } from './src/context';
 import 'react-native-gesture-handler';
 import 'react-native-reanimated';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
 
 const App = () => {
   return (
-    <SafeAreaProvider>
-      <ApolloProvider client={client}>
-        <ToastContextProvider>
-          <ActionSheetProvider>
-            <AuthContextProvider>
-              <MainRoutes />
-            </AuthContextProvider>
-          </ActionSheetProvider>
-        </ToastContextProvider>
-      </ApolloProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{flex: 1}}>
+      <SafeAreaProvider>
+        <ApolloProvider client={client}>
+          <ToastContextProvider>
+            <ActionSheetProvider>
+              <AuthContextProvider>
+                <MainRoutes />
+              </AuthContextProvider>
+            </ActionSheetProvider>
+          </ToastContextProvider>
+        </ApolloProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 };
 

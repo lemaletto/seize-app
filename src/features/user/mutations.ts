@@ -54,6 +54,7 @@ const DELETE_DRAFT = gql`
   mutation DeleteDraft($draftId: String!) {
     deleteDraft(draftId: $draftId) {
       drafts {
+        id
         picture
         createdAt
         soundtrack

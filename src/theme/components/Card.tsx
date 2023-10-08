@@ -3,9 +3,9 @@ import {TouchableOpacity, View, ImageSourcePropType} from 'react-native';
 import Text from './Text';
 import tw from 'twrnc';
 import LinearGradient from 'react-native-linear-gradient';
-import {MotiImage} from 'moti';
-import Skeleton from './Skeleton';
 import {FallbackImage} from '../../shared/components';
+import {Swipeable} from 'react-native-gesture-handler';
+import Button from './Button';
 
 enum CardSize {
   Sm = 'sm',
@@ -24,6 +24,7 @@ type Props = {
   type?: 'title' | 'body';
   sideImage?: boolean;
   bottomText?: string;
+  swipeableCb?: () => void;
 };
 const Card = ({
   onPress,
@@ -34,6 +35,7 @@ const Card = ({
   bottomText,
   size = 'md',
   type = 'title',
+  swipeableCb,
 }: Props) => {
   const [loading, setLoading] = useState(false);
   const getCardSize = () => {
@@ -79,42 +81,63 @@ const Card = ({
     return image || '';
   };
 
+  const renderRightButtons = () => {
+    return (
+      <Button
+        icon="downloadOutline"
+        variant="danger"
+        style="w-full h-full"
+        onPress={() => swipeableCb && swipeableCb()}
+      />
+    );
+  };
+
+  const content = () => (
+    <View
+      style={tw`w-full h-full flex-row justify-center items-center rounded-lg overflow-hidden`}>
+      {image && (
+        <FallbackImage
+          sideImage={sideImage}
+          image={image}
+          resizeMode="cover"
+          blurRadius={10}
+          borderRadius={6}
+          style={`h-full w-full z-10 absolute left-0 top-0`}
+          loading={loading}
+          setLoading={setLoading}
+        />
+      )}
+      <LinearGradient
+        start={{x: 1, y: 0.1}}
+        end={{x: 0.1, y: 0.9}}
+        locations={[0.3, 0.9]}
+        colors={['#000000', '#020105']}
+        style={tw`w-full h-full absolute`}
+      />
+      <Text
+        type={getFontByType()}
+        style={`z-30 w-8/12 text-center absolute ${getTextStyleByType()}`}>
+        {text}
+      </Text>
+      {bottomText && (
+        <Text type="extraLight" style="absolute right-2 bottom-2 z-30">
+          {bottomText}
+        </Text>
+      )}
+    </View>
+  );
+
   return (
     <TouchableOpacity
       onPress={onPress}
       style={tw.style(`rounded-md h-[${getCardSize()}] w-full ${style || ''}`)}>
-      <View
-        style={tw`w-full h-full flex-row justify-center items-center rounded-lg overflow-hidden`}>
-        {image && (
-          <FallbackImage
-            sideImage={sideImage}
-            image={image}
-            resizeMode="cover"
-            blurRadius={10}
-            borderRadius={6}
-            style={`h-full w-full z-10 absolute left-0 top-0`}
-            loading={loading}
-            setLoading={setLoading}
-          />
-        )}
-        <LinearGradient
-          start={{x: 1, y: 0.1}}
-          end={{x: 0.1, y: 0.9}}
-          locations={[0.3, 0.9]}
-          colors={['#000000', '#020105']}
-          style={tw`w-full h-full absolute`}
-        />
-        <Text
-          type={getFontByType()}
-          style={`z-30 w-8/12 text-center absolute ${getTextStyleByType()}`}>
-          {text}
-        </Text>
-        {bottomText && (
-          <Text type="extraLight" style="absolute right-2 bottom-2 z-30">
-            {bottomText}
-          </Text>
-        )}
-      </View>
+      {swipeableCb ? (
+        <Swipeable cancelsTouchesInView renderRightActions={renderRightButtons}>
+          {content()}
+        </Swipeable>
+      ) : (
+        content()
+      )}
     </TouchableOpacity>
   );
 };
