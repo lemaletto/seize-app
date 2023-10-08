@@ -1,5 +1,19 @@
-import {Fragment, useCallback, useEffect, useMemo, useState} from 'react';
-import {View, ScrollView, RefreshControl} from 'react-native';
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import {
+  View,
+  ScrollView,
+  RefreshControl,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+  ActivityIndicator,
+} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
 import {
@@ -31,8 +45,12 @@ const FeedScreen = () => {
   const {bottom} = useSafeAreaInsets();
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [limit, setLimit] = useState<number>(20);
+  const scrollViewRef = useRef<ScrollView>(null);
+  const timeoutRef = useRef<NodeJS.Timeout>();
 
-  const [getFeed, {data: getFeedData, loading: feedLoading}] =
+  const [feed, setFeed] = useState<GetFeedResponse[]>();
+
+  const [getFeed, {loading: feedLoading, fetchMore: fetchMoreFeed}] =
     useLazyQuery<GetFeedQuery>(GET_FEED, {
       fetchPolicy: 'network-only',
     });
@@ -63,11 +81,15 @@ const FeedScreen = () => {
 
   const fetchFeed = async () => {
     try {
-      await getFeed({
+      const {data} = await getFeed({
         variables: {
           limit,
         },
       });
+
+      if (data?.getFeed) {
+        setFeed(data.getFeed as GetFeedResponse[]);
+      }
     } catch (error) {
       display('error', 'An Error Occured...');
     }
@@ -97,9 +119,20 @@ const FeedScreen = () => {
     })();
   }, []);
 
-  const feedData = useMemo(() => {
-    return (getFeedData?.getFeed || []) as GetFeedResponse[];
-  }, [getFeedData?.getFeed]);
+  useEffect(() => {
+    (async () => {
+      if (limit > 20 && !feedLoading) {
+        const {data} = await fetchMoreFeed({
+          variables: {
+            limit,
+          },
+        });
+        if (data.getFeed) {
+          setFeed(data.getFeed as GetFeedResponse[]);
+        }
+      }
+    })();
+  }, [limit, feedLoading]);
 
   const recommendedData = useMemo(() => {
     return getRecommendedProfileData?.getRecommendedProfile || [];
@@ -116,7 +149,7 @@ const FeedScreen = () => {
       ));
     }
 
-    if (!feedData || feedData.length === 0) {
+    if (!feed || feed.length === 0) {
       return (
         <View style={tw`items-center h-full gap-10`}>
           <Text>Start by adding new people !</Text>
@@ -124,7 +157,7 @@ const FeedScreen = () => {
       );
     }
 
-    return feedData.map(({lyrics, user}, index) =>
+    return feed.map(({lyrics, user}, index) =>
       lyrics && user ? (
         <LyricsPreview user={user} lyrics={lyrics} key={index} />
       ) : (
@@ -153,9 +186,29 @@ const FeedScreen = () => {
     );
   };
 
+  const handleScroll = async (
+    event: NativeSyntheticEvent<NativeScrollEvent>,
+  ) => {
+    const offsetY = event.nativeEvent.contentOffset.y;
+    const contentHeight = event.nativeEvent.contentSize.height;
+    const layoutHeight = event.nativeEvent.layoutMeasurement.height;
+
+    // Check if we have reached the end of the ScrollView
+    if (offsetY >= contentHeight - layoutHeight) {
+      clearTimeout(timeoutRef.current);
+
+      timeoutRef.current = setTimeout(async () => {
+        setLimit(prev => (prev += 20));
+      }, 1500);
+    }
+  };
+
   return (
     <Layout variant="secondary">
       <ScrollView
+        ref={scrollViewRef}
+        onScroll={handleScroll}
+        scrollEventThrottle={100}
         style={tw`mb-[${bottom + 50}]`}
         showsVerticalScrollIndicator={false}
         refreshControl={
@@ -199,7 +252,8 @@ const FeedScreen = () => {
               <Text type="semiBold" style="text-2xl mb-10">
                 Top Lyrics
               </Text>
-              <View style={tw`gap-6`}>{renderLyrics()}</View>
+              <View style={tw`gap-6 mb-3`}>{renderLyrics()}</View>
+              {feedLoading && <ActivityIndicator />}
             </View>
           </Gutter>
         </View>
