@@ -253,6 +253,11 @@ export type QueryGetLyricsArgs = {
 };
 
 
+export type QueryGetRecommendedProfileArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
 export type QueryGetUserByIdArgs = {
   userId: Scalars['String']['input'];
 };
@@ -351,7 +356,9 @@ export type GetFeedQueryVariables = Exact<{
 
 export type GetFeedQuery = { __typename?: 'Query', getFeed: Array<{ __typename?: 'GetFeedResponse', lyrics?: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, hashtags: Array<string>, locale: string, restricted: boolean, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string, accepted: boolean } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, createdAt?: string, likes: Array<string> }> }, user?: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number, drafts: Array<{ __typename?: 'Draft', createdAt: string, picture?: string, soundtrack?: string, title: string, id?: string, text: Array<{ __typename?: 'DraftText', index: number, line: string }> }> } }> };
 
-export type GetRecommendedProfileQueryVariables = Exact<{ [key: string]: never; }>;
+export type GetRecommendedProfileQueryVariables = Exact<{
+  limit?: InputMaybe<Scalars['Int']['input']>;
+}>;
 
 
 export type GetRecommendedProfileQuery = { __typename?: 'Query', getRecommendedProfile: Array<{ __typename?: 'User', id?: string, artistName: string, picture?: string, firstName?: string, lastName?: string }> };
@@ -495,7 +502,7 @@ export type DeleteDraftMutationVariables = Exact<{
 }>;
 
 
-export type DeleteDraftMutation = { __typename?: 'Mutation', deleteDraft?: { __typename?: 'User', drafts: Array<{ __typename?: 'Draft', picture?: string, createdAt: string, soundtrack?: string, title: string, text: Array<{ __typename?: 'DraftText', index: number, line: string }> }> } };
+export type DeleteDraftMutation = { __typename?: 'Mutation', deleteDraft?: { __typename?: 'User', drafts: Array<{ __typename?: 'Draft', id?: string, picture?: string, createdAt: string, soundtrack?: string, title: string, text: Array<{ __typename?: 'DraftText', index: number, line: string }> }> } };
 
 export type GetMeQueryVariables = Exact<{ [key: string]: never; }>;
 

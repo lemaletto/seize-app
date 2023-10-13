@@ -1,4 +1,4 @@
-import {View, ScrollView, TouchableOpacity} from 'react-native';
+import {View, TouchableOpacity, FlatList} from 'react-native';
 import tw from 'twrnc';
 import {Avatar, Text} from '../../../theme/components';
 import {useNavigation} from '@react-navigation/native';
@@ -11,8 +11,9 @@ import {useMe} from '../../../hooks';
 type Props = {
   recommended: GetRecommendedProfileQuery['getRecommendedProfile'];
   loading: boolean;
+  onEndReach: () => void;
 };
-const Recommended = ({recommended, loading}: Props) => {
+const Recommended = ({recommended, loading, onEndReach}: Props) => {
   const navigation = useNavigation<RootNavigationProp>();
   const {me} = useMe();
   const goToProfile = (userId: string) => {
@@ -26,16 +27,17 @@ const Recommended = ({recommended, loading}: Props) => {
     });
   };
   return (
-    <View>
+    <View style={tw`gap-3 mb-4`}>
       <Text type="semiBold" style="text-[18px] mx-4">
         Recommandé
       </Text>
-      <ScrollView
+      <FlatList
+        data={recommended}
+        onEndReached={onEndReach}
         horizontal
-        showsHorizontalScrollIndicator={false}
-        style={tw`mt-4`}>
-        {recommended.map((profile, id) => (
-          <Animated.View entering={FadeIn} exiting={FadeOut} key={id}>
+        keyExtractor={({id}) => id || ''}
+        renderItem={({item: profile}) => (
+          <Animated.View entering={FadeIn} exiting={FadeOut}>
             <TouchableOpacity
               style={tw`items-center`}
               onPress={() => profile.id && goToProfile(profile.id)}>
@@ -49,8 +51,8 @@ const Recommended = ({recommended, loading}: Props) => {
               </View>
             </TouchableOpacity>
           </Animated.View>
-        ))}
-      </ScrollView>
+        )}
+      />
     </View>
   );
 };

@@ -22,7 +22,7 @@ const Skeleton = ({width = 200, height = 15, style}: Props) => {
         withTiming(0.3, {
           duration: 1000,
         }),
-        withTiming(1, {
+        withTiming(0.4, {
           duration: 1000,
         }),
       ),

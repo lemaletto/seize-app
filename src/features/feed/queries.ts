@@ -17,8 +17,8 @@ const GET_FEED = gql`
 `;
 
 const GET_RECOMMENDED_PROFILE = gql`
-  query GetRecommendedProfile {
-    getRecommendedProfile {
+  query GetRecommendedProfile($limit: Int) {
+    getRecommendedProfile(limit: $limit) {
       id
       artistName
       picture

@@ -30,6 +30,7 @@ import {
   GetFeedResponse,
   GetRecommendedProfileQuery,
   GetTopLikedLyricsQuery,
+  User,
 } from '../generated';
 import {
   GET_FEED,
@@ -44,11 +45,18 @@ const FeedScreen = () => {
   const {display} = useToast();
   const {bottom} = useSafeAreaInsets();
   const [refreshing, setRefreshing] = useState<boolean>(false);
-  const [limit, setLimit] = useState<number>(20);
+
+  // limits
+  const [feedLimit, setFeedLimit] = useState<number>(20);
+  const [recommendedLimit, setRecommendedLimit] = useState<number>(20);
+
   const scrollViewRef = useRef<ScrollView>(null);
   const timeoutRef = useRef<NodeJS.Timeout>();
 
   const [feed, setFeed] = useState<GetFeedResponse[]>();
+  const [recommended, setRecommended] = useState<
+    GetRecommendedProfileQuery['getRecommendedProfile']
+  >([]);
 
   const [getFeed, {loading: feedLoading, fetchMore: fetchMoreFeed}] =
     useLazyQuery<GetFeedQuery>(GET_FEED, {
@@ -64,7 +72,10 @@ const FeedScreen = () => {
 
   const [
     getRecommendedProfile,
-    {data: getRecommendedProfileData, loading: getRecommendedProfileLoading},
+    {
+      loading: getRecommendedProfileLoading,
+      fetchMore: fetchMoreRecommendedProfile,
+    },
   ] = useLazyQuery<GetRecommendedProfileQuery>(GET_RECOMMENDED_PROFILE, {
     fetchPolicy: 'network-only',
   });
@@ -83,7 +94,7 @@ const FeedScreen = () => {
     try {
       const {data} = await getFeed({
         variables: {
-          limit,
+          limit: feedLimit,
         },
       });
 
@@ -97,7 +108,15 @@ const FeedScreen = () => {
 
   const fetchRecommendedProfile = async () => {
     try {
-      await getRecommendedProfile();
+      const {data} = await getRecommendedProfile({
+        variables: {
+          limit: recommendedLimit,
+        },
+      });
+
+      if (data?.getRecommendedProfile) {
+        setRecommended(data.getRecommendedProfile);
+      }
     } catch (error) {
       display('error', 'An Error Occured...');
     }
@@ -121,10 +140,10 @@ const FeedScreen = () => {
 
   useEffect(() => {
     (async () => {
-      if (limit > 20 && !feedLoading) {
+      if (feedLimit > 20 && !feedLoading) {
         const {data} = await fetchMoreFeed({
           variables: {
-            limit,
+            limit: feedLimit,
           },
         });
         if (data.getFeed) {
@@ -132,11 +151,22 @@ const FeedScreen = () => {
         }
       }
     })();
-  }, [limit, feedLoading]);
+  }, [feedLimit, feedLoading]);
 
-  const recommendedData = useMemo(() => {
-    return getRecommendedProfileData?.getRecommendedProfile || [];
-  }, [getRecommendedProfileData?.getRecommendedProfile]);
+  useEffect(() => {
+    (async () => {
+      if (recommendedLimit > 20 && !getRecommendedProfileLoading) {
+        const {data} = await fetchMoreRecommendedProfile({
+          variables: {
+            limit: recommendedLimit,
+          },
+        });
+        if (data.getRecommendedProfile) {
+          setRecommended(data.getRecommendedProfile || []);
+        }
+      }
+    })();
+  }, [feedLimit, feedLoading]);
 
   const topLikedLyrics = useMemo(() => {
     return getTopLikedLyricsData?.getTopLikedLyrics || null;
@@ -198,7 +228,7 @@ const FeedScreen = () => {
       clearTimeout(timeoutRef.current);
 
       timeoutRef.current = setTimeout(async () => {
-        setLimit(prev => (prev += 20));
+        setFeedLimit(prev => (prev += 20));
       }, 1500);
     }
   };
@@ -219,10 +249,14 @@ const FeedScreen = () => {
           />
         }>
         <View style={tw`mt-10`}>
-          {recommendedData.length > 0 && (
+          {recommended.length > 0 && (
             <Recommended
+              onEndReach={() => {
+                if (recommended.length < 20) return;
+                setRecommendedLimit(prev => (prev += 20));
+              }}
               loading={getRecommendedProfileLoading}
-              recommended={recommendedData}
+              recommended={recommended}
             />
           )}
           <View>
@@ -253,7 +287,7 @@ const FeedScreen = () => {
                 Top Lyrics
               </Text>
               <View style={tw`gap-6 mb-3`}>{renderLyrics()}</View>
-              {feedLoading && <ActivityIndicator />}
+              {feedLoading && <ActivityIndicator size={40} />}
             </View>
           </Gutter>
         </View>
