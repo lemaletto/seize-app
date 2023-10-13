@@ -1947,11 +1947,46 @@
       },
       {
         "kind": "OBJECT",
-        "name": "SearchResult",
+        "name": "SearchLyricsResponse",
         "description": null,
         "fields": [
           {
             "name": "lyrics",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Lyrics",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "user",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "SearchResult",
+        "description": null,
+        "fields": [
+          {
+            "name": "lyricsResult",
             "description": null,
             "args": [],
             "type": {
@@ -1962,7 +1997,7 @@
                 "name": null,
                 "ofType": {
                   "kind": "OBJECT",
-                  "name": "Lyrics",
+                  "name": "SearchLyricsResponse",
                   "ofType": null
                 }
               }

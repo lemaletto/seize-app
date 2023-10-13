@@ -3,6 +3,21 @@ import gql from 'graphql-tag';
 const SEARCH = gql`
   query Search($term: String!) {
     search(term: $term) {
+      lyricsResult {
+        user {
+          artistName
+        }
+        lyrics {
+          id
+          title
+          picture
+          categories
+          text {
+            line
+            index
+          }
+        }
+      }
       users {
         id
         firstName
@@ -10,18 +25,6 @@ const SEARCH = gql`
         picture
         artistName
         points
-      }
-      lyrics {
-        text {
-          line
-        }
-        userId
-        title
-        id
-        picture
-        likes
-        dislikes
-        categories
       }
     }
   }

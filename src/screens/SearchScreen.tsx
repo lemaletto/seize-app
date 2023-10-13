@@ -28,7 +28,9 @@ const SearchScreen = () => {
 
   // results
   const [users, setUsers] = useState<User[]>([]);
-  const [lyrics, setLyrics] = useState<Lyrics[]>([]);
+  const [lyricsResult, setLyricsResult] = useState<
+    SearchQuery['search']['lyricsResult']
+  >([]);
 
   const navigation = useNavigation<RootNavigationProp>();
   const [search, {error}] = useLazyQuery<SearchQuery, SearchQueryVariables>(
@@ -41,7 +43,7 @@ const SearchScreen = () => {
 
   const resetSearch = () => {
     setUsers([]);
-    setLyrics([]);
+    setLyricsResult([]);
   };
 
   const changeText = (text: string) => {
@@ -75,19 +77,19 @@ const SearchScreen = () => {
     });
   };
 
-  const renderLyrics = () => {
-    return lyrics.map((lyricsItem, index) => {
-      const lyricsMapped = lyricsItem as Lyrics;
+  const renderLyricsResult = () => {
+    return lyricsResult.map((lyricsItem, index) => {
       return (
         <SearchLyrics
           onPress={() => {
             navigation.navigate('LyricsScreen', {
               data: {
-                lyricsId: lyricsMapped.id,
+                lyricsId: lyricsItem.lyrics?.id,
               },
             });
           }}
-          lyrics={lyricsMapped}
+          lyrics={lyricsItem.lyrics as Lyrics}
+          user={lyricsItem.user as User}
           key={index}
         />
       );
@@ -115,11 +117,11 @@ const SearchScreen = () => {
           },
         });
 
-        const lyrics = data?.search.lyrics;
+        const lyricsResultData = data?.search.lyricsResult;
         const users = data?.search.users;
 
-        if (lyrics?.length) {
-          setLyrics(lyrics as Lyrics[]);
+        if (lyricsResultData?.length) {
+          setLyricsResult(lyricsResultData);
         }
 
         if (users?.length) {
@@ -163,9 +165,9 @@ const SearchScreen = () => {
           [1, 2, 3, 4, 5].map(item => (
             <Skeleton width="100%" height={70} key={item} />
           ))}
-        {renderLyrics()}
+        {renderLyricsResult()}
         {renderUsers()}
-        {!users.length && !lyrics.length && !loading && searchText && (
+        {!users.length && !lyricsResult.length && !loading && searchText && (
           <>
             <Text type="semiBold" style="text-center text-xl">
               No result

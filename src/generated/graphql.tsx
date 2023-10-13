@@ -272,9 +272,15 @@ export type QuerySearchArgs = {
   term: Scalars['String']['input'];
 };
 
+export type SearchLyricsResponse = {
+  __typename?: 'SearchLyricsResponse';
+  lyrics?: Maybe<Lyrics>;
+  user?: Maybe<User>;
+};
+
 export type SearchResult = {
   __typename?: 'SearchResult';
-  lyrics: Array<Maybe<Lyrics>>;
+  lyricsResult: Array<Maybe<SearchLyricsResponse>>;
   users: Array<Maybe<User>>;
 };
 
@@ -454,7 +460,7 @@ export type SearchQueryVariables = Exact<{
 }>;
 
 
-export type SearchQuery = { __typename?: 'Query', search: { __typename?: 'SearchResult', users: Array<{ __typename?: 'User', id?: string, firstName?: string, lastName?: string, picture?: string, artistName: string, points?: number }>, lyrics: Array<{ __typename?: 'Lyrics', userId: string, title: string, id?: string, picture: string, likes: Array<string>, dislikes: Array<string>, categories: Array<string>, text: Array<{ __typename?: 'Text', line: string }> }> } };
+export type SearchQuery = { __typename?: 'Query', search: { __typename?: 'SearchResult', lyricsResult: Array<{ __typename?: 'SearchLyricsResponse', user?: { __typename?: 'User', artistName: string }, lyrics?: { __typename?: 'Lyrics', id?: string, title: string, picture: string, categories: Array<string>, text: Array<{ __typename?: 'Text', line: string, index: number }> } }>, users: Array<{ __typename?: 'User', id?: string, firstName?: string, lastName?: string, picture?: string, artistName: string, points?: number }> } };
 
 export type MutationMutationVariables = Exact<{
   password: Scalars['String']['input'];

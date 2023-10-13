@@ -1,15 +1,16 @@
-import React from 'react';
+import React, {Fragment} from 'react';
 import tw from 'twrnc';
 import {View, Image, TouchableOpacity} from 'react-native';
 import {Badge, Text} from '../../../theme/components';
-import {Lyrics} from '../../../generated';
+import {Lyrics, User} from '../../../generated';
 
 type Props = {
   lyrics: Lyrics;
+  user: User;
   onPress: () => void;
 };
 
-const SearchLyrics = ({lyrics, onPress}: Props) => {
+const SearchLyrics = ({lyrics, user, onPress}: Props) => {
   return (
     <TouchableOpacity style={tw`flex-row h-20`} onPress={onPress}>
       <View style={tw`flex-2`}>
@@ -31,14 +32,27 @@ const SearchLyrics = ({lyrics, onPress}: Props) => {
           </Text>
         </View>
         <View style={tw`flex-row items-center`}>
+          <Text type="extraLight">{user.artistName}</Text>
+        </View>
+        <View style={tw`flex-row items-center`}>
           <Text type="thin" style="text-3">
             {lyrics.text.length} mesures
           </Text>
         </View>
         <View style={tw`flex-row items-center`}>
-          <Badge state="Active" text="Drill" style="mr-2" />
-          <Badge state="Active" text="Emotional" style="mr-2" />
-          <Badge state="Default" text="+10 more" style="mr-2" />
+          {lyrics.hashtags?.map((hT, index) =>
+            index < 2 ? (
+              <Badge key={index} state="Active" text={hT} style="mr-2" />
+            ) : (
+              <Fragment key={index} />
+            ),
+          )}
+          {lyrics.hashtags?.length > 2 && (
+            <Badge
+              state="Default"
+              text={`and ${lyrics.hashtags.length - 2} more`}
+            />
+          )}
         </View>
       </View>
     </TouchableOpacity>
