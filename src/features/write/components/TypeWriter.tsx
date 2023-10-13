@@ -86,6 +86,15 @@ const TypeWriter = () => {
     }
   };
 
+  useEffect(() => {
+    if (lyricsInput.soundtrack) {
+      if (soundLink) {
+        sound?.release();
+      }
+      setSoundLink(lyricsInput.soundtrack);
+    }
+  }, [lyricsInput.soundtrack]);
+
   const saveDraft = async () => {
     try {
       const picture = await uploadImageFromURI(

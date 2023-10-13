@@ -1,8 +1,8 @@
-import {View, Dimensions, ScrollView} from 'react-native';
+import {View, Dimensions, ScrollView, BackHandler} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {MotiImage} from 'moti';
 import LinearGradient from 'react-native-linear-gradient';
-import {useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
 import {Button, Skeleton, Text} from '../theme/components';
 import {
@@ -10,7 +10,11 @@ import {
   LyricsText,
   MeaningActionSheet,
 } from '../features/lyrics/components';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import {RootNavigationProp, RootParamProp} from '../types';
 import {useLazyQuery, useMutation} from '@apollo/client';
 import {GET_LYRICS_BY_ID, INCREASE_VIEW_COUNT} from '../features/lyrics';
@@ -59,12 +63,14 @@ const LyricsScreen = () => {
   }, [getLyricsByIdData?.getLyrics.user]);
 
   const goBack = () => {
+    sound?.release();
     const canGoBack = navigation.canGoBack();
     if (!canGoBack) {
       navigation.navigate('HomeScreen');
-      return;
+      return true;
     }
     navigation.goBack();
+    return true;
   };
 
   const handleMeaning = (lineIndex: number) => {
@@ -81,6 +87,17 @@ const LyricsScreen = () => {
       <MeaningActionSheet lyricsId={lyricsId || ''} line={currentLine} />,
     );
   };
+
+  useFocusEffect(
+    useCallback(() => {
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        goBack,
+      );
+
+      return () => backHandler.remove();
+    }, []),
+  );
 
   useEffect(() => {
     (async () => {
