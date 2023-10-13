@@ -33,7 +33,7 @@ import {
 import {useMutation} from '@apollo/client';
 import {ADD_DRAFT, GET_ME} from '../../user';
 import {FallbackImage} from '../../../shared/components';
-import {uploadImageFromURI} from '../../../lib';
+import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
 
 const TypeWriter = () => {
   const {bottom: bottomInset} = useSafeAreaInsets();
@@ -66,6 +66,7 @@ const TypeWriter = () => {
       });
       if (response[0] && response[0].uri) {
         setSoundLink(response[0].uri);
+        setCurrentLyricsInput('soundtrack', response[0].uri);
       }
     } catch (err: any) {
       if (err?.message && err.message.includes('canceled the document')) {
@@ -77,6 +78,7 @@ const TypeWriter = () => {
 
   const complete = async (): Promise<void> => {
     try {
+      sound?.release();
       setCurrentLyricsInput('text', textLines);
       nextStep();
     } catch (error) {
@@ -91,11 +93,16 @@ const TypeWriter = () => {
         me.id || '',
       );
 
+      let music = undefined;
+      if (lyricsInput.soundtrack) {
+        music = await uploadMusicFromURI(lyricsInput.soundtrack, me.id || '');
+      }
+
       const {data} = await addDraft({
         variables: {
           lyrics: {
             title: lyricsInput.title,
-            soundtrack: lyricsInput.soundtrack,
+            soundtrack: music,
             createdAt: new Date().toUTCString(),
             text: textLines.map(tL => ({line: tL.line, index: tL.index})),
             picture,

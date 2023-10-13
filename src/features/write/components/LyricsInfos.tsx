@@ -18,7 +18,7 @@ import {useActionSheet, useToast} from '../../../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useMutation} from '@apollo/client';
 import {CREATE_LYRICS, GET_ALL_LYRICS_BY_USERID} from '../../lyrics';
-import {uploadImageFromURI} from '../../../lib';
+import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
 
 const LyricsInfos = () => {
   const {lyricsInput, previousStep, setCurrentLyricsInput} =
@@ -56,13 +56,19 @@ const LyricsInfos = () => {
         lyricsInput.picture,
         me.id || '',
       );
+
+      let music = undefined;
+      if (lyricsInput.soundtrack) {
+        music = await uploadMusicFromURI(lyricsInput.soundtrack, me.id || '');
+      }
+
       await createLyrics({
         variables: {
           lyrics: {
             hashtags: lyricsInput.hashtags,
             picture,
             title: lyricsInput.title,
-            soundtrack: lyricsInput.soundtrack,
+            soundtrack: music,
             text: lyricsInput.text.map(text => ({
               index: text.index,
               line: text.line,

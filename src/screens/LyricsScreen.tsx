@@ -2,9 +2,9 @@ import {View, Dimensions, ScrollView} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {MotiImage} from 'moti';
 import LinearGradient from 'react-native-linear-gradient';
-import {useEffect, useMemo} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
-import {Skeleton, Text} from '../theme/components';
+import {Button, Skeleton, Text} from '../theme/components';
 import {
   LyricsHeader,
   LyricsText,
@@ -23,10 +23,13 @@ import {
   User,
 } from '../generated';
 import {useActionSheet, useToast} from '../context';
+import Sound from 'react-native-sound';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
   const route = useRoute<RootParamProp>();
+  const [sound, setSound] = useState<Sound>();
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const lyricsId = useMemo<string | undefined>(() => {
     return route.params?.data.lyricsId;
@@ -47,8 +50,8 @@ const LyricsScreen = () => {
     {data: getLyricsByIdData, loading: getLyricsByIdLoading},
   ] = useLazyQuery<GetLyricsQuery, GetLyricsQueryVariables>(GET_LYRICS_BY_ID);
 
-  const lyrics = useMemo<Lyrics>(() => {
-    return getLyricsByIdData?.getLyrics.lyrics as Lyrics;
+  const lyrics = useMemo<Lyrics | null>(() => {
+    return getLyricsByIdData?.getLyrics.lyrics as Lyrics | null;
   }, [getLyricsByIdData?.getLyrics.lyrics]);
 
   const user = useMemo<User | null>(() => {
@@ -65,7 +68,7 @@ const LyricsScreen = () => {
   };
 
   const handleMeaning = (lineIndex: number) => {
-    const currentLine = lyrics.text[lineIndex];
+    const currentLine = lyrics?.text[lineIndex];
     if (!currentLine) {
       return;
     }
@@ -110,6 +113,46 @@ const LyricsScreen = () => {
     return <></>;
   };
 
+  const playOrPause = () => {
+    if (!sound) {
+      return;
+    }
+
+    setIsPlaying(sound.isPlaying());
+    if (sound.isPlaying()) {
+      sound.pause();
+      return;
+    }
+
+    sound.play();
+  };
+
+  const resetSound = () => {
+    if (!sound) {
+      return;
+    }
+
+    sound.stop(() => {
+      setIsPlaying(true);
+      // Note: If you want to play a sound after stopping and rewinding it,
+      // it is important to call play() in a callback.
+      sound.play();
+      sound.pause();
+    });
+  };
+
+  useEffect(() => {
+    if (lyrics?.soundtrack) {
+      const sound = new Sound(lyrics?.soundtrack, '', error => {
+        if (error) {
+          console.log('Sound initialization error:', error);
+          return;
+        }
+        setSound(sound);
+      });
+    }
+  }, [lyrics?.soundtrack]);
+
   const handleLike = () => {};
 
   return (
@@ -143,15 +186,35 @@ const LyricsScreen = () => {
             onLikePress={handleLike}
             likeCount={lyrics?.likes.length || 0}
           />
+
           <View style={tw`w-8/12 mx-auto mb-5`}>
-            <Text type="semiBold" style="text-2xl text-center">
-              {user?.artistName}
-            </Text>
+            <View style={tw`flex-row gap-4 items-center justify-center`}>
+              {lyrics?.soundtrack && (
+                <Button
+                  variant="ghost"
+                  onPress={resetSound}
+                  style="flex-1"
+                  icon="skipBack"
+                />
+              )}
+              <Text type="semiBold" style="text-2xl text-center">
+                {user?.artistName}
+              </Text>
+              {lyrics?.soundtrack && (
+                <Button
+                  variant="ghost"
+                  onPress={playOrPause}
+                  style="flex-1"
+                  icon={isPlaying ? 'playOutline' : 'pause'}
+                />
+              )}
+            </View>
             <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#6e6e6e]`} />
             <Text type="light" style="text-xl text-center">
               {lyrics?.title}
             </Text>
           </View>
+
           {renderText()}
         </View>
       </ScrollView>
