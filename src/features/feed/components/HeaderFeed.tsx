@@ -34,7 +34,8 @@ const FeedHeader = () => {
           <Icon name="pen" style="text-sm text-white ml-2" />
         </View>
         <View style={tw`flex-row items-end gap-4  justify-end`}>
-          <Button
+          {/* // todo - feature notif */}
+          {/* <Button
             style="h-9 w-9 rounded-full"
             variant="quiet"
             icon="bell"
@@ -45,7 +46,7 @@ const FeedHeader = () => {
                 'Cette fonctionnalité sera bientôt implémentée',
               )
             }
-          />
+          /> */}
         </View>
       </View>
     </View>

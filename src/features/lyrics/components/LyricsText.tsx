@@ -1,6 +1,5 @@
 import React from 'react';
 import {useMemo, useState} from 'react';
-import {Tooltip} from '@rneui/themed';
 import tw from 'twrnc';
 import {View} from 'react-native';
 import {Text} from '../../../theme/components';
@@ -27,7 +26,7 @@ const LyricsText = ({lyrics, shrink = false, onSelectLine}: Props) => {
   return (
     <View>
       {lyrics.text.map((textItem, id) => (
-        <View key={id}>
+        <View style={tw`w-full`} key={id}>
           {expand ? (
             <>
               {id <= THRESHOLD ? (
@@ -56,24 +55,20 @@ const LyricsText = ({lyrics, shrink = false, onSelectLine}: Props) => {
             </>
           ) : (
             <View style={tw`mb-5`}>
-              <Tooltip
-                withPointer={false}
-                backgroundColor="#0a0926"
-                onOpen={() => setOpen(true)}
-                onClose={() => setOpen(false)}
-                visible={open}
-                withOverlay
-                popover={<Text>{textItem.meaning?.description}</Text>}>
-                <Text
-                  type="dark"
-                  shadow={!!textItem.meaning?.accepted}
-                  style="text-xl text-white"
-                  onPress={() =>
-                    handler(textItem.index, textItem.meaning?.accepted || false)
-                  }>
-                  {textItem.line}
-                </Text>
-              </Tooltip>
+              {open && (
+                <View style={tw`absolute z-30 top-0 right-0 bg-red-400`}>
+                  <Text>{textItem.meaning?.description}</Text>
+                </View>
+              )}
+              <Text
+                type="dark"
+                shadow={!!textItem.meaning?.accepted}
+                style="text-xl text-white relative"
+                onPress={() =>
+                  handler(textItem.index, textItem.meaning?.accepted || false)
+                }>
+                {textItem.line}
+              </Text>
             </View>
           )}
         </View>

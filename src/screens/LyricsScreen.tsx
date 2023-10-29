@@ -85,6 +85,8 @@ const LyricsScreen = () => {
 
     return showActionSheet(
       <MeaningActionSheet lyricsId={lyricsId || ''} line={currentLine} />,
+      undefined,
+      {height: 'xl'},
     );
   };
 
@@ -125,7 +127,8 @@ const LyricsScreen = () => {
     }
 
     if (lyrics) {
-      return <LyricsText onSelectLine={handleMeaning} lyrics={lyrics} />;
+      // todo - handle meaning here
+      return <LyricsText onSelectLine={() => {}} lyrics={lyrics} />;
     }
     return <></>;
   };
@@ -160,6 +163,7 @@ const LyricsScreen = () => {
 
   useEffect(() => {
     if (lyrics?.soundtrack) {
+      setIsPlaying(true);
       const sound = new Sound(lyrics?.soundtrack, '', error => {
         if (error) {
           console.log('Sound initialization error:', error);

@@ -13,7 +13,7 @@ const Header = ({onBackPress, onLikePress, likeCount}: Props) => {
   return (
     <View style={tw`flex-row justify-between w-full items-center h-10`}>
       <TouchableOpacity onPress={onBackPress}>
-        <Icon name="chevronBack" size={30} />
+        <Icon name="chevronBack" size={20} />
       </TouchableOpacity>
       <View style={tw`items-center gap-1`}>
         <Icon name="heartOutline" />
