@@ -106,6 +106,7 @@ const Button = ({
         style={tw`w-full h-full rounded-lg ${
           disabled ? 'bg-transparent' : ''
         } flex-row flex-row p-2 ${getGradientStyleByVariant()}`}>
+        {loading && <ActivityIndicator color="white" />}
         {image && !loading && (
           <Image
             resizeMode="cover"
@@ -121,13 +122,9 @@ const Button = ({
               color={active ? '#615eff' : 'white'}
             />
           )}
-          {text && (
+          {!loading && text && (
             <View style={tw`h-full items-center justify-center`}>
-              {loading ? (
-                <ActivityIndicator color="white" />
-              ) : (
-                <Text style={`${disabled ? 'text-gray-500' : ''}`}>{text}</Text>
-              )}
+              <Text style={`${disabled ? 'text-gray-500' : ''}`}>{text}</Text>
             </View>
           )}
         </View>

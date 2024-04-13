@@ -1,10 +1,11 @@
 import React, {useCallback, useEffect, useState} from 'react';
-import {Dimensions, FlatList, SafeAreaView} from 'react-native';
+import {FlatList, SafeAreaView} from 'react-native';
 import DocumentPicker from 'react-native-document-picker';
 import Sound from 'react-native-sound';
 import {View} from 'react-native';
 import tw from 'twrnc';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {
   Text,
   Button,
@@ -31,7 +32,6 @@ import {
 } from '../../../generated';
 import {useMutation} from '@apollo/client';
 import {ADD_DRAFT, GET_ME} from '../../user';
-import {FallbackImage} from '../../../shared/components';
 import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
 
 const TypeWriter = () => {
@@ -54,6 +54,8 @@ const TypeWriter = () => {
   const [sound, setSound] = useState<Sound>();
   const [isPlaying, setIsPlaying] = useState(false);
   const {me} = useMe();
+
+  const {bottom: bottomInset, top: topInset} = useSafeAreaInsets();
 
   const handleDocumentSelection = useCallback(async () => {
     try {
@@ -333,42 +335,43 @@ const TypeWriter = () => {
   return (
     <Gutter>
       <HideKeyboard>
-        <SafeAreaView style={tw`flex-1`}>
-          <View style={tw`flex-1 gap-3`}>
-            <View style={tw`flex-1`}>
-              <FlatList
-                showsVerticalScrollIndicator={false}
-                scrollEnabled
-                ListHeaderComponent={renderHeader()}
-                data={textLines}
-                keyExtractor={lineItem =>
-                  `${
-                    lineItem?.index !== undefined
-                      ? lineItem?.index
-                      : Math.floor(Math.random() * 1000)
-                  }`
-                }
-                renderItem={({item: lineItem}) => (
-                  <Animated.View entering={FadeIn} exiting={FadeOut}>
-                    <Input
-                      ref={refs[lineItem.index]}
-                      variant="secondary"
-                      onFocus={() => selectLine(lineItem.index)}
-                      placeholder="Enter your line here"
-                      onChangeText={line => editLine(line, lineItem.index)}
-                      onSubmitEditing={nextLine}
-                      blurOnSubmit={false}
-                      value={lineItem.line}
-                      placeholderTextColor="#a5b5bd"
-                      onKeyPress={handleKeyPressed}
-                      autoCorrect={false}
-                    />
-                  </Animated.View>
-                )}
-              />
-            </View>
+        <View style={tw`flex-1 gap-3 mt-[${topInset}]px`}>
+          <View style={tw`flex-1`}>
+            <FlatList
+              showsVerticalScrollIndicator={false}
+              scrollEnabled
+              ListHeaderComponent={renderHeader()}
+              data={textLines}
+              keyExtractor={lineItem =>
+                `${
+                  lineItem?.index !== undefined
+                    ? lineItem?.index
+                    : Math.floor(Math.random() * 1000)
+                }`
+              }
+              renderItem={({item: lineItem, index}) => (
+                <Animated.View entering={FadeIn} exiting={FadeOut}>
+                  <Input
+                    ref={refs[lineItem.index]}
+                    variant="secondary"
+                    onFocus={() => selectLine(lineItem.index)}
+                    placeholder="Enter your line here"
+                    onChangeText={line => editLine(line, lineItem.index)}
+                    onSubmitEditing={nextLine}
+                    blurOnSubmit={false}
+                    value={lineItem.line}
+                    placeholderTextColor="#a5b5bd"
+                    onKeyPress={handleKeyPressed}
+                    autoCorrect={false}
+                  />
+                  {index === textLines.length - 1 && (
+                    <View style={tw`h-[${bottomInset}]px`} />
+                  )}
+                </Animated.View>
+              )}
+            />
           </View>
-        </SafeAreaView>
+        </View>
       </HideKeyboard>
     </Gutter>
   );

@@ -266,6 +266,7 @@ const FeedScreen = () => {
             <Card
               image={imgs.dark_room}
               sideImage
+              // todo - navigation.navigate('WriteScreen')
               onPress={() => display('error', 'dzadaz', 'oh non encore...')}
               text="ÉCRIRE"
             />

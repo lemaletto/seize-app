@@ -62,7 +62,7 @@ const ActionSheetComponent = ({
                     style="absolute top-2 w-1/5"
                   />
                 </View>
-                <View style={tw`flex-1`}>{children}</View>
+                <View style={tw`flex-1 mb-10`}>{children}</View>
               </Gutter>
             </BlurView>
           </TouchableOpacity>
