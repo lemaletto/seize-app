@@ -1,3 +1,5 @@
+import {StyleSheet} from 'react-native';
+import {BlurView} from '@react-native-community/blur';
 import {
   BottomTabNavigationOptions,
   createBottomTabNavigator,
@@ -20,16 +22,27 @@ const HomeTabNavigator = () => {
     tabBarIcon: props => <HomeIcons {...props} route={route} />,
     tabBarStyle: {
       position: 'absolute',
-      bottom: 0,
-      backgroundColor: '#040509',
       borderTopColor: 'transparent',
       borderTopLeftRadius: 20,
       borderTopRightRadius: 20,
       marginHorizontal: '2%',
       shadowColor: '#0c0c29',
+      backgroundColor: '#140d0d5b',
       shadowOpacity: 0.6,
       shadowRadius: 10,
     },
+    tabBarBackground: () => (
+      <BlurView
+        blurRadius={10}
+        blurAmount={10}
+        blurType="dark"
+        style={{
+          // ...StyleSheet.absoluteFillObject,
+          top: 10,
+          backgroundColor: 'transparent',
+        }}
+      />
+    ),
     tabBarShowLabel: false,
     tabBarHideOnKeyboard: true,
   });

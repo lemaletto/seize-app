@@ -9,6 +9,7 @@ import {
 import tw from 'twrnc';
 import Gutter from './Gutter';
 import Button from './Button';
+import {BlurView} from '@react-native-community/blur';
 
 type Props = {
   visible: boolean;
@@ -50,20 +51,20 @@ const ActionSheetComponent = ({
           <TouchableOpacity
             activeOpacity={1}
             onPress={e => e.stopPropagation()}
-            style={tw`bg-black rounded-t-lg z-20 ${getHeight()} pt-5 pb-10 absolute bottom-0 left-0 w-full`}>
-            <View>
+            style={tw`rounded-t-lg z-20 ${getHeight()} pt-5  absolute bottom-0 left-0 w-full`}>
+            <BlurView blurAmount={0} style={tw`rounded-lg`}>
               <Gutter>
                 <View style={tw`h-10 items-end mb-5`}>
                   <Button
                     onPress={hideActionSheet}
                     icon="cross"
                     variant="ghost"
-                    style="absolute top-0 w-1/5"
+                    style="absolute top-2 w-1/5"
                   />
                 </View>
                 <View style={tw`flex-1`}>{children}</View>
               </Gutter>
-            </View>
+            </BlurView>
           </TouchableOpacity>
         </TouchableOpacity>
       </KeyboardAvoidingView>

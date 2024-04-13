@@ -14,10 +14,10 @@ const generateRandomImage = async () => {
     );
 
     const json = await res.json();
-    return (json?.links?.download as string) || '';
+    return (json?.links?.download as string) || null;
   } catch (error) {
-    console.error(error);
-    throw error;
+    console.error({error});
+    return null;
   }
 };
 
@@ -32,8 +32,8 @@ const getImageFromGallery = async () => {
     }
     return null;
   } catch (error) {
-    console.error(error);
-    throw error;
+    console.error({error});
+    return null;
   }
 };
 

@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import Text from './Text';
+import {StyleSheet, View} from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -7,8 +7,15 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {VibrancyView} from '@react-native-community/blur';
+import Text from './Text';
+import LinearGradient from 'react-native-linear-gradient';
+import tw from 'twrnc';
+import {TouchableOpacity} from 'react-native-gesture-handler';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
+
+const AnimatedBlurView = Animated.createAnimatedComponent(VibrancyView);
 
 type Props = {
   type: `${ToastType}`;
@@ -37,7 +44,7 @@ const Toast = ({type, title, message}: Props) => {
       case 'warning':
         return '#c83d3b';
       case 'error':
-        return '#000000';
+        return '#ffffff';
     }
   };
   const style = useAnimatedStyle(() => {
@@ -58,31 +65,47 @@ const Toast = ({type, title, message}: Props) => {
   }, [mounted]);
 
   return (
-    <Animated.View
-      style={[
-        {
-          backgroundColor: getBackgroundColorByType(),
-          margin: 30,
-          position: 'absolute',
-          zIndex: 30,
-          paddingVertical: 20,
-          marginHorizontal: '10%',
-          borderRadius: 10,
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexDirection: 'column',
-          width: '80%',
-        },
-        style,
-      ]}>
-      <Text style="text-white mb-1" type="semiBold">
-        {title}
-      </Text>
-      {message && (
-        <Text style="text-white text-center text-xs w-10/12">{message}</Text>
-      )}
-    </Animated.View>
+    <AnimatedBlurView blurAmount={0} style={[styles.blurView, style]}>
+      <LinearGradient
+        start={{x: 1, y: 0.1}}
+        end={{x: 0.1, y: 0.9}}
+        locations={[0.3, 0.9]}
+        style={styles.content}
+        colors={['#060ee9', '#021195']}>
+        <View style={styles.content}>
+          <Text style="text-white mb-1 " type="semiBold">
+            {title}
+          </Text>
+          {message && (
+            <Text style="text-white text-center text-xs w-10/12">
+              {message}
+            </Text>
+          )}
+        </View>
+      </LinearGradient>
+    </AnimatedBlurView>
   );
 };
+
+const styles = StyleSheet.create({
+  blurView: {
+    margin: 30,
+    position: 'absolute',
+    zIndex: 30,
+    marginHorizontal: '10%',
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'column',
+    width: '80%',
+  },
+  content: {
+    alignItems: 'center',
+    paddingVertical: 10,
+    width: '100%',
+    height: '100%',
+    position: 'relative',
+  },
+});
 
 export default Toast;

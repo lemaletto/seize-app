@@ -4,7 +4,6 @@ import DocumentPicker from 'react-native-document-picker';
 import Sound from 'react-native-sound';
 import {View} from 'react-native';
 import tw from 'twrnc';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {
   Text,
@@ -36,10 +35,8 @@ import {FallbackImage} from '../../../shared/components';
 import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
 
 const TypeWriter = () => {
-  const {bottom: bottomInset} = useSafeAreaInsets();
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
     useTypeWriterContext();
-  const [imageLoading, setImageLoading] = useState(false);
   const [addDraft, {loading: addDraftLoading, error: addDraftError}] =
     useMutation<AddDraftMutation, AddDraftMutationVariables>(ADD_DRAFT);
   const {showActionSheet, hideActionSheet} = useActionSheet();
@@ -112,7 +109,7 @@ const TypeWriter = () => {
           lyrics: {
             title: lyricsInput.title,
             soundtrack: music,
-            createdAt: new Date().toUTCString(),
+            createdAt: new Date().toString(),
             text: textLines.map(tL => ({line: tL.line, index: tL.index})),
             picture,
           },
@@ -159,7 +156,9 @@ const TypeWriter = () => {
         break;
       case 'randomImage':
         const imageGenerated = await generateRandomImage();
-        setCurrentLyricsInput('picture', imageGenerated || '');
+        if (imageGenerated) {
+          setCurrentLyricsInput('picture', imageGenerated || '');
+        }
         break;
       case 'music':
         await handleDocumentSelection();
@@ -194,7 +193,7 @@ const TypeWriter = () => {
   };
 
   const getSavedDisabledState = () => {
-    return textLines.length <= 5 || lyricsInput.title.length === 0;
+    return textLines.length <= 5 || !!!lyricsInput.title;
   };
 
   const getDraftDisabledState = () => {
@@ -244,7 +243,24 @@ const TypeWriter = () => {
   const renderHeader = () => {
     return (
       <View style={tw`gap-3`}>
-        <View style={tw`flex-row justify-end items-center`}>
+        <View style={tw`flex-row justify-end items-center gap-4`}>
+          <Button
+            disabled={getSavedDisabledState()}
+            iconSize={15}
+            style="w-9 h-9 rounded-full"
+            variant="primary"
+            onPress={complete}
+            icon="check"
+          />
+          <Button
+            disabled={getDraftDisabledState()}
+            iconSize={15}
+            style="w-9 h-9 rounded-full"
+            variant="quiet"
+            onPress={saveDraft}
+            loading={addDraftLoading}
+            icon="pencil"
+          />
           <Button
             iconSize={15}
             style="w-9 h-9 rounded-full"
@@ -301,6 +317,9 @@ const TypeWriter = () => {
           if (success) {
             console.log('Sound played successfully');
             // todo - add this soundlink to s3
+            if (me.id) {
+              uploadMusicFromURI(soundLink, me.id);
+            }
             setCurrentLyricsInput('soundtrack', soundLink);
             return;
           }
@@ -312,91 +331,46 @@ const TypeWriter = () => {
   }, [soundLink]);
 
   return (
-    <>
-      <View
-        style={tw`absolute h-[${
-          Dimensions.get('window').height
-        }px] w-full top-0 left-0 bg-black`}
-      />
-      <FallbackImage
-        onError={() => {
-          display(
-            'error',
-            'Impossible de récupérer cette image',
-            'Veuillez en sélectionner une autre',
-          );
-        }}
-        image={lyricsInput.picture}
-        resizeMode="cover"
-        blurRadius={20}
-        style={`absolute h-[${
-          Dimensions.get('window').height
-        }px] w-full top-0 left-0`}
-        loading={imageLoading}
-        setLoading={setImageLoading}
-      />
-      <Gutter>
-        <HideKeyboard>
-          <SafeAreaView style={tw`flex-1`}>
-            <View style={tw`flex-1 gap-3`}>
-              <View style={tw`flex-1`}>
-                <FlatList
-                  showsVerticalScrollIndicator={false}
-                  scrollEnabled
-                  ListHeaderComponent={renderHeader()}
-                  data={textLines}
-                  keyExtractor={lineItem =>
-                    `${
-                      lineItem?.index !== undefined
-                        ? lineItem?.index
-                        : Math.floor(Math.random() * 1000)
-                    }`
-                  }
-                  renderItem={({item: lineItem}) => (
-                    <Animated.View entering={FadeIn} exiting={FadeOut}>
-                      <Input
-                        ref={refs[lineItem.index]}
-                        variant="secondary"
-                        onFocus={() => selectLine(lineItem.index)}
-                        placeholder="Enter your line here"
-                        onChangeText={line => editLine(line, lineItem.index)}
-                        onSubmitEditing={nextLine}
-                        blurOnSubmit={false}
-                        value={lineItem.line}
-                        placeholderTextColor="#a5b5bd"
-                        onKeyPress={handleKeyPressed}
-                        autoCorrect={false}
-                      />
-                    </Animated.View>
-                  )}
-                />
-              </View>
-              <View
-                style={tw`flex-row mb-[${
-                  bottomInset + 20
-                }px] gap-3 items-center justify-center`}>
-                <Button
-                  disabled={getDraftDisabledState()}
-                  loading={addDraftLoading}
-                  variant="quiet"
-                  onPress={saveDraft}
-                  text="Enregistrer"
-                  style="rounded-xl flex-1"
-                />
-
-                <Button
-                  disabled={getSavedDisabledState()}
-                  variant="primary"
-                  onPress={complete}
-                  text="GO"
-                  style="rounded-xl flex-1"
-                />
-              </View>
+    <Gutter>
+      <HideKeyboard>
+        <SafeAreaView style={tw`flex-1`}>
+          <View style={tw`flex-1 gap-3`}>
+            <View style={tw`flex-1`}>
+              <FlatList
+                showsVerticalScrollIndicator={false}
+                scrollEnabled
+                ListHeaderComponent={renderHeader()}
+                data={textLines}
+                keyExtractor={lineItem =>
+                  `${
+                    lineItem?.index !== undefined
+                      ? lineItem?.index
+                      : Math.floor(Math.random() * 1000)
+                  }`
+                }
+                renderItem={({item: lineItem}) => (
+                  <Animated.View entering={FadeIn} exiting={FadeOut}>
+                    <Input
+                      ref={refs[lineItem.index]}
+                      variant="secondary"
+                      onFocus={() => selectLine(lineItem.index)}
+                      placeholder="Enter your line here"
+                      onChangeText={line => editLine(line, lineItem.index)}
+                      onSubmitEditing={nextLine}
+                      blurOnSubmit={false}
+                      value={lineItem.line}
+                      placeholderTextColor="#a5b5bd"
+                      onKeyPress={handleKeyPressed}
+                      autoCorrect={false}
+                    />
+                  </Animated.View>
+                )}
+              />
             </View>
-          </SafeAreaView>
-        </HideKeyboard>
-      </Gutter>
-    </>
+          </View>
+        </SafeAreaView>
+      </HideKeyboard>
+    </Gutter>
   );
 };
 

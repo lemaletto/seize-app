@@ -5,7 +5,7 @@ enum StorageKey {
   FirstConnection = 'firstConnection',
 }
 
-const getData = async (type: string) => {
+const getData = async (type: `${StorageKey}`) => {
   try {
     return await AsyncStorage.getItem(type);
   } catch (error) {
@@ -13,7 +13,7 @@ const getData = async (type: string) => {
   }
 };
 
-const removeData = async (type: string) => {
+const removeData = async (type: `${StorageKey}`) => {
   try {
     return await AsyncStorage.removeItem(type);
   } catch (error) {
@@ -21,7 +21,7 @@ const removeData = async (type: string) => {
   }
 };
 
-const storeData = async (type: string, value: string) => {
+const storeData = async (type: `${StorageKey}`, value: string) => {
   try {
     const data = await getData(type);
     if (data) {

@@ -1,6 +1,5 @@
 import {View, Platform} from 'react-native';
 import {Input, Button, Text, Layout, HideKeyboard} from '../theme/components';
-// import * as Location from 'expo-location';
 import tw from 'twrnc';
 import {RootNavigationProp} from '../types';
 import {COLORFUL_IMG} from '../theme/constant';
@@ -23,14 +22,23 @@ const RegisterScreen = () => {
   const [credential, setCredential] = useState<
     MutationSignUpArgs['signUpInput']
   >({
-    email: '',
-    password: '',
-    artistName: '',
-    location: '',
+    email: 'xand974@gmail.com',
+    password: '123123',
+    artistName: 'xand974',
   });
   const {display} = useToast();
 
+  const validateEmail = (email: string) => {
+    return String(email)
+      .toLowerCase()
+      .match(
+        /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
+      );
+  };
+
   const [getMe] = useLazyQuery<GetMeQuery, GetMeQueryVariables>(GET_ME);
+
+  const [inputError, setInputError] = useState(false);
 
   const [signUp, {loading}] = useMutation<
     SignUpMutation,
@@ -38,7 +46,13 @@ const RegisterScreen = () => {
   >(SIGN_UP);
 
   const handleSignUp = async () => {
-    const {email, artistName, password, location} = credential;
+    const {email, artistName, password} = credential;
+
+    if (!email || !validateEmail(email) || !artistName || !password) {
+      setInputError(true);
+      return;
+    }
+
     try {
       const {data} = await signUp({
         variables: {
@@ -46,7 +60,6 @@ const RegisterScreen = () => {
             artistName,
             email,
             password,
-            location,
             platform: Platform.OS,
             locale: getSystemLocale(),
           },
@@ -58,16 +71,19 @@ const RegisterScreen = () => {
         return display(
           'error',
           'Authentication Error',
-          'Cannot create an account',
+          'Cannot create an account, try to sign in',
         );
       }
       await storeData('token', token);
       await getMe();
 
       return navigation.navigate('GetStartedScreen');
-    } catch (error) {
-      display('error', 'An Error Occured', 'please try later');
-      throw error;
+    } catch (error: any) {
+      let message = 'please try later';
+      if (error?.message?.match(/USER_EXISTS/)) {
+        message = 'Utilisateur existant';
+      }
+      display('error', 'An Error Occured', message);
     }
   };
 
@@ -76,8 +92,8 @@ const RegisterScreen = () => {
   };
 
   const changeText = (
-    name: keyof MutationSignUpArgs['signUpInput'],
     text: string,
+    name: keyof MutationSignUpArgs['signUpInput'],
   ) => {
     if (!name) return;
     setCredential(prev => ({
@@ -86,22 +102,18 @@ const RegisterScreen = () => {
     }));
   };
 
-  // useEffect(() => {
-  //   (async () => {
-  //     let {status} = await Location.requestForegroundPermissionsAsync();
-  //     if (status !== 'granted') {
-  //       display(
-  //         'warning',
-  //         'If tou want to have custom lyrics based on your language, please accept to share your location'
-  //       );
-  //       return;
-  //     }
+  const onFocus = () => {
+    inputError && setInputError(false);
+  };
 
-  //     const location = await Location.getCurrentPositionAsync({});
-  //     const address = await Location.reverseGeocodeAsync(location.coords);
-  //     changeText('location', address[0].isoCountryCode || '');
-  //   })();
-  // }, []);
+  const onChangeText = (
+    text: string,
+    name: keyof MutationSignUpArgs['signUpInput'],
+  ) => {
+    inputError && setInputError(false);
+
+    changeText(text, name);
+  };
 
   return (
     <Layout variant="primary" image={COLORFUL_IMG}>
@@ -113,24 +125,30 @@ const RegisterScreen = () => {
 
           <View style={tw`mt-10 w-full gap-5`}>
             <Input
-              onChangeText={t => changeText('email', t)}
+              onChangeText={t => onChangeText(t, 'email')}
               value={credential.email}
               title="Email"
               placeholder="je@gmail.fr"
+              onFocus={onFocus}
+              error={inputError}
             />
             <Input
-              onChangeText={t => changeText('artistName', t)}
+              onChangeText={t => onChangeText(t, 'artistName')}
               value={credential.artistName}
               title="Nom d'artiste"
               type="text"
               placeholder="sunly"
+              onFocus={onFocus}
+              error={inputError}
             />
             <Input
-              onChangeText={t => changeText('password', t)}
+              onChangeText={t => onChangeText(t, 'password')}
               value={credential.password}
               title="Mot de passe"
               type="password"
               placeholder="****"
+              onFocus={onFocus}
+              error={inputError}
             />
             <Button
               loading={loading}

@@ -95,9 +95,7 @@ const ProfileScreen = () => {
   return (
     <Layout variant="secondary">
       <Gutter>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          style={tw`mb-[${bottomInset + 50}]`}>
+        <ScrollView showsVerticalScrollIndicator={false}>
           <View>
             {/* Header */}
             <View style={tw`w-full items-center mt-[${topInset}px]`}>
@@ -157,7 +155,9 @@ const ProfileScreen = () => {
               </View>
             </View>
             {/* Body */}
-            <View style={tw`gap-6 flex-1`}>{renderLyrics()}</View>
+            <View style={tw`gap-6 flex-1 mb-[${bottomInset}px]`}>
+              {renderLyrics()}
+            </View>
           </View>
         </ScrollView>
       </Gutter>

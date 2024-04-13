@@ -4,12 +4,22 @@ import {COLORFUL_IMG} from '../theme/constant';
 import tw from 'twrnc';
 import {storeData} from '../services';
 import {useAuthContext} from '../context';
+import {useEffect} from 'react';
 
 const GetStarted = () => {
   const {setIsLoggedIn} = useAuthContext();
 
+  useEffect(() => {
+    (async () => {
+      await start();
+    })();
+  }, []);
+
   const start = async () => {
     await storeData('firstConnection', 'true');
+  };
+
+  const goToFeed = () => {
     setIsLoggedIn(true);
   };
 
@@ -29,7 +39,7 @@ const GetStarted = () => {
         </Text>
         <Button
           text="Get Started"
-          onPress={start}
+          onPress={goToFeed}
           variant="gradientPrimary"
           style="h-10 rounded-md shadow-lg"
         />

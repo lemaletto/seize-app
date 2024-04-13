@@ -53,8 +53,8 @@ const DraftActionSheet = ({onSelectDraft}: Props) => {
         <Text type="semiBold" style="text-[20px] mb-9">
           Vos brouillons
         </Text>
-        {[1, 2, 3, 4].map(item => (
-          <Skeleton height={200} width="100%" key={item} />
+        {[1, 2, 3].map(item => (
+          <Skeleton height={100} width="100%" key={item} />
         ))}
       </View>
     );

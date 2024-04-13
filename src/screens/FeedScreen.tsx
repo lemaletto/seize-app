@@ -198,7 +198,11 @@ const FeedScreen = () => {
 
   const renderTopLikedLyrics = () => {
     if (getTopLikedLyricsLoading) {
-      return <Skeleton height={10} width="100%" />;
+      return (
+        <View style={tw`w-1/2 mx-auto`}>
+          <Skeleton height={10} width="100%" />
+        </View>
+      );
     }
 
     if (topLikedLyrics && topLikedLyrics.lyrics) {
@@ -216,30 +220,29 @@ const FeedScreen = () => {
     );
   };
 
-  const handleScroll = async (
-    event: NativeSyntheticEvent<NativeScrollEvent>,
-  ) => {
-    const offsetY = event.nativeEvent.contentOffset.y;
-    const contentHeight = event.nativeEvent.contentSize.height;
-    const layoutHeight = event.nativeEvent.layoutMeasurement.height;
+  // const handleScroll = async (
+  //   event: NativeSyntheticEvent<NativeScrollEvent>,
+  // ) => {
+  //   const offsetY = event.nativeEvent.contentOffset.y;
+  //   const contentHeight = event.nativeEvent.contentSize.height;
+  //   const layoutHeight = event.nativeEvent.layoutMeasurement.height;
 
-    // Check if we have reached the end of the ScrollView
-    if (offsetY >= contentHeight - layoutHeight) {
-      clearTimeout(timeoutRef.current);
+  //   // Check if we have reached the end of the ScrollView
+  //   if (offsetY >= contentHeight - layoutHeight) {
+  //     clearTimeout(timeoutRef.current);
 
-      timeoutRef.current = setTimeout(async () => {
-        setFeedLimit(prev => (prev += 20));
-      }, 1500);
-    }
-  };
+  //     timeoutRef.current = setTimeout(async () => {
+  //       setFeedLimit(prev => (prev += 20));
+  //     }, 1500);
+  //   }
+  // };
 
   return (
     <Layout variant="secondary">
       <ScrollView
         ref={scrollViewRef}
-        onScroll={handleScroll}
+        // onScroll={handleScroll}
         scrollEventThrottle={100}
-        style={tw`mb-[${bottom + 50}]`}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
@@ -263,7 +266,7 @@ const FeedScreen = () => {
             <Card
               image={imgs.dark_room}
               sideImage
-              onPress={() => navigation.navigate('WriteScreen')}
+              onPress={() => display('error', 'dzadaz', 'oh non encore...')}
               text="ÉCRIRE"
             />
           </View>
@@ -280,7 +283,7 @@ const FeedScreen = () => {
           </Gutter>
         </View>
 
-        <View style={tw`flex-1`}>
+        <View style={tw`flex-1 mb-[${bottom + 50}]`}>
           <Gutter>
             <View style={tw`mt-10`}>
               <Text type="semiBold" style="text-2xl mb-10">

@@ -29,6 +29,7 @@ const LoginScreen = () => {
   const [getMe, {data: getMeData}] = useLazyQuery<GetMeQuery>(GET_ME);
   const {setIsLoggedIn} = useAuthContext();
   const {display} = useToast();
+  const [inputError, setInputError] = useState(false);
 
   const navigation = useNavigation<RootNavigationProp>();
 
@@ -40,10 +41,18 @@ const LoginScreen = () => {
       return 'Vérifiez votre connexion internet !';
     }
 
+    if (error.message.match(/USER_NOT_FOUND/)) {
+      return "Utilisateur introuvable, si vous n'avez pas encore de compte, veuillez en créer un";
+    }
     return 'Veuillez réessayer plus tard';
   };
 
   const login = async () => {
+    if (!credential.name || !credential.password) {
+      setInputError(true);
+      return;
+    }
+
     try {
       await signIn({
         variables: {
@@ -86,6 +95,16 @@ const LoginScreen = () => {
     })();
   }, [getMeData]);
 
+  const onFocus = () => {
+    inputError && setInputError(false);
+  };
+
+  const onChangeText = (text: string, name?: keyof MutationSignInArgs) => {
+    inputError && setInputError(false);
+
+    changeText(text, name);
+  };
+
   return (
     <Layout variant="primary" image={COLORFUL_IMG}>
       <HideKeyboard>
@@ -96,17 +115,21 @@ const LoginScreen = () => {
           <View style={tw`mt-10 w-full gap-4`}>
             <Input
               value={credential.name}
-              onChangeText={t => changeText(t, 'name')}
+              onChangeText={t => onChangeText(t, 'name')}
               title="Email / Nom d'artiste"
               type="text"
               placeholder="sunly"
+              onFocus={onFocus}
+              error={inputError}
             />
             <Input
-              onChangeText={t => changeText(t, 'password')}
+              onChangeText={t => onChangeText(t, 'password')}
               value={credential.password}
               title="Mot de passe"
               type="password"
               placeholder="*******"
+              onFocus={onFocus}
+              error={inputError}
             />
             <Button
               loading={loading}

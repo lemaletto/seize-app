@@ -43,7 +43,12 @@ const LyricsInfos = () => {
   };
 
   const openAboutLyricsActionSheet = () => {
-    showActionSheet(<LyricsOptions onSelectHashTags={onSetHashtags} />);
+    showActionSheet(
+      <LyricsOptions
+        hashtags={lyricsInput.hashtags}
+        onSelectHashTags={onSetHashtags}
+      />,
+    );
   };
 
   useEffect(() => {
@@ -91,68 +96,47 @@ const LyricsInfos = () => {
   }, [data]);
 
   return (
-    <>
-      <View
-        style={tw`absolute h-[${
-          Dimensions.get('window').height
-        }px] w-full top-0 left-0 bg-black`}
-      />
-      <MotiImage
-        source={{uri: lyricsInput.picture}}
-        resizeMode="cover"
-        blurRadius={20}
-        style={tw`absolute w-full h-[${
-          Dimensions.get('window').height
-        }px] top-0 left-0`}
-        from={{opacity: 0}}
-        animate={{opacity: 0.9}}
-        transition={{
-          type: 'timing',
-          duration: 200,
-        }}
-      />
-      <ScrollView showsVerticalScrollIndicator={false} style={tw`h-full`}>
-        <Gutter>
-          <View style={tw`mb-20 mt-[${topInset - 10}px] `}>
-            {/* Header */}
-            <Button
-              icon="chevronBack"
-              style="w-10 rounded-full"
-              variant="ghost"
-              onPress={previousStep}
-            />
-            <View style={tw`items-center mb-10`}>
-              <Text type="semiBold" style="text-2xl mb-3 text-center">
-                {me.artistName}
-              </Text>
-              <Text type="light" style="text-xl">
-                {lyricsInput.title}
-              </Text>
-            </View>
-            {/* Body */}
-            <View style={tw`mb-5`}>
-              <LyricsText lyrics={lyricsInput as Lyrics} shrink />
-            </View>
-            {/* Footer */}
-            <View style={tw`gap-3 mb-10`}>
-              <Button
-                disabled={loading}
-                variant="quiet"
-                text="About the lyrics"
-                onPress={openAboutLyricsActionSheet}
-              />
-              <Button
-                loading={loading}
-                variant="primary"
-                onPress={shareLyrics}
-                text="SHARE"
-                style="rounded-lg"
-              />
-            </View>
+    <ScrollView showsVerticalScrollIndicator={false} style={tw`h-full`}>
+      <Gutter>
+        <View style={tw`mb-20 mt-[${topInset - 10}px] `}>
+          {/* Header */}
+          <Button
+            icon="chevronBack"
+            style="w-10 rounded-full"
+            variant="ghost"
+            onPress={previousStep}
+          />
+          <View style={tw`items-center mb-10`}>
+            <Text type="semiBold" style="text-2xl mb-3 text-center">
+              {me.artistName}
+            </Text>
+            <Text type="light" style="text-xl">
+              {lyricsInput.title}
+            </Text>
           </View>
-        </Gutter>
-      </ScrollView>
-    </>
+          {/* Body */}
+          <View style={tw`mb-5`}>
+            <LyricsText lyrics={lyricsInput as Lyrics} shrink />
+          </View>
+          {/* Footer */}
+          <View style={tw`gap-3 mb-10`}>
+            <Button
+              disabled={loading}
+              variant="quiet"
+              text="About the lyrics"
+              onPress={openAboutLyricsActionSheet}
+            />
+            <Button
+              loading={loading}
+              variant="primary"
+              onPress={shareLyrics}
+              text="SHARE"
+              style="rounded-lg"
+            />
+          </View>
+        </View>
+      </Gutter>
+    </ScrollView>
   );
 };
 

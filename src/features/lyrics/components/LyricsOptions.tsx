@@ -11,17 +11,21 @@ import {ScrollView} from 'react-native';
 
 type Props = {
   onSelectHashTags: (moodName: string) => void;
+  hashtags: string[];
 };
 
-const LyricsOptions = ({onSelectHashTags}: Props) => {
-  const [tags, setTags] = useState<string[]>([]);
+const LyricsOptions = ({onSelectHashTags, hashtags}: Props) => {
+  const [tags, setTags] = useState<string[]>([...hashtags]);
   const [currentTag, setCurrentTag] = useState<string>('');
 
   const addTags = (
     e: NativeSyntheticEvent<TextInputSubmitEditingEventData>,
   ) => {
     e.preventDefault();
-    if (!currentTag) return;
+    if (!currentTag || tags.includes(currentTag)) {
+      setCurrentTag('');
+      return;
+    }
     setTags(prev => [...prev, currentTag]);
     setCurrentTag('');
     onSelectHashTags(currentTag);
@@ -46,7 +50,7 @@ const LyricsOptions = ({onSelectHashTags}: Props) => {
           <Text type="extraLight" style="text-[14px]">
             Ajouter des tags pour exprimer votre
           </Text>
-          <Text type="extraLight" style="text-purple-200 text-[14px]">
+          <Text type="extraLight" style="text-purple-400 text-[14px]">
             mood
           </Text>
         </View>

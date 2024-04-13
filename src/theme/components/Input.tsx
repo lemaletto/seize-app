@@ -15,6 +15,7 @@ type Props = {
   variant?: `${InputVariant}`;
   disabled?: boolean;
   style?: string;
+  error?: boolean;
 } & Omit<TextInputProps, 'style'>;
 
 const Input = React.forwardRef<any, Props>(
@@ -25,6 +26,7 @@ const Input = React.forwardRef<any, Props>(
       style,
       disabled,
       type = 'text',
+      error,
       ...props
     }: Props,
     ref,
@@ -54,7 +56,9 @@ const Input = React.forwardRef<any, Props>(
     return (
       <View>
         {title && (
-          <Text style={`mb-2 text-sm `} type="light">
+          <Text
+            style={`mb-2 text-sm ${error ? 'text-red-400' : ''}`}
+            type="light">
             {title}
           </Text>
         )}
@@ -68,7 +72,9 @@ const Input = React.forwardRef<any, Props>(
             {fontFamily: 'Montserrat', fontWeight: getFontWeight()},
             `${getInputStyle()} ${
               disabled ? 'bg-[#000000e1]' : ''
-            } py-2 rounded-md text-white ${style || ''}`,
+            } py-2 rounded-md text-white ${style || ''} ${
+              error ? 'border border-red-400' : ''
+            }`,
           )}
           {...props}
         />
