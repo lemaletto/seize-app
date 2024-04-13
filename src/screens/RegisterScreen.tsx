@@ -1,9 +1,11 @@
 import {View, Platform} from 'react-native';
-import {Input, Button, Text, Layout, HideKeyboard} from '../theme/components';
+import * as RNLocalize from 'react-native-localize';
+import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
+import {useLazyQuery, useMutation} from '@apollo/client';
+import {Input, Button, Text, Layout, HideKeyboard} from '../theme/components';
 import {RootNavigationProp} from '../types';
 import {COLORFUL_IMG} from '../theme/constant';
-import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
 import {
   GetMeQuery,
@@ -12,7 +14,6 @@ import {
   SignUpMutation,
   SignUpMutationVariables,
 } from '../generated';
-import {useLazyQuery, useMutation} from '@apollo/client';
 import {GET_ME, SIGN_UP, getSystemLocale} from '../features/user';
 import {useToast} from '../context';
 import {storeData} from '../services';
@@ -22,9 +23,9 @@ const RegisterScreen = () => {
   const [credential, setCredential] = useState<
     MutationSignUpArgs['signUpInput']
   >({
-    email: 'xand974@gmail.com',
-    password: '123123',
-    artistName: 'xand974',
+    email: '',
+    password: '',
+    artistName: '',
   });
   const {display} = useToast();
 
@@ -60,6 +61,7 @@ const RegisterScreen = () => {
             artistName,
             email,
             password,
+            location: RNLocalize.getCountry(),
             platform: Platform.OS,
             locale: getSystemLocale(),
           },
