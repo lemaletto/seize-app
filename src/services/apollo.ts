@@ -7,6 +7,7 @@ import {
 import {setContext} from '@apollo/client/link/context';
 import {getData} from './asyncStorage';
 import {ENV, GRAPHQL_ENDPOINT_ENVS} from '../config';
+import {API_KEY} from '@env';
 
 const httpLink = createHttpLink({
   uri: GRAPHQL_ENDPOINT_ENVS[ENV],
@@ -17,7 +18,7 @@ const authLink = setContext(async (_, {headers}) => {
   return {
     headers: {
       ...headers,
-      'api-key': process.env.API_KEY,
+      'api-key': API_KEY,
       ...(token && {authorization: token}),
     },
   };

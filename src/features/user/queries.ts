@@ -20,8 +20,8 @@ const GET_USER_BY_ID = gql`
 `;
 
 const GET_VERSION_GUARD = gql`
-  query GetVersionGuard {
-    getVersionGuard
+  query GetVersionGuard($version: String!) {
+    getVersionGuard(version: $version)
   }
 `;
 

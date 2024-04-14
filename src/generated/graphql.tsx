@@ -228,7 +228,7 @@ export type Query = {
   getTopLikedLyrics?: Maybe<GetTopLikedLyricsResponse>;
   getUserById?: Maybe<User>;
   getUserByLyricsId: User;
-  getVersionGuard: Scalars['Int']['output'];
+  getVersionGuard?: Maybe<Scalars['Boolean']['output']>;
   search: SearchResult;
 };
 
@@ -265,6 +265,11 @@ export type QueryGetUserByIdArgs = {
 
 export type QueryGetUserByLyricsIdArgs = {
   lyricsId: Scalars['String']['input'];
+};
+
+
+export type QueryGetVersionGuardArgs = {
+  version: Scalars['String']['input'];
 };
 
 
@@ -522,10 +527,12 @@ export type GetUserByIdQueryVariables = Exact<{
 
 export type GetUserByIdQuery = { __typename?: 'Query', getUserById?: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, subscribers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number, drafts: Array<{ __typename?: 'Draft', createdAt: string, picture?: string, soundtrack?: string, title: string, id?: string, text: Array<{ __typename?: 'DraftText', index: number, line: string }> }> } };
 
-export type GetVersionGuardQueryVariables = Exact<{ [key: string]: never; }>;
+export type GetVersionGuardQueryVariables = Exact<{
+  version: Scalars['String']['input'];
+}>;
 
 
-export type GetVersionGuardQuery = { __typename?: 'Query', getVersionGuard: number };
+export type GetVersionGuardQuery = { __typename?: 'Query', getVersionGuard?: boolean };
 
 export type LyricsFragmentFragment = { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, hashtags: Array<string>, locale: string, restricted: boolean, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string, accepted: boolean } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, createdAt?: string, likes: Array<string> }> };
 

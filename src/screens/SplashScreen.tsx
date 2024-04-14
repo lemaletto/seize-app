@@ -1,10 +1,10 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {useLazyQuery, useQuery} from '@apollo/client';
 import {View, SafeAreaView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Animated from 'react-native-reanimated';
 import tw from 'twrnc';
-import {Button, Text} from '../theme/components';
+import {Button, Gutter, Text} from '../theme/components';
 import {getData} from '../services';
 import {useAuthContext, useToast} from '../context';
 import {RootNavigationProp} from '../types';
@@ -13,20 +13,52 @@ import {GetMeQuery, GetVersionGuardQuery} from '../generated';
 import {useSplashScreen} from '../features/splashScreen';
 import VersionGuard from './VersionGuard';
 import {version as appVersion} from '../../package.json';
+import {BlurView} from '@react-native-community/blur';
+import DeviceInfo from 'react-native-device-info';
 
 const SplashScreen = () => {
   const {setIsLoggedIn, logout} = useAuthContext();
   const [getMe] = useLazyQuery<GetMeQuery>(GET_ME);
   const navigation = useNavigation<RootNavigationProp>();
   const {display} = useToast();
-  const {data: getVersionGuardData} =
-    useQuery<GetVersionGuardQuery>(GET_VERSION_GUARD);
+  const [
+    getVersionGuard,
+    {
+      data: getVersionGuardData,
+      error: getVersionGuardError,
+      loading: getVersionGuardLoading,
+    },
+  ] = useLazyQuery<GetVersionGuardQuery>(GET_VERSION_GUARD);
+
+  const [isConnectedToInternet, setIsConnectedToInternet] = useState(true);
+
+  useEffect(() => {
+    (async () => {
+      await getVersionGuard({
+        variables: {
+          version: DeviceInfo.getVersion(),
+        },
+      });
+    })();
+  }, []);
+
+  useEffect(() => {
+    if (getVersionGuardError) {
+      if (getVersionGuardError.message.match(/Network request failed/)) {
+        setIsConnectedToInternet(false);
+        return;
+      }
+    }
+  }, [getVersionGuardError]);
+
+  useEffect(() => {
+    if (getVersionGuardData?.getVersionGuard) {
+      setIsConnectedToInternet(true);
+    }
+  }, [getVersionGuardData]);
 
   const didAnimated = async () => {
-    if (
-      parseInt(appVersion.split('.').join('')) <
-      (getVersionGuardData?.getVersionGuard || 1)
-    ) {
+    if (!getVersionGuardData?.getVersionGuard) {
       return;
     }
     const token = await getData('token');
@@ -54,56 +86,74 @@ const SplashScreen = () => {
     })();
   }, []);
 
-  if (
-    parseInt(appVersion.split('.').join('')) <
-    (getVersionGuardData?.getVersionGuard || 1)
-  ) {
+  if (!getVersionGuardData?.getVersionGuard) {
     return <VersionGuard />;
   }
 
   return (
-    <SafeAreaView style={tw`flex-1 w-full h-full bg-[#060815] items-center`}>
-      <View style={tw`mt-auto items-center justify-center gap-6`}>
-        <Animated.View style={[titleAnimatedStyle]}>
-          <Text type="semiBold" style="text-[40px]">
-            Seize
-          </Text>
-        </Animated.View>
-        <Animated.View style={[buttonAnimatedStyle, tw`overflow-hidden`]}>
-          <Animated.View
-            style={[
-              shineAnimatedStyle,
-              tw`bg-[#ffffffba] rounded shadow absolute w-3 h-full`,
-            ]}
-          />
-          <View
-            style={[
-              {
-                shadowColor: '#615eff',
-                shadowOffset: {width: 0, height: 0},
-                shadowOpacity: 1,
-                shadowRadius: 3,
-              },
-              tw`w-7/12`,
-            ]}>
-            <Button
-              variant="outlined"
-              style="w-full"
-              onPress={() => navigation.replace('LoginScreen')}
-              text="Start writing"
+    <>
+      <SafeAreaView style={tw`flex-1 w-full h-full bg-[#060815] items-center`}>
+        <View style={tw`mt-auto items-center justify-center gap-6`}>
+          <Animated.View style={[titleAnimatedStyle]}>
+            <Text type="semiBold" style="text-[40px]">
+              Seize
+            </Text>
+          </Animated.View>
+          <Animated.View style={[buttonAnimatedStyle, tw`overflow-hidden`]}>
+            <Animated.View
+              style={[
+                shineAnimatedStyle,
+                tw`bg-[#ffffffba] rounded shadow absolute w-3 h-full`,
+              ]}
             />
-          </View>
-        </Animated.View>
-      </View>
+            <View
+              style={[
+                {
+                  shadowColor: '#615eff',
+                  shadowOffset: {width: 0, height: 0},
+                  shadowOpacity: 1,
+                  shadowRadius: 3,
+                },
+                tw`w-7/12`,
+              ]}>
+              <Button
+                variant="outlined"
+                style="w-full"
+                onPress={() => navigation.replace('LoginScreen')}
+                text="Start writing"
+              />
+            </View>
+          </Animated.View>
+        </View>
 
-      <View style={tw`mt-auto`}>
-        <Animated.View
-          style={[mentionAnimatedStyle, tw` items-center flex-row gap-1`]}>
-          <Text>An app from</Text>
-          <Text style="text-purple-300">malet</Text>
-        </Animated.View>
-      </View>
-    </SafeAreaView>
+        <View style={tw`mt-auto`}>
+          <Animated.View
+            style={[mentionAnimatedStyle, tw` items-center flex-row gap-1`]}>
+            <Text>An app from</Text>
+            <Text style="text-purple-300">malet</Text>
+          </Animated.View>
+        </View>
+      </SafeAreaView>
+      {!isConnectedToInternet && (
+        <BlurView
+          blurAmount={10}
+          style={tw`items-center absolute w-full h-full top-0 justify-center px-10 gap-4`}>
+          <Text style="w-full">Vous n'êtes pas connecté à internet..</Text>
+          <Button
+            loading={getVersionGuardLoading}
+            variant="outlined"
+            text="Retry"
+            onPress={() =>
+              getVersionGuard({
+                variables: {
+                  version: DeviceInfo.getVersion(),
+                },
+              })
+            }
+          />
+        </BlurView>
+      )}
+    </>
   );
 };
 

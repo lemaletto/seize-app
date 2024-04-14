@@ -7,7 +7,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {VibrancyView} from '@react-native-community/blur';
+import {BlurView} from '@react-native-community/blur';
 import Text from './Text';
 import LinearGradient from 'react-native-linear-gradient';
 import tw from 'twrnc';
@@ -15,7 +15,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
-const AnimatedBlurView = Animated.createAnimatedComponent(VibrancyView);
+const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
 
 type Props = {
   type: `${ToastType}`;
@@ -34,6 +34,8 @@ const Toast = ({type, title, message}: Props) => {
     duration: 250,
     easing: Easing.ease,
   };
+
+  console.log({message});
 
   const getBackgroundColorByType = () => {
     switch (type) {

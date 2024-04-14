@@ -1,9 +1,10 @@
 import {S3} from 'aws-sdk';
 import {ManagedUpload} from 'aws-sdk/clients/s3';
+import {AWS_KEY_ID, AWS_SECRET} from '@env';
 
 const s3 = new S3({
-  accessKeyId: process.env.AWS_KEY_ID || '',
-  secretAccessKey: process.env.AWS_SECRET || '',
+  accessKeyId: AWS_KEY_ID || '',
+  secretAccessKey: AWS_SECRET || '',
   region: 'eu-west-3',
 });
 
