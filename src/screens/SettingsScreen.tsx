@@ -65,9 +65,11 @@ const SettingsScreen = () => {
         throw new Error();
       }
 
-      const {artistName, bio, firstName, lastName, experience} = updatedUser;
+      const {artistName, bio, firstName, lastName, experience, picture} =
+        updatedUser;
       const user = client.readQuery<GetMeQuery>({query: GET_ME});
 
+      // todo - investigate why it takes time
       client.writeQuery({
         query: GET_ME,
         data: {
@@ -78,6 +80,7 @@ const SettingsScreen = () => {
             firstName,
             lastName,
             experience,
+            picture,
           },
         },
       });
@@ -117,22 +120,15 @@ const SettingsScreen = () => {
     try {
       const imageUrl = await getImageFromGallery();
       if (imageUrl) {
-        updateUserData('picture', imageUrl);
         const url = await uploadImageFromURI(
           imageUrl,
           me.id || Date.now().toString(),
         );
-        client.cache.writeQuery<GetMeQuery>({
-          query: GET_ME,
-          data: {
-            getMe: {
-              ...me,
-              picture: url,
-            },
-          },
-        });
+        updateUserData('picture', url);
+        await save();
       }
     } catch (error) {
+      console.error({error});
       display(
         'error',
         'Your picture cannot be uploaded...',
@@ -140,6 +136,8 @@ const SettingsScreen = () => {
       );
     }
   };
+
+  console.log(me.picture);
 
   return (
     <Layout variant="secondary">

@@ -286,7 +286,6 @@ const LyricsPreview = ({lyrics, user}: Props) => {
             variant="ghost"
             onPress={handleLike}
             icon="chevronUp"
-            loading={likeLoading || dislikeLoading}
             text={`${lyrics.likes.length}`}
           />
           <Button
@@ -295,7 +294,6 @@ const LyricsPreview = ({lyrics, user}: Props) => {
             variant="ghost"
             onPress={handleDislike}
             icon="chevronDown"
-            loading={likeLoading || dislikeLoading}
             text={`${lyrics.dislikes.length}`}
           />
           <Button

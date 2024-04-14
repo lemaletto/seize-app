@@ -80,6 +80,51 @@ const FeedScreen = () => {
     fetchPolicy: 'network-only',
   });
 
+  useEffect(() => {
+    (async () => {
+      await fetchFeed();
+      await fetchRecommendedProfile();
+      await fetchTopLikedLyrics();
+    })();
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      console.log({feedLimit, feedLoading});
+      if (feedLimit > 20 && !feedLoading) {
+        const {data} = await fetchMoreFeed({
+          variables: {
+            limit: feedLimit,
+          },
+        });
+
+        const feedData = data.getFeed || [];
+
+        console.log(feedData.length, {feedLimit});
+
+        setFeed(feedData as GetFeedResponse[]);
+        if (feedData.length < 20) {
+          setFeedLimit(20);
+        }
+      }
+    })();
+  }, [feedLimit, feedLoading]);
+
+  useEffect(() => {
+    (async () => {
+      if (recommendedLimit > 20 && !getRecommendedProfileLoading) {
+        const {data} = await fetchMoreRecommendedProfile({
+          variables: {
+            limit: recommendedLimit,
+          },
+        });
+        if (data.getRecommendedProfile) {
+          setRecommended(data.getRecommendedProfile || []);
+        }
+      }
+    })();
+  }, [feedLimit, feedLoading]);
+
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     setTimeout(async () => {
@@ -91,6 +136,10 @@ const FeedScreen = () => {
   }, []);
 
   const fetchFeed = async () => {
+    console.log({feedLoading});
+    if (feedLoading) {
+      return;
+    }
     try {
       const {data} = await getFeed({
         variables: {
@@ -129,44 +178,6 @@ const FeedScreen = () => {
       display('error', 'An Error Occured...');
     }
   };
-
-  useEffect(() => {
-    (async () => {
-      await fetchFeed();
-      await fetchRecommendedProfile();
-      await fetchTopLikedLyrics();
-    })();
-  }, []);
-
-  useEffect(() => {
-    (async () => {
-      if (feedLimit > 20 && !feedLoading) {
-        const {data} = await fetchMoreFeed({
-          variables: {
-            limit: feedLimit,
-          },
-        });
-        if (data.getFeed) {
-          setFeed(data.getFeed as GetFeedResponse[]);
-        }
-      }
-    })();
-  }, [feedLimit, feedLoading]);
-
-  useEffect(() => {
-    (async () => {
-      if (recommendedLimit > 20 && !getRecommendedProfileLoading) {
-        const {data} = await fetchMoreRecommendedProfile({
-          variables: {
-            limit: recommendedLimit,
-          },
-        });
-        if (data.getRecommendedProfile) {
-          setRecommended(data.getRecommendedProfile || []);
-        }
-      }
-    })();
-  }, [feedLimit, feedLoading]);
 
   const topLikedLyrics = useMemo(() => {
     return getTopLikedLyricsData?.getTopLikedLyrics || null;
@@ -219,29 +230,28 @@ const FeedScreen = () => {
       </Text>
     );
   };
+  const handleScroll = async (
+    event: NativeSyntheticEvent<NativeScrollEvent>,
+  ) => {
+    const offsetY = event.nativeEvent.contentOffset.y;
+    const contentHeight = event.nativeEvent.contentSize.height;
+    const layoutHeight = event.nativeEvent.layoutMeasurement.height;
 
-  // const handleScroll = async (
-  //   event: NativeSyntheticEvent<NativeScrollEvent>,
-  // ) => {
-  //   const offsetY = event.nativeEvent.contentOffset.y;
-  //   const contentHeight = event.nativeEvent.contentSize.height;
-  //   const layoutHeight = event.nativeEvent.layoutMeasurement.height;
+    // Check if we have reached the end of the ScrollView
+    if (offsetY >= contentHeight - layoutHeight) {
+      clearTimeout(timeoutRef.current);
 
-  //   // Check if we have reached the end of the ScrollView
-  //   if (offsetY >= contentHeight - layoutHeight) {
-  //     clearTimeout(timeoutRef.current);
-
-  //     timeoutRef.current = setTimeout(async () => {
-  //       setFeedLimit(prev => (prev += 20));
-  //     }, 1500);
-  //   }
-  // };
+      timeoutRef.current = setTimeout(async () => {
+        setFeedLimit(prev => (prev += 60));
+      }, 1500);
+    }
+  };
 
   return (
     <Layout variant="secondary">
       <ScrollView
         ref={scrollViewRef}
-        // onScroll={handleScroll}
+        onScroll={handleScroll}
         scrollEventThrottle={100}
         showsVerticalScrollIndicator={false}
         refreshControl={
@@ -266,8 +276,7 @@ const FeedScreen = () => {
             <Card
               image={imgs.dark_room}
               sideImage
-              // todo - navigation.navigate('WriteScreen')
-              onPress={() => display('error', 'dzadaz', 'oh non encore...')}
+              onPress={() => navigation.navigate('WriteScreen')}
               text="ÉCRIRE"
             />
           </View>

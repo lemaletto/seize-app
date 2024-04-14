@@ -168,7 +168,7 @@ const ProfileScreen = () => {
                   variant={
                     user?.subscribers.includes(me.id || '')
                       ? 'quiet'
-                      : 'primary'
+                      : 'outlined'
                   }
                   loading={subscribeLoading}
                   iconSize={13}

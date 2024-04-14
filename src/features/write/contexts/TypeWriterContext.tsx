@@ -11,6 +11,7 @@ import {
   Draft,
   TextInput as GQLTextInput,
 } from '../../../generated';
+import {imgs} from '../../../theme/image';
 
 type ContextProps = {
   currentStep: number;
@@ -41,7 +42,7 @@ const TypeWriterContext = createContext<ContextProps>({
 const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
   const DEFAULT_DATA: CreateLyricsInput | Draft = {
     picture:
-      'https://images.unsplash.com/photo-1586347639523-4cc67074e916?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3387&q=80',
+      'https://seize-content.s3.eu-west-3.amazonaws.com/DEFAULT_TYPEWRITER.jpeg',
     text: sampleLyrics,
     title: '',
     hashtags: [],

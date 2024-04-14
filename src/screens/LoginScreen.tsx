@@ -33,6 +33,28 @@ const LoginScreen = () => {
 
   const navigation = useNavigation<RootNavigationProp>();
 
+  useEffect(() => {
+    (async () => {
+      if (!data) return;
+      await storeData('token', data.signIn.token);
+      await getMe();
+    })();
+  }, [data]);
+
+  useEffect(() => {
+    (async () => {
+      if (getMeData && getMeData.getMe) {
+        const firstConnectionChecked = await getData('firstConnection');
+        if (!firstConnectionChecked) {
+          navigation.navigate('GetStartedScreen');
+        } else {
+          setIsLoggedIn(true);
+          navigation.replace('HomeScreen');
+        }
+      }
+    })();
+  }, [getMeData]);
+
   const errorMessage = (error: Error) => {
     const reg = new RegExp(/Network request failed/, 'g');
     const regError = error.message.match(reg);
@@ -72,28 +94,6 @@ const LoginScreen = () => {
       [name]: text,
     }));
   };
-
-  useEffect(() => {
-    (async () => {
-      if (!data) return;
-      await storeData('token', data.signIn.token);
-      await getMe();
-    })();
-  }, [data]);
-
-  useEffect(() => {
-    (async () => {
-      if (getMeData && getMeData.getMe) {
-        const firstConnectionChecked = await getData('firstConnection');
-        if (!firstConnectionChecked) {
-          navigation.navigate('GetStartedScreen');
-        } else {
-          setIsLoggedIn(true);
-          navigation.replace('HomeScreen');
-        }
-      }
-    })();
-  }, [getMeData]);
 
   const onFocus = () => {
     inputError && setInputError(false);

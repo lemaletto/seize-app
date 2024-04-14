@@ -106,7 +106,11 @@ const Button = ({
         style={tw`w-full h-full rounded-lg ${
           disabled ? 'bg-transparent' : ''
         } flex-row flex-row p-2 ${getGradientStyleByVariant()}`}>
-        {loading && <ActivityIndicator color="white" />}
+        {loading && (
+          <View style={tw`items-center w-full h-full justify-center`}>
+            <ActivityIndicator color="white" />
+          </View>
+        )}
         {image && !loading && (
           <Image
             resizeMode="cover"
@@ -114,20 +118,22 @@ const Button = ({
             source={{uri: image}}
           />
         )}
-        <View style={tw`w-full flex-row justify-center items-center gap-2`}>
-          {icon && !loading && (
-            <Icon
-              name={icon}
-              size={iconSize}
-              color={active ? '#615eff' : 'white'}
-            />
-          )}
-          {!loading && text && (
-            <View style={tw`h-full items-center justify-center`}>
-              <Text style={`${disabled ? 'text-gray-500' : ''}`}>{text}</Text>
-            </View>
-          )}
-        </View>
+        {!loading && (
+          <View style={tw`w-full flex-row justify-center items-center gap-2`}>
+            {icon && (
+              <Icon
+                name={icon}
+                size={iconSize}
+                color={active ? '#615eff' : 'white'}
+              />
+            )}
+            {text && (
+              <View style={tw`h-full items-center justify-center`}>
+                <Text style={`${disabled ? 'text-gray-500' : ''}`}>{text}</Text>
+              </View>
+            )}
+          </View>
+        )}
       </LinearGradient>
     </TouchableOpacity>
   );

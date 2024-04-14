@@ -3,7 +3,7 @@ import {FadeIn, FadeOut} from 'react-native-reanimated';
 import {LyricsInfos, TypeWriter} from '../components';
 import {WriteStepsEnum} from '../steps';
 import {useTypeWriterContext} from '../contexts/TypeWriterContext';
-import {Dimensions, View} from 'react-native';
+import {Dimensions, KeyboardAvoidingView, Platform, View} from 'react-native';
 import {MotiView} from 'moti';
 import tw from 'twrnc';
 import {FallbackImage} from '../../../shared/components';
@@ -34,7 +34,9 @@ const WriteContainer = () => {
   };
 
   return (
-    <View>
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={{flex: 1, height: '100%'}}>
       <View
         style={tw`absolute h-[${
           Dimensions.get('window').height
@@ -59,7 +61,7 @@ const WriteContainer = () => {
       />
 
       {renderWriteBySteps()}
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 

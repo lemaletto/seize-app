@@ -35,8 +35,6 @@ const Toast = ({type, title, message}: Props) => {
     easing: Easing.ease,
   };
 
-  console.log({message});
-
   const getBackgroundColorByType = () => {
     switch (type) {
       case 'info':
@@ -66,15 +64,14 @@ const Toast = ({type, title, message}: Props) => {
     top.value = withTiming(mounted ? topInset - 30 : -INITIAL_TOP_VALUE);
   }, [mounted]);
 
-  // todo - fix this
   return (
-    <AnimatedBlurView blurAmount={10} style={[styles.blurView, style]}>
+    <AnimatedBlurView blurAmount={0} style={[styles.blurView, style]}>
       <LinearGradient
         start={{x: 1, y: 0.1}}
         end={{x: 0.1, y: 0.9}}
         locations={[0.3, 0.9]}
         style={styles.content}
-        colors={['#060ee9', '#021195']}>
+        colors={['#00095a42', '#00095a42']}>
         <View style={tw`items-center`}>
           <Text style="text-white mb-1" type="semiBold">
             {title}

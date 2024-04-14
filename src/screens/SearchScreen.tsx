@@ -1,5 +1,10 @@
 import React, {useEffect, useRef} from 'react';
-import {ScrollView, View, SafeAreaView} from 'react-native';
+import {
+  ScrollView,
+  View,
+  SafeAreaView,
+  KeyboardAvoidingView,
+} from 'react-native';
 import {useLazyQuery} from '@apollo/client';
 import {
   Layout,
@@ -36,7 +41,7 @@ const SearchScreen = () => {
   const [search, {error}] = useLazyQuery<SearchQuery, SearchQueryVariables>(
     SEARCH,
   );
-  const {bottom} = useSafeAreaInsets();
+  const {bottom, top} = useSafeAreaInsets();
   const {display} = useToast();
   const timeoutRef = useRef<NodeJS.Timeout>();
   const {me} = useMe();
@@ -113,7 +118,7 @@ const SearchScreen = () => {
         }
         const {data} = await search({
           variables: {
-            term: searchText,
+            term: searchText.trim(),
           },
         });
 
@@ -195,8 +200,8 @@ const SearchScreen = () => {
 
   return (
     <Layout variant="secondary">
-      <SafeAreaView style={tw`h-full`}>
-        <HideKeyboard>
+      <HideKeyboard>
+        <View style={tw`mt-[${top}]px mb-[${bottom}]px`}>
           <Gutter>
             <View style={tw.style('mb-3')}>
               <Text style="mb-5 text-2xl text-center" type="bold">
@@ -212,13 +217,13 @@ const SearchScreen = () => {
             </View>
             <ScrollView
               showsVerticalScrollIndicator={false}
-              style={tw`mb-[${bottom + 20}]`}>
+              scrollEventThrottle={100}>
               {renderHeader()}
               <View style={tw`gap-5`}>{renderResult()}</View>
             </ScrollView>
           </Gutter>
-        </HideKeyboard>
-      </SafeAreaView>
+        </View>
+      </HideKeyboard>
     </Layout>
   );
 };

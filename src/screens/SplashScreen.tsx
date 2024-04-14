@@ -1,10 +1,10 @@
 import React, {useEffect, useState} from 'react';
-import {useLazyQuery, useQuery} from '@apollo/client';
+import {useLazyQuery} from '@apollo/client';
 import {View, SafeAreaView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Animated from 'react-native-reanimated';
 import tw from 'twrnc';
-import {Button, Gutter, Text} from '../theme/components';
+import {Button, Text} from '../theme/components';
 import {getData} from '../services';
 import {useAuthContext, useToast} from '../context';
 import {RootNavigationProp} from '../types';
@@ -12,7 +12,6 @@ import {GET_ME, GET_VERSION_GUARD} from '../features/user';
 import {GetMeQuery, GetVersionGuardQuery} from '../generated';
 import {useSplashScreen} from '../features/splashScreen';
 import VersionGuard from './VersionGuard';
-import {version as appVersion} from '../../package.json';
 import {BlurView} from '@react-native-community/blur';
 import DeviceInfo from 'react-native-device-info';
 
@@ -58,10 +57,17 @@ const SplashScreen = () => {
   }, [getVersionGuardData]);
 
   const didAnimated = async () => {
-    if (!getVersionGuardData?.getVersionGuard) {
+    console.log('did animated', getVersionGuardData?.getVersionGuard);
+    const {data: getVersionGuard2} = await getVersionGuard({
+      variables: {
+        version: DeviceInfo.getVersion(),
+      },
+    });
+    if (!getVersionGuard2?.getVersionGuard) {
       return;
     }
     const token = await getData('token');
+    console.log({token});
     if (!token) return;
     const {data, error} = await getMe();
     if (!data && error) {

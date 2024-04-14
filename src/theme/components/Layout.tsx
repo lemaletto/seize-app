@@ -1,5 +1,11 @@
 import {LinearGradient} from 'react-native-linear-gradient';
-import {Image, View, StyleSheet} from 'react-native';
+import {
+  Image,
+  View,
+  StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import tw from 'twrnc';
 
@@ -28,7 +34,7 @@ const Layout = ({variant, image, children, style}: Props) => {
           '#040607de',
         ];
       case 'secondary':
-        return ['#060815'];
+        return ['#9898b7'];
     }
   };
 
@@ -41,27 +47,31 @@ const Layout = ({variant, image, children, style}: Props) => {
     }
   };
   return (
-    <View
-      style={tw`flex-1 ${style || ''} bg-[${getContainerStyleByVariant()}]`}>
-      {image ? (
-        <View style={styles.container__img}>
-          <Image
-            source={{uri: image}}
-            style={tw`h-full`}
-            resizeMode="cover"
-            blurRadius={10}
-          />
-          <LinearGradient
-            start={{x: 0.5, y: 0}}
-            colors={['transparent', ...getGradientColorByVariant()]}
-            style={tw.style(styles.container__img__layer, ' h-full')}
-          />
-        </View>
-      ) : (
-        <></>
-      )}
-      {children}
-    </View>
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={{flex: 1, height: '100%'}}>
+      <View
+        style={tw`flex-1 ${style || ''} bg-[${getContainerStyleByVariant()}]`}>
+        {image ? (
+          <View style={styles.container__img}>
+            <Image
+              source={{uri: image}}
+              style={tw`h-full`}
+              resizeMode="cover"
+              blurRadius={10}
+            />
+            <LinearGradient
+              start={{x: 0.5, y: 0}}
+              colors={['transparent', ...getGradientColorByVariant()]}
+              style={tw.style(styles.container__img__layer, ' h-full')}
+            />
+          </View>
+        ) : (
+          <></>
+        )}
+        {children}
+      </View>
+    </KeyboardAvoidingView>
   );
 };
 

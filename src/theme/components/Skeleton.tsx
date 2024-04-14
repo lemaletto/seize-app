@@ -19,10 +19,10 @@ const Skeleton = ({width = 200, height = 15, style}: Props) => {
   useEffect(() => {
     opacity.value = withRepeat(
       withSequence(
-        withTiming(0.3, {
+        withTiming(0, {
           duration: 1000,
         }),
-        withTiming(0.4, {
+        withTiming(0.2, {
           duration: 1000,
         }),
       ),

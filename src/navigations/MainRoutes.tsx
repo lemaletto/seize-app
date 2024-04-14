@@ -19,13 +19,9 @@ const MainRoutes = () => {
   return (
     <NavigationContainer>
       <AuthContextProvider>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={{flex: 1}}>
-          <View style={{flex: 1}}>
-            <RootNavigator />
-          </View>
-        </KeyboardAvoidingView>
+        <View style={{flex: 1}}>
+          <RootNavigator />
+        </View>
       </AuthContextProvider>
     </NavigationContainer>
   );
