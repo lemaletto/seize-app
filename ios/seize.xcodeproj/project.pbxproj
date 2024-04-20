@@ -22,6 +22,7 @@
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		824172153BCA40B1B8FB75D7 /* MontserratBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = EA0F298C74FD44919D6DD8D6 /* MontserratBold.otf */; };
 		C8C9AA04FF8A4D5194AF2A1E /* MontserratLight.otf in Resources */ = {isa = PBXBuildFile; fileRef = 2BB2E14EB6784FB5A41BA419 /* MontserratLight.otf */; };
+		CE8D69682BD3E03A00B5D564 /* File.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8D69672BD3E03A00B5D564 /* File.swift */; };
 		CEF0C0232A969EC200DD3689 /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = CEF0C0222A969EC200DD3689 /* Fonts */; };
 		CEF3B1A42AA36AD400A2CC27 /* AlexBrush.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5E96A03F5AB842A391F80749 /* AlexBrush.ttf */; };
 		CEF3B1A52AA36ADA00A2CC27 /* Asar.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AC5AAA5FDE9E4452A1D2D63C /* Asar.ttf */; };
@@ -62,6 +63,8 @@
 		89C6BE57DB24E9ADA2F236DE /* Pods-seize-seizeTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-seize-seizeTests.release.xcconfig"; path = "Target Support Files/Pods-seize-seizeTests/Pods-seize-seizeTests.release.xcconfig"; sourceTree = "<group>"; };
 		AC5AAA5FDE9E4452A1D2D63C /* Asar.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Asar.ttf; path = ../assets/fonts/Asar.ttf; sourceTree = "<group>"; };
 		B7DD123285F7463F93F6B6AC /* MontserratExtraLight.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = MontserratExtraLight.otf; path = ../assets/fonts/MontserratExtraLight.otf; sourceTree = "<group>"; };
+		CE8D69662BD3E03900B5D564 /* seize-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "seize-Bridging-Header.h"; sourceTree = "<group>"; };
+		CE8D69672BD3E03A00B5D564 /* File.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = File.swift; sourceTree = "<group>"; };
 		CEF0C0222A969EC200DD3689 /* Fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Fonts; path = "../node_modules/react-native-vector-icons/Fonts"; sourceTree = "<group>"; };
 		D4BDFB428BAB42F39DBE3024 /* MontserratExtraBold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = MontserratExtraBold.otf; path = ../assets/fonts/MontserratExtraBold.otf; sourceTree = "<group>"; };
 		EA0F298C74FD44919D6DD8D6 /* MontserratBold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = MontserratBold.otf; path = ../assets/fonts/MontserratBold.otf; sourceTree = "<group>"; };
@@ -116,6 +119,8 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
+				CE8D69672BD3E03A00B5D564 /* File.swift */,
+				CE8D69662BD3E03900B5D564 /* seize-Bridging-Header.h */,
 			);
 			name = seize;
 			sourceTree = "<group>";
@@ -251,7 +256,7 @@
 						TestTargetID = 13B07F861A680F5B00A75B9A;
 					};
 					13B07F861A680F5B00A75B9A = {
-						LastSwiftMigration = 1120;
+						LastSwiftMigration = 1500;
 					};
 				};
 			};
@@ -469,6 +474,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
+				CE8D69682BD3E03A00B5D564 /* File.swift in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -488,6 +494,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 5B7EB9410499542E8C5724F5 /* Pods-seize-seizeTests.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
@@ -515,6 +522,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 89C6BE57DB24E9ADA2F236DE /* Pods-seize-seizeTests.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
 				INFOPLIST_FILE = seizeTests/Info.plist;
@@ -557,6 +565,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = seize;
+				SWIFT_OBJC_BRIDGING_HEADER = "seize-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -584,6 +593,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = seize;
+				SWIFT_OBJC_BRIDGING_HEADER = "seize-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};

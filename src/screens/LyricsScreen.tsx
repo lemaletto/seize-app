@@ -27,13 +27,11 @@ import {
   User,
 } from '../generated';
 import {useActionSheet, useToast} from '../context';
-import Sound from 'react-native-sound';
+import {useSound} from '../hooks/useSound';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
   const route = useRoute<RootParamProp>();
-  const [sound, setSound] = useState<Sound>();
-  const [isPlaying, setIsPlaying] = useState(false);
 
   const lyricsId = useMemo<string | undefined>(() => {
     return route.params?.data.lyricsId;
@@ -54,6 +52,9 @@ const LyricsScreen = () => {
     {data: getLyricsByIdData, loading: getLyricsByIdLoading},
   ] = useLazyQuery<GetLyricsQuery, GetLyricsQueryVariables>(GET_LYRICS_BY_ID);
 
+  const {isPlaying, initializeSound, playPause, removeTrack, resetTrack} =
+    useSound({title: getLyricsByIdData?.getLyrics.lyrics?.title});
+
   const lyrics = useMemo<Lyrics | null>(() => {
     return getLyricsByIdData?.getLyrics.lyrics as Lyrics | null;
   }, [getLyricsByIdData?.getLyrics.lyrics]);
@@ -63,7 +64,7 @@ const LyricsScreen = () => {
   }, [getLyricsByIdData?.getLyrics.user]);
 
   const goBack = () => {
-    sound?.release();
+    resetTrack();
     const canGoBack = navigation.canGoBack();
     if (!canGoBack) {
       navigation.navigate('HomeScreen');
@@ -133,44 +134,12 @@ const LyricsScreen = () => {
     return <></>;
   };
 
-  const playOrPause = () => {
-    if (!sound) {
-      return;
-    }
-
-    setIsPlaying(sound.isPlaying());
-    if (sound.isPlaying()) {
-      sound.pause();
-      return;
-    }
-
-    sound.play();
-  };
-
-  const resetSound = () => {
-    if (!sound) {
-      return;
-    }
-
-    sound.stop(() => {
-      setIsPlaying(true);
-      // Note: If you want to play a sound after stopping and rewinding it,
-      // it is important to call play() in a callback.
-      sound.play();
-      sound.pause();
-    });
-  };
-
   useEffect(() => {
-    if (lyrics?.soundtrack) {
-      setIsPlaying(true);
-      const sound = new Sound(lyrics?.soundtrack, '', error => {
-        if (error) {
-          console.log('Sound initialization error:', error);
-          return;
-        }
-        setSound(sound);
-      });
+    const soundtrack = lyrics?.soundtrack;
+    if (soundtrack) {
+      (async () => {
+        await initializeSound(soundtrack);
+      })();
     }
   }, [lyrics?.soundtrack]);
 
@@ -210,25 +179,34 @@ const LyricsScreen = () => {
 
           <View style={tw`w-8/12 mx-auto mb-5`}>
             <View style={tw`flex-row gap-4 items-center justify-center`}>
-              {lyrics?.soundtrack && (
-                <Button
-                  variant="ghost"
-                  onPress={resetSound}
-                  style="flex-1"
-                  icon="skipBack"
-                />
-              )}
               <Text type="semiBold" style="text-2xl text-center">
                 {user?.artistName}
               </Text>
-              {lyrics?.soundtrack && (
-                <Button
-                  variant="ghost"
-                  onPress={playOrPause}
-                  style="flex-1"
-                  icon={isPlaying ? 'playOutline' : 'pause'}
-                />
-              )}
+              <View>
+                {lyrics?.soundtrack && (
+                  <View style={tw`flex-row`}>
+                    <Button
+                      variant="ghost"
+                      onPress={resetTrack}
+                      style="flex-1"
+                      icon="skipBack"
+                    />
+
+                    <Button
+                      variant="ghost"
+                      onPress={playPause}
+                      style="flex-1"
+                      icon={isPlaying ? 'pause' : 'playOutline'}
+                    />
+                    <Button
+                      icon="square"
+                      variant="ghost"
+                      onPress={removeTrack}
+                      style="flex-1"
+                    />
+                  </View>
+                )}
+              </View>
             </View>
             <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#6e6e6e]`} />
             <Text type="light" style="text-xl text-center">

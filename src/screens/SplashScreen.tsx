@@ -57,7 +57,6 @@ const SplashScreen = () => {
   }, [getVersionGuardData]);
 
   const didAnimated = async () => {
-    console.log('did animated', getVersionGuardData?.getVersionGuard);
     const {data: getVersionGuard2} = await getVersionGuard({
       variables: {
         version: DeviceInfo.getVersion(),
@@ -67,7 +66,6 @@ const SplashScreen = () => {
       return;
     }
     const token = await getData('token');
-    console.log({token});
     if (!token) return;
     const {data, error} = await getMe();
     if (!data && error) {

@@ -140,4 +140,8 @@ export const IconVariant = {
     name: 'skip-back',
     type: 'feather',
   },
+  square: {
+    name: 'square',
+    type: 'feather',
+  },
 };

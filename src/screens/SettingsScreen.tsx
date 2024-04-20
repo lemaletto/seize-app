@@ -137,8 +137,6 @@ const SettingsScreen = () => {
     }
   };
 
-  console.log(me.picture);
-
   return (
     <Layout variant="secondary">
       <Gutter>

@@ -32,7 +32,6 @@ const uploadImageFromURI = async (uri: string, userId: string) => {
       {...params, ContentType: ''},
       function (err: Error, data: ManagedUpload.SendData) {
         if (err) {
-          console.log({err});
           throw err;
         }
         return data.Location;

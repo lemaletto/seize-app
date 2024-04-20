@@ -90,7 +90,6 @@ const FeedScreen = () => {
 
   useEffect(() => {
     (async () => {
-      console.log({feedLimit, feedLoading});
       if (feedLimit > 20 && !feedLoading) {
         const {data} = await fetchMoreFeed({
           variables: {
@@ -99,8 +98,6 @@ const FeedScreen = () => {
         });
 
         const feedData = data.getFeed || [];
-
-        console.log(feedData.length, {feedLimit});
 
         setFeed(feedData as GetFeedResponse[]);
         if (feedData.length < 20) {
@@ -136,7 +133,6 @@ const FeedScreen = () => {
   }, []);
 
   const fetchFeed = async () => {
-    console.log({feedLoading});
     if (feedLoading) {
       return;
     }

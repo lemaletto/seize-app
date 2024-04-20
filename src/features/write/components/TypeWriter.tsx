@@ -1,7 +1,6 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {FlatList, SafeAreaView} from 'react-native';
 import DocumentPicker from 'react-native-document-picker';
-import Sound from 'react-native-sound';
 import {View} from 'react-native';
 import tw from 'twrnc';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
@@ -33,6 +32,7 @@ import {
 import {useMutation} from '@apollo/client';
 import {ADD_DRAFT, GET_ME} from '../../user';
 import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
+import {useSound} from '../../../hooks/useSound';
 
 const TypeWriter = () => {
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
@@ -51,9 +51,10 @@ const TypeWriter = () => {
   } = useTypeWriter({lyricsInputText: lyricsInput.text});
   const {display} = useToast();
   const [soundLink, setSoundLink] = useState('');
-  const [sound, setSound] = useState<Sound>();
-  const [isPlaying, setIsPlaying] = useState(false);
   const {me} = useMe();
+
+  const {initializeSound, playPause, isPlaying, resetTrack, removeTrack} =
+    useSound({title: lyricsInput.title});
 
   const {bottom: bottomInset, top: topInset} = useSafeAreaInsets();
 
@@ -77,7 +78,6 @@ const TypeWriter = () => {
 
   const complete = async (): Promise<void> => {
     try {
-      sound?.release();
       setCurrentLyricsInput('text', textLines);
       nextStep();
     } catch (error) {
@@ -87,12 +87,22 @@ const TypeWriter = () => {
 
   useEffect(() => {
     if (lyricsInput.soundtrack) {
-      if (soundLink) {
-        sound?.release();
-      }
       setSoundLink(lyricsInput.soundtrack);
     }
   }, [lyricsInput.soundtrack]);
+
+  useEffect(() => {
+    if (soundLink) {
+      (async () => {
+        try {
+          await initializeSound(soundLink);
+        } catch {
+          setSoundLink('');
+          display('error', 'Cannot use this instrumental..');
+        }
+      })();
+    }
+  }, [soundLink]);
 
   const saveDraft = async () => {
     try {
@@ -207,37 +217,13 @@ const TypeWriter = () => {
     );
   };
 
-  const playOrPause = () => {
-    if (!sound) {
-      return;
-    }
-
-    setIsPlaying(sound.isPlaying());
-    if (sound.isPlaying()) {
-      sound.pause();
-      return;
-    }
-
-    sound.play();
-  };
-
-  const resetSound = () => {
-    if (!sound) {
-      return;
-    }
-
-    sound.stop(() => {
-      setIsPlaying(true);
-      // Note: If you want to play a sound after stopping and rewinding it,
-      // it is important to call play() in a callback.
-      sound.play();
-      sound.pause();
-    });
+  const onRemoveTrack = async () => {
+    await removeTrack();
+    setSoundLink('');
   };
 
   useEffect(() => {
     if (addDraftError) {
-      console.log(addDraftError);
       display('error', 'Cannot add this draft', 'Please try later');
     }
   }, [addDraftError]);
@@ -272,27 +258,32 @@ const TypeWriter = () => {
           />
         </View>
 
-        <View style={tw`flex-row`}>
+        <Text type="semiBold" style="text-2xl flex-1 text-center">
+          {me.artistName}
+        </Text>
+        <View>
           {soundLink && (
-            <Button
-              variant="ghost"
-              onPress={resetSound}
-              style="flex-1"
-              icon="skipBack"
-            />
-          )}
+            <View style={tw`flex-row`}>
+              <Button
+                variant="ghost"
+                onPress={resetTrack}
+                style="flex-1"
+                icon="skipBack"
+              />
 
-          <Text type="semiBold" style="text-2xl flex-1 text-center">
-            {me.artistName}
-          </Text>
-
-          {soundLink && (
-            <Button
-              variant="ghost"
-              onPress={playOrPause}
-              style="flex-1"
-              icon={isPlaying ? 'playOutline' : 'pause'}
-            />
+              <Button
+                variant="ghost"
+                onPress={playPause}
+                style="flex-1"
+                icon={isPlaying ? 'pause' : 'playOutline'}
+              />
+              <Button
+                icon="square"
+                variant="ghost"
+                onPress={onRemoveTrack}
+                style="flex-1"
+              />
+            </View>
           )}
         </View>
         <View style={tw`mt-2 mb-10`}>
@@ -307,30 +298,6 @@ const TypeWriter = () => {
       </View>
     );
   };
-
-  useEffect(() => {
-    if (soundLink) {
-      const sound = new Sound(soundLink, '', error => {
-        if (error) {
-          console.log('Sound initialization error:', error);
-          return;
-        }
-        sound.play(success => {
-          if (success) {
-            console.log('Sound played successfully');
-            // todo - add this soundlink to s3
-            if (me.id) {
-              uploadMusicFromURI(soundLink, me.id);
-            }
-            setCurrentLyricsInput('soundtrack', soundLink);
-            return;
-          }
-          console.log('Sound playback failed');
-        });
-        setSound(sound);
-      });
-    }
-  }, [soundLink]);
 
   return (
     <Gutter>
