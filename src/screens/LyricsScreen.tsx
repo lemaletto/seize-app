@@ -27,7 +27,7 @@ import {
   User,
 } from '../generated';
 import {useActionSheet, useToast} from '../context';
-import {useSound} from '../hooks/useSound';
+import {useSound} from '../hooks';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
@@ -169,7 +169,7 @@ const LyricsScreen = () => {
           },
         }}
       />
-      <ScrollView horizontal={false} style={tw`h-full`}>
+      <ScrollView style={tw`h-full`}>
         <View style={tw`w-11/12 mx-auto  mt-[${topInset}px]`}>
           <LyricsHeader
             onBackPress={goBack}
@@ -178,35 +178,27 @@ const LyricsScreen = () => {
           />
 
           <View style={tw`w-8/12 mx-auto mb-5`}>
-            <View style={tw`flex-row gap-4 items-center justify-center`}>
+            <View style={tw`gap-4 items-center justify-center`}>
               <Text type="semiBold" style="text-2xl text-center">
                 {user?.artistName}
               </Text>
-              <View>
-                {lyrics?.soundtrack && (
-                  <View style={tw`flex-row`}>
-                    <Button
-                      variant="ghost"
-                      onPress={resetTrack}
-                      style="flex-1"
-                      icon="skipBack"
-                    />
+              {lyrics?.soundtrack != null && (
+                <View style={tw`flex-row`}>
+                  <Button
+                    variant="ghost"
+                    onPress={resetTrack}
+                    style="flex-1"
+                    icon="skipBack"
+                  />
 
-                    <Button
-                      variant="ghost"
-                      onPress={playPause}
-                      style="flex-1"
-                      icon={isPlaying ? 'pause' : 'playOutline'}
-                    />
-                    <Button
-                      icon="square"
-                      variant="ghost"
-                      onPress={removeTrack}
-                      style="flex-1"
-                    />
-                  </View>
-                )}
-              </View>
+                  <Button
+                    variant="ghost"
+                    onPress={playPause}
+                    style="flex-1"
+                    icon={isPlaying ? 'pause' : 'playOutline'}
+                  />
+                </View>
+              )}
             </View>
             <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#6e6e6e]`} />
             <Text type="light" style="text-xl text-center">

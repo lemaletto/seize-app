@@ -19,6 +19,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useMutation} from '@apollo/client';
 import {CREATE_LYRICS, GET_ALL_LYRICS_BY_USERID} from '../../lyrics';
 import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
+import TrackPlayer from 'react-native-track-player';
 
 const LyricsInfos = () => {
   const {lyricsInput, previousStep, setCurrentLyricsInput} =
@@ -57,6 +58,7 @@ const LyricsInfos = () => {
 
   const shareLyrics = async () => {
     try {
+      TrackPlayer.reset();
       const picture = await uploadImageFromURI(
         lyricsInput.picture,
         me.id || '',

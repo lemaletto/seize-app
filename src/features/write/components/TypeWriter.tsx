@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useState} from 'react';
-import {FlatList, SafeAreaView} from 'react-native';
+import {FlatList} from 'react-native';
 import DocumentPicker from 'react-native-document-picker';
 import {View} from 'react-native';
 import tw from 'twrnc';
@@ -12,33 +12,20 @@ import {
   Gutter,
   HideKeyboard,
 } from '../../../theme/components';
-import {client} from '../../../services';
 import {useActionSheet, useToast} from '../../../context';
 import WriteMachineActionSheet, {
   ActionSelectionType,
 } from './WriteMachineActionSheet';
 import DraftActionSheet from './DraftActionSheet';
-import {useTypeWriter} from '../hooks';
+import {useDraft, useTypeWriter} from '../hooks';
 import {useTypeWriterContext} from '../contexts';
 import {generateRandomImage, getImageFromGallery} from '../utils';
-import {useMe} from '../../../hooks';
-import {
-  AddDraftMutation,
-  AddDraftMutationVariables,
-  CreateLyricsInput,
-  Draft,
-  GetMeQuery,
-} from '../../../generated';
-import {useMutation} from '@apollo/client';
-import {ADD_DRAFT, GET_ME} from '../../user';
-import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
-import {useSound} from '../../../hooks/useSound';
+import {useMe, useSound} from '../../../hooks';
+import {CreateLyricsInput, Draft} from '../../../generated';
 
 const TypeWriter = () => {
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
     useTypeWriterContext();
-  const [addDraft, {loading: addDraftLoading, error: addDraftError}] =
-    useMutation<AddDraftMutation, AddDraftMutationVariables>(ADD_DRAFT);
   const {showActionSheet, hideActionSheet} = useActionSheet();
   const {
     editLine,
@@ -49,14 +36,40 @@ const TypeWriter = () => {
     textLines,
     refs,
   } = useTypeWriter({lyricsInputText: lyricsInput.text});
+
+  const {addDraftLoading, saveOrUpdateDraft, updateDraftLoading} = useDraft({
+    lyricsInput,
+    setCurrentLyricsInput,
+    textLines,
+  });
+
   const {display} = useToast();
   const [soundLink, setSoundLink] = useState('');
   const {me} = useMe();
 
   const {initializeSound, playPause, isPlaying, resetTrack, removeTrack} =
-    useSound({title: lyricsInput.title});
+    useSound({title: lyricsInput.title, setSoundLink});
 
   const {bottom: bottomInset, top: topInset} = useSafeAreaInsets();
+
+  useEffect(() => {
+    if (lyricsInput.soundtrack) {
+      setSoundLink(lyricsInput.soundtrack);
+    }
+  }, [lyricsInput.soundtrack]);
+
+  useEffect(() => {
+    if (soundLink) {
+      (async () => {
+        try {
+          await initializeSound(soundLink);
+        } catch {
+          setSoundLink('');
+          display('error', 'Cannot use this instrumental..');
+        }
+      })();
+    }
+  }, [soundLink]);
 
   const handleDocumentSelection = useCallback(async () => {
     try {
@@ -82,70 +95,6 @@ const TypeWriter = () => {
       nextStep();
     } catch (error) {
       display('error', 'An Error Occured', 'Please try later');
-    }
-  };
-
-  useEffect(() => {
-    if (lyricsInput.soundtrack) {
-      setSoundLink(lyricsInput.soundtrack);
-    }
-  }, [lyricsInput.soundtrack]);
-
-  useEffect(() => {
-    if (soundLink) {
-      (async () => {
-        try {
-          await initializeSound(soundLink);
-        } catch {
-          setSoundLink('');
-          display('error', 'Cannot use this instrumental..');
-        }
-      })();
-    }
-  }, [soundLink]);
-
-  const saveDraft = async () => {
-    try {
-      const picture = await uploadImageFromURI(
-        lyricsInput.picture,
-        me.id || '',
-      );
-
-      let music = undefined;
-      if (lyricsInput.soundtrack) {
-        music = await uploadMusicFromURI(lyricsInput.soundtrack, me.id || '');
-      }
-
-      const {data} = await addDraft({
-        variables: {
-          lyrics: {
-            title: lyricsInput.title,
-            soundtrack: music,
-            createdAt: new Date().toString(),
-            text: textLines.map(tL => ({line: tL.line, index: tL.index})),
-            picture,
-          },
-        },
-      });
-
-      const drafts = data?.addDraft?.drafts || [];
-
-      client.writeQuery<GetMeQuery>({
-        query: GET_ME,
-        data: {
-          getMe: {
-            ...me,
-            drafts,
-          },
-        },
-      });
-      display(
-        'success',
-        'Draft has been saved',
-        'You can select your drafts inside the menu on the top',
-      );
-    } catch (error) {
-      display('error', 'Error saving drafts', 'Please try later');
     }
   };
 
@@ -212,21 +161,16 @@ const TypeWriter = () => {
     return (
       !!!lyricsInput.title ||
       addDraftLoading ||
+      updateDraftLoading ||
       textLines.length === 0 ||
       textLines[0].line === ''
     );
   };
 
-  const onRemoveTrack = async () => {
+  const onSaveOrUpdateDraft = async () => {
     await removeTrack();
-    setSoundLink('');
+    await saveOrUpdateDraft(!!lyricsInput.id);
   };
-
-  useEffect(() => {
-    if (addDraftError) {
-      display('error', 'Cannot add this draft', 'Please try later');
-    }
-  }, [addDraftError]);
 
   const renderHeader = () => {
     return (
@@ -245,8 +189,8 @@ const TypeWriter = () => {
             iconSize={15}
             style="w-9 h-9 rounded-full"
             variant="quiet"
-            onPress={saveDraft}
-            loading={addDraftLoading}
+            onPress={onSaveOrUpdateDraft}
+            loading={addDraftLoading || updateDraftLoading}
             icon="pencil"
           />
           <Button
@@ -257,35 +201,36 @@ const TypeWriter = () => {
             icon="threeDots"
           />
         </View>
-
         <Text type="semiBold" style="text-2xl flex-1 text-center">
           {me.artistName}
         </Text>
-        <View>
-          {soundLink && (
-            <View style={tw`flex-row`}>
-              <Button
-                variant="ghost"
-                onPress={resetTrack}
-                style="flex-1"
-                icon="skipBack"
-              />
 
-              <Button
-                variant="ghost"
-                onPress={playPause}
-                style="flex-1"
-                icon={isPlaying ? 'pause' : 'playOutline'}
-              />
-              <Button
-                icon="square"
-                variant="ghost"
-                onPress={onRemoveTrack}
-                style="flex-1"
-              />
-            </View>
-          )}
-        </View>
+        <View style={tw`flex-1 flex-row`} />
+        {soundLink ? (
+          <View style={tw`flex-row`}>
+            <Button
+              variant="ghost"
+              onPress={resetTrack}
+              style="flex-1"
+              icon="skipBack"
+            />
+
+            <Button
+              variant="ghost"
+              onPress={playPause}
+              style="flex-1"
+              icon={isPlaying ? 'pause' : 'playOutline'}
+            />
+            <Button
+              icon="square"
+              variant="ghost"
+              onPress={removeTrack}
+              style="flex-1"
+            />
+          </View>
+        ) : (
+          <></>
+        )}
         <View style={tw`mt-2 mb-10`}>
           <Input
             variant="tertiary"
@@ -329,7 +274,6 @@ const TypeWriter = () => {
                     value={lineItem.line}
                     placeholderTextColor="#a5b5bd"
                     onKeyPress={handleKeyPressed}
-                    autoCorrect={false}
                   />
                   {index === textLines.length - 1 && (
                     <View style={tw`h-[${bottomInset}]px`} />

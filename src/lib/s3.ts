@@ -44,30 +44,34 @@ const uploadImageFromURI = async (uri: string, userId: string) => {
 };
 
 const uploadMusicFromURI = async (uri: string, userId: string) => {
-  const response = await fetch(uri);
+  try {
+    const response = await fetch(uri);
 
-  const uriArray = uri.split('.');
-  const extension = uriArray[uriArray.length - 1];
-  const blob = await response.blob();
-  const date = Date.now();
-  const fileName = `${date}_${userId}.${extension}`;
-  const params = {
-    Bucket: 'seize-content',
-    Key: fileName,
-    Body: blob,
-    ContentType: 'audio/mpeg',
-    ACL: 'public-read',
-  };
+    const uriArray = uri.split('.');
+    const extension = uriArray[uriArray.length - 1];
+    const blob = await response.blob();
+    const date = Date.now();
+    const fileName = `${date}_${userId}.${extension}`;
+    const params = {
+      Bucket: 'seize-content',
+      Key: fileName,
+      Body: blob,
+      ContentType: 'audio/mpeg',
+      ACL: 'public-read',
+    };
 
-  s3.upload(
-    {...params, ContentType: ''},
-    function (err: Error, data: ManagedUpload.SendData) {
-      if (err) {
-        throw `error uploading audio file : ${err}`;
-      }
-    },
-  );
-  return getUrlFromBucket(fileName);
+    s3.upload(
+      {...params, ContentType: ''},
+      function (err: Error, data: ManagedUpload.SendData) {
+        if (err) {
+          throw `error uploading audio file : ${err}`;
+        }
+      },
+    );
+    return getUrlFromBucket(fileName);
+  } catch (err) {
+    throw err;
+  }
 };
 
 const getUrlFromBucket = (fileName: string) => {

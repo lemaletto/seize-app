@@ -44,13 +44,7 @@ const LoginScreen = () => {
   useEffect(() => {
     (async () => {
       if (getMeData && getMeData.getMe) {
-        const firstConnectionChecked = await getData('firstConnection');
-        if (!firstConnectionChecked) {
-          navigation.navigate('GetStartedScreen');
-        } else {
-          setIsLoggedIn(true);
-          navigation.replace('HomeScreen');
-        }
+        setIsLoggedIn(true);
       }
     })();
   }, [getMeData]);

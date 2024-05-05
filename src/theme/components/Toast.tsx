@@ -35,18 +35,6 @@ const Toast = ({type, title, message}: Props) => {
     easing: Easing.ease,
   };
 
-  const getBackgroundColorByType = () => {
-    switch (type) {
-      case 'info':
-        return '#060611';
-      case 'success':
-        return '#282774';
-      case 'warning':
-        return '#c83d3b';
-      case 'error':
-        return '#ffffff';
-    }
-  };
   const style = useAnimatedStyle(() => {
     return {
       top: withTiming(top.value, config),

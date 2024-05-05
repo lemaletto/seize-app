@@ -12,11 +12,6 @@ const MainRoutes = () => {
 
     SplashScreen.hide();
 
-    (async () => {
-      // todo - check i have error setup player
-      await TrackPlayer.setupPlayer();
-    })();
-
     return function cleanup() {
       ac.abort();
     };

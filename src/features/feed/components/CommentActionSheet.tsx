@@ -11,6 +11,7 @@ import {useMutation} from '@apollo/client';
 import {ADD_COMMENT} from '../../lyrics';
 import {useToast} from '../../../context';
 import {dayjs} from '../../../lib';
+import {useMe} from '../../../hooks';
 
 type Props = {
   comments: Comment[];
@@ -18,6 +19,7 @@ type Props = {
 };
 const CommentActionSheet = ({comments, lyricsId}: Props) => {
   const {display} = useToast();
+  const {me} = useMe();
   const [comment, setComment] = useState('');
   const [commentsData, setCommentsData] = useState(comments);
   const [addComment] = useMutation<
@@ -30,7 +32,15 @@ const CommentActionSheet = ({comments, lyricsId}: Props) => {
       if (!lyricsId) {
         throw new Error();
       }
-      const {data} = await addComment({
+      const newComment: Comment = {
+        userId: me.id || '',
+        comment,
+        likes: [],
+        createdAt: dayjs().format(),
+      };
+      setCommentsData(prev => [...prev, newComment]);
+      setComment('');
+      await addComment({
         variables: {
           commentInput: {
             comment,
@@ -38,10 +48,6 @@ const CommentActionSheet = ({comments, lyricsId}: Props) => {
           },
         },
       });
-      const newComments = (data?.addComment?.comments as Comment[]) || [];
-      setComment('');
-      setCommentsData(newComments);
-      display('success', 'Your comment has been added');
     } catch (error) {
       display('error', 'AHHH');
     }

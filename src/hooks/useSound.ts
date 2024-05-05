@@ -1,14 +1,45 @@
-import {useEffect, useState} from 'react';
-import TrackPlayer, {useProgress} from 'react-native-track-player';
+import {Dispatch, SetStateAction, useEffect, useState} from 'react';
+import TrackPlayer, {useProgress, Event} from 'react-native-track-player';
 import useMe from './useMe';
+import {useIsFocused} from '@react-navigation/native';
 
 type Props = {
   title?: string;
+  setSoundLink?: Dispatch<SetStateAction<string>>;
 };
-export const useSound = ({title}: Props) => {
+export const useSound = ({title, setSoundLink}: Props) => {
   const {me} = useMe();
   const [isPlaying, setIsPlaying] = useState(false);
   const progress = useProgress();
+  const isScreenFocused = useIsFocused();
+
+  useEffect(() => {
+    const pauseListener = TrackPlayer.addEventListener(
+      Event.RemotePause,
+      () => {
+        setIsPlaying(false);
+      },
+    );
+
+    const playListener = TrackPlayer.addEventListener(Event.RemotePlay, () => {
+      setIsPlaying(true);
+    });
+
+    return () => {
+      // playListener.remove();
+      // pauseListener.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      if (!isScreenFocused) {
+        await TrackPlayer.reset();
+        setIsPlaying(false);
+        setSoundLink && setSoundLink('');
+      }
+    })();
+  }, [isScreenFocused]);
 
   useEffect(() => {
     // end of the sound
@@ -59,6 +90,7 @@ export const useSound = ({title}: Props) => {
 
   const removeTrack = async () => {
     await TrackPlayer.reset();
+    setSoundLink && setSoundLink('');
   };
 
   return {

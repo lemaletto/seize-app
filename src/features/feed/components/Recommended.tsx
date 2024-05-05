@@ -11,7 +11,7 @@ import {useMe} from '../../../hooks';
 type Props = {
   recommended: GetRecommendedProfileQuery['getRecommendedProfile'];
   loading: boolean;
-  onEndReach: () => void;
+  onEndReach?: () => void;
 };
 const Recommended = ({recommended, loading, onEndReach}: Props) => {
   const navigation = useNavigation<RootNavigationProp>();

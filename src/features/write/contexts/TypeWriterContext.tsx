@@ -11,16 +11,17 @@ import {
   Draft,
   TextInput as GQLTextInput,
 } from '../../../generated';
-import {imgs} from '../../../theme/image';
+
+export type CreateLyrics = CreateLyricsInput & {id?: string};
 
 type ContextProps = {
   currentStep: number;
   nextStep: () => void;
   previousStep: () => void;
   reset: (overrideData?: CreateLyricsInput | Draft) => void;
-  lyricsInput: CreateLyricsInput;
+  lyricsInput: CreateLyrics;
   setCurrentLyricsInput: (
-    key: keyof CreateLyricsInput,
+    key: keyof CreateLyrics,
     value: string | number | GQLTextInput[] | string[],
   ) => void;
 };
@@ -40,7 +41,7 @@ const TypeWriterContext = createContext<ContextProps>({
 });
 
 const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
-  const DEFAULT_DATA: CreateLyricsInput | Draft = {
+  const DEFAULT_DATA: CreateLyrics | Draft = {
     picture:
       'https://seize-content.s3.eu-west-3.amazonaws.com/DEFAULT_TYPEWRITER.jpeg',
     text: sampleLyrics,
@@ -60,15 +61,14 @@ const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
     setCurrentStep(prev => --prev);
   };
 
-  const reset = (overrideDate?: CreateLyricsInput | Draft) => {
+  const reset = (overrideDate?: CreateLyrics | Draft) => {
     setLyricsInput(
-      (overrideDate as CreateLyricsInput) ||
-        (DEFAULT_DATA as CreateLyricsInput),
+      (overrideDate as CreateLyrics) || (DEFAULT_DATA as CreateLyrics),
     );
   };
 
   const setCurrentLyricsInput = (
-    key: keyof CreateLyricsInput,
+    key: keyof CreateLyrics,
     value: string | number | GQLTextInput[] | string[],
   ) => {
     setLyricsInput(prev => ({

@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {memo, useEffect, useState} from 'react';
 import tw from 'twrnc';
 import {View, TouchableOpacity} from 'react-native';
 import Animated, {
@@ -41,7 +41,7 @@ type Props = {
   lyrics: Lyrics;
   user: User;
 };
-const LyricsPreview = ({lyrics, user}: Props) => {
+const LyricsPreview = memo(({lyrics, user}: Props) => {
   const navigation = useNavigation<RootNavigationProp>();
   const {showActionSheet, hideActionSheet} = useActionSheet();
   const {display} = useToast();
@@ -210,32 +210,34 @@ const LyricsPreview = ({lyrics, user}: Props) => {
     );
   };
 
+  const navigateToProfile = () => {
+    const history: any[] = navigation.getState().history || [];
+    if (
+      history[history.length - 1] &&
+      history[history.length - 1].key?.match(/UserScreen/)
+    ) {
+      return;
+    }
+
+    user.id === me.id
+      ? navigation.navigate('UserScreen')
+      : navigation.navigate('ProfileScreen', {
+          data: {userId: user.id},
+        });
+  };
+
   return (
     <View>
       {/* HEADER */}
       <View style={tw`flex-row items-center mb-2`}>
         <View style={tw`flex-1 flex-row items-center`}>
           <TouchableOpacity
-            onPress={() =>
-              navigation.navigate('ProfileScreen', {
-                data: {
-                  userId: user.id,
-                },
-              })
-            }
+            onPress={navigateToProfile}
             activeOpacity={0.1}
             style={tw`mr-2`}>
             <Avatar user={user} />
           </TouchableOpacity>
-          <Text
-            type="thin"
-            onPress={() =>
-              user.id === me.id
-                ? navigation.navigate('UserScreen')
-                : navigation.navigate('ProfileScreen', {
-                    data: {userId: user.id},
-                  })
-            }>
+          <Text type="thin" onPress={navigateToProfile}>
             {user.artistName.length > 20
               ? `${user.artistName.substring(0, 20)}...`
               : user.artistName}
@@ -310,6 +312,21 @@ const LyricsPreview = ({lyrics, user}: Props) => {
       </View>
     </View>
   );
-};
+}, propsAreEqual);
+
+function propsAreEqual(prevProps: Props, nextProps: Props) {
+  return (
+    prevProps.user?.id === nextProps.user?.id &&
+    prevProps.user?.id === nextProps.user?.id &&
+    prevProps.user?.firstName === nextProps.user?.firstName &&
+    prevProps.user?.lastName === nextProps.user?.lastName &&
+    prevProps.lyrics?.id === nextProps.lyrics?.id &&
+    prevProps.lyrics?.userId === nextProps.lyrics?.userId &&
+    prevProps.lyrics?.comments[0]?.id === nextProps.lyrics?.comments[0]?.id &&
+    prevProps.lyrics?.text[0]?.line === nextProps.lyrics?.text[0]?.line &&
+    prevProps.lyrics?.picture === nextProps.lyrics?.picture &&
+    prevProps.lyrics?.likes.length === nextProps.lyrics?.likes.length
+  );
+}
 
 export default LyricsPreview;

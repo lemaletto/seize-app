@@ -44,6 +44,7 @@ const SplashScreen = () => {
   useEffect(() => {
     if (getVersionGuardError) {
       if (getVersionGuardError.message.match(/Network request failed/)) {
+        display('error', 'Check your internet connection');
         setIsConnectedToInternet(false);
         return;
       }
@@ -90,7 +91,7 @@ const SplashScreen = () => {
     })();
   }, []);
 
-  if (!getVersionGuardData?.getVersionGuard) {
+  if (getVersionGuardData?.getVersionGuard === false) {
     return <VersionGuard />;
   }
 

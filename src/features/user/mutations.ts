@@ -50,6 +50,15 @@ const ADD_DRAFT = gql`
   ${UserFragment}
 `;
 
+const UPDATE_DRAFT = gql`
+  mutation UpdateDraft($lyrics: UpdateDraftInput!) {
+    updateDraft(lyrics: $lyrics) {
+      ...UserFragment
+    }
+  }
+  ${UserFragment}
+`;
+
 const DELETE_DRAFT = gql`
   mutation DeleteDraft($draftId: String!) {
     deleteDraft(draftId: $draftId) {
@@ -76,4 +85,5 @@ export {
   SUBSCRIBE,
   ADD_DRAFT,
   DELETE_DRAFT,
+  UPDATE_DRAFT,
 };

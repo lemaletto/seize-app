@@ -6,6 +6,7 @@ import React, {
   useState,
 } from 'react';
 import Toast, {ToastType} from '../theme/components/Toast';
+import {trigger} from 'react-native-haptic-feedback';
 
 type ContextProps = {
   display: (type: ToastType, title: string, message?: string) => void;
@@ -19,6 +20,10 @@ const ToastContextProvider = ({children}: {children: ReactNode}) => {
   const [toastComponent, setToastComponent] = useState<ReactNode>(<></>);
 
   const display = (type: ToastType, title: string, message?: string) => {
+    trigger('impactLight', {
+      enableVibrateFallback: true,
+      ignoreAndroidSystemSettings: true,
+    });
     setToastComponent(<Toast type={type} title={title} message={message} />);
 
     setTimeout(() => {

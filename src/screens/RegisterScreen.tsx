@@ -122,7 +122,7 @@ const RegisterScreen = () => {
       <HideKeyboard>
         <View style={tw`w-10/12 mx-auto`}>
           <Text type="semiBold" style={`font-bold text-2xl`}>
-            Ready to become {'\n'} the best artist !
+            Ready to become {'\n'}the best artist !
           </Text>
 
           <View style={tw`mt-10 w-full gap-5`}>

@@ -1,44 +1,21 @@
-import {
-  Fragment,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import {
-  View,
-  ScrollView,
-  RefreshControl,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
-  ActivityIndicator,
-} from 'react-native';
+import {useCallback, useEffect, useState} from 'react';
+import {View, ListRenderItemInfo, RefreshControl} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {FlatList} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
-import {
-  LyricsPreview,
-  Recommended,
-  TopLikedLyrics,
-} from '../features/feed/components';
-import {Gutter, Layout, Card, Text, Skeleton} from '../theme/components';
+import {LyricsPreview} from '../features/feed/components';
+import {Layout, Text, Card} from '../theme/components';
 import {RootNavigationProp} from '../types';
 import {useLazyQuery} from '@apollo/client';
-import {imgs} from '../theme/image';
-import {
-  GetFeedQuery,
-  GetFeedResponse,
-  GetRecommendedProfileQuery,
-  GetTopLikedLyricsQuery,
-  User,
-} from '../generated';
-import {
-  GET_FEED,
-  GET_RECOMMENDED_PROFILE,
-  GET_TOP_LIKED_LYRICS,
-} from '../features/feed';
+import {GetFeedQuery, GetFeedResponse} from '../generated';
+import {GET_FEED} from '../features/feed';
 import {useToast} from '../context';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {
+  TopLikedLyricsContainer,
+  RecommendedProfileContainer,
+} from '../features/feed';
+import {imgs} from '../theme/image';
 
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
@@ -47,146 +24,68 @@ const FeedScreen = () => {
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
   // limits
-  const [feedLimit, setFeedLimit] = useState<number>(20);
-  const [recommendedLimit, setRecommendedLimit] = useState<number>(20);
+  const [feedLimit, setFeedLimit] = useState<number>(10);
 
-  const scrollViewRef = useRef<ScrollView>(null);
-  const timeoutRef = useRef<NodeJS.Timeout>();
+  const [feed, setFeed] = useState<GetFeedQuery['getFeed']>([]);
 
-  const [feed, setFeed] = useState<GetFeedResponse[]>();
-  const [recommended, setRecommended] = useState<
-    GetRecommendedProfileQuery['getRecommendedProfile']
-  >([]);
-
-  const [getFeed, {loading: feedLoading, fetchMore: fetchMoreFeed}] =
-    useLazyQuery<GetFeedQuery>(GET_FEED, {
-      fetchPolicy: 'network-only',
-    });
-
-  const [
-    getTopLikedLyrics,
-    {data: getTopLikedLyricsData, loading: getTopLikedLyricsLoading},
-  ] = useLazyQuery<GetTopLikedLyricsQuery>(GET_TOP_LIKED_LYRICS, {
-    fetchPolicy: 'network-only',
-  });
-
-  const [
-    getRecommendedProfile,
-    {
-      loading: getRecommendedProfileLoading,
-      fetchMore: fetchMoreRecommendedProfile,
-    },
-  ] = useLazyQuery<GetRecommendedProfileQuery>(GET_RECOMMENDED_PROFILE, {
-    fetchPolicy: 'network-only',
-  });
+  const [getFeed, {loading: feedLoading}] = useLazyQuery<GetFeedQuery>(
+    GET_FEED,
+    {fetchPolicy: 'network-only'},
+  );
 
   useEffect(() => {
     (async () => {
-      await fetchFeed();
-      await fetchRecommendedProfile();
-      await fetchTopLikedLyrics();
+      const res = await fetchFeed();
+      const feedData = res?.data?.getFeed || [];
+
+      if (feedData) {
+        setFeed(feedData);
+      }
     })();
   }, []);
 
   useEffect(() => {
     (async () => {
-      if (feedLimit > 20 && !feedLoading) {
-        const {data} = await fetchMoreFeed({
-          variables: {
-            limit: feedLimit,
-          },
-        });
+      if (feedLimit > 10) {
+        const res = await fetchFeed(feedLimit);
+        const feedData = res?.data?.getFeed || [];
 
-        const feedData = data.getFeed || [];
+        const newFeeds = feedData.filter((_, index) => index > feed.length - 1);
 
-        setFeed(feedData as GetFeedResponse[]);
-        if (feedData.length < 20) {
-          setFeedLimit(20);
-        }
+        setFeed(prev => [...prev, ...newFeeds]);
       }
     })();
-  }, [feedLimit, feedLoading]);
-
-  useEffect(() => {
-    (async () => {
-      if (recommendedLimit > 20 && !getRecommendedProfileLoading) {
-        const {data} = await fetchMoreRecommendedProfile({
-          variables: {
-            limit: recommendedLimit,
-          },
-        });
-        if (data.getRecommendedProfile) {
-          setRecommended(data.getRecommendedProfile || []);
-        }
-      }
-    })();
-  }, [feedLimit, feedLoading]);
+  }, [feedLimit]);
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     setTimeout(async () => {
-      await fetchFeed();
-      await fetchRecommendedProfile();
-      await getTopLikedLyrics();
+      const res = await fetchFeed();
+      const feedData = res?.data?.getFeed || [];
+      setFeed(feedData);
+      setFeedLimit(10);
       setRefreshing(false);
-    }, 2000);
+    }, 1000);
   }, []);
 
-  const fetchFeed = async () => {
+  const fetchFeed = async (limit: number = 10) => {
     if (feedLoading) {
-      return;
+      return null;
     }
+
     try {
-      const {data} = await getFeed({
+      return await getFeed({
         variables: {
-          limit: feedLimit,
+          limit,
         },
       });
-
-      if (data?.getFeed) {
-        setFeed(data.getFeed as GetFeedResponse[]);
-      }
     } catch (error) {
       display('error', 'An Error Occured...');
     }
   };
 
-  const fetchRecommendedProfile = async () => {
-    try {
-      const {data} = await getRecommendedProfile({
-        variables: {
-          limit: recommendedLimit,
-        },
-      });
-
-      if (data?.getRecommendedProfile) {
-        setRecommended(data.getRecommendedProfile);
-      }
-    } catch (error) {
-      display('error', 'An Error Occured...');
-    }
-  };
-
-  const fetchTopLikedLyrics = async () => {
-    try {
-      await getTopLikedLyrics();
-    } catch (error) {
-      display('error', 'An Error Occured...');
-    }
-  };
-
-  const topLikedLyrics = useMemo(() => {
-    return getTopLikedLyricsData?.getTopLikedLyrics || null;
-  }, [getTopLikedLyricsData?.getTopLikedLyrics]);
-
-  const renderLyrics = () => {
-    if (feedLoading) {
-      return [1, 2, 3, 4].map(item => (
-        <Skeleton height={200} width="100%" key={item} />
-      ));
-    }
-
-    if (!feed || feed.length === 0) {
+  const renderItem = ({item}: ListRenderItemInfo<GetFeedResponse>) => {
+    if (!feed.length) {
       return (
         <View style={tw`items-center h-full gap-10`}>
           <Text>Start by adding new people !</Text>
@@ -194,113 +93,53 @@ const FeedScreen = () => {
       );
     }
 
-    return feed.map(({lyrics, user}, index) =>
-      lyrics && user ? (
-        <LyricsPreview user={user} lyrics={lyrics} key={index} />
-      ) : (
-        <Fragment key={index} />
-      ),
-    );
+    return <LyricsPreview user={item.user} lyrics={item.lyrics} />;
   };
 
-  const renderTopLikedLyrics = () => {
-    if (getTopLikedLyricsLoading) {
-      return (
-        <View style={tw`w-1/2 mx-auto`}>
-          <Skeleton height={10} width="100%" />
-        </View>
-      );
-    }
-
-    if (topLikedLyrics && topLikedLyrics.lyrics) {
-      return (
-        <TopLikedLyrics
-          lyrics={topLikedLyrics.lyrics}
-          user={topLikedLyrics.user}
-        />
-      );
-    }
+  const renderHeader = () => {
     return (
-      <Text type="AlexBrush" style="text-center">
-        No one yet, be the one !
-      </Text>
+      <View style={tw`mt-10`}>
+        <RecommendedProfileContainer />
+        <View>
+          <Card
+            image={imgs.dark_room}
+            sideImage
+            onPress={() => navigation.navigate('WriteScreen')}
+            text="ÉCRIRE"
+          />
+        </View>
+        <TopLikedLyricsContainer />
+      </View>
     );
   };
-  const handleScroll = async (
-    event: NativeSyntheticEvent<NativeScrollEvent>,
-  ) => {
-    const offsetY = event.nativeEvent.contentOffset.y;
-    const contentHeight = event.nativeEvent.contentSize.height;
-    const layoutHeight = event.nativeEvent.layoutMeasurement.height;
 
-    // Check if we have reached the end of the ScrollView
-    if (offsetY >= contentHeight - layoutHeight) {
-      clearTimeout(timeoutRef.current);
+  const refreshControl = () => {
+    return (
+      <RefreshControl
+        tintColor="#fff"
+        refreshing={refreshing}
+        onRefresh={onRefresh}
+      />
+    );
+  };
 
-      timeoutRef.current = setTimeout(async () => {
-        setFeedLimit(prev => (prev += 60));
-      }, 1500);
-    }
+  const onEndReached = ({distanceFromEnd}: {distanceFromEnd: number}) => {
+    if (distanceFromEnd < 0 || feedLoading) return;
+    setFeedLimit(prev => (prev += 10));
   };
 
   return (
     <Layout variant="secondary">
-      <ScrollView
-        ref={scrollViewRef}
-        onScroll={handleScroll}
-        scrollEventThrottle={100}
+      <FlatList
         showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            tintColor="#fff"
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-          />
-        }>
-        <View style={tw`mt-10`}>
-          {recommended.length > 0 && (
-            <Recommended
-              onEndReach={() => {
-                if (recommended.length < 20) return;
-                setRecommendedLimit(prev => (prev += 20));
-              }}
-              loading={getRecommendedProfileLoading}
-              recommended={recommended}
-            />
-          )}
-          <View>
-            <Card
-              image={imgs.dark_room}
-              sideImage
-              onPress={() => navigation.navigate('WriteScreen')}
-              text="ÉCRIRE"
-            />
-          </View>
-        </View>
-
-        <View style={tw`flex-1`}>
-          <Gutter>
-            <View style={tw`mt-10`}>
-              <Text type="semiBold" style="text-2xl mb-10">
-                Top Line of the day
-              </Text>
-              {renderTopLikedLyrics()}
-            </View>
-          </Gutter>
-        </View>
-
-        <View style={tw`flex-1 mb-[${bottom + 50}]`}>
-          <Gutter>
-            <View style={tw`mt-10`}>
-              <Text type="semiBold" style="text-2xl mb-10">
-                Top Lyrics
-              </Text>
-              <View style={tw`gap-6 mb-3`}>{renderLyrics()}</View>
-              {feedLoading && <ActivityIndicator size={40} />}
-            </View>
-          </Gutter>
-        </View>
-      </ScrollView>
+        refreshControl={refreshControl()}
+        data={feed}
+        renderItem={renderItem}
+        ListHeaderComponent={renderHeader()}
+        onEndReached={onEndReached}
+        ItemSeparatorComponent={() => <View style={tw`h-10`} />}
+        refreshing={refreshing}
+      />
     </Layout>
   );
 };

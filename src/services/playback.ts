@@ -5,12 +5,7 @@ import TrackPlayer, {
 } from 'react-native-track-player';
 
 TrackPlayer.updateOptions({
-  capabilities: [
-    Capability.Play,
-    Capability.Pause,
-    Capability.Stop,
-    Capability.SeekTo,
-  ],
+  capabilities: [Capability.Play, Capability.Pause, Capability.Stop],
   android: {
     appKilledPlaybackBehavior:
       AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
