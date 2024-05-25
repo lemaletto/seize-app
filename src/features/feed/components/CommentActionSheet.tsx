@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {Dispatch, SetStateAction, useState} from 'react';
 import {FlatList, View} from 'react-native';
 import tw from 'twrnc';
 import {Input, Text} from '../../../theme/components';
@@ -15,9 +15,10 @@ import {useMe} from '../../../hooks';
 
 type Props = {
   comments: Comment[];
+  setComments: Dispatch<SetStateAction<Comment[]>>;
   lyricsId?: string;
 };
-const CommentActionSheet = ({comments, lyricsId}: Props) => {
+const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
   const {display} = useToast();
   const {me} = useMe();
   const [comment, setComment] = useState('');
@@ -40,6 +41,7 @@ const CommentActionSheet = ({comments, lyricsId}: Props) => {
       };
       setCommentsData(prev => [...prev, newComment]);
       setComment('');
+      setComments(prev => [...prev, newComment]);
       await addComment({
         variables: {
           commentInput: {

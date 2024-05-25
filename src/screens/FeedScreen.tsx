@@ -93,6 +93,9 @@ const FeedScreen = () => {
       );
     }
 
+    if (!item?.user) {
+      return <></>;
+    }
     return <LyricsPreview user={item.user} lyrics={item.lyrics} />;
   };
 

@@ -51,6 +51,10 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     ignoreAndroidSystemSettings: false,
   };
 
+  const [comments, setComments] = useState(lyrics.comments || []);
+  const [likes, setLikes] = useState(lyrics.likes || []);
+  const [dislikes, setDislikes] = useState(lyrics.dislikes || []);
+
   const [activeComments, setActiveComments] = useState<Comment[]>(
     lyrics.comments,
   );
@@ -65,15 +69,11 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
 
   const {me} = useMe();
 
-  const [like, {loading: likeLoading}] = useMutation<
-    LikeMutation,
-    LikeMutationVariables
-  >(LIKE);
+  const [like] = useMutation<LikeMutation, LikeMutationVariables>(LIKE);
 
-  const [dislike, {loading: dislikeLoading}] = useMutation<
-    DislikeMutation,
-    DislikeMutationVariables
-  >(DISLIKE);
+  const [dislike] = useMutation<DislikeMutation, DislikeMutationVariables>(
+    DISLIKE,
+  );
 
   const [deleteLyrics, {loading: deleteLyricsLoading}] = useMutation<
     DeleteLyricsMutation,
@@ -83,13 +83,23 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
   const handleLike = async () => {
     try {
       trigger('impactLight', options);
+      setLikes(prev => {
+        if (prev.includes(me.id || '')) {
+          return prev.filter(p => p !== me.id);
+        }
+        return [...prev, me.id || ''];
+      });
+      setDislikes(prev => {
+        if (prev.includes(me.id || '')) {
+          return prev.filter(p => p !== me.id);
+        }
+        return prev;
+      });
       await like({
         variables: {
           lyricsId: lyrics.id || '',
         },
       });
-
-      display('success', 'You liked this lyrics');
     } catch (error) {
       display('error', 'An Error Occured', 'Please try later');
     }
@@ -103,8 +113,18 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
           lyricsId: lyrics.id || '',
         },
       });
-
-      display('success', 'You disliked this lyrics');
+      setDislikes(prev => {
+        if (prev.includes(me.id || '')) {
+          return prev.filter(p => p !== me.id);
+        }
+        return [...prev, me.id || ''];
+      });
+      setLikes(prev => {
+        if (prev.includes(me.id || '')) {
+          return prev.filter(p => p !== me.id);
+        }
+        return prev;
+      });
     } catch (error) {
       display('error', 'An Error Occured', 'Please try later');
     }
@@ -204,7 +224,11 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
 
   const openCommentsActionSheet = () => {
     showActionSheet(
-      <CommentActionSheet lyricsId={lyrics.id} comments={lyrics.comments} />,
+      <CommentActionSheet
+        lyricsId={lyrics.id}
+        comments={comments}
+        setComments={setComments}
+      />,
       undefined,
       {height: 'xl'},
     );
@@ -283,27 +307,27 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
       <View style={tw`flex-row items-center gap-3 mx-2`}>
         <View style={tw`flex-row items-center gap-3`}>
           <Button
-            active={lyrics.likes.includes(me.id || '')}
+            active={likes.includes(me.id || '')}
             style="flex-1"
             variant="ghost"
             onPress={handleLike}
             icon="chevronUp"
-            text={`${lyrics.likes.length}`}
+            text={`${likes.length}`}
           />
           <Button
-            active={lyrics.dislikes.includes(me.id || '')}
+            active={dislikes.includes(me.id || '')}
             style="flex-1"
             variant="ghost"
             onPress={handleDislike}
             icon="chevronDown"
-            text={`${lyrics.dislikes.length}`}
+            text={`${dislikes.length}`}
           />
           <Button
             style="flex-1"
             variant="ghost"
             onPress={openCommentsActionSheet}
             icon="commentOutline"
-            text={`${lyrics.comments.length}`}
+            text={`${comments.length}`}
           />
           <View style={tw`flex-4`}>
             {activeComments.length > 0 && renderComments()}
