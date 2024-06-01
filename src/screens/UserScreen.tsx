@@ -145,7 +145,7 @@ const ProfileScreen = () => {
                 </View>
                 <View style={tw`flex-row items-center gap-3`}>
                   <Icon size={15} name="person" />
-                  <Text>{me?.subscribers.length || 0}</Text>
+                  <Text>{me?.followers.length || 0}</Text>
                 </View>
 
                 <View style={tw`flex-row items-center gap-3`}>

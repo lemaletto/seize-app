@@ -5,7 +5,7 @@ import {FlatList} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
 import {LyricsPreview} from '../features/feed/components';
-import {Layout, Text, Card} from '../theme/components';
+import {Layout, Text, Card, Gutter} from '../theme/components';
 import {RootNavigationProp} from '../types';
 import {useLazyQuery} from '@apollo/client';
 import {GetFeedQuery, GetFeedResponse} from '../generated';
@@ -84,7 +84,7 @@ const FeedScreen = () => {
     }
   };
 
-  const renderItem = ({item}: ListRenderItemInfo<GetFeedResponse>) => {
+  const renderItem = ({item, index}: ListRenderItemInfo<GetFeedResponse>) => {
     if (!feed.length) {
       return (
         <View style={tw`items-center h-full gap-10`}>
@@ -93,10 +93,14 @@ const FeedScreen = () => {
       );
     }
 
-    if (!item?.user) {
-      return <></>;
-    }
-    return <LyricsPreview user={item.user} lyrics={item.lyrics} />;
+    if (!item) return <></>;
+
+    return (
+      <Gutter style="h-auto">
+        <LyricsPreview user={item.user} lyrics={item.lyrics} />
+        {index === feed.length - 1 ? <View style={tw`h-[100px]`} /> : <></>}
+      </Gutter>
+    );
   };
 
   const renderHeader = () => {
@@ -111,6 +115,9 @@ const FeedScreen = () => {
             text="ÉCRIRE"
           />
         </View>
+        <Text type="semiBold" style="text-[18px] mx-4 mb-6">
+          Top lyrics of the day
+        </Text>
         <TopLikedLyricsContainer />
       </View>
     );

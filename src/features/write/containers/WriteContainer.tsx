@@ -1,17 +1,15 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {FadeIn, FadeOut} from 'react-native-reanimated';
 import {LyricsInfos, TypeWriter} from '../components';
 import {WriteStepsEnum} from '../steps';
 import {useTypeWriterContext} from '../contexts/TypeWriterContext';
 import {Dimensions, KeyboardAvoidingView, Platform, View} from 'react-native';
-import {MotiView} from 'moti';
+import {MotiImage, MotiView} from 'moti';
 import tw from 'twrnc';
-import {FallbackImage} from '../../../shared/components';
 import {useToast} from '../../../context';
 
 const WriteContainer = () => {
   const {currentStep, lyricsInput} = useTypeWriterContext();
-  const [imageLoading, setImageLoading] = useState(false);
   const {display} = useToast();
 
   const renderWriteBySteps = () => {
@@ -42,7 +40,10 @@ const WriteContainer = () => {
           Dimensions.get('window').height
         }px] w-full top-0 left-0 bg-black`}
       />
-      <FallbackImage
+      <MotiImage
+        style={tw`absolute h-[${
+          Dimensions.get('window').height
+        }px] w-full top-0 left-0`}
         onError={() => {
           display(
             'error',
@@ -50,16 +51,16 @@ const WriteContainer = () => {
             'Veuillez en sélectionner une autre',
           );
         }}
-        image={lyricsInput.picture}
+        source={{uri: lyricsInput.picture}}
         resizeMode="cover"
+        from={{opacity: 0}}
+        animate={{opacity: 0.9}}
         blurRadius={20}
-        style={`absolute h-[${
-          Dimensions.get('window').height
-        }px] w-full top-0 left-0`}
-        loading={imageLoading}
-        setLoading={setImageLoading}
+        transition={{
+          type: 'timing',
+          duration: 200,
+        }}
       />
-
       {renderWriteBySteps()}
     </KeyboardAvoidingView>
   );

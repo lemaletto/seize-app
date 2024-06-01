@@ -103,7 +103,7 @@ const Card = ({
           blurRadius={10}
           borderRadius={6}
           style={`h-full w-full z-10 absolute left-0 top-0`}
-          loading={loading}
+          loading={false}
           setLoading={setLoading}
         />
       )}

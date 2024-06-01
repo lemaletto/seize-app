@@ -49,7 +49,7 @@ const UserFragment = gql`
     role
     picture
     artistName
-    subscribers
+    followings
     followers
     platform
     location

@@ -180,7 +180,7 @@ const LyricsScreen = () => {
           <View style={tw`w-8/12 mx-auto mb-5`}>
             <View style={tw`gap-4 items-center justify-center`}>
               <Text type="semiBold" style="text-2xl text-center">
-                {user?.artistName}
+                {user?.artistName || 'Deleted user'}
               </Text>
               {lyrics?.soundtrack != null && (
                 <View style={tw`flex-row`}>

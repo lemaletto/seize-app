@@ -159,7 +159,7 @@ const SettingsScreen = () => {
             </View>
             <View style={tw`items-center mb-4`}>
               <TouchableOpacity onPress={updatePP}>
-                <Avatar user={me} size={30} />
+                <Avatar user={{...me, picture: userData.picture}} size={30} />
               </TouchableOpacity>
             </View>
             <View style={tw`gap-4`}>
@@ -173,7 +173,7 @@ const SettingsScreen = () => {
               {/* // todo - percentage ratio de like / dislike */}
               <View style={tw`gap-2 flex-row items-center`}>
                 <Text>Nombre de subs :</Text>
-                <Text type="light">{me?.subscribers.length}</Text>
+                <Text type="light">{me?.followers.length}</Text>
               </View>
               <View style={tw`gap-2 flex-row items-center`}>
                 <Text>Nombre de points :</Text>

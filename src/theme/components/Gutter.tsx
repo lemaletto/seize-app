@@ -5,9 +5,10 @@ import tw from 'twrnc';
 type Props = {
   children: React.ReactNode;
   size?: 'sm' | 'md' | 'lg' | 'xl';
+  style?: string;
 };
 
-const Gutter = ({children, size = 'md'}: Props) => {
+const Gutter = ({children, size = 'md', style}: Props) => {
   const getPaddingSize = () => {
     switch (size) {
       case 'sm':
@@ -20,7 +21,11 @@ const Gutter = ({children, size = 'md'}: Props) => {
         return 'mx-8';
     }
   };
-  return <View style={tw`${getPaddingSize()} h-full`}>{children}</View>;
+  return (
+    <View style={tw`${getPaddingSize()} h-full ${style || ''}`}>
+      {children}
+    </View>
+  );
 };
 
 export default Gutter;

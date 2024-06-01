@@ -166,19 +166,17 @@ const ProfileScreen = () => {
               <View style={tw`my-4`}>
                 <Button
                   variant={
-                    user?.subscribers.includes(me.id || '')
-                      ? 'quiet'
-                      : 'outlined'
+                    user?.followers.includes(me.id || '') ? 'quiet' : 'outlined'
                   }
                   loading={subscribeLoading}
                   iconSize={13}
                   icon={
-                    user?.subscribers.includes(me.id || '')
+                    user?.followers.includes(me.id || '')
                       ? 'removePerson'
                       : 'addPerson'
                   }
                   text={
-                    user?.subscribers.includes(me.id || '')
+                    user?.followers.includes(me.id || '')
                       ? 'Se désabonner'
                       : "S'abonner"
                   }
@@ -194,7 +192,7 @@ const ProfileScreen = () => {
                 </View>
                 <View style={tw`flex-row items-center gap-3`}>
                   <Icon size={15} name="person" />
-                  <Text>{user?.subscribers.length || 0}</Text>
+                  <Text>{user?.followers.length || 0}</Text>
                 </View>
 
                 <View style={tw`flex-row items-center gap-3`}>

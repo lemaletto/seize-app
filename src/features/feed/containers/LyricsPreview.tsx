@@ -36,10 +36,11 @@ import {useMe} from '../../../hooks';
 import LyricsPreviewActionSheet from '../components/LyricsPreviewActionSheet';
 import {client} from '../../../services';
 import {CommentActionSheet} from '../components';
+import {GET_FEED} from '../queries';
 
 type Props = {
   lyrics: Lyrics;
-  user: User;
+  user?: User;
 };
 const LyricsPreview = memo(({lyrics, user}: Props) => {
   const navigation = useNavigation<RootNavigationProp>();
@@ -100,6 +101,8 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
           lyricsId: lyrics.id || '',
         },
       });
+
+      // todo - check lyrics likes dislikes when handling from feed to profile vice versa
     } catch (error) {
       display('error', 'An Error Occured', 'Please try later');
     }
@@ -235,6 +238,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
   };
 
   const navigateToProfile = () => {
+    if (!user) return;
     const history: any[] = navigation.getState().history || [];
     if (
       history[history.length - 1] &&
@@ -262,7 +266,9 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             <Avatar user={user} />
           </TouchableOpacity>
           <Text type="thin" onPress={navigateToProfile}>
-            {user.artistName.length > 20
+            {!user
+              ? 'User has been deleted'
+              : user.artistName.length > 20
               ? `${user.artistName.substring(0, 20)}...`
               : user.artistName}
           </Text>
