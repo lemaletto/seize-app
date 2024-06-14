@@ -1,4 +1,4 @@
-import {memo, useEffect, useState} from 'react';
+import {memo, useEffect, useRef, useState} from 'react';
 import tw from 'twrnc';
 import {View, TouchableOpacity} from 'react-native';
 import Animated, {
@@ -31,12 +31,12 @@ import {
   GET_ALL_LYRICS_BY_USERID,
   LIKE,
 } from '../../lyrics';
-import {useToast, useActionSheet} from '../../../context';
+import {useActionSheet, useToast} from '../../../context';
 import {useMe} from '../../../hooks';
 import LyricsPreviewActionSheet from '../components/LyricsPreviewActionSheet';
 import {client} from '../../../services';
 import {CommentActionSheet} from '../components';
-import {GET_FEED} from '../queries';
+import {BottomSheetModal} from '@gorhom/bottom-sheet';
 
 type Props = {
   lyrics: Lyrics;
@@ -44,7 +44,6 @@ type Props = {
 };
 const LyricsPreview = memo(({lyrics, user}: Props) => {
   const navigation = useNavigation<RootNavigationProp>();
-  const {showActionSheet, hideActionSheet} = useActionSheet();
   const {display} = useToast();
   // optional
   const options = {
@@ -52,9 +51,13 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     ignoreAndroidSystemSettings: false,
   };
 
+  const ctaActionSheet = useRef<BottomSheetModal>(null);
+  const commentActionSheet = useRef<BottomSheetModal>(null);
   const [comments, setComments] = useState(lyrics.comments || []);
   const [likes, setLikes] = useState(lyrics.likes || []);
   const [dislikes, setDislikes] = useState(lyrics.dislikes || []);
+
+  const {showActionSheet} = useActionSheet();
 
   const [activeComments, setActiveComments] = useState<Comment[]>(
     lyrics.comments,
@@ -174,7 +177,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
       }
 
       display('success', 'You deleted this lyrics');
-      hideActionSheet();
+      // todo - hideActionSheet();
     } catch (error) {
       display('error', 'An Error Occured', 'Please try later');
     }
@@ -182,12 +185,17 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
 
   const openThreeDotMenu = () => {
     showActionSheet(
+      ctaActionSheet.current,
       <LyricsPreviewActionSheet
         loading={deleteLyricsLoading}
+        lyricsUserId={lyrics.id || ''}
         onDeleteLyrics={handleDeleteLyrics}
-        onReportLyrics={() => alert('thanks for your feedback')}
-        lyricsUserId={lyrics.userId}
+        onReportLyrics={() => {
+          console.log('yes');
+        }}
       />,
+      undefined,
+      {height: ['25%', '40%']},
     );
   };
 
@@ -227,13 +235,12 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
 
   const openCommentsActionSheet = () => {
     showActionSheet(
+      ctaActionSheet.current,
       <CommentActionSheet
-        lyricsId={lyrics.id}
         comments={comments}
         setComments={setComments}
+        lyricsId={lyrics.id}
       />,
-      undefined,
-      {height: 'xl'},
     );
   };
 
@@ -316,16 +323,18 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             active={likes.includes(me.id || '')}
             style="flex-1"
             variant="ghost"
+            iconColor={likes.includes(me.id || '') ? '#f8fd66' : '#fff'}
             onPress={handleLike}
-            icon="chevronUp"
+            icon="sun"
             text={`${likes.length}`}
           />
           <Button
+            iconColor={dislikes.includes(me.id || '') ? '#ff2c5a' : '#fff'}
             active={dislikes.includes(me.id || '')}
             style="flex-1"
             variant="ghost"
             onPress={handleDislike}
-            icon="chevronDown"
+            icon="cloudy"
             text={`${dislikes.length}`}
           />
           <Button

@@ -35,6 +35,7 @@ type Props = {
   active?: boolean;
   iconSize?: number;
   disabled?: boolean;
+  iconColor?: string;
 } & Partial<ButtonProps>;
 
 const Button = ({
@@ -47,6 +48,7 @@ const Button = ({
   active,
   loading,
   iconSize,
+  iconColor,
   disabled,
   ...props
 }: Props) => {
@@ -124,7 +126,7 @@ const Button = ({
               <Icon
                 name={icon}
                 size={iconSize}
-                color={active ? '#615eff' : 'white'}
+                color={iconColor ? iconColor : active ? '#615eff' : 'white'}
               />
             )}
             {text && (

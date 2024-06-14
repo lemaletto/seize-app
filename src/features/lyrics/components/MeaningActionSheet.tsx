@@ -11,7 +11,7 @@ import {Button, Input, Text} from '../../../theme/components';
 import tw from 'twrnc';
 import {useMutation} from '@apollo/client';
 import {ACCEPT_MEANING, ADD_MEANING} from '../mutations';
-import {useActionSheet, useToast} from '../../../context';
+import {useToast} from '../../../context';
 import {useMe} from '../../../hooks';
 
 type Props = {
@@ -40,8 +40,6 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
 
   const {me} = useMe();
 
-  const {hideActionSheet} = useActionSheet();
-
   const handleMeaning = async () => {
     await addMeaning({
       variables: {
@@ -50,7 +48,7 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
         lyricsId,
       },
     });
-    hideActionSheet();
+    // todo - hide action sheet??
   };
 
   useEffect(() => {
@@ -81,7 +79,7 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
   }, [addMeaningData, acceptMeaningData]);
 
   const handleAcceptMeaning = async () => {
-    hideActionSheet();
+    // todo - hideActionSheet();
     await acceptMeaning({
       variables: {
         accepted: true,

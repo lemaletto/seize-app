@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo} from 'react';
+import {useEffect, useMemo} from 'react';
 import {useQuery} from '@apollo/client';
 import {GET_ME} from '../features/user';
 import {GetMeQuery, User} from '../generated';

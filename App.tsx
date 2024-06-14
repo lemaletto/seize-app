@@ -1,6 +1,7 @@
 import React, {useEffect} from 'react';
 import {ApolloProvider} from '@apollo/client';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
+import {BottomSheetModalProvider} from '@gorhom/bottom-sheet';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import TrackPlayer from 'react-native-track-player';
 import {MainRoutes} from './src/navigations';
@@ -21,17 +22,19 @@ const App = () => {
   }, []);
   return (
     <GestureHandlerRootView style={{flex: 1}}>
-      <SafeAreaProvider>
-        <ApolloProvider client={client}>
-          <ToastContextProvider>
+      <ApolloProvider client={client}>
+        <SafeAreaProvider>
+          <BottomSheetModalProvider>
             <ActionSheetProvider>
-              <AuthContextProvider>
-                <MainRoutes />
-              </AuthContextProvider>
+              <ToastContextProvider>
+                <AuthContextProvider>
+                  <MainRoutes />
+                </AuthContextProvider>
+              </ToastContextProvider>
             </ActionSheetProvider>
-          </ToastContextProvider>
-        </ApolloProvider>
-      </SafeAreaProvider>
+          </BottomSheetModalProvider>
+        </SafeAreaProvider>
+      </ApolloProvider>
     </GestureHandlerRootView>
   );
 };

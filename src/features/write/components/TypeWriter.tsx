@@ -12,11 +12,8 @@ import {
   Gutter,
   HideKeyboard,
 } from '../../../theme/components';
-import {useActionSheet, useToast} from '../../../context';
-import WriteMachineActionSheet, {
-  ActionSelectionType,
-} from './WriteMachineActionSheet';
-import DraftActionSheet from './DraftActionSheet';
+import {useToast} from '../../../context';
+import {ActionSelectionType} from './WriteMachineActionSheet';
 import {useDraft, useTypeWriter} from '../hooks';
 import {useTypeWriterContext} from '../contexts';
 import {generateRandomImage, getImageFromGallery} from '../utils';
@@ -26,7 +23,6 @@ import {CreateLyricsInput, Draft} from '../../../generated';
 const TypeWriter = () => {
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
     useTypeWriterContext();
-  const {showActionSheet, hideActionSheet} = useActionSheet();
   const {
     editLine,
     handleKeyPressed,
@@ -105,7 +101,7 @@ const TypeWriter = () => {
   const handleActions = async (type: ActionSelectionType) => {
     switch (type) {
       case 'draft':
-        hideActionSheet();
+        // todo - hideActionSheet();
         await new Promise(res => setTimeout(res, 750));
         openDraftActionSheet();
         return;
@@ -128,29 +124,22 @@ const TypeWriter = () => {
         break;
     }
 
-    hideActionSheet();
+    // todo - hideActionSheet();
   };
 
   const openCTA = () => {
-    showActionSheet(
-      <WriteMachineActionSheet actions={handleActions} />,
-      undefined,
-      {height: 'xl'},
-    );
+    // todo - action sheet ??
+    // <WriteMachineActionSheet actions={handleActions} />,
   };
 
   const selectDraft = (draft: Draft) => {
     setTextLines(draft.text);
     reset(draft as unknown as CreateLyricsInput);
-    hideActionSheet();
+    // todo - hideActionSheet();
   };
 
   const openDraftActionSheet = () => {
-    showActionSheet(
-      <DraftActionSheet onSelectDraft={selectDraft} />,
-      undefined,
-      {height: 'xl'},
-    );
+    // todo -  <DraftActionSheet onSelectDraft={selectDraft} />,
   };
 
   const getSavedDisabledState = () => {

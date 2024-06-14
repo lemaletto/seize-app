@@ -1,20 +1,18 @@
 import React, {useEffect, useState} from 'react';
-import {View, ScrollView, Dimensions} from 'react-native';
+import {View, ScrollView} from 'react-native';
 import {Button, Gutter, Text} from '../../../theme/components';
 import tw from 'twrnc';
 import {LyricsOptions, LyricsText} from '../../lyrics/components';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../../../types';
 import {
-  CreateLyricsInput,
   CreateLyricsMutation,
   CreateLyricsMutationVariables,
   Lyrics,
 } from '../../../generated';
 import {useTypeWriterContext} from '../contexts';
-import {MotiImage} from 'moti';
 import {useMe} from '../../../hooks';
-import {useActionSheet, useToast} from '../../../context';
+import {useToast} from '../../../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useMutation} from '@apollo/client';
 import {CREATE_LYRICS, GET_ALL_LYRICS_BY_USERID} from '../../lyrics';
@@ -26,7 +24,6 @@ const LyricsInfos = () => {
     useTypeWriterContext();
   const [hashtags, setHashtags] = useState([...(lyricsInput.hashtags || '')]);
   const navigation = useNavigation<RootNavigationProp>();
-  const {showActionSheet} = useActionSheet();
   const {top: topInset} = useSafeAreaInsets();
   const {display} = useToast();
   const {me} = useMe();
@@ -44,12 +41,11 @@ const LyricsInfos = () => {
   };
 
   const openAboutLyricsActionSheet = () => {
-    showActionSheet(
-      <LyricsOptions
-        hashtags={lyricsInput.hashtags}
-        onSelectHashTags={onSetHashtags}
-      />,
-    );
+    // todo - show action sheet
+    // <LyricsOptions
+    //   hashtags={lyricsInput.hashtags}
+    //   onSelectHashTags={onSetHashtags}
+    // />,
   };
 
   useEffect(() => {

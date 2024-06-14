@@ -8,14 +8,15 @@ import React, {
 } from 'react';
 
 import {ActionSheet} from '../theme/components';
-import {ActionSheetRef} from 'react-native-actions-sheet';
+import {BottomSheetModal} from '@gorhom/bottom-sheet';
 
 type ActionSheetOptions = {
-  height: 'sm' | 'md' | 'xl';
+  height?: string[];
 };
 
 type ContextProps = {
   showActionSheet: (
+    ref: BottomSheetModal | null,
     component: JSX.Element,
     cb?: () => void,
     options?: ActionSheetOptions,
@@ -33,22 +34,27 @@ const ActionSheetProvider = ({children}: {children: ReactNode}) => {
     <></>,
   );
   const hideActionSheetRef = useRef<() => void | undefined>();
-  const actionSheetRef = useRef<ActionSheetRef | null>(null);
+  const actionSheetRef = useRef<BottomSheetModal | null>(null);
+  const [snapPosition, setSnapPosition] = useState<string[] | undefined>();
 
   const showActionSheet = (
+    ref: BottomSheetModal | null,
     component: JSX.Element,
     onClose?: () => void,
     options?: ActionSheetOptions,
   ) => {
+    setActionSheetComponent(component);
     if (onClose) {
       hideActionSheetRef.current = onClose;
     }
 
-    // todo - ?
-    if (options) {
+    ref = actionSheetRef.current;
+
+    if (options?.height) {
+      setSnapPosition(options.height);
     }
-    setActionSheetComponent(<>{component}</>);
-    actionSheetRef.current?.show();
+
+    ref?.present();
   };
 
   const hideActionSheet = () => {
@@ -57,9 +63,10 @@ const ActionSheetProvider = ({children}: {children: ReactNode}) => {
       hideActionSheetRef.current = undefined;
     }
 
-    actionSheetRef.current?.hide();
+    actionSheetRef.current?.close();
     actionSheetRef.current = null;
 
+    setSnapPosition(undefined);
     setActionSheetComponent(<></>);
   };
 
@@ -73,7 +80,10 @@ const ActionSheetProvider = ({children}: {children: ReactNode}) => {
 
   return (
     <ActionSheetContext.Provider value={value}>
-      <ActionSheet ref={actionSheetRef} hideActionSheet={hideActionSheet}>
+      <ActionSheet
+        ref={actionSheetRef}
+        hideActionSheet={hideActionSheet}
+        snapPosition={snapPosition}>
         <>{actionSheetComponent}</>
       </ActionSheet>
       {children}

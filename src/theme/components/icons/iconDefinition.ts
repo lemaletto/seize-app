@@ -144,4 +144,16 @@ export const IconVariant = {
     name: 'square',
     type: 'feather',
   },
+  pepper: {
+    name: 'pepper-hot',
+    type: 'font-awesome-5',
+  },
+  sun: {
+    name: 'day-sunny',
+    type: 'fontisto',
+  },
+  cloudy: {
+    name: 'cloudy',
+    type: 'fontisto',
+  },
 };

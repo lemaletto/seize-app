@@ -1,7 +1,9 @@
 import React, {Dispatch, SetStateAction, useState} from 'react';
-import {FlatList, View} from 'react-native';
+import {View} from 'react-native';
 import tw from 'twrnc';
-import {Input, Text} from '../../../theme/components';
+import {BottomSheetTextInput, BottomSheetView} from '@gorhom/bottom-sheet';
+import {FlatList} from 'react-native-gesture-handler';
+import {Text} from '../../../theme/components';
 import {
   AddCommentMutation,
   AddCommentMutationVariables,
@@ -30,6 +32,9 @@ const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
 
   const saveComment = async () => {
     try {
+      if (!comment) {
+        return;
+      }
       if (!lyricsId) {
         throw new Error();
       }
@@ -56,30 +61,33 @@ const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
   };
 
   return (
-    <View style={tw`gap-3 flex-1`}>
-      <View style={tw`flex-1 gap-3`}>
-        <FlatList
-          ListHeaderComponent={
-            <Text type="semiBold" style="text-[20px] mb-6">
-              Commentaires
+    <BottomSheetView style={tw`flex-1`}>
+      {/* <View style={tw`flex-1 gap-3`}> */}
+      <FlatList
+        ListHeaderComponent={() => (
+          <Text type="semiBold" style="text-[20px] mb-6">
+            Commentaires
+          </Text>
+        )}
+        ItemSeparatorComponent={() => <View style={tw`h-3`} />}
+        showsVerticalScrollIndicator={false}
+        data={commentsData}
+        keyExtractor={({id}) => id || (Math.random() * 1000).toString()}
+        renderItem={({item}) => (
+          <View style={tw`justify-between gap-1`}>
+            <Text style="">{item.comment}</Text>
+            <Text type="extraLight" style="text-[13px]">
+              {dayjs(item.createdAt || Date.now()).fromNow()}
             </Text>
-          }
-          ItemSeparatorComponent={() => <View style={tw`h-3`} />}
-          showsVerticalScrollIndicator={false}
-          scrollEnabled
-          data={commentsData}
-          keyExtractor={() => (Math.random() * 1000).toString()}
-          renderItem={({item}) => (
-            <View style={tw`justify-between gap-1`}>
-              <Text style="">{item.comment}</Text>
-              <Text type="extraLight" style="text-[13px]">
-                {dayjs(item.createdAt || Date.now()).fromNow()}
-              </Text>
-            </View>
-          )}
-        />
-      </View>
-      <Input
+          </View>
+        )}
+      />
+      {/* </View> */}
+      <BottomSheetTextInput
+        style={tw.style(
+          {fontFamily: 'Montserrat'},
+          `text-white py-2 rounded-md text-white bg-[#2424249a] text-[16px] px-3`,
+        )}
         onSubmitEditing={async e => {
           e.preventDefault();
           await saveComment();
@@ -88,7 +96,7 @@ const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
         onChangeText={t => setComment(t)}
         placeholder="Votre commentaire"
       />
-    </View>
+    </BottomSheetView>
   );
 };
 

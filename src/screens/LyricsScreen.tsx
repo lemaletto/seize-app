@@ -26,7 +26,7 @@ import {
   Lyrics,
   User,
 } from '../generated';
-import {useActionSheet, useToast} from '../context';
+import {useToast} from '../context';
 import {useSound} from '../hooks';
 
 const LyricsScreen = () => {
@@ -40,7 +40,6 @@ const LyricsScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
 
   const {display} = useToast();
-  const {showActionSheet} = useActionSheet();
 
   const [increaseViewCount] = useMutation<
     IncreaseViewCountMutation,
@@ -84,11 +83,10 @@ const LyricsScreen = () => {
       return;
     }
 
-    return showActionSheet(
-      <MeaningActionSheet lyricsId={lyricsId || ''} line={currentLine} />,
-      undefined,
-      {height: 'xl'},
-    );
+    // todo - show action sheet
+    // return showActionSheet(
+    // <MeaningActionSheet lyricsId={lyricsId || ''} line={currentLine} />,
+    // );
   };
 
   useFocusEffect(

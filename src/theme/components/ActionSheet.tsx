@@ -1,56 +1,59 @@
-import React, {forwardRef} from 'react';
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import React, {forwardRef, useCallback, useMemo} from 'react';
+import {KeyboardAvoidingView, Platform, View} from 'react-native';
 import tw from 'twrnc';
 import Gutter from './Gutter';
-import Button from './Button';
 import {BlurView} from '@react-native-community/blur';
-import RNActionSheet from 'react-native-actions-sheet';
+import {
+  BottomSheetBackdrop,
+  BottomSheetBackdropProps,
+  BottomSheetModal,
+  BottomSheetView,
+} from '@gorhom/bottom-sheet';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 type Props = {
-  hideActionSheet: () => void;
   children: JSX.Element;
+  hideActionSheet: () => void;
+  snapPosition?: string[];
 };
 
 const ActionSheetComponent = forwardRef(
-  ({hideActionSheet, children}: Props, ref: any) => {
+  (
+    {children, snapPosition = ['50%', '80%'], hideActionSheet}: Props,
+    ref: any,
+  ) => {
+    const snapPoints = useMemo(() => snapPosition, [snapPosition]);
+
+    const {bottom} = useSafeAreaInsets();
+
+    const renderBackdrop = useCallback(
+      (props: BottomSheetBackdropProps) => (
+        <BottomSheetBackdrop {...props} pressBehavior="close" />
+      ),
+      [],
+    );
+
     return (
-      <RNActionSheet
+      <BottomSheetModal
+        backgroundStyle={{backgroundColor: 'transparent'}}
         ref={ref}
-        containerStyle={{backgroundColor: 'transparent'}}>
-        <KeyboardAvoidingView
+        index={1}
+        snapPoints={snapPoints}
+        onDismiss={hideActionSheet}
+        backdropComponent={renderBackdrop}
+        keyboardBehavior="extend">
+        {/* <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={{flex: 1}}>
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={hideActionSheet}
-            style={tw`h-full w-full z-10`}>
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={e => e.stopPropagation()}
-              style={tw`rounded-t-lg z-20 pt-5  absolute bottom-0 left-0 w-full`}>
-              <BlurView blurAmount={0} style={tw`rounded-lg`}>
-                <Gutter>
-                  <View style={tw`h-10 items-end mb-5`}>
-                    <Button
-                      onPress={hideActionSheet}
-                      icon="cross"
-                      variant="ghost"
-                      style="absolute top-2 w-1/5"
-                    />
-                  </View>
-                  <View style={tw`flex-1 mb-10`}>{children}</View>
-                </Gutter>
-              </BlurView>
-            </TouchableOpacity>
-          </TouchableOpacity>
-        </KeyboardAvoidingView>
-      </RNActionSheet>
+          style={{flex: 1}}> */}
+        <BottomSheetView>
+          <BlurView blurAmount={0} style={tw`rounded-lg`}>
+            <Gutter>
+              <View style={tw`flex-1 pt-10 mb-[${bottom}px]`}>{children}</View>
+            </Gutter>
+          </BlurView>
+        </BottomSheetView>
+        {/* </KeyboardAvoidingView> */}
+      </BottomSheetModal>
     );
   },
 );
