@@ -38,6 +38,7 @@
     "moti": "^0.26.0",
     "react": "18.2.0",
     "react-native": "0.72.0",
+    "react-native-compressor": "^1.8.25",
     "react-native-device-info": "^10.13.1",
     "react-native-document-picker": "^9.0.1",
     "react-native-dotenv": "^3.4.9",

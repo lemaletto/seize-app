@@ -84,7 +84,7 @@ const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
       <BottomSheetTextInput
         style={tw.style(
           {fontFamily: 'Montserrat'},
-          `text-white py-2 rounded-md text-white bg-[#2424249a] text-[16px] px-3`,
+          `text-white py-2 rounded-md bg-[#2424249a] text-[16px] px-3`,
         )}
         onSubmitEditing={async e => {
           e.preventDefault();
@@ -93,6 +93,7 @@ const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
         value={comment}
         onChangeText={t => setComment(t)}
         placeholder="Votre commentaire"
+        placeholderTextColor="#838383"
       />
     </BottomSheetView>
   );

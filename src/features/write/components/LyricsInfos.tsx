@@ -4,6 +4,7 @@ import {Button, Gutter, Text} from '../../../theme/components';
 import tw from 'twrnc';
 import {LyricsOptions, LyricsText} from '../../lyrics/components';
 import {useNavigation} from '@react-navigation/native';
+import {Image} from 'react-native-compressor';
 import {RootNavigationProp} from '../../../types';
 import {
   CreateLyricsMutation,
@@ -61,10 +62,9 @@ const LyricsInfos = () => {
   const shareLyrics = async () => {
     try {
       TrackPlayer.reset();
-      const picture = await uploadImageFromURI(
-        lyricsInput.picture,
-        me.id || '',
-      );
+
+      const compressedImage = await Image.compress(lyricsInput.picture);
+      const picture = await uploadImageFromURI(compressedImage, me.id || '');
 
       let music = undefined;
       if (lyricsInput.soundtrack) {

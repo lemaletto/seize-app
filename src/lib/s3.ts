@@ -11,7 +11,7 @@ const s3 = new S3({
 const DEFAULT_IMG_URL =
   'https://seize-content.s3.eu-west-3.amazonaws.com/DEFAULT_TYPEWRITER.jpeg';
 
-const uploadImageFromURI = async (uri: string, userId: string) => {
+const uploadImageFromURI = async (uri: string, userId?: string) => {
   try {
     if (uri === DEFAULT_IMG_URL) {
       throw new Error();
@@ -19,7 +19,7 @@ const uploadImageFromURI = async (uri: string, userId: string) => {
     const response = await fetch(uri);
     const blob = await response.blob();
     const date = Date.now();
-    const fileName = `${date}_${userId}.jpg`;
+    const fileName = `${date}_${userId}.jpeg`;
     const params = {
       Bucket: 'seize-content',
       Key: fileName,

@@ -1,3 +1,4 @@
+// https://oblador.github.io/react-native-vector-icons/
 export const IconVariant = {
   bell: {
     name: 'bell',
@@ -13,6 +14,10 @@ export const IconVariant = {
   },
   heartOutline: {
     name: 'heart-outline',
+    type: 'ionicon',
+  },
+  heartFilled: {
+    name: 'heart-sharp',
     type: 'ionicon',
   },
   musicalNote: {

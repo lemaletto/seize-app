@@ -5,18 +5,18 @@ import {Icon, Text} from '../../../theme/components';
 
 type Props = {
   onBackPress: () => void;
-  onLikePress: () => void;
   likeCount: number;
+  hasLiked: boolean;
 };
 
-const Header = ({onBackPress, onLikePress, likeCount}: Props) => {
+const Header = ({hasLiked, onBackPress, likeCount}: Props) => {
   return (
     <View style={tw`flex-row justify-between w-full items-center h-10`}>
       <TouchableOpacity onPress={onBackPress}>
         <Icon name="chevronBack" size={20} />
       </TouchableOpacity>
       <View style={tw`items-center gap-1`}>
-        <Icon name="heartOutline" />
+        <Icon name={hasLiked ? 'heartFilled' : 'heartOutline'} />
         <Text>{likeCount}</Text>
       </View>
     </View>

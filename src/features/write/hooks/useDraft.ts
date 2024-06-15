@@ -48,7 +48,6 @@ export const useDraft = ({
     }
 
     if (updateDraftError) {
-      console.log({updateDraftError});
       display('error', 'Cannot update this draft', 'Please try later');
     }
   }, [addDraftError, updateDraftError]);
@@ -158,7 +157,6 @@ export const useDraft = ({
         'You can select your drafts inside the menu on the top',
       );
     } catch (error) {
-      console.error('lala', error);
       display('error', 'Error saving drafts', 'Please try later');
     }
   };

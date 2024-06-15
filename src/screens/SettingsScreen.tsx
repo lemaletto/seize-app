@@ -1,4 +1,5 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
+import {Image} from 'react-native-compressor';
 import {Gutter, Input, Layout, Text, Button, Avatar} from '../theme/components';
 import {
   ScrollView,
@@ -32,6 +33,7 @@ const SettingsScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
 
   const {me} = useMe();
+  const [canSavePicture, setCanSavePicture] = useState(false);
 
   const [userData, setUserData] = useState<UpdateUserInput>({
     artistName: me.artistName || '',
@@ -52,6 +54,8 @@ const SettingsScreen = () => {
 
   const save = async () => {
     try {
+      const randomNumber = new Date();
+
       const {data} = await updateUser({
         variables: {
           args: {
@@ -69,7 +73,8 @@ const SettingsScreen = () => {
         updatedUser;
       const user = client.readQuery<GetMeQuery>({query: GET_ME});
 
-      // todo - investigate why it takes time
+      // todo - image ???
+      console.log('invalidate cache');
       client.writeQuery({
         query: GET_ME,
         data: {
@@ -119,16 +124,19 @@ const SettingsScreen = () => {
   const updatePP = async () => {
     try {
       const imageUrl = await getImageFromGallery();
-      if (imageUrl) {
-        const url = await uploadImageFromURI(
-          imageUrl,
-          me.id || Date.now().toString(),
-        );
-        updateUserData('picture', url);
-        await save();
+      if (!imageUrl) {
+        throw new Error();
       }
+      const compressedImage = await Image.compress(imageUrl);
+
+      const url = await uploadImageFromURI(compressedImage, me.id);
+
+      updateUserData(
+        'picture',
+        `${url}?random=${Math.random().toString(36).substring(7)}`,
+      );
+      setCanSavePicture(true);
     } catch (error) {
-      console.error({error});
       display(
         'error',
         'Your picture cannot be uploaded...',
@@ -136,6 +144,15 @@ const SettingsScreen = () => {
       );
     }
   };
+
+  useEffect(() => {
+    (async () => {
+      if (userData.picture && canSavePicture) {
+        setCanSavePicture(false);
+        await save();
+      }
+    })();
+  }, [userData.picture, canSavePicture]);
 
   return (
     <Layout variant="secondary">

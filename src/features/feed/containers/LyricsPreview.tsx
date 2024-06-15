@@ -206,7 +206,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
         lyricsId={lyrics.id}
       />,
       undefined,
-      {height: ['40%', '70%']},
+      {height: ['70%']},
     );
   }, [comments]);
 
@@ -289,9 +289,9 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             active={likes.includes(me.id || '')}
             style="flex-1"
             variant="ghost"
-            iconColor={likes.includes(me.id || '') ? '#f8fd66' : '#fff'}
+            iconColor={likes.includes(me.id || '') ? '#6678fd' : '#fff'}
             onPress={handleLike}
-            icon="sun"
+            icon={likes.includes(me.id || '') ? 'heartFilled' : 'heartOutline'}
             text={`${likes.length}`}
           />
           <Button
@@ -300,7 +300,8 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             style="flex-1"
             variant="ghost"
             onPress={handleDislike}
-            icon="cloudy"
+            icon="trash"
+            iconSize={17}
             text={`${dislikes.length}`}
           />
           <Button
@@ -321,7 +322,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
 
 function propsAreEqual(prevProps: Props, nextProps: Props) {
   return (
-    prevProps.user?.id === nextProps.user?.id &&
     prevProps.user?.id === nextProps.user?.id &&
     prevProps.user?.firstName === nextProps.user?.firstName &&
     prevProps.user?.lastName === nextProps.user?.lastName &&

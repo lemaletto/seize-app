@@ -26,7 +26,6 @@ const FeedScreen = () => {
   const [preventFetch, setPreventFetch] = useState(false);
   const [feed, setFeed] = useState<GetFeedQuery['getFeed']>([]);
 
-  console.log({preventFetch});
   const [getFeed, {loading: feedLoading}] = useLazyQuery<GetFeedQuery>(
     GET_FEED,
     {fetchPolicy: 'no-cache'},

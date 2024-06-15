@@ -44,7 +44,7 @@ const ActionSheetComponent = forwardRef(
         ref={ref}
         snapPoints={snapPoints}
         handleIndicatorStyle={tw`bg-white`}
-        keyboardBehavior="interactive"
+        keyboardBehavior="extend"
         onDismiss={hideActionSheet}
         backdropComponent={renderBackdrop}>
         <BottomSheetView>

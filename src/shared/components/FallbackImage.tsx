@@ -23,7 +23,7 @@ const FallbackImage = ({
 }: Props) => {
   const getImage = (): ImageSourcePropType => {
     if (image && JSON.stringify(image).match('http|file')) {
-      return {uri: image};
+      return {uri: image, cache: 'reload'};
     }
     return image || '';
   };

@@ -27,7 +27,7 @@ import {
   User,
 } from '../generated';
 import {useToast} from '../context';
-import {useSound} from '../hooks';
+import {useMe, useSound} from '../hooks';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
@@ -37,6 +37,7 @@ const LyricsScreen = () => {
     return route.params?.data.lyricsId;
   }, [route.params?.data.lyricsId]);
 
+  const {me} = useMe();
   const navigation = useNavigation<RootNavigationProp>();
 
   const {display} = useToast();
@@ -141,8 +142,6 @@ const LyricsScreen = () => {
     }
   }, [lyrics?.soundtrack]);
 
-  const handleLike = () => {};
-
   return (
     <View>
       <LinearGradient
@@ -170,8 +169,8 @@ const LyricsScreen = () => {
       <ScrollView style={tw`h-full`}>
         <View style={tw`w-11/12 mx-auto  mt-[${topInset}px]`}>
           <LyricsHeader
+            hasLiked={lyrics?.likes.includes(me.id || '') || false}
             onBackPress={goBack}
-            onLikePress={handleLike}
             likeCount={lyrics?.likes.length || 0}
           />
 
