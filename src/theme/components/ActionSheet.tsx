@@ -1,5 +1,5 @@
 import React, {forwardRef, useCallback, useMemo} from 'react';
-import {KeyboardAvoidingView, Platform, View} from 'react-native';
+import {View} from 'react-native';
 import tw from 'twrnc';
 import Gutter from './Gutter';
 import {BlurView} from '@react-native-community/blur';
@@ -28,7 +28,12 @@ const ActionSheetComponent = forwardRef(
 
     const renderBackdrop = useCallback(
       (props: BottomSheetBackdropProps) => (
-        <BottomSheetBackdrop {...props} pressBehavior="close" />
+        <BottomSheetBackdrop
+          {...props}
+          pressBehavior="close"
+          appearsOnIndex={0}
+          disappearsOnIndex={-1}
+        />
       ),
       [],
     );
@@ -37,14 +42,11 @@ const ActionSheetComponent = forwardRef(
       <BottomSheetModal
         backgroundStyle={{backgroundColor: 'transparent'}}
         ref={ref}
-        index={1}
         snapPoints={snapPoints}
+        handleIndicatorStyle={tw`bg-white`}
+        keyboardBehavior="interactive"
         onDismiss={hideActionSheet}
-        backdropComponent={renderBackdrop}
-        keyboardBehavior="extend">
-        {/* <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={{flex: 1}}> */}
+        backdropComponent={renderBackdrop}>
         <BottomSheetView>
           <BlurView blurAmount={0} style={tw`rounded-lg`}>
             <Gutter>
@@ -52,7 +54,6 @@ const ActionSheetComponent = forwardRef(
             </Gutter>
           </BlurView>
         </BottomSheetView>
-        {/* </KeyboardAvoidingView> */}
       </BottomSheetModal>
     );
   },

@@ -35,7 +35,7 @@ const Recommended = ({recommended, loading, onEndReach}: Props) => {
         data={recommended}
         onEndReached={onEndReach}
         horizontal
-        keyExtractor={({id}) => id || ''}
+        keyExtractor={({id}, index) => `${id}_${index}` || ''}
         renderItem={({item: profile}) => (
           <Animated.View entering={FadeIn} exiting={FadeOut}>
             <TouchableOpacity

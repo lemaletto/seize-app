@@ -1,5 +1,5 @@
 import gql from 'graphql-tag';
-import {UserFragment} from '../../generated';
+import {LyricsFragment, UserFragment} from '../../generated';
 
 const GET_ME = gql`
   query GetMe {
@@ -25,4 +25,19 @@ const GET_VERSION_GUARD = gql`
   }
 `;
 
-export {GET_ME, GET_USER_BY_ID, GET_VERSION_GUARD};
+const GET_PROFILE_BY_USER_ID = gql`
+  query GetProfileByUserId($userId: String!, $limit: Int!) {
+    getProfileByUserId(userId: $userId, limit: $limit) {
+      lyrics {
+        ...LyricsFragment
+      }
+      user {
+        ...UserFragment
+      }
+    }
+  }
+  ${UserFragment}
+  ${LyricsFragment}
+`;
+
+export {GET_ME, GET_USER_BY_ID, GET_VERSION_GUARD, GET_PROFILE_BY_USER_ID};

@@ -158,7 +158,7 @@ export const useDraft = ({
         'You can select your drafts inside the menu on the top',
       );
     } catch (error) {
-      console.error(error);
+      console.error('lala', error);
       display('error', 'Error saving drafts', 'Please try later');
     }
   };

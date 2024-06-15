@@ -1,4 +1,4 @@
-import {memo, useEffect, useRef, useState} from 'react';
+import {memo, useCallback, useEffect, useRef, useState} from 'react';
 import tw from 'twrnc';
 import {View, TouchableOpacity} from 'react-native';
 import Animated, {
@@ -17,20 +17,13 @@ import {
   DeleteLyricsMutationVariables,
   DislikeMutation,
   DislikeMutationVariables,
-  GetAllLyricsByUserIdQuery,
-  GetAllLyricsByUserIdQueryVariables,
   LikeMutation,
   LikeMutationVariables,
   Lyrics,
   User,
 } from '../../../generated';
 import {useMutation} from '@apollo/client';
-import {
-  DELETE_LYRICS,
-  DISLIKE,
-  GET_ALL_LYRICS_BY_USERID,
-  LIKE,
-} from '../../lyrics';
+import {DELETE_LYRICS, DISLIKE, LIKE} from '../../lyrics';
 import {useActionSheet, useToast} from '../../../context';
 import {useMe} from '../../../hooks';
 import LyricsPreviewActionSheet from '../components/LyricsPreviewActionSheet';
@@ -57,7 +50,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
   const [likes, setLikes] = useState(lyrics.likes || []);
   const [dislikes, setDislikes] = useState(lyrics.dislikes || []);
 
-  const {showActionSheet} = useActionSheet();
+  const {showActionSheet, hideActionSheet} = useActionSheet();
 
   const [activeComments, setActiveComments] = useState<Comment[]>(
     lyrics.comments,
@@ -84,7 +77,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     DeleteLyricsMutationVariables
   >(DELETE_LYRICS);
 
-  const handleLike = async () => {
+  const handleLike = useCallback(async () => {
     try {
       trigger('impactLight', options);
       setLikes(prev => {
@@ -109,9 +102,9 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     } catch (error) {
       display('error', 'An Error Occured', 'Please try later');
     }
-  };
+  }, [likes, dislikes]);
 
-  const handleDislike = async () => {
+  const handleDislike = useCallback(async () => {
     trigger('impactLight', options);
     try {
       await dislike({
@@ -134,70 +127,41 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     } catch (error) {
       display('error', 'An Error Occured', 'Please try later');
     }
-  };
+  }, [dislikes]);
 
-  const handleDeleteLyrics = async () => {
+  const handleDeleteLyrics = useCallback(async () => {
     trigger('impactLight', options);
     try {
-      const {data} = await deleteLyrics({
+      await deleteLyrics({
         variables: {
           lyricsId: lyrics.id || '',
         },
       });
 
-      const deletedLyricsId = data?.deleteLyrics;
-
-      if (deletedLyricsId) {
-        const lyricsFromCache = client.readQuery<
-          GetAllLyricsByUserIdQuery,
-          GetAllLyricsByUserIdQueryVariables
-        >({
-          query: GET_ALL_LYRICS_BY_USERID,
-          variables: {
-            userId: me.id || '',
-          },
-        });
-        const updatedLyrics =
-          lyricsFromCache?.getAllLyricsByUserId.filter(
-            lyricsItem => lyricsItem.id !== deletedLyricsId,
-          ) || [];
-
-        client.writeQuery<
-          GetAllLyricsByUserIdQuery,
-          GetAllLyricsByUserIdQueryVariables
-        >({
-          query: GET_ALL_LYRICS_BY_USERID,
-          variables: {
-            userId: me?.id || '',
-          },
-          data: {
-            getAllLyricsByUserId: updatedLyrics,
-          },
-        });
-      }
-
+      hideActionSheet();
+      await new Promise(res => setTimeout(res, 750));
+      await client.refetchQueries({include: 'active'});
       display('success', 'You deleted this lyrics');
-      // todo - hideActionSheet();
     } catch (error) {
       display('error', 'An Error Occured', 'Please try later');
     }
-  };
+  }, []);
 
-  const openThreeDotMenu = () => {
+  const openThreeDotMenu = useCallback(() => {
     showActionSheet(
       ctaActionSheet.current,
       <LyricsPreviewActionSheet
         loading={deleteLyricsLoading}
-        lyricsUserId={lyrics.id || ''}
+        lyricsUserId={lyrics.userId || ''}
         onDeleteLyrics={handleDeleteLyrics}
         onReportLyrics={() => {
-          console.log('yes');
+          alert('Lyrics has been reported');
         }}
       />,
       undefined,
-      {height: ['25%', '40%']},
+      {height: ['40%']},
     );
-  };
+  }, []);
 
   useEffect(() => {
     let intervalId: NodeJS.Timeout;
@@ -233,18 +197,20 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     );
   };
 
-  const openCommentsActionSheet = () => {
+  const openCommentsActionSheet = useCallback(() => {
     showActionSheet(
-      ctaActionSheet.current,
+      commentActionSheet.current,
       <CommentActionSheet
         comments={comments}
         setComments={setComments}
         lyricsId={lyrics.id}
       />,
+      undefined,
+      {height: ['40%', '70%']},
     );
-  };
+  }, [comments]);
 
-  const navigateToProfile = () => {
+  const navigateToProfile = useCallback(() => {
     if (!user) return;
     const history: any[] = navigation.getState().history || [];
     if (
@@ -259,7 +225,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
       : navigation.navigate('ProfileScreen', {
           data: {userId: user.id},
         });
-  };
+  }, []);
 
   return (
     <View>

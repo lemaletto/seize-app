@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {View, ScrollView} from 'react-native';
 import {Button, Gutter, Text} from '../../../theme/components';
 import tw from 'twrnc';
@@ -12,12 +12,13 @@ import {
 } from '../../../generated';
 import {useTypeWriterContext} from '../contexts';
 import {useMe} from '../../../hooks';
-import {useToast} from '../../../context';
+import {useActionSheet, useToast} from '../../../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useMutation} from '@apollo/client';
-import {CREATE_LYRICS, GET_ALL_LYRICS_BY_USERID} from '../../lyrics';
+import {CREATE_LYRICS} from '../../lyrics';
 import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
 import TrackPlayer from 'react-native-track-player';
+import {BottomSheetModal} from '@gorhom/bottom-sheet';
 
 const LyricsInfos = () => {
   const {lyricsInput, previousStep, setCurrentLyricsInput} =
@@ -32,6 +33,9 @@ const LyricsInfos = () => {
     CreateLyricsMutationVariables
   >(CREATE_LYRICS);
 
+  const {showActionSheet} = useActionSheet();
+  const aboutLyricsActionSheet = useRef<BottomSheetModal>(null);
+
   const onSetHashtags = (moodName: string) => {
     if (hashtags.includes(moodName)) {
       setHashtags(prev => prev.filter(it => it !== moodName));
@@ -41,11 +45,13 @@ const LyricsInfos = () => {
   };
 
   const openAboutLyricsActionSheet = () => {
-    // todo - show action sheet
-    // <LyricsOptions
-    //   hashtags={lyricsInput.hashtags}
-    //   onSelectHashTags={onSetHashtags}
-    // />,
+    showActionSheet(
+      aboutLyricsActionSheet.current,
+      <LyricsOptions
+        hashtags={lyricsInput.hashtags}
+        onSelectHashTags={onSetHashtags}
+      />,
+    );
   };
 
   useEffect(() => {
@@ -78,9 +84,6 @@ const LyricsInfos = () => {
             })),
           },
         },
-        refetchQueries: [
-          {query: GET_ALL_LYRICS_BY_USERID, variables: {userId: me.id}},
-        ],
       });
     } catch (error) {
       display('error', 'Cannot add this lyrics', 'Please try later');

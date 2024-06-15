@@ -11,6 +11,7 @@ import {IconVariant} from './icons/iconDefinition';
 import Skeleton from './Skeleton';
 import Avatar from './Avatar';
 import ActionSheet from './ActionSheet';
+import Loader from './Loader';
 
 export {
   Text,
@@ -26,4 +27,5 @@ export {
   Skeleton,
   Avatar,
   ActionSheet,
+  Loader,
 };

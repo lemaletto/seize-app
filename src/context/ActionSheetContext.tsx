@@ -38,6 +38,7 @@ const ActionSheetProvider = ({children}: {children: ReactNode}) => {
   const [snapPosition, setSnapPosition] = useState<string[] | undefined>();
 
   const showActionSheet = (
+    // todo - remove this, not working
     ref: BottomSheetModal | null,
     component: JSX.Element,
     onClose?: () => void,

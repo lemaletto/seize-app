@@ -62,7 +62,6 @@ const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
 
   return (
     <BottomSheetView style={tw`flex-1`}>
-      {/* <View style={tw`flex-1 gap-3`}> */}
       <FlatList
         ListHeaderComponent={() => (
           <Text type="semiBold" style="text-[20px] mb-6">
@@ -82,7 +81,6 @@ const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
           </View>
         )}
       />
-      {/* </View> */}
       <BottomSheetTextInput
         style={tw.style(
           {fontFamily: 'Montserrat'},

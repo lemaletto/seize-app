@@ -1,11 +1,10 @@
 import {useCallback, useEffect, useState} from 'react';
 import {View, ListRenderItemInfo, RefreshControl} from 'react-native';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {FlatList} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
 import {LyricsPreview} from '../features/feed/components';
-import {Layout, Text, Card, Gutter} from '../theme/components';
+import {Layout, Text, Card, Gutter, Icon, Loader} from '../theme/components';
 import {RootNavigationProp} from '../types';
 import {useLazyQuery} from '@apollo/client';
 import {GetFeedQuery, GetFeedResponse} from '../generated';
@@ -20,17 +19,17 @@ import {imgs} from '../theme/image';
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
   const {display} = useToast();
-  const {bottom} = useSafeAreaInsets();
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
   // limits
   const [feedLimit, setFeedLimit] = useState<number>(10);
-
+  const [preventFetch, setPreventFetch] = useState(false);
   const [feed, setFeed] = useState<GetFeedQuery['getFeed']>([]);
 
+  console.log({preventFetch});
   const [getFeed, {loading: feedLoading}] = useLazyQuery<GetFeedQuery>(
     GET_FEED,
-    {fetchPolicy: 'network-only'},
+    {fetchPolicy: 'no-cache'},
   );
 
   useEffect(() => {
@@ -52,6 +51,12 @@ const FeedScreen = () => {
 
         const newFeeds = feedData.filter((_, index) => index > feed.length - 1);
 
+        if (newFeeds.length === 0) {
+          setPreventFetch(true);
+          return;
+        }
+
+        setPreventFetch(false);
         setFeed(prev => [...prev, ...newFeeds]);
       }
     })();
@@ -84,7 +89,7 @@ const FeedScreen = () => {
     }
   };
 
-  const renderItem = ({item, index}: ListRenderItemInfo<GetFeedResponse>) => {
+  const renderItem = ({item}: ListRenderItemInfo<GetFeedResponse>) => {
     if (!feed.length) {
       return (
         <View style={tw`items-center h-full gap-10`}>
@@ -98,7 +103,6 @@ const FeedScreen = () => {
     return (
       <Gutter style="h-auto">
         <LyricsPreview user={item.user} lyrics={item.lyrics} />
-        {index === feed.length - 1 ? <View style={tw`h-[100px]`} /> : <></>}
       </Gutter>
     );
   };
@@ -134,7 +138,8 @@ const FeedScreen = () => {
   };
 
   const onEndReached = ({distanceFromEnd}: {distanceFromEnd: number}) => {
-    if (distanceFromEnd < 0 || feedLoading) return;
+    if (feed.length === 0 || distanceFromEnd < 0 || feedLoading || preventFetch)
+      return;
     setFeedLimit(prev => (prev += 10));
   };
 
@@ -147,8 +152,22 @@ const FeedScreen = () => {
         renderItem={renderItem}
         ListHeaderComponent={renderHeader()}
         onEndReached={onEndReached}
+        onEndReachedThreshold={0.3}
         ItemSeparatorComponent={() => <View style={tw`h-10`} />}
         refreshing={refreshing}
+        ListFooterComponent={() =>
+          feedLoading ? (
+            <View style={tw`h-[200px] items-center justify-center`}>
+              <Loader />
+            </View>
+          ) : !feed || feed.length === 0 ? (
+            <View style={tw`items-center gap-10`}>
+              <Text>Start by adding new people !</Text>
+            </View>
+          ) : (
+            <View style={tw`h-[100px]`} />
+          )
+        }
       />
     </Layout>
   );

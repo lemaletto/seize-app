@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {FlatList} from 'react-native';
 import DocumentPicker from 'react-native-document-picker';
 import {View} from 'react-native';
@@ -12,13 +12,17 @@ import {
   Gutter,
   HideKeyboard,
 } from '../../../theme/components';
-import {useToast} from '../../../context';
-import {ActionSelectionType} from './WriteMachineActionSheet';
+import {useActionSheet, useToast} from '../../../context';
+import WriteMachineActionSheet, {
+  ActionSelectionType,
+} from './WriteMachineActionSheet';
 import {useDraft, useTypeWriter} from '../hooks';
 import {useTypeWriterContext} from '../contexts';
 import {generateRandomImage, getImageFromGallery} from '../utils';
 import {useMe, useSound} from '../../../hooks';
 import {CreateLyricsInput, Draft} from '../../../generated';
+import {BottomSheetModal} from '@gorhom/bottom-sheet';
+import DraftActionSheet from './DraftActionSheet';
 
 const TypeWriter = () => {
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
@@ -43,6 +47,9 @@ const TypeWriter = () => {
   const [soundLink, setSoundLink] = useState('');
   const {me} = useMe();
 
+  const ctaActionSheetRef = useRef<BottomSheetModal>(null);
+  const draftActionSheetRef = useRef<BottomSheetModal>(null);
+  const {showActionSheet, hideActionSheet} = useActionSheet();
   const {initializeSound, playPause, isPlaying, resetTrack, removeTrack} =
     useSound({title: lyricsInput.title, setSoundLink});
 
@@ -101,7 +108,7 @@ const TypeWriter = () => {
   const handleActions = async (type: ActionSelectionType) => {
     switch (type) {
       case 'draft':
-        // todo - hideActionSheet();
+        hideActionSheet();
         await new Promise(res => setTimeout(res, 750));
         openDraftActionSheet();
         return;
@@ -124,22 +131,28 @@ const TypeWriter = () => {
         break;
     }
 
-    // todo - hideActionSheet();
+    hideActionSheet();
   };
 
   const openCTA = () => {
-    // todo - action sheet ??
-    // <WriteMachineActionSheet actions={handleActions} />,
+    showActionSheet(
+      ctaActionSheetRef.current,
+      <WriteMachineActionSheet actions={handleActions} />,
+    );
   };
 
   const selectDraft = (draft: Draft) => {
     setTextLines(draft.text);
     reset(draft as unknown as CreateLyricsInput);
-    // todo - hideActionSheet();
+
+    hideActionSheet();
   };
 
   const openDraftActionSheet = () => {
-    // todo -  <DraftActionSheet onSelectDraft={selectDraft} />,
+    showActionSheet(
+      draftActionSheetRef.current,
+      <DraftActionSheet onSelectDraft={selectDraft} />,
+    );
   };
 
   const getSavedDisabledState = () => {
