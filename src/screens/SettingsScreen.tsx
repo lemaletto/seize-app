@@ -178,7 +178,6 @@ const SettingsScreen = () => {
               <TouchableOpacity onPress={updatePP}>
                 <Avatar
                   imageKey={Date.now().toString()}
-                  cache="reload"
                   picture={userData.picture}
                   artistName={me.artistName}
                   size={30}

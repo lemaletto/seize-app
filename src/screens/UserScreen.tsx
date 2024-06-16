@@ -131,7 +131,6 @@ const ProfileScreen = () => {
             loading={getMeLoading}
             children={
               <Avatar
-                cache="reload"
                 size={30}
                 picture={me.picture}
                 artistName={me.artistName}

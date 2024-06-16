@@ -1,9 +1,7 @@
 import React, {useState} from 'react';
-import {Image, View} from 'react-native';
+import {View} from 'react-native';
 import tw from 'twrnc';
-import {User} from '../../generated';
 import Text from './Text';
-import Icon from './icons/Icon';
 import {LinearGradient} from 'react-native-linear-gradient';
 import {FallbackImage} from '../../shared/components';
 
@@ -11,17 +9,15 @@ type Props = {
   picture?: string;
   artistName: string;
   size?: number;
-  cache?: 'default' | 'reload' | 'force-cache' | 'only-if-cached';
   imageKey?: string;
 };
-const Avatar = ({picture, artistName, cache, imageKey, size = 10}: Props) => {
+const Avatar = ({picture, artistName, imageKey, size = 10}: Props) => {
   const [loading, setLoading] = useState(false);
   return (
     <View style={tw`w-${size} h-${size} overflow-hidden rounded-full`}>
       {picture ? (
         <FallbackImage
           key={imageKey}
-          cache={cache}
           image={picture}
           style="h-full w-full"
           resizeMode="cover"

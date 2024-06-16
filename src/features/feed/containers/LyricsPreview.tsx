@@ -237,7 +237,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             <Avatar
               picture={user?.picture}
               artistName={user?.artistName || ''}
-              cache="reload"
             />
           </TouchableOpacity>
           <Text type="thin" onPress={navigateToProfile}>
