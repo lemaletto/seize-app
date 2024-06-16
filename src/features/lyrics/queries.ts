@@ -25,4 +25,21 @@ const GET_LIKED_LYRICS_BY_USERID = gql`
   ${LyricsFragment}
 `;
 
-export {GET_LYRICS_BY_ID, GET_LIKED_LYRICS_BY_USERID};
+const GET_COMMENTS_BY_LYRICS_ID = gql`
+  query GetCommentsByLyricsId($lyricsId: String!, $limit: Int!) {
+    getCommentsByLyricsId(lyricsId: $lyricsId, limit: $limit) {
+      comment
+      createdAt
+      userId
+      picture
+      artistName
+      id
+    }
+  }
+`;
+
+export {
+  GET_LYRICS_BY_ID,
+  GET_LIKED_LYRICS_BY_USERID,
+  GET_COMMENTS_BY_LYRICS_ID,
+};

@@ -60,6 +60,16 @@ export type DraftText = {
   line: Scalars['String']['output'];
 };
 
+export type GetCommentsByLyricsIdResponse = {
+  __typename?: 'GetCommentsByLyricsIdResponse';
+  artistName: Scalars['String']['output'];
+  comment: Scalars['String']['output'];
+  createdAt: Scalars['String']['output'];
+  id?: Maybe<Scalars['String']['output']>;
+  picture?: Maybe<Scalars['String']['output']>;
+  userId: Scalars['String']['output'];
+};
+
 export type GetFeedResponse = {
   __typename?: 'GetFeedResponse';
   lyrics: Lyrics;
@@ -231,6 +241,7 @@ export type Query = {
   anything?: Maybe<Scalars['Boolean']['output']>;
   getAllLyrics: Array<Maybe<Lyrics>>;
   getAllUsers: Array<Maybe<User>>;
+  getCommentsByLyricsId: Array<Maybe<GetCommentsByLyricsIdResponse>>;
   getFeed: Array<Maybe<GetFeedResponse>>;
   getLikedLyricsByUserId: Array<Maybe<Lyrics>>;
   getLyrics: GetLyricsResponse;
@@ -241,6 +252,12 @@ export type Query = {
   getUserById?: Maybe<User>;
   getVersionGuard?: Maybe<Scalars['Boolean']['output']>;
   search: SearchResult;
+};
+
+
+export type QueryGetCommentsByLyricsIdArgs = {
+  limit: Scalars['Int']['input'];
+  lyricsId: Scalars['String']['input'];
 };
 
 
@@ -469,6 +486,14 @@ export type GetLikedLyricsByUserIdQueryVariables = Exact<{
 
 
 export type GetLikedLyricsByUserIdQuery = { __typename?: 'Query', getLikedLyricsByUserId: Array<{ __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, hashtags: Array<string>, locale: string, restricted: boolean, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string, accepted: boolean } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, createdAt?: string, likes: Array<string> }> }> };
+
+export type GetCommentsByLyricsIdQueryVariables = Exact<{
+  lyricsId: Scalars['String']['input'];
+  limit: Scalars['Int']['input'];
+}>;
+
+
+export type GetCommentsByLyricsIdQuery = { __typename?: 'Query', getCommentsByLyricsId: Array<{ __typename?: 'GetCommentsByLyricsIdResponse', comment: string, createdAt: string, userId: string, picture?: string, artistName: string, id?: string }> };
 
 export type SearchQueryVariables = Exact<{
   term: Scalars['String']['input'];

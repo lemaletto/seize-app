@@ -8,20 +8,21 @@ import {LinearGradient} from 'react-native-linear-gradient';
 import {FallbackImage} from '../../shared/components';
 
 type Props = {
-  user?: User;
+  picture?: string;
+  artistName: string;
   size?: number;
   cache?: 'default' | 'reload' | 'force-cache' | 'only-if-cached';
   imageKey?: string;
 };
-const Avatar = ({user, cache, imageKey, size = 10}: Props) => {
+const Avatar = ({picture, artistName, cache, imageKey, size = 10}: Props) => {
   const [loading, setLoading] = useState(false);
   return (
     <View style={tw`w-${size} h-${size} overflow-hidden rounded-full`}>
-      {user?.picture ? (
+      {picture ? (
         <FallbackImage
           key={imageKey}
           cache={cache}
-          image={user?.picture}
+          image={picture}
           style="h-full w-full"
           resizeMode="cover"
           loading={loading}
@@ -35,13 +36,9 @@ const Avatar = ({user, cache, imageKey, size = 10}: Props) => {
             locations={[0.3, 0.9]}
             colors={['#282774', '#1b1a4a']}
             style={tw`w-full h-full rounded-lg flex-row items-center justify-center`}>
-            {user?.firstName && user?.lastName ? (
-              <Text type="bold" style={`uppercase text-[${size}px]`}>
-                {user?.firstName[0]} {user?.lastName[0]}
-              </Text>
-            ) : (
-              <Icon name="user" />
-            )}
+            <Text type="bold" style={`uppercase text-[${size}px]`}>
+              {artistName[0]} {artistName[1]}
+            </Text>
           </LinearGradient>
         </View>
       )}

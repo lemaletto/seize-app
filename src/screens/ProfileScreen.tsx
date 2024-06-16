@@ -98,7 +98,13 @@ const ProfileScreen = () => {
             style="rounded-full w-1/5"
           />
         </View>
-        {user && <Avatar size={30} user={user} />}
+        {user && (
+          <Avatar
+            size={30}
+            picture={user.picture}
+            artistName={user.artistName}
+          />
+        )}
         <View style={tw`gap-2 flex-1 mt-4 items-center`}>
           <Fallback
             loading={getProfileLoading}

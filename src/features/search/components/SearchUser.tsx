@@ -11,7 +11,7 @@ type Props = {
 const SearchUser = ({user, onPress}: Props) => {
   return (
     <TouchableOpacity style={tw`flex-row items-center gap-3`} onPress={onPress}>
-      <Avatar user={user} size={17} />
+      <Avatar picture={user.picture} artistName={user.artistName} size={17} />
       <View style={tw`gap-1`}>
         <Text type="semiBold">{user.artistName}</Text>
         <View style={tw`flex-row items-center gap-1`}>

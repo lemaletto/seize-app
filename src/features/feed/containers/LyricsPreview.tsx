@@ -198,16 +198,14 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
   };
 
   const openCommentsActionSheet = useCallback(() => {
-    showActionSheet(
-      commentActionSheet.current,
-      <CommentActionSheet
-        comments={comments}
-        setComments={setComments}
-        lyricsId={lyrics.id}
-      />,
-      undefined,
-      {height: ['70%']},
-    );
+    if (lyrics.id) {
+      showActionSheet(
+        commentActionSheet.current,
+        <CommentActionSheet setComments={setComments} lyricsId={lyrics.id} />,
+        undefined,
+        {height: ['70%']},
+      );
+    }
   }, [comments]);
 
   const navigateToProfile = useCallback(() => {
@@ -236,7 +234,11 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             onPress={navigateToProfile}
             activeOpacity={0.1}
             style={tw`mr-2`}>
-            <Avatar cache="reload" user={user} />
+            <Avatar
+              picture={user?.picture}
+              artistName={user?.artistName || ''}
+              cache="reload"
+            />
           </TouchableOpacity>
           <Text type="thin" onPress={navigateToProfile}>
             {!user

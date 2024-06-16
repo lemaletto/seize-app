@@ -129,7 +129,14 @@ const ProfileScreen = () => {
           <Fallback
             style="rounded-full h-30 w-30"
             loading={getMeLoading}
-            children={<Avatar cache="reload" size={30} user={me} />}
+            children={
+              <Avatar
+                cache="reload"
+                size={30}
+                picture={me.picture}
+                artistName={me.artistName}
+              />
+            }
           />
         </View>
         <View style={tw`flex-1 mt-4 items-center gap-4 flex-1`}>

@@ -42,7 +42,11 @@ const Recommended = ({recommended, loading, onEndReach}: Props) => {
               style={tw`items-center`}
               onPress={() => profile.id && goToProfile(profile.id)}>
               <View style={tw`flex-col items-center mx-2 gap-2`}>
-                <Avatar user={profile as User} size={25} />
+                <Avatar
+                  artistName={profile.artistName}
+                  picture={profile.picture}
+                  size={25}
+                />
                 <Fallback style="flex-0 w-22" loading={loading}>
                   <Text type="light" style="text-[12px]">
                     {profile.artistName}

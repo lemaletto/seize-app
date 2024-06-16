@@ -1,34 +1,48 @@
-import React, {Dispatch, SetStateAction, useState} from 'react';
+import React, {Dispatch, SetStateAction, useEffect, useState} from 'react';
 import {View} from 'react-native';
 import tw from 'twrnc';
-import {BottomSheetTextInput, BottomSheetView} from '@gorhom/bottom-sheet';
+import {
+  BottomSheetTextInput,
+  BottomSheetView,
+  TouchableOpacity,
+} from '@gorhom/bottom-sheet';
 import {FlatList} from 'react-native-gesture-handler';
-import {Text} from '../../../theme/components';
+import {Avatar, Loader, Text} from '../../../theme/components';
 import {
   AddCommentMutation,
   AddCommentMutationVariables,
   Comment,
+  GetCommentsByLyricsIdQuery,
+  GetCommentsByLyricsIdQueryVariables,
 } from '../../../generated';
-import {useMutation} from '@apollo/client';
-import {ADD_COMMENT} from '../../lyrics';
+import {useLazyQuery, useMutation} from '@apollo/client';
+import {ADD_COMMENT, GET_COMMENTS_BY_LYRICS_ID} from '../../lyrics';
 import {useToast} from '../../../context';
 import {dayjs} from '../../../lib';
 import {useMe} from '../../../hooks';
 
 type Props = {
-  comments: Comment[];
   setComments: Dispatch<SetStateAction<Comment[]>>;
-  lyricsId?: string;
+  lyricsId: string;
 };
-const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
+const CommentActionSheet = ({lyricsId, setComments}: Props) => {
   const {display} = useToast();
   const {me} = useMe();
+  const [reachEndFetch, setIsEndFetch] = useState(false);
   const [comment, setComment] = useState('');
-  const [commentsData, setCommentsData] = useState(comments);
+  const [commentsData, setCommentsData] = useState<
+    GetCommentsByLyricsIdQuery['getCommentsByLyricsId']
+  >([]);
   const [addComment] = useMutation<
     AddCommentMutation,
     AddCommentMutationVariables
   >(ADD_COMMENT);
+
+  const [limit, setLimit] = useState(10);
+  const [getCommentsByLyricsId, {data, error, loading}] = useLazyQuery<
+    GetCommentsByLyricsIdQuery,
+    GetCommentsByLyricsIdQueryVariables
+  >(GET_COMMENTS_BY_LYRICS_ID, {fetchPolicy: 'no-cache'});
 
   const saveComment = async () => {
     try {
@@ -44,7 +58,19 @@ const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
         likes: [],
         createdAt: dayjs().format(),
       };
-      setCommentsData(prev => [...prev, newComment]);
+
+      setCommentsData(prev => [
+        ...prev,
+        {
+          artistName: me.artistName,
+          comment: comment,
+          userId: me.id || '',
+          id: Date.now().toString(),
+          createdAt: dayjs().format(),
+          picture: me.picture,
+        },
+      ]);
+
       setComment('');
       setComments(prev => [...prev, newComment]);
       await addComment({
@@ -60,6 +86,31 @@ const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
     }
   };
 
+  useEffect(() => {
+    (async () => {
+      getCommentsByLyricsId({variables: {limit, lyricsId}});
+    })();
+  }, [limit]);
+
+  useEffect(() => {
+    if (data?.getCommentsByLyricsId) {
+      setCommentsData(data.getCommentsByLyricsId);
+      const newComments = data.getCommentsByLyricsId || [];
+      const newCommentsData = newComments.filter(
+        (_, index) => index > commentsData.length - 1,
+      );
+      if (newCommentsData.length === 0) {
+        setIsEndFetch(true);
+      }
+    }
+  }, [data]);
+
+  useEffect(() => {
+    if (error) {
+      console.error('error getting comments', {error});
+    }
+  }, [error]);
+
   return (
     <BottomSheetView style={tw`flex-1`}>
       <FlatList
@@ -72,14 +123,48 @@ const CommentActionSheet = ({comments, lyricsId, setComments}: Props) => {
         showsVerticalScrollIndicator={false}
         data={commentsData}
         keyExtractor={({id}) => id || (Math.random() * 1000).toString()}
-        renderItem={({item}) => (
-          <View style={tw`justify-between gap-1`}>
-            <Text style="">{item.comment}</Text>
-            <Text type="extraLight" style="text-[13px]">
-              {dayjs(item.createdAt || Date.now()).fromNow()}
-            </Text>
-          </View>
-        )}
+        ListFooterComponent={() =>
+          loading ? (
+            <></>
+          ) : reachEndFetch ? (
+            <View style={tw`items-center h-10 justify-center mt-10`}>
+              <Text>Reach end comment</Text>
+            </View>
+          ) : (
+            <TouchableOpacity
+              onPress={() => setLimit(prev => (prev += 10))}
+              style={tw`items-center h-10 justify-center mt-10`}>
+              <Text>Load more</Text>
+            </TouchableOpacity>
+          )
+        }
+        renderItem={({item}) =>
+          loading ? (
+            <Loader />
+          ) : (
+            <View style={tw`gap-2`}>
+              <View style={tw`flex-row items-center gap-2`}>
+                <Avatar
+                  artistName={item.artistName}
+                  picture={item.picture}
+                  size={10}
+                />
+                <View style={tw`gap-1`}>
+                  <Text style="">{item.artistName}</Text>
+                  <View style={tw`flex-row items-center gap-1`}>
+                    <Text type="light" style="">
+                      {item.comment}
+                    </Text>
+                    <Text style="">•</Text>
+                    <Text type="extraLight" style="text-[13px]">
+                      {dayjs(item.createdAt || Date.now()).fromNow()}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            </View>
+          )
+        }
       />
       <BottomSheetTextInput
         style={tw.style(
