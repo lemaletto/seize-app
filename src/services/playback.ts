@@ -4,6 +4,8 @@ import TrackPlayer, {
   Event,
 } from 'react-native-track-player';
 
+TrackPlayer.setupPlayer();
+
 TrackPlayer.updateOptions({
   capabilities: [Capability.Play, Capability.Pause, Capability.Stop],
   android: {

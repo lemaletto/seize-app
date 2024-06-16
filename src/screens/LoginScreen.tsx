@@ -101,57 +101,62 @@ const LoginScreen = () => {
 
   return (
     <Layout variant="primary" image={COLORFUL_IMG}>
-      <Gutter>
-        <Text style={`font-bold text-2xl`} type="semiBold">
-          Welcome Back !
-        </Text>
-        <View style={tw`mt-10 w-full gap-4`}>
-          <Input
-            value={credential.name}
-            onChangeText={t => onChangeText(t, 'name')}
-            title="Email / Nom d'artiste"
-            type="text"
-            placeholder="sunly"
-            onFocus={onFocus}
-            error={inputError}
-          />
-          <Input
-            onChangeText={t => onChangeText(t, 'password')}
-            value={credential.password}
-            title="Mot de passe"
-            type="password"
-            placeholder="*******"
-            onFocus={onFocus}
-            error={inputError}
-          />
-          <Button
-            loading={loading}
-            variant="gradientPrimary"
-            text="Se connecter"
-            onPress={login}
-            style={`w-8/12 mx-auto mt-4 h-10 rounded-xl`}
-          />
-        </View>
-        <View style={tw`mt-7`}>
-          <Text type="thin">
-            Vous n'avez pas de compte ?{' '}
-            <Text
-              onPress={() => navigation.navigate('RegisterScreen')}
-              style={`underline`}
-              type="mid">
-              Créer un compte
-            </Text>
+      <HideKeyboard>
+        <Gutter>
+          <Text style={`font-bold text-2xl`} type="semiBold">
+            Welcome Back !
           </Text>
-          <View style={tw`mt-7`}>
+          <View style={tw`mt-10 w-full gap-4`}>
+            <Input
+              textContentType="oneTimeCode"
+              value={credential.name}
+              onChangeText={t => onChangeText(t, 'name')}
+              title="Email / Nom d'artiste"
+              type="text"
+              placeholder="sunly"
+              onFocus={onFocus}
+              error={inputError}
+            />
+            <Input
+              textContentType="oneTimeCode"
+              onChangeText={t => onChangeText(t, 'password')}
+              value={credential.password}
+              title="Mot de passe"
+              type="password"
+              placeholder="*******"
+              onFocus={onFocus}
+              error={inputError}
+              blurOnSubmit
+            />
             <Button
-              text="Se connecter avec google"
-              variant="ghost"
-              onPress={() => {}}
-              icon="google"
+              loading={loading}
+              variant="gradientPrimary"
+              text="Se connecter"
+              onPress={login}
+              style={`w-8/12 mx-auto mt-4 h-10 rounded-xl`}
             />
           </View>
-        </View>
-      </Gutter>
+          <View style={tw`mt-7`}>
+            <Text type="thin">
+              Vous n'avez pas de compte ?{' '}
+              <Text
+                onPress={() => navigation.navigate('RegisterScreen')}
+                style={`underline`}
+                type="mid">
+                Créer un compte
+              </Text>
+            </Text>
+            <View style={tw`mt-7`}>
+              {/* <Button
+                text="Se connecter avec google"
+                variant="ghost"
+                onPress={() => {}}
+                icon="google"
+              /> */}
+            </View>
+          </View>
+        </Gutter>
+      </HideKeyboard>
     </Layout>
   );
 };

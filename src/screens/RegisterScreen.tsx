@@ -3,7 +3,14 @@ import * as RNLocalize from 'react-native-localize';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
 import {useLazyQuery, useMutation} from '@apollo/client';
-import {Input, Button, Text, Layout, HideKeyboard} from '../theme/components';
+import {
+  Input,
+  Button,
+  Text,
+  Layout,
+  HideKeyboard,
+  Gutter,
+} from '../theme/components';
 import {RootNavigationProp} from '../types';
 import {COLORFUL_IMG} from '../theme/constant';
 import {useState} from 'react';
@@ -119,63 +126,65 @@ const RegisterScreen = () => {
 
   return (
     <Layout variant="primary" image={COLORFUL_IMG}>
-      <View style={tw`w-10/12 mx-auto`}>
-        <Text type="semiBold" style={`font-bold text-2xl`}>
-          Ready to become {'\n'}the best artist !
-        </Text>
-
-        <View style={tw`mt-10 w-full gap-5`}>
-          <Input
-            onChangeText={t => onChangeText(t, 'email')}
-            value={credential.email}
-            title="Email"
-            placeholder="je@gmail.fr"
-            onFocus={onFocus}
-            error={inputError}
-          />
-          <Input
-            onChangeText={t => onChangeText(t, 'artistName')}
-            value={credential.artistName}
-            title="Nom d'artiste"
-            type="text"
-            placeholder="sunly"
-            onFocus={onFocus}
-            error={inputError}
-          />
-          <Input
-            onChangeText={t => onChangeText(t, 'password')}
-            value={credential.password}
-            title="Mot de passe"
-            type="password"
-            placeholder="****"
-            onFocus={onFocus}
-            error={inputError}
-          />
-          <Button
-            loading={loading}
-            variant="gradientPrimary"
-            text="Créer un compte"
-            onPress={handleSignUp}
-            style={`w-8/12 mx-auto mt-4 h-10 rounded-xl`}
-          />
-        </View>
-        <View style={tw`mt-7`}>
-          <Text style="font-thin" type="thin">
-            Vous avez déjà un compte ?{' '}
-            <Text onPress={() => redirect()} style={`underline`} type="mid">
-              Connectez-vous
-            </Text>
+      <HideKeyboard>
+        <Gutter>
+          <Text type="semiBold" style={`font-bold text-2xl`}>
+            Ready to become {'\n'}the best artist !
           </Text>
-          <View style={tw`pt-10`}>
+
+          <View style={tw`mt-10 w-full gap-5`}>
+            <Input
+              onChangeText={t => onChangeText(t, 'email')}
+              value={credential.email}
+              title="Email"
+              placeholder="je@gmail.fr"
+              onFocus={onFocus}
+              error={inputError}
+            />
+            <Input
+              onChangeText={t => onChangeText(t, 'artistName')}
+              value={credential.artistName}
+              title="Nom d'artiste"
+              type="text"
+              placeholder="sunly"
+              onFocus={onFocus}
+              error={inputError}
+            />
+            <Input
+              onChangeText={t => onChangeText(t, 'password')}
+              value={credential.password}
+              title="Mot de passe"
+              type="password"
+              placeholder="****"
+              onFocus={onFocus}
+              error={inputError}
+            />
             <Button
-              text="Se connecter avec google"
-              variant="ghost"
-              onPress={() => {}}
-              icon="google"
+              loading={loading}
+              variant="gradientPrimary"
+              text="Créer un compte"
+              onPress={handleSignUp}
+              style={`w-8/12 mx-auto mt-4 h-10 rounded-xl`}
             />
           </View>
-        </View>
-      </View>
+          <View style={tw`mt-7`}>
+            <Text style="font-thin" type="thin">
+              Vous avez déjà un compte ?{' '}
+              <Text onPress={() => redirect()} style={`underline`} type="mid">
+                Connectez-vous
+              </Text>
+            </Text>
+            <View style={tw`pt-10`}>
+              {/* <Button
+                text="Se connecter avec google"
+                variant="ghost"
+                onPress={() => {}}
+                icon="google"
+              /> */}
+            </View>
+          </View>
+        </Gutter>
+      </HideKeyboard>
     </Layout>
   );
 };

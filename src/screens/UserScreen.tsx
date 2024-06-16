@@ -129,7 +129,7 @@ const ProfileScreen = () => {
           <Fallback
             style="rounded-full h-30 w-30"
             loading={getMeLoading}
-            children={<Avatar size={30} user={me} />}
+            children={<Avatar cache="reload" size={30} user={me} />}
           />
         </View>
         <View style={tw`flex-1 mt-4 items-center gap-4 flex-1`}>
@@ -188,8 +188,9 @@ const ProfileScreen = () => {
                   <Loader />
                 </View>
               ) : !lyrics || lyrics.length === 0 ? (
-                <View style={tw`items-center h-full gap-10`}>
-                  <Text>No activity here yet </Text>
+                <View
+                  style={tw`items-center h-full items-center justify-center`}>
+                  <Text>Start by writing your first masterpiece </Text>
                 </View>
               ) : (
                 <View style={tw`h-[100px]`} />

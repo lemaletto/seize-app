@@ -170,7 +170,7 @@ const TypeWriter = () => {
   };
 
   const onSaveOrUpdateDraft = async () => {
-    await removeTrack();
+    // await removeTrack();
     await saveOrUpdateDraft(!!lyricsInput.id);
   };
 

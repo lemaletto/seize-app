@@ -10,13 +10,17 @@ import {FallbackImage} from '../../shared/components';
 type Props = {
   user?: User;
   size?: number;
+  cache?: 'default' | 'reload' | 'force-cache' | 'only-if-cached';
+  imageKey?: string;
 };
-const Avatar = ({user, size = 10}: Props) => {
+const Avatar = ({user, cache, imageKey, size = 10}: Props) => {
   const [loading, setLoading] = useState(false);
   return (
     <View style={tw`w-${size} h-${size} overflow-hidden rounded-full`}>
       {user?.picture ? (
         <FallbackImage
+          key={imageKey}
+          cache={cache}
           image={user?.picture}
           style="h-full w-full"
           resizeMode="cover"

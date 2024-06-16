@@ -11,6 +11,8 @@ type Props = {
   style?: string;
   sideImage?: boolean;
   onError?: () => void;
+  cache?: 'default' | 'reload' | 'force-cache' | 'only-if-cached';
+  key?: string;
 } & Omit<ImageProps, 'source' | 'style'>;
 const FallbackImage = ({
   setLoading,
@@ -18,12 +20,14 @@ const FallbackImage = ({
   image,
   style,
   sideImage,
+  cache,
+  key,
   onError,
   ...props
 }: Props) => {
   const getImage = (): ImageSourcePropType => {
     if (image && JSON.stringify(image).match('http|file')) {
-      return {uri: image, cache: 'reload'};
+      return {uri: image, cache};
     }
     return image || '';
   };
@@ -32,6 +36,7 @@ const FallbackImage = ({
     <>
       <MotiImage
         {...props}
+        key={key}
         onLoadStart={() => {
           setLoading(true);
         }}

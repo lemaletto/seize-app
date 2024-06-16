@@ -176,7 +176,12 @@ const SettingsScreen = () => {
             </View>
             <View style={tw`items-center mb-4`}>
               <TouchableOpacity onPress={updatePP}>
-                <Avatar user={{...me, picture: userData.picture}} size={30} />
+                <Avatar
+                  imageKey={Date.now().toString()}
+                  cache="reload"
+                  user={{...me, picture: userData.picture}}
+                  size={30}
+                />
               </TouchableOpacity>
             </View>
             <View style={tw`gap-4`}>

@@ -34,7 +34,14 @@ const RootNavigator = () => {
     <Stack.Navigator
       screenOptions={hiddenHeader}
       initialRouteName="SplashScreen">
-      {isLoggedIn ? (
+      {!isLoggedIn ? (
+        <Stack.Group screenOptions={gestureDisabled}>
+          <Stack.Screen name="SplashScreen" component={SplashScreen} />
+          <Stack.Screen name="RegisterScreen" component={RegisterScreen} />
+          <Stack.Screen name="LoginScreen" component={LoginScreen} />
+          <Stack.Screen name="GetStartedScreen" component={GetStartedScreen} />
+        </Stack.Group>
+      ) : (
         <Stack.Group>
           <Stack.Screen name="HomeScreen" component={HomeScreen} />
           <Stack.Screen name="LyricsScreen" component={LyricsScreen} />
@@ -52,13 +59,6 @@ const RootNavigator = () => {
           <Stack.Screen name="LoadingScreen" component={LoadingScreen} />
           <Stack.Screen name="UserScreen" component={UserScreen} />
           <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
-        </Stack.Group>
-      ) : (
-        <Stack.Group screenOptions={gestureDisabled}>
-          <Stack.Screen name="SplashScreen" component={SplashScreen} />
-          <Stack.Screen name="RegisterScreen" component={RegisterScreen} />
-          <Stack.Screen name="LoginScreen" component={LoginScreen} />
-          <Stack.Screen name="GetStartedScreen" component={GetStartedScreen} />
         </Stack.Group>
       )}
     </Stack.Navigator>

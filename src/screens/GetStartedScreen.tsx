@@ -29,19 +29,19 @@ const GetStarted = () => {
         <Text
           type="semiBold"
           style="text-center text-white font-bold text-[30px] tracking-wide">
-          Seize
+          Welcome
         </Text>
         <Text
           type="extraLight"
           style="text-center my-10 text-white font-thin text-[16px] tracking-wide">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores
-          excepturi sed assumenda
+          Nous sommes ravis de voir que tant de musiciens talentueux utilisent
+          notre application pour créer de la musique.
         </Text>
         <Button
           text="Get Started"
           onPress={goToFeed}
-          variant="gradientPrimary"
-          style="h-10 rounded-md shadow-lg"
+          variant="outlined"
+          style="rounded-md"
         />
       </View>
     </Layout>

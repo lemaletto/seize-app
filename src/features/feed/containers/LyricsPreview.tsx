@@ -236,7 +236,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             onPress={navigateToProfile}
             activeOpacity={0.1}
             style={tw`mr-2`}>
-            <Avatar user={user} />
+            <Avatar cache="reload" user={user} />
           </TouchableOpacity>
           <Text type="thin" onPress={navigateToProfile}>
             {!user
@@ -322,6 +322,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
 
 function propsAreEqual(prevProps: Props, nextProps: Props) {
   return (
+    prevProps.user?.picture === nextProps.user?.picture &&
     prevProps.user?.id === nextProps.user?.id &&
     prevProps.user?.firstName === nextProps.user?.firstName &&
     prevProps.user?.lastName === nextProps.user?.lastName &&
