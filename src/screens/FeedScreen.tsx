@@ -63,6 +63,7 @@ const FeedScreen = () => {
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
+    setPreventFetch(false);
     setTimeout(async () => {
       const res = await fetchFeed();
       const feedData = res?.data?.getFeed || [];
@@ -89,14 +90,6 @@ const FeedScreen = () => {
   };
 
   const renderItem = ({item}: ListRenderItemInfo<GetFeedResponse>) => {
-    if (!feed.length) {
-      return (
-        <View style={tw`items-center h-full gap-10`}>
-          <Text>Start by adding new people !</Text>
-        </View>
-      );
-    }
-
     if (!item) return <></>;
 
     return (
@@ -110,7 +103,7 @@ const FeedScreen = () => {
     return (
       <View style={tw`mt-10`}>
         <RecommendedProfileContainer />
-        <View>
+        <View style={tw`mb-10`}>
           <Card
             image={imgs.dark_room}
             sideImage
@@ -160,7 +153,7 @@ const FeedScreen = () => {
               <Loader />
             </View>
           ) : !feed || feed.length === 0 ? (
-            <View style={tw`items-center gap-10`}>
+            <View style={tw`h-[200px] items-center justify-center`}>
               <Text>Start by adding new people !</Text>
             </View>
           ) : (

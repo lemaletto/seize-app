@@ -50,8 +50,14 @@ const TypeWriter = () => {
   const ctaActionSheetRef = useRef<BottomSheetModal>(null);
   const draftActionSheetRef = useRef<BottomSheetModal>(null);
   const {showActionSheet, hideActionSheet} = useActionSheet();
-  const {initializeSound, playPause, isPlaying, resetTrack, removeTrack} =
-    useSound({title: lyricsInput.title, setSoundLink});
+  const {
+    isPlaying,
+    duration,
+    initializeSound,
+    playPause,
+    resetTrack,
+    removeTrack,
+  } = useSound({title: lyricsInput.title, setSoundLink});
 
   const {bottom: bottomInset, top: topInset} = useSafeAreaInsets();
 
@@ -207,6 +213,14 @@ const TypeWriter = () => {
           {me.artistName}
         </Text>
 
+        {soundLink && duration ? (
+          <Text style="text-center">
+            {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
+          </Text>
+        ) : (
+          <></>
+        )}
+
         <View style={tw`flex-1 flex-row`} />
         {soundLink ? (
           <View style={tw`flex-row`}>
@@ -235,6 +249,7 @@ const TypeWriter = () => {
         )}
         <View style={tw`mt-2 mb-10`}>
           <Input
+            autoCapitalize="sentences"
             variant="tertiary"
             value={lyricsInput.title}
             onChangeText={changeTitle}

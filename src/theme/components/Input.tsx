@@ -1,7 +1,8 @@
-import React from 'react';
-import {TextInput, TextInputProps, View} from 'react-native';
+import React, {useState} from 'react';
+import {TextInput, TextInputProps, View, TouchableOpacity} from 'react-native';
 import tw from 'twrnc';
 import Text from './Text';
+import Icon from './icons/Icon';
 
 enum InputVariant {
   primary = 'primary',
@@ -31,6 +32,7 @@ const Input = React.forwardRef<any, Props>(
     }: Props,
     ref,
   ): JSX.Element => {
+    const [showPassword, setShowPassword] = useState(false);
     const getInputStyle = () => {
       switch (variant) {
         case 'primary':
@@ -67,7 +69,7 @@ const Input = React.forwardRef<any, Props>(
           autoCapitalize="none"
           editable={!disabled}
           placeholderTextColor="#ffffff42"
-          secureTextEntry={type === 'password'}
+          secureTextEntry={!showPassword && type === 'password'}
           style={tw.style(
             {fontFamily: 'Montserrat', fontWeight: getFontWeight()},
             `${getInputStyle()} ${
@@ -78,6 +80,18 @@ const Input = React.forwardRef<any, Props>(
           )}
           {...props}
         />
+        {type === 'password' && (
+          <View
+            style={tw`absolute right-2 bottom-0.5 items-center justify-center w-10 h-1/2`}>
+            <TouchableOpacity
+              onPress={e => {
+                e.stopPropagation();
+                setShowPassword(prev => !prev);
+              }}>
+              <Icon name="eye" size={17} color="#424242" />
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
     );
   },

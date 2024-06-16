@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {View, ScrollView} from 'react-native';
 import {Button, Gutter, Text} from '../../../theme/components';
 import tw from 'twrnc';
-import {LyricsOptions, LyricsText} from '../../lyrics/components';
+import {LyricsOptionsActionSheet, LyricsText} from '../../lyrics/components';
 import {useNavigation} from '@react-navigation/native';
 import {Image} from 'react-native-compressor';
 import {RootNavigationProp} from '../../../types';
@@ -48,10 +48,12 @@ const LyricsInfos = () => {
   const openAboutLyricsActionSheet = () => {
     showActionSheet(
       aboutLyricsActionSheet.current,
-      <LyricsOptions
+      <LyricsOptionsActionSheet
         hashtags={lyricsInput.hashtags}
         onSelectHashTags={onSetHashtags}
       />,
+      undefined,
+      {height: ['70%']},
     );
   };
 

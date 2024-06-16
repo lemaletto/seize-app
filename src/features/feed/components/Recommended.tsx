@@ -28,9 +28,13 @@ const Recommended = ({recommended, loading, onEndReach}: Props) => {
   };
   return (
     <View style={tw`gap-3 mb-4`}>
-      <Text type="semiBold" style="text-[18px] mx-4">
-        Recommandé
-      </Text>
+      {recommended.length ? (
+        <Text type="semiBold" style="text-[18px] mx-4">
+          Recommandé
+        </Text>
+      ) : (
+        <></>
+      )}
       <FlatList
         data={recommended}
         onEndReached={onEndReach}

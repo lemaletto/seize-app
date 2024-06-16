@@ -14,7 +14,7 @@ type Props = {
   hashtags: string[];
 };
 
-const LyricsOptions = ({onSelectHashTags, hashtags}: Props) => {
+const LyricsOptionsActionSheet = ({onSelectHashTags, hashtags}: Props) => {
   const [tags, setTags] = useState<string[]>([...hashtags]);
   const [currentTag, setCurrentTag] = useState<string>('');
 
@@ -22,7 +22,11 @@ const LyricsOptions = ({onSelectHashTags, hashtags}: Props) => {
     e: NativeSyntheticEvent<TextInputSubmitEditingEventData>,
   ) => {
     e.preventDefault();
-    if (!currentTag || tags.includes(currentTag)) {
+    if (
+      !currentTag ||
+      currentTag.trim().length === 0 ||
+      tags.includes(currentTag)
+    ) {
       setCurrentTag('');
       return;
     }
@@ -75,6 +79,7 @@ const LyricsOptions = ({onSelectHashTags, hashtags}: Props) => {
           </ScrollView>
           <View>
             <Input
+              style="bg-transparent border border-white"
               maxLength={20}
               value={currentTag}
               onChangeText={t => setCurrentTag(t)}
@@ -87,4 +92,4 @@ const LyricsOptions = ({onSelectHashTags, hashtags}: Props) => {
   );
 };
 
-export default LyricsOptions;
+export default LyricsOptionsActionSheet;

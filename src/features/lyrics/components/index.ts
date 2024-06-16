@@ -1,6 +1,6 @@
 import LyricsHeader from './Header';
-import LyricsOptions from './LyricsOptions';
+import LyricsOptionsActionSheet from './LyricsOptionsActionSheet';
 import LyricsText from './LyricsText';
 import MeaningActionSheet from './MeaningActionSheet';
 
-export {LyricsHeader, LyricsOptions, LyricsText, MeaningActionSheet};
+export {LyricsHeader, LyricsOptionsActionSheet, LyricsText, MeaningActionSheet};

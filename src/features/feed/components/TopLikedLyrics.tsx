@@ -17,7 +17,12 @@ const TopLikedLyrics = ({lyrics, user}: Props) => {
 
   return (
     <View style={tw`gap-6 flex-1`}>
-      <Text style="text-center" type="AlexBrush">
+      <Text
+        style="text-center"
+        type="AlexBrush"
+        onPress={() => {
+          navigation.navigate('LyricsScreen', {data: {lyricsId: lyrics.id}});
+        }}>
         {lyrics.text[0].line} - {lyrics.title}
       </Text>
       <View style={tw`flex-row gap-1 justify-center`}>

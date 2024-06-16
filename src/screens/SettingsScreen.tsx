@@ -54,8 +54,6 @@ const SettingsScreen = () => {
 
   const save = async () => {
     try {
-      const randomNumber = new Date();
-
       const {data} = await updateUser({
         variables: {
           args: {
@@ -73,8 +71,6 @@ const SettingsScreen = () => {
         updatedUser;
       const user = client.readQuery<GetMeQuery>({query: GET_ME});
 
-      // todo - image ???
-      console.log('invalidate cache');
       client.writeQuery({
         query: GET_ME,
         data: {
@@ -177,7 +173,6 @@ const SettingsScreen = () => {
             <View style={tw`items-center mb-4`}>
               <TouchableOpacity onPress={updatePP}>
                 <Avatar
-                  imageKey={Date.now().toString()}
                   picture={userData.picture}
                   artistName={me.artistName}
                   size={30}
@@ -246,18 +241,22 @@ const SettingsScreen = () => {
 
               <View style={tw`gap-2`}>
                 <Text>Experience</Text>
-                <Picker
-                  itemStyle={{
-                    color: 'white',
-                    height: 100,
-                    fontSize: 16,
-                  }}
-                  selectedValue={userData.experience}
-                  onValueChange={value => updateUserData('experience', value)}>
-                  <Picker.Item label="newbies" value="newbies" />
-                  <Picker.Item label="amateur" value="amateur" />
-                  <Picker.Item label="experimented" value="experimented" />
-                </Picker>
+                <View style={tw`h-32`}>
+                  <Picker
+                    itemStyle={{
+                      color: 'white',
+                      height: '100%',
+                      fontSize: 16,
+                    }}
+                    selectedValue={userData.experience}
+                    onValueChange={value =>
+                      updateUserData('experience', value)
+                    }>
+                    <Picker.Item label="newbies" value="newbies" />
+                    <Picker.Item label="amateur" value="amateur" />
+                    <Picker.Item label="experimented" value="experimented" />
+                  </Picker>
+                </View>
               </View>
               <Button
                 variant="primary"

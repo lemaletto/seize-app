@@ -161,4 +161,8 @@ export const IconVariant = {
     name: 'cloudy',
     type: 'fontisto',
   },
+  eye: {
+    name: 'eye',
+    type: 'feather',
+  },
 };

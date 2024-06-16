@@ -14,7 +14,9 @@ export type RootStackParamList = {
   LoginScreen: undefined;
 
   LyricsScreen: {
-    data?: any;
+    data?: {
+      lyricsId?: string;
+    };
   };
   RenderingScreen: undefined;
   ShareScreen: undefined;
