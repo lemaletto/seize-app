@@ -1,4 +1,10 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {
+  Dispatch,
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useRef,
+} from 'react';
 import {FlatList} from 'react-native';
 import DocumentPicker from 'react-native-document-picker';
 import {View} from 'react-native';
@@ -19,12 +25,31 @@ import WriteMachineActionSheet, {
 import {useDraft, useTypeWriter} from '../hooks';
 import {useTypeWriterContext} from '../contexts';
 import {generateRandomImage, getImageFromGallery} from '../utils';
-import {useMe, useSound} from '../../../hooks';
+import {useMe} from '../../../hooks';
 import {CreateLyricsInput, Draft} from '../../../generated';
 import {BottomSheetModal} from '@gorhom/bottom-sheet';
 import DraftActionSheet from './DraftActionSheet';
 
-const TypeWriter = () => {
+type Props = {
+  soundLink: string;
+  setSoundLink: Dispatch<SetStateAction<string>>;
+  isPlaying: boolean;
+  duration: number;
+  initializeSound: (soundLink: string) => Promise<void>;
+  playPause: () => Promise<void>;
+  resetTrack: () => Promise<void>;
+  removeTrack: () => Promise<void>;
+};
+const TypeWriter = ({
+  soundLink,
+  setSoundLink,
+  duration,
+  initializeSound,
+  isPlaying,
+  playPause,
+  removeTrack,
+  resetTrack,
+}: Props) => {
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
     useTypeWriterContext();
   const {
@@ -44,20 +69,11 @@ const TypeWriter = () => {
   });
 
   const {display} = useToast();
-  const [soundLink, setSoundLink] = useState('');
   const {me} = useMe();
 
   const ctaActionSheetRef = useRef<BottomSheetModal>(null);
   const draftActionSheetRef = useRef<BottomSheetModal>(null);
   const {showActionSheet, hideActionSheet} = useActionSheet();
-  const {
-    isPlaying,
-    duration,
-    initializeSound,
-    playPause,
-    resetTrack,
-    removeTrack,
-  } = useSound({title: lyricsInput.title, setSoundLink});
 
   const {bottom: bottomInset, top: topInset} = useSafeAreaInsets();
 

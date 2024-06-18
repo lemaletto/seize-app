@@ -36,6 +36,8 @@ const LyricsFragment = gql`
     hashtags
     locale
     restricted
+    reportCount
+    hidden
   }
 `;
 

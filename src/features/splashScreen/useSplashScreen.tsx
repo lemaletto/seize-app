@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   Easing,
   runOnJS,
@@ -13,6 +13,7 @@ type Props = {
 };
 
 const useSplashScreen = ({onDidAnimated}: Props) => {
+  const [isEndAnimation, setIsEndAnimation] = useState(false);
   const titleShadowValue = useSharedValue(0);
   const buttonShadowValue = useSharedValue(0);
   const mentionShadowValue = useSharedValue(0);
@@ -45,6 +46,11 @@ const useSplashScreen = ({onDidAnimated}: Props) => {
     shadowRadius: 3,
   }));
 
+  const didAnimate = async () => {
+    await onDidAnimated();
+    setIsEndAnimation(true);
+  };
+
   const animateElements = () => {
     titleValue.value = withDelay(500, withTiming(0));
     titleShadowValue.value = withDelay(400, withTiming(1));
@@ -63,12 +69,13 @@ const useSplashScreen = ({onDidAnimated}: Props) => {
           duration: 1000,
           easing: Easing.ease,
         },
-        () => runOnJS(onDidAnimated)(),
+        () => runOnJS(didAnimate)(),
       ),
     );
   };
 
   return {
+    isEndAnimation,
     titleAnimatedStyle,
     buttonAnimatedStyle,
     shineAnimatedStyle,

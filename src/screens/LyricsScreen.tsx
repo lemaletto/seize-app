@@ -169,6 +169,7 @@ const LyricsScreen = () => {
       <ScrollView style={tw`h-full`}>
         <View style={tw`w-11/12 mx-auto  mt-[${topInset}px]`}>
           <LyricsHeader
+            restricted={lyrics?.restricted}
             hasLiked={lyrics?.likes.includes(me.id || '') || false}
             onBackPress={goBack}
             likeCount={lyrics?.likes.length || 0}

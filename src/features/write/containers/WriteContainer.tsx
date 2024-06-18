@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {FadeIn, FadeOut} from 'react-native-reanimated';
 import {LyricsInfos, TypeWriter} from '../components';
 import {WriteStepsEnum} from '../steps';
@@ -7,23 +7,51 @@ import {Dimensions, KeyboardAvoidingView, Platform, View} from 'react-native';
 import {MotiImage, MotiView} from 'moti';
 import tw from 'twrnc';
 import {useToast} from '../../../context';
+import {useSound} from '../../../hooks';
 
 const WriteContainer = () => {
   const {currentStep, lyricsInput} = useTypeWriterContext();
   const {display} = useToast();
+
+  const [soundLink, setSoundLink] = useState('');
+
+  const {
+    isPlaying,
+    duration,
+    initializeSound,
+    playPause,
+    resetTrack,
+    removeTrack,
+  } = useSound({title: lyricsInput.title, setSoundLink});
 
   const renderWriteBySteps = () => {
     switch (currentStep) {
       case WriteStepsEnum.WriteASeize:
         return (
           <MotiView entering={FadeIn} exiting={FadeOut}>
-            <TypeWriter />
+            <TypeWriter
+              soundLink={soundLink}
+              setSoundLink={setSoundLink}
+              duration={duration}
+              initializeSound={initializeSound}
+              isPlaying={isPlaying}
+              playPause={playPause}
+              removeTrack={removeTrack}
+              resetTrack={resetTrack}
+            />
           </MotiView>
         );
       case WriteStepsEnum.SelectInfos:
         return (
           <MotiView entering={FadeIn} exiting={FadeOut}>
-            <LyricsInfos />
+            <LyricsInfos
+              soundLink={soundLink}
+              duration={duration}
+              isPlaying={isPlaying}
+              playPause={playPause}
+              removeTrack={removeTrack}
+              resetTrack={resetTrack}
+            />
           </MotiView>
         );
       default:

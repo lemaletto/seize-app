@@ -64,9 +64,11 @@ const LyricsText = ({lyrics, shrink = false, onSelectLine}: Props) => {
                 type="dark"
                 shadow={!!textItem.meaning?.accepted}
                 style="text-xl text-white relative"
-                onPress={() =>
-                  handler(textItem.index, textItem.meaning?.accepted || false)
-                }>
+                // todo - enable on press when meaning done
+                // onPress={() =>
+                //   handler(textItem.index, textItem.meaning?.accepted || false)
+                // }
+              >
                 {textItem.line}
               </Text>
             </View>

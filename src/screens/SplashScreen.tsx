@@ -83,6 +83,7 @@ const SplashScreen = () => {
     buttonAnimatedStyle,
     shineAnimatedStyle,
     titleAnimatedStyle,
+    isEndAnimation,
   } = useSplashScreen({onDidAnimated: didAnimated});
 
   useEffect(() => {
@@ -124,7 +125,9 @@ const SplashScreen = () => {
               <Button
                 variant="outlined"
                 style="w-full"
-                onPress={() => navigation.replace('LoginScreen')}
+                onPress={() =>
+                  isEndAnimation && navigation.replace('LoginScreen')
+                }
                 text="Start writing"
               />
             </View>

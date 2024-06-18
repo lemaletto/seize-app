@@ -7,7 +7,8 @@ import {
   TextInputSubmitEditingEventData,
 } from 'react-native';
 import tw from 'twrnc';
-import {ScrollView} from 'react-native';
+// todo - FlatList from react-native-gesture-handler
+import {ScrollView} from 'react-native-gesture-handler';
 
 type Props = {
   onSelectHashTags: (moodName: string) => void;

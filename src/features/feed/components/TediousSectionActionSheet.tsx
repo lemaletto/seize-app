@@ -10,7 +10,7 @@ type Props = {
   lyricsUserId: string;
   loading: boolean;
 };
-const LyricsPreviewActionSheet = ({
+export const TediousSectionActionSheet = ({
   onDeleteLyrics,
   onReportLyrics,
   lyricsUserId,
@@ -48,5 +48,3 @@ const LyricsPreviewActionSheet = ({
     </View>
   );
 };
-
-export default LyricsPreviewActionSheet;

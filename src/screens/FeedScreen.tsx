@@ -37,6 +37,9 @@ const FeedScreen = () => {
       const feedData = res?.data?.getFeed || [];
 
       if (feedData) {
+        if (feedData.length < 10) {
+          setPreventFetch(true);
+        }
         setFeed(feedData);
       }
     })();

@@ -86,6 +86,12 @@ const ACCEPT_MEANING = gql`
   ${LyricsFragment}
 `;
 
+const REPORT_LYRICS = gql`
+  mutation ReportLyrics($lyricsId: String!) {
+    reportLyrics(lyricsId: $lyricsId)
+  }
+`;
+
 export {
   LIKE,
   DISLIKE,
@@ -95,4 +101,5 @@ export {
   ADD_COMMENT,
   ADD_MEANING,
   ACCEPT_MEANING,
+  REPORT_LYRICS,
 };

@@ -21,7 +21,23 @@ import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
 import TrackPlayer from 'react-native-track-player';
 import {BottomSheetModal} from '@gorhom/bottom-sheet';
 
-const LyricsInfos = () => {
+type Props = {
+  soundLink: string;
+  duration: number;
+  isPlaying: boolean;
+  playPause: () => Promise<void>;
+  resetTrack: () => Promise<void>;
+  removeTrack: () => Promise<void>;
+};
+
+const LyricsInfos = ({
+  duration,
+  soundLink,
+  isPlaying,
+  playPause,
+  removeTrack,
+  resetTrack,
+}: Props) => {
   const {lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
   const [hashtags, setHashtags] = useState([...(lyricsInput.hashtags || '')]);
@@ -113,10 +129,44 @@ const LyricsInfos = () => {
             <Text type="semiBold" style="text-2xl mb-3 text-center">
               {me.artistName}
             </Text>
-            <Text type="light" style="text-xl">
+            <Text type="light" style="text-xl mb-3">
               {lyricsInput.title}
             </Text>
+            {soundLink && duration ? (
+              <Text style="text-center mb-3">
+                {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
+              </Text>
+            ) : (
+              <></>
+            )}
+
+            {soundLink ? (
+              <View style={tw`flex-row`}>
+                <Button
+                  variant="ghost"
+                  onPress={resetTrack}
+                  style="flex-1"
+                  icon="skipBack"
+                />
+
+                <Button
+                  variant="ghost"
+                  onPress={playPause}
+                  style="flex-1"
+                  icon={isPlaying ? 'pause' : 'playOutline'}
+                />
+                <Button
+                  icon="square"
+                  variant="ghost"
+                  onPress={removeTrack}
+                  style="flex-1"
+                />
+              </View>
+            ) : (
+              <></>
+            )}
           </View>
+
           {/* Body */}
           <View style={tw`mb-5`}>
             <LyricsText lyrics={lyricsInput as Lyrics} shrink />

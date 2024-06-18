@@ -20,13 +20,15 @@ import {
   LikeMutation,
   LikeMutationVariables,
   Lyrics,
+  ReportLyricsMutation,
+  ReportLyricsMutationVariables,
   User,
 } from '../../../generated';
 import {useMutation} from '@apollo/client';
-import {DELETE_LYRICS, DISLIKE, LIKE} from '../../lyrics';
+import {DELETE_LYRICS, DISLIKE, LIKE, REPORT_LYRICS} from '../../lyrics';
 import {useActionSheet, useToast} from '../../../context';
 import {useMe} from '../../../hooks';
-import LyricsPreviewActionSheet from '../components/LyricsPreviewActionSheet';
+import {TediousSectionActionSheet} from '../components';
 import {client} from '../../../services';
 import {CommentActionSheet} from '../components';
 import {BottomSheetModal} from '@gorhom/bottom-sheet';
@@ -76,6 +78,11 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     DeleteLyricsMutation,
     DeleteLyricsMutationVariables
   >(DELETE_LYRICS);
+
+  const [reportLyrics, {loading: reportLyricsLoader}] = useMutation<
+    ReportLyricsMutation,
+    ReportLyricsMutationVariables
+  >(REPORT_LYRICS);
 
   const handleLike = useCallback(async () => {
     try {
@@ -147,16 +154,25 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     }
   }, []);
 
+  const handleReportLyrics = useCallback(async () => {
+    try {
+      if (!lyrics.id) return;
+      await reportLyrics({variables: {lyricsId: lyrics.id}});
+      display('success', 'This lyrics has been reported');
+    } catch (error) {
+      console.log(error);
+      display('error', 'An Error Occured', 'Please try later');
+    }
+  }, []);
+
   const openThreeDotMenu = useCallback(() => {
     showActionSheet(
       ctaActionSheet.current,
-      <LyricsPreviewActionSheet
+      <TediousSectionActionSheet
         loading={deleteLyricsLoading}
         lyricsUserId={lyrics.userId || ''}
         onDeleteLyrics={handleDeleteLyrics}
-        onReportLyrics={() => {
-          alert('Lyrics has been reported');
-        }}
+        onReportLyrics={handleReportLyrics}
       />,
       undefined,
       {height: ['40%']},
