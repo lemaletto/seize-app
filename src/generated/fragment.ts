@@ -67,6 +67,7 @@ const UserFragment = gql`
     experience
     ban
     viewCount
+    instagram
     drafts {
       createdAt
       picture

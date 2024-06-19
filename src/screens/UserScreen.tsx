@@ -1,4 +1,4 @@
-import {View, ListRenderItemInfo} from 'react-native';
+import {View, ListRenderItemInfo, Linking} from 'react-native';
 import {useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
 import {
@@ -139,22 +139,30 @@ const ProfileScreen = () => {
           />
         </View>
         <View style={tw`flex-1 mt-4 items-center gap-4 flex-1`}>
-          <Fallback
-            loading={getMeLoading}
-            children={
-              <Text type="semiBold" numberOfLines={1} style="mx-4 text-2xl">
-                {me.artistName}
-              </Text>
-            }
-          />
-          <Fallback
-            loading={getMeLoading}
-            children={
-              <Text type="extraLight" style="text-sm text-center">
-                {me?.bio || 'No bio written yet'}
-              </Text>
-            }
-          />
+          <Text type="semiBold" numberOfLines={1} style="mx-4 text-2xl">
+            {me.artistName}
+          </Text>
+
+          {me.instagram ? (
+            <Text
+              onPress={() => {
+                Linking.openURL(
+                  `instagram://user?username=${me.instagram}`,
+                ).catch(() => {
+                  Linking.openURL(`https://www.instagram.com/${me.instagram}`);
+                });
+              }}
+              type="light"
+              style="text-sm text-center text-blue-400">
+              @{me.instagram}
+            </Text>
+          ) : (
+            <></>
+          )}
+
+          <Text type="extraLight" style="text-sm text-center">
+            {me?.bio || 'No bio written yet'}
+          </Text>
         </View>
         <View
           style={tw`my-4 w-7/12 border-[1px] border-[#3a3a3a] rounded-lg py-2 px-3 flex-row justify-between`}>

@@ -227,6 +227,14 @@ const SettingsScreen = () => {
                   onChangeText={t => updateUserData('firstName', t)}
                 />
               </View>
+              <View style={tw`gap-2`}>
+                <Text>Instagram</Text>
+                <Input
+                  style="text-sm"
+                  value={userData.instagram}
+                  onChangeText={t => updateUserData('instagram', t)}
+                />
+              </View>
 
               <View style={tw`gap-2`}>
                 <Text>Bio</Text>

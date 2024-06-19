@@ -15,7 +15,7 @@ import {useLazyQuery, useMutation} from '@apollo/client';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {LyricsPreview} from '../features/feed/components';
-import {GET_ME, GET_PROFILE_BY_USER_ID} from '../features/user';
+import {GET_PROFILE_BY_USER_ID} from '../features/user';
 import {
   GetProfileByUserIdQuery,
   GetProfileByUserIdQueryVariables,
@@ -27,10 +27,8 @@ import {
 import {SUBSCRIBE} from '../features/user';
 import {RootParamProp} from '../types';
 import {useToast} from '../context';
-import {Fallback} from '../shared/components';
 import {useMe} from '../hooks';
 import {client} from '../services';
-import {GET_FEED} from '../features/feed';
 
 const ProfileScreen = () => {
   const route = useRoute<RootParamProp>();
@@ -106,22 +104,19 @@ const ProfileScreen = () => {
           />
         )}
         <View style={tw`gap-2 flex-1 mt-4 items-center`}>
-          <Fallback
-            loading={getProfileLoading}
-            children={
-              <Text type="semiBold" style="text-2xl">
-                {user?.artistName}
-              </Text>
-            }
-          />
-          <Fallback
-            loading={getProfileLoading}
-            children={
-              <Text type="extraLight" style="text-sm text-center">
-                {user?.bio || 'No bio written yet'}
-              </Text>
-            }
-          />
+          <Text type="semiBold" style="text-2xl">
+            {user?.artistName}
+          </Text>
+          {user?.instagram ? (
+            <Text type="extraLight" style="text-sm text-center">
+              {user?.instagram}
+            </Text>
+          ) : (
+            <></>
+          )}
+          <Text type="extraLight" style="text-sm text-center">
+            {user?.bio || 'No bio written yet'}
+          </Text>
         </View>
 
         <View style={tw`my-4`}>
