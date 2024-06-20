@@ -14,6 +14,7 @@ import ProfileScreen from './ProfileScreen';
 import SettingsScreen from './SettingsScreen';
 import SplashScreen from './SplashScreen';
 import VersionGuard from './VersionGuard';
+import TypeWriterFeaturePresentation from './TypeWriterFeaturePresentation';
 
 export {
   CtaScreen,
@@ -32,4 +33,5 @@ export {
   SettingsScreen,
   SplashScreen,
   VersionGuard,
+  TypeWriterFeaturePresentation,
 };

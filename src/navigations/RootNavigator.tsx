@@ -11,6 +11,7 @@ import {
   ProfileScreen,
   SettingsScreen,
   SplashScreen,
+  TypeWriterFeaturePresentation,
 } from '../screens';
 import HomeScreen from '../screens/HomeScreen';
 import {useAuthContext} from '../context';
@@ -59,6 +60,10 @@ const RootNavigator = () => {
           <Stack.Screen name="LoadingScreen" component={LoadingScreen} />
           <Stack.Screen name="UserScreen" component={UserScreen} />
           <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
+          <Stack.Screen
+            name="TypeWriterFeaturePresentationScreen"
+            component={TypeWriterFeaturePresentation}
+          />
         </Stack.Group>
       )}
     </Stack.Navigator>

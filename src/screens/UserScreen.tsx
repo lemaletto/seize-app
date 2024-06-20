@@ -192,8 +192,6 @@ const ProfileScreen = () => {
     );
   };
 
-  console.log(getProfileCalled && lyrics.length === 0);
-
   return (
     <Layout variant="secondary">
       <Gutter>

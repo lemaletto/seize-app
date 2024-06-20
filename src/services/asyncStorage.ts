@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 enum StorageKey {
   Token = 'token',
   FirstConnection = 'firstConnection',
+  TypeWriterFeatureViewed = 'typeWriterFeatureViewed',
 }
 
 const getData = async (type: `${StorageKey}`) => {

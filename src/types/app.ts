@@ -31,6 +31,7 @@ export type RootStackParamList = {
   };
   SettingsScreen: undefined;
   UserScreen: undefined;
+  TypeWriterFeaturePresentationScreen: undefined;
 };
 
 export type RootNavigationProp = StackNavigationProp<

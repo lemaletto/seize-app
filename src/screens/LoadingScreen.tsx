@@ -37,7 +37,7 @@ const LoadingScreen = () => {
       start={{x: 1, y: 0.1}}
       end={{x: 0.1, y: 0.9}}
       locations={[0.3, 0.9]}
-      colors={['#060FE9', '#615eff']}
+      colors={['#000000', '#13132e']}
       style={tw`w-full h-full flex-row justify-center items-center`}>
       <MotiImage
         style={tw`absolute h-[${
