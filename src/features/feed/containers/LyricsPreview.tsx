@@ -9,10 +9,9 @@ import Animated, {
 } from 'react-native-reanimated';
 import {useNavigation} from '@react-navigation/native';
 import {trigger} from 'react-native-haptic-feedback';
-import {Text, Card, Avatar, Button} from '../../../theme/components';
+import {Text, Card, Avatar, Button, Badge} from '../../../theme/components';
 import {RootNavigationProp} from '../../../types';
 import {
-  Comment,
   DeleteLyricsMutation,
   DeleteLyricsMutationVariables,
   DislikeMutation,
@@ -54,16 +53,14 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
 
   const {showActionSheet, hideActionSheet} = useActionSheet();
 
-  const [activeComments, setActiveComments] = useState<Comment[]>(
-    lyrics.comments,
-  );
+  const [hashtags, setHashtags] = useState<any[]>(lyrics.hashtags);
 
-  const activeCommentTranformValue = useSharedValue(-10);
-  const activeCommentOpacityValue = useSharedValue(0);
+  const activeHashtagsTranformValue = useSharedValue(-10);
+  const activeHashtagsOpacityValue = useSharedValue(0);
 
   const commentAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{translateY: activeCommentTranformValue.value}],
-    opacity: activeCommentOpacityValue.value,
+    transform: [{translateY: activeHashtagsTranformValue.value}],
+    opacity: activeHashtagsOpacityValue.value,
   }));
 
   const {me} = useMe();
@@ -180,17 +177,17 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
 
   useEffect(() => {
     let intervalId: NodeJS.Timeout;
-    if (activeComments.length > 1) {
+    if (hashtags.length > 1) {
       intervalId = setInterval(async () => {
-        setActiveComments(prev => {
-          const commentsExceptFirst = prev.filter((_, index) => index !== 0);
-          return [...commentsExceptFirst, prev[0]];
+        setHashtags(prev => {
+          const hashtagsExceptFirst = prev.filter((_, index) => index !== 0);
+          return [...hashtagsExceptFirst, prev[0]];
         });
-        activeCommentTranformValue.value = withSequence(
+        activeHashtagsTranformValue.value = withSequence(
           withTiming(0, {duration: 1500}),
           withTiming(-10, {duration: 1500}),
         );
-        activeCommentOpacityValue.value = withSequence(
+        activeHashtagsOpacityValue.value = withSequence(
           withTiming(1, {duration: 1500}),
           withTiming(0, {duration: 1500}),
         );
@@ -199,15 +196,18 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     return () => clearInterval(intervalId);
   }, []);
 
-  const renderComments = () => {
+  const renderHashtags = () => {
     return (
       <Animated.View
         style={[commentAnimatedStyle, tw`flex-row items-center gap-2`]}>
-        <Text numberOfLines={1}>
-          {activeComments[0].comment.length < 30
-            ? activeComments[0].comment
-            : `${activeComments[0].comment.substring(0, 15)}...`}
-        </Text>
+        <Badge
+          state="Active"
+          text={
+            hashtags[0].length < 30
+              ? `#${hashtags[0]}`
+              : `#${hashtags[0].substring(0, 15)}...`
+          }
+        />
       </Animated.View>
     );
   };
@@ -328,7 +328,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             text={`${comments.length}`}
           />
           <View style={tw`flex-4`}>
-            {activeComments.length > 0 && renderComments()}
+            {hashtags.length > 1 && renderHashtags()}
           </View>
         </View>
       </View>
