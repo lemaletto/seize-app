@@ -26,6 +26,8 @@ import {useMe} from '../hooks';
 import {GET_PROFILE_BY_USER_ID} from '../features/user';
 import {FlatList} from 'react-native-gesture-handler';
 
+const DEFAULT_FETCH_LIMIT = 10;
+
 const ProfileScreen = () => {
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
   const {display} = useToast();
@@ -33,15 +35,21 @@ const ProfileScreen = () => {
 
   const {me, loading: getMeLoading} = useMe();
 
-  const [fetchLimit, setFetchLimit] = useState<number>(10);
+  const [fetchLimit, setFetchLimit] = useState<number>(DEFAULT_FETCH_LIMIT);
   const [preventFetch, setPreventFetch] = useState(false);
   const [lyrics, setLyrics] = useState<Lyrics[]>([]);
 
-  const [getProfile, {data: getProfileData, loading: getProfileLoading}] =
-    useLazyQuery<GetProfileByUserIdQuery, GetProfileByUserIdQueryVariables>(
-      GET_PROFILE_BY_USER_ID,
-      {fetchPolicy: 'no-cache'},
-    );
+  const [
+    getProfile,
+    {
+      data: getProfileData,
+      loading: getProfileLoading,
+      called: getProfileCalled,
+    },
+  ] = useLazyQuery<GetProfileByUserIdQuery, GetProfileByUserIdQueryVariables>(
+    GET_PROFILE_BY_USER_ID,
+    {fetchPolicy: 'no-cache'},
+  );
 
   useEffect(() => {
     (async () => {
@@ -65,7 +73,7 @@ const ProfileScreen = () => {
 
   useEffect(() => {
     (async () => {
-      if (fetchLimit > 10 && me.id) {
+      if (fetchLimit > DEFAULT_FETCH_LIMIT && me.id) {
         const res = await getProfile({
           variables: {
             limit: fetchLimit,
@@ -184,6 +192,8 @@ const ProfileScreen = () => {
     );
   };
 
+  console.log(getProfileCalled && lyrics.length === 0);
+
   return (
     <Layout variant="secondary">
       <Gutter>
@@ -193,6 +203,7 @@ const ProfileScreen = () => {
             ListHeaderComponent={renderHeader()}
             data={lyrics}
             ItemSeparatorComponent={() => <View style={tw`h-10`} />}
+            keyExtractor={({id}, index) => `${id}_${index}`}
             renderItem={renderItem}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.3}
@@ -201,7 +212,9 @@ const ProfileScreen = () => {
                 <View style={tw`h-[200px] items-center justify-center`}>
                   <Loader />
                 </View>
-              ) : !lyrics || lyrics.length === 0 ? (
+              ) : getProfileCalled &&
+                !getProfileLoading &&
+                lyrics.length === 0 ? (
                 <View
                   style={tw`items-center h-full items-center justify-center`}>
                   <Text>Start by writing your first masterpiece </Text>

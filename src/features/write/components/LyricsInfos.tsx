@@ -1,4 +1,10 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {
+  Dispatch,
+  SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import {View, ScrollView} from 'react-native';
 import {Button, Gutter, Text} from '../../../theme/components';
 import tw from 'twrnc';
@@ -28,6 +34,8 @@ type Props = {
   playPause: () => Promise<void>;
   resetTrack: () => Promise<void>;
   removeTrack: () => Promise<void>;
+  initializeSound: (sound: string) => Promise<void>;
+  setSoundLink: Dispatch<SetStateAction<string>>;
 };
 
 const LyricsInfos = ({
@@ -37,6 +45,8 @@ const LyricsInfos = ({
   playPause,
   removeTrack,
   resetTrack,
+  setSoundLink,
+  initializeSound,
 }: Props) => {
   const {lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
@@ -45,7 +55,7 @@ const LyricsInfos = ({
   const {top: topInset} = useSafeAreaInsets();
   const {display} = useToast();
   const {me} = useMe();
-  const [createLyrics, {data, loading}] = useMutation<
+  const [createLyrics, {data, loading, error}] = useMutation<
     CreateLyricsMutation,
     CreateLyricsMutationVariables
   >(CREATE_LYRICS);
@@ -74,6 +84,19 @@ const LyricsInfos = ({
   };
 
   useEffect(() => {
+    if (soundLink && !isPlaying) {
+      (async () => {
+        try {
+          await initializeSound(soundLink);
+        } catch {
+          setSoundLink('');
+          display('error', 'Cannot use this instrumental..');
+        }
+      })();
+    }
+  }, [soundLink]);
+
+  useEffect(() => {
     setCurrentLyricsInput('hashtags', [...hashtags]);
   }, [hashtags]);
 
@@ -85,7 +108,7 @@ const LyricsInfos = ({
       const picture = await uploadImageFromURI(compressedImage, me.id || '');
 
       let music = undefined;
-      if (lyricsInput.soundtrack) {
+      if (lyricsInput.soundtrack && isPlaying) {
         music = await uploadMusicFromURI(lyricsInput.soundtrack, me.id || '');
       }
 
@@ -110,7 +133,7 @@ const LyricsInfos = ({
 
   useEffect(() => {
     if (data) {
-      navigation.navigate('LoadingScreen');
+      navigation.navigate('LoadingScreen', {imageUrl: lyricsInput.picture});
     }
   }, [data]);
 

@@ -160,7 +160,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
       await reportLyrics({variables: {lyricsId: lyrics.id}});
       display('success', 'This lyrics has been reported');
     } catch (error) {
-      console.log(error);
       display('error', 'An Error Occured', 'Please try later');
     }
   }, []);

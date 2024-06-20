@@ -84,7 +84,7 @@ const TypeWriter = ({
   }, [lyricsInput.soundtrack]);
 
   useEffect(() => {
-    if (soundLink) {
+    if (soundLink && !isPlaying) {
       (async () => {
         try {
           await initializeSound(soundLink);

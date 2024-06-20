@@ -41,11 +41,17 @@ const ProfileScreen = () => {
 
   const {me} = useMe();
 
-  const [getProfile, {data: getProfileData, loading: getProfileLoading}] =
-    useLazyQuery<GetProfileByUserIdQuery, GetProfileByUserIdQueryVariables>(
-      GET_PROFILE_BY_USER_ID,
-      {fetchPolicy: 'no-cache'},
-    );
+  const [
+    getProfile,
+    {
+      data: getProfileData,
+      loading: getProfileLoading,
+      called: getProfileCalled,
+    },
+  ] = useLazyQuery<GetProfileByUserIdQuery, GetProfileByUserIdQueryVariables>(
+    GET_PROFILE_BY_USER_ID,
+    {fetchPolicy: 'no-cache'},
+  );
 
   const [subscribe, {loading: subscribeLoading}] = useMutation<
     SubscribeMutation,
@@ -225,6 +231,7 @@ const ProfileScreen = () => {
               showsVerticalScrollIndicator={false}
               ListHeaderComponent={renderHeader()}
               data={lyrics}
+              keyExtractor={({id}, index) => `${id}_${index}`}
               ItemSeparatorComponent={() => <View style={tw`h-10`} />}
               renderItem={renderItem}
               onEndReached={onEndReached}
@@ -234,7 +241,7 @@ const ProfileScreen = () => {
                   <View style={tw`h-[200px] items-center justify-center`}>
                     <Loader />
                   </View>
-                ) : !lyrics || lyrics.length === 0 ? (
+                ) : getProfileCalled && lyrics.length === 0 ? (
                   <View style={tw`items-center h-full gap-10`}>
                     <Text>No activity here yet </Text>
                   </View>

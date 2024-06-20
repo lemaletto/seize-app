@@ -5,11 +5,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
 import {Button, Skeleton, Text} from '../theme/components';
-import {
-  LyricsHeader,
-  LyricsText,
-  MeaningActionSheet,
-} from '../features/lyrics/components';
+import {LyricsHeader, LyricsText} from '../features/lyrics/components';
 import {
   useFocusEffect,
   useNavigation,
@@ -28,6 +24,7 @@ import {
 } from '../generated';
 import {useToast} from '../context';
 import {useMe, useSound} from '../hooks';
+import {BlurView} from '@react-native-community/blur';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
@@ -36,6 +33,8 @@ const LyricsScreen = () => {
   const lyricsId = useMemo<string | undefined>(() => {
     return route.params?.data.lyricsId;
   }, [route.params?.data.lyricsId]);
+
+  const [restrictedUiDisplayed, setRestrictedUiDisplayed] = useState(false);
 
   const {me} = useMe();
   const navigation = useNavigation<RootNavigationProp>();
@@ -135,12 +134,12 @@ const LyricsScreen = () => {
 
   useEffect(() => {
     const soundtrack = lyrics?.soundtrack;
-    if (soundtrack) {
+    if (soundtrack && lyrics.restricted && restrictedUiDisplayed) {
       (async () => {
         await initializeSound(soundtrack);
       })();
     }
-  }, [lyrics?.soundtrack]);
+  }, [lyrics?.soundtrack, lyrics?.restricted, restrictedUiDisplayed]);
 
   return (
     <View>
@@ -207,6 +206,36 @@ const LyricsScreen = () => {
           {renderText()}
         </View>
       </ScrollView>
+
+      {lyrics?.restricted && !restrictedUiDisplayed ? (
+        <BlurView
+          blurAmount={10}
+          style={tw`items-center absolute w-full h-full top-0 justify-center px-10 gap-4`}>
+          <Text style="w-full">
+            Lyrics is +18, do you want to read it anyway ?
+          </Text>
+          <View style={tw`flex-row items-center gap-3`}>
+            <Button
+              style="flex-1"
+              variant="outlined"
+              text="Ok"
+              onPress={() => {
+                setRestrictedUiDisplayed(true);
+              }}
+            />
+            <Button
+              variant="quiet"
+              text="No"
+              style="flex-1"
+              onPress={() => {
+                navigation.goBack();
+              }}
+            />
+          </View>
+        </BlurView>
+      ) : (
+        <></>
+      )}
     </View>
   );
 };

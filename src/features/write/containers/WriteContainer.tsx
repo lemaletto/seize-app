@@ -45,6 +45,8 @@ const WriteContainer = () => {
         return (
           <MotiView entering={FadeIn} exiting={FadeOut}>
             <LyricsInfos
+              initializeSound={initializeSound}
+              setSoundLink={setSoundLink}
               soundLink={soundLink}
               duration={duration}
               isPlaying={isPlaying}

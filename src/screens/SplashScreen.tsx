@@ -54,6 +54,9 @@ const SplashScreen = () => {
   useEffect(() => {
     if (getVersionGuardData?.getVersionGuard) {
       setIsConnectedToInternet(true);
+      if (isEndAnimation) {
+        navigation.replace('LoginScreen');
+      }
     }
   }, [getVersionGuardData]);
 
@@ -67,7 +70,10 @@ const SplashScreen = () => {
       return;
     }
     const token = await getData('token');
-    if (!token) return;
+    if (!token) {
+      navigation.replace('LoginScreen');
+      return;
+    }
     const {data, error} = await getMe();
     if (!data && error) {
       display('error', 'An Error Occured', 'Your have been disconnected');
@@ -122,14 +128,9 @@ const SplashScreen = () => {
                 },
                 tw`w-7/12`,
               ]}>
-              <Button
-                variant="outlined"
-                style="w-full"
-                onPress={() =>
-                  isEndAnimation && navigation.replace('LoginScreen')
-                }
-                text="Start writing"
-              />
+              <Text style="w-full px-10 py-2 border border-r-0 border-white rounded-md">
+                Start writing
+              </Text>
             </View>
           </Animated.View>
         </View>

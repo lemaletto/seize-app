@@ -16,7 +16,7 @@ const Header = ({hasLiked, onBackPress, likeCount, restricted}: Props) => {
       <TouchableOpacity onPress={onBackPress}>
         <Icon name="chevronBack" size={20} />
       </TouchableOpacity>
-      {true && <Text type="semiBold">+18</Text>}
+      {restricted && <Text type="semiBold">+18</Text>}
       <View style={tw`items-center gap-1`}>
         <Icon name={hasLiked ? 'heartFilled' : 'heartOutline'} />
         <Text>{likeCount}</Text>

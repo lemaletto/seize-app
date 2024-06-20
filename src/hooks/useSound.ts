@@ -33,6 +33,7 @@ export const useSound = ({title, setSoundLink}: Props) => {
 
   useEffect(() => {
     (async () => {
+      // todo - review this
       if (!isScreenFocused) {
         await TrackPlayer.reset();
         setIsPlaying(false);

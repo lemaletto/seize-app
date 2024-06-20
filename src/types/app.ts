@@ -26,7 +26,9 @@ export type RootStackParamList = {
   CtaScreen: undefined;
   RecordScreen: undefined;
   FeedScreen: undefined;
-  LoadingScreen: undefined;
+  LoadingScreen: {
+    imageUrl?: string;
+  };
   SettingsScreen: undefined;
   UserScreen: undefined;
 };

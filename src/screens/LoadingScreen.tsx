@@ -1,14 +1,25 @@
-import {StyleSheet, View, ActivityIndicator} from 'react-native';
+import {
+  StyleSheet,
+  View,
+  ActivityIndicator,
+  SafeAreaView,
+  Image,
+  Dimensions,
+} from 'react-native';
 import tw from 'twrnc';
-import {Text, Icon, Layout} from '../theme/components';
+import {Text, Icon} from '../theme/components';
 import {useEffect, useState} from 'react';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useRoute} from '@react-navigation/native';
 import {RootNavigationProp} from '../types';
-import {COLORFUL_IMG} from '../theme/constant';
+import {BEACH_IMG} from '../theme/constant';
+import {MotiImage} from 'moti';
+import LinearGradient from 'react-native-linear-gradient';
 
 const LoadingScreen = () => {
   const [loading, setLoading] = useState(true);
   const navigation = useNavigation<RootNavigationProp>();
+  const route = useRoute<any>();
+  const imageUrl = route.params?.imageUrl || BEACH_IMG;
 
   useEffect(() => {
     setTimeout(async () => {
@@ -18,12 +29,31 @@ const LoadingScreen = () => {
         index: 0,
         routes: [{name: 'HomeScreen'}],
       });
-    }, 3000);
+    }, 4500);
   }, []);
 
   return (
-    <Layout variant="primary" image={COLORFUL_IMG}>
-      <View style={tw`w-10/12 mx-auto flex-1`}>
+    <LinearGradient
+      start={{x: 1, y: 0.1}}
+      end={{x: 0.1, y: 0.9}}
+      locations={[0.3, 0.9]}
+      colors={['#060FE9', '#615eff']}
+      style={tw`w-full h-full flex-row justify-center items-center`}>
+      <MotiImage
+        style={tw`absolute h-[${
+          Dimensions.get('window').height
+        }px] w-full top-0 left-0`}
+        source={{uri: imageUrl}}
+        resizeMode="cover"
+        from={{opacity: 0.6}}
+        animate={{opacity: 0.9}}
+        blurRadius={20}
+        transition={{
+          type: 'timing',
+          duration: 200,
+        }}
+      />
+      <View style={tw`w-10/12 mx-auto`}>
         <Text
           type="dark"
           style={`text-center text-white font-bold text-[30px] tracking-wide`}>
@@ -46,12 +76,12 @@ const LoadingScreen = () => {
               Success ! Redirecting to the feeds..
             </Text>
             <View style={tw`flex-row justify-center`}>
-              <Icon name="check" size={30} color="#23ff4b" />
+              <Icon name="check" size={30} color="#9db7f2" />
             </View>
           </View>
         )}
       </View>
-    </Layout>
+    </LinearGradient>
   );
 };
 

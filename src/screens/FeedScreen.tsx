@@ -1,5 +1,6 @@
 import {useCallback, useEffect, useState} from 'react';
 import {View, ListRenderItemInfo, RefreshControl} from 'react-native';
+// todo - use FlashList instead
 import {FlatList} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
@@ -16,13 +17,15 @@ import {
 } from '../features/feed';
 import {imgs} from '../theme/image';
 
+const DEFAULT_FEED_LIMIT = 10;
+
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
   const {display} = useToast();
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
   // limits
-  const [feedLimit, setFeedLimit] = useState<number>(10);
+  const [feedLimit, setFeedLimit] = useState<number>(DEFAULT_FEED_LIMIT);
   const [preventFetch, setPreventFetch] = useState(false);
   const [feed, setFeed] = useState<GetFeedQuery['getFeed']>([]);
 
@@ -71,7 +74,7 @@ const FeedScreen = () => {
       const res = await fetchFeed();
       const feedData = res?.data?.getFeed || [];
       setFeed(feedData);
-      setFeedLimit(10);
+      setFeedLimit(DEFAULT_FEED_LIMIT);
       setRefreshing(false);
     }, 1000);
   }, []);
@@ -135,7 +138,7 @@ const FeedScreen = () => {
   const onEndReached = ({distanceFromEnd}: {distanceFromEnd: number}) => {
     if (feed.length === 0 || distanceFromEnd < 0 || feedLoading || preventFetch)
       return;
-    setFeedLimit(prev => (prev += 10));
+    setFeedLimit(prev => (prev += DEFAULT_FEED_LIMIT));
   };
 
   return (
@@ -145,6 +148,7 @@ const FeedScreen = () => {
         refreshControl={refreshControl()}
         data={feed}
         renderItem={renderItem}
+        keyExtractor={({lyrics}, index) => `${lyrics.id}_${index}`}
         ListHeaderComponent={renderHeader()}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.3}
