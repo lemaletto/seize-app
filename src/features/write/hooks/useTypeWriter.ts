@@ -96,6 +96,10 @@ const useTypeWriter = ({lyricsInputText}: Props) => {
     setTextLines(updatedLines);
   };
 
+  const handleCopyPaste = (lines: string[]) => {
+    // todo - here
+  };
+
   const selectLine = (index: number) => {
     setFocusedLineIndex(index);
   };
@@ -127,6 +131,7 @@ const useTypeWriter = ({lyricsInputText}: Props) => {
     refs,
     textLines,
     setTextLines,
+    handleCopyPaste,
   };
 };
 

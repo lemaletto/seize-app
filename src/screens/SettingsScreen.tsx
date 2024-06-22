@@ -42,6 +42,7 @@ const SettingsScreen = () => {
     firstName: me.firstName || '',
     lastName: me.lastName || '',
     picture: me.picture || undefined,
+    instagram: me.instagram,
   });
   const [updateUser] = useMutation<
     UpdateUserMutation,

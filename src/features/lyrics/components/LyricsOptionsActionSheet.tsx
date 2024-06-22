@@ -80,10 +80,13 @@ const LyricsOptionsActionSheet = ({onSelectHashTags, hashtags}: Props) => {
           </ScrollView>
           <View>
             <Input
-              style="bg-transparent border border-white"
+              style={`bg-transparent border ${
+                tags.length >= 4 ? 'border-gray-700' : 'border-white'
+              }`}
               maxLength={20}
               value={currentTag}
-              onChangeText={t => setCurrentTag(t)}
+              disabled={tags.length >= 4}
+              onChangeText={t => tags.length < 4 && setCurrentTag(t)}
               onSubmitEditing={addTags}
             />
           </View>

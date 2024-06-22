@@ -9,6 +9,7 @@ import {View} from 'react-native';
 import tw from 'twrnc';
 import {Recommended} from '../components';
 
+// todo - handle limit
 export const RecommendedProfileContainer = () => {
   const [recommendedLimit, setRecommendedLimit] = useState<number>(20);
 

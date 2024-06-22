@@ -58,6 +58,7 @@ const TypeWriter = ({
     nextLine,
     selectLine,
     setTextLines,
+    handleCopyPaste,
     textLines,
     refs,
   } = useTypeWriter({lyricsInputText: lyricsInput.text});
@@ -301,7 +302,9 @@ const TypeWriter = ({
                     variant="secondary"
                     onFocus={() => selectLine(lineItem.index)}
                     placeholder="Enter your line here"
-                    onChangeText={line => editLine(line, lineItem.index)}
+                    onChangeText={line => {
+                      editLine(line, lineItem.index);
+                    }}
                     onSubmitEditing={nextLine}
                     blurOnSubmit={false}
                     value={lineItem.line}
