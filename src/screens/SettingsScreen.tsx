@@ -8,6 +8,7 @@ import {
   NativeScrollEvent,
   SafeAreaView,
   TouchableOpacity,
+  Alert,
 } from 'react-native';
 import tw from 'twrnc';
 import {useNavigation} from '@react-navigation/native';
@@ -93,9 +94,15 @@ const SettingsScreen = () => {
   };
 
   const deleteAccount = async () => {
+    Alert.alert('Are you sure ?', undefined, [
+      {style: 'default', onPress: confirmDeleteAccount, text: 'Yes'},
+      {text: 'No', style: 'cancel'},
+    ]);
+  };
+
+  const confirmDeleteAccount = async () => {
     try {
       const {data} = await deleteUser();
-
       if (data?.deleteUser) {
         display('success', 'Account deleted successfully');
         await logout();
@@ -151,6 +158,10 @@ const SettingsScreen = () => {
     })();
   }, [userData.picture, canSavePicture]);
 
+  const goToChangePassword = () => {
+    navigation.navigate('ManagePassword');
+  };
+
   return (
     <Layout variant="secondary">
       <Gutter>
@@ -174,7 +185,7 @@ const SettingsScreen = () => {
             <View style={tw`items-center mb-4`}>
               <TouchableOpacity onPress={updatePP}>
                 <Avatar
-                  picture={userData.picture}
+                  picture={me.picture}
                   artistName={me.artistName}
                   size={30}
                 />
@@ -231,7 +242,7 @@ const SettingsScreen = () => {
               <View style={tw`gap-2`}>
                 <Text>Instagram</Text>
                 <Input
-                  style="text-sm"
+                  style="text-sm text-blue-400"
                   value={userData.instagram}
                   onChangeText={t => updateUserData('instagram', t)}
                 />
@@ -272,6 +283,12 @@ const SettingsScreen = () => {
                 onPress={save}
                 icon="check"
                 text="Save"
+              />
+              <Button
+                variant="quiet"
+                onPress={goToChangePassword}
+                icon="password"
+                text="Change my password"
               />
               <Button
                 variant="quiet"

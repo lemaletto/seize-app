@@ -2,9 +2,8 @@ import {
   StyleSheet,
   View,
   ActivityIndicator,
-  SafeAreaView,
-  Image,
   Dimensions,
+  SafeAreaView,
 } from 'react-native';
 import tw from 'twrnc';
 import {Text, Icon} from '../theme/components';
@@ -12,14 +11,14 @@ import {useEffect, useState} from 'react';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {RootNavigationProp} from '../types';
 import {BEACH_IMG} from '../theme/constant';
-import {MotiImage} from 'moti';
-import LinearGradient from 'react-native-linear-gradient';
+import {FallbackImage} from '../shared/components';
 
 const LoadingScreen = () => {
   const [loading, setLoading] = useState(true);
   const navigation = useNavigation<RootNavigationProp>();
   const route = useRoute<any>();
   const imageUrl = route.params?.imageUrl || BEACH_IMG;
+  const [imageLoading, setImageLoading] = useState(false);
 
   useEffect(() => {
     setTimeout(async () => {
@@ -33,25 +32,16 @@ const LoadingScreen = () => {
   }, []);
 
   return (
-    <LinearGradient
-      start={{x: 1, y: 0.1}}
-      end={{x: 0.1, y: 0.9}}
-      locations={[0.3, 0.9]}
-      colors={['#000000', '#13132e']}
-      style={tw`w-full h-full flex-row justify-center items-center`}>
-      <MotiImage
-        style={tw`absolute h-[${
+    <SafeAreaView style={tw`flex-1 items-center justify-center`}>
+      <FallbackImage
+        loading={imageLoading}
+        setLoading={setImageLoading}
+        style={`absolute h-[${
           Dimensions.get('window').height
         }px] w-full top-0 left-0`}
-        source={{uri: imageUrl}}
+        image={imageUrl}
         resizeMode="cover"
-        from={{opacity: 0.6}}
-        animate={{opacity: 0.9}}
         blurRadius={20}
-        transition={{
-          type: 'timing',
-          duration: 200,
-        }}
       />
       <View style={tw`w-10/12 mx-auto`}>
         <Text
@@ -81,7 +71,7 @@ const LoadingScreen = () => {
           </View>
         )}
       </View>
-    </LinearGradient>
+    </SafeAreaView>
   );
 };
 

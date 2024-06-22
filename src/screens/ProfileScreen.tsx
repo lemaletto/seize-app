@@ -1,16 +1,7 @@
 import {View, ListRenderItemInfo} from 'react-native';
-import {useEffect, useMemo, useState} from 'react';
+import {useMemo} from 'react';
 import tw from 'twrnc';
-import {FlatList} from 'react-native-gesture-handler';
-import {
-  Layout,
-  Text,
-  Icon,
-  Gutter,
-  Button,
-  Avatar,
-  Loader,
-} from '../theme/components';
+import {Layout, Text, Icon, Gutter, Button, Avatar} from '../theme/components';
 import {useLazyQuery, useMutation} from '@apollo/client';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -22,13 +13,13 @@ import {
   Lyrics,
   SubscribeMutation,
   SubscribeMutationVariables,
-  User,
 } from '../generated';
 import {SUBSCRIBE} from '../features/user';
 import {RootParamProp} from '../types';
 import {useToast} from '../context';
 import {useMe} from '../hooks';
 import {client} from '../services';
+import {PaginationList} from '../common';
 
 const ProfileScreen = () => {
   const route = useRoute<RootParamProp>();
@@ -36,30 +27,27 @@ const ProfileScreen = () => {
   const navigation = useNavigation();
   const {display} = useToast();
 
-  const [fetchLimit, setFetchLimit] = useState<number>(10);
-  const [preventFetch, setPreventFetch] = useState(false);
-
   const {me} = useMe();
 
-  const [
-    getProfile,
-    {
-      data: getProfileData,
-      loading: getProfileLoading,
-      called: getProfileCalled,
-    },
-  ] = useLazyQuery<GetProfileByUserIdQuery, GetProfileByUserIdQueryVariables>(
-    GET_PROFILE_BY_USER_ID,
-    {fetchPolicy: 'no-cache'},
-  );
+  const [getProfile, {data: getProfileData, loading: getProfileLoading}] =
+    useLazyQuery<GetProfileByUserIdQuery, GetProfileByUserIdQueryVariables>(
+      GET_PROFILE_BY_USER_ID,
+      {fetchPolicy: 'no-cache'},
+    );
 
   const [subscribe, {loading: subscribeLoading}] = useMutation<
     SubscribeMutation,
     SubscribeMutationVariables
   >(SUBSCRIBE);
 
-  const [lyrics, setLyrics] = useState<Lyrics[]>([]);
-  const [user, setUser] = useState<User>();
+  const lyrics = useMemo(
+    () => getProfileData?.getProfileByUserId?.lyrics,
+    [getProfileData?.getProfileByUserId?.lyrics],
+  );
+  const user = useMemo(
+    () => getProfileData?.getProfileByUserId?.user,
+    [getProfileData?.getProfileByUserId?.user],
+  );
 
   const amountLike = useMemo<number>(() => {
     return (
@@ -68,6 +56,15 @@ const ProfileScreen = () => {
       }, 0) || 0
     );
   }, [lyrics]);
+
+  const query = async (limit: number) => {
+    return await getProfile({
+      variables: {
+        limit,
+        userId: route.params.data.userId,
+      },
+    });
+  };
 
   const renderItem = ({item}: ListRenderItemInfo<Lyrics>) => {
     return <LyricsPreview user={user} lyrics={item} />;
@@ -165,90 +162,21 @@ const ProfileScreen = () => {
       </View>
     );
   };
-
-  useEffect(() => {
-    (async () => {
-      await getProfile({
-        variables: {
-          limit: fetchLimit,
-          userId: route.params.data.userId,
-        },
-      });
-    })();
-  }, []);
-
-  useEffect(() => {
-    if (getProfileData?.getProfileByUserId) {
-      const {lyrics, user} = getProfileData.getProfileByUserId;
-      setLyrics(lyrics);
-      setUser(user);
-    }
-  }, [getProfileData]);
-
-  useEffect(() => {
-    (async () => {
-      if (fetchLimit > 10 && !getProfileLoading) {
-        const res = await getProfile({
-          variables: {
-            limit: fetchLimit,
-            userId: route.params.data.userId,
-          },
-        });
-        const feedData = res?.data?.getProfileByUserId?.lyrics || [];
-
-        const newLyrics = feedData.filter(
-          (_, index) => index > lyrics.length - 1,
-        );
-
-        if (newLyrics.length === 0) {
-          setPreventFetch(true);
-          return;
-        }
-
-        setPreventFetch(false);
-        setLyrics(prev => [...prev, ...newLyrics]);
-      }
-    })();
-  }, [fetchLimit]);
-
-  const onEndReached = ({distanceFromEnd}: {distanceFromEnd: number}) => {
-    if (
-      lyrics.length === 0 ||
-      distanceFromEnd < 0 ||
-      getProfileLoading ||
-      preventFetch
-    )
-      return;
-    setFetchLimit(prev => (prev += 10));
-  };
-
   return (
     <Layout variant="secondary" style="pb-0">
       <Gutter>
         <View>
           <View style={tw`gap-6 mb-[${bottomInset}px]`}>
-            <FlatList
+            <PaginationList
               showsVerticalScrollIndicator={false}
               ListHeaderComponent={renderHeader()}
               data={lyrics}
               keyExtractor={({id}, index) => `${id}_${index}`}
               ItemSeparatorComponent={() => <View style={tw`h-10`} />}
               renderItem={renderItem}
-              onEndReached={onEndReached}
-              onEndReachedThreshold={0.3}
-              ListFooterComponent={() =>
-                getProfileLoading ? (
-                  <View style={tw`h-[200px] items-center justify-center`}>
-                    <Loader />
-                  </View>
-                ) : getProfileCalled && lyrics.length === 0 ? (
-                  <View style={tw`items-center h-full gap-10`}>
-                    <Text>No activity here yet </Text>
-                  </View>
-                ) : (
-                  <View style={tw`h-[100px]`} />
-                )
-              }
+              loading={getProfileLoading}
+              query={query}
+              arrayEmptyText={'No activity here yet'}
             />
           </View>
         </View>

@@ -165,4 +165,8 @@ export const IconVariant = {
     name: 'eye',
     type: 'feather',
   },
+  password: {
+    name: 'password',
+    type: 'materialicon',
+  },
 };

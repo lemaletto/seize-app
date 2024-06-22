@@ -11,9 +11,7 @@ import {TopLikedLyrics} from '../components';
 export const TopLikedLyricsContainer = () => {
   const {display} = useToast();
   const [getTopLikedLyrics, {data, loading}] =
-    useLazyQuery<GetTopLikedLyricsQuery>(GET_TOP_LIKED_LYRICS, {
-      fetchPolicy: 'no-cache',
-    });
+    useLazyQuery<GetTopLikedLyricsQuery>(GET_TOP_LIKED_LYRICS);
 
   useEffect(() => {
     (async () => {

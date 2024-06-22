@@ -12,6 +12,7 @@ import {
   SettingsScreen,
   SplashScreen,
   TypeWriterFeaturePresentation,
+  ManagePassword,
 } from '../screens';
 import HomeScreen from '../screens/HomeScreen';
 import {useAuthContext} from '../context';
@@ -64,6 +65,7 @@ const RootNavigator = () => {
             name="TypeWriterFeaturePresentationScreen"
             component={TypeWriterFeaturePresentation}
           />
+          <Stack.Screen name="ManagePassword" component={ManagePassword} />
         </Stack.Group>
       )}
     </Stack.Navigator>

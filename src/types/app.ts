@@ -32,6 +32,7 @@ export type RootStackParamList = {
   SettingsScreen: undefined;
   UserScreen: undefined;
   TypeWriterFeaturePresentationScreen: undefined;
+  ManagePassword: undefined;
 };
 
 export type RootNavigationProp = StackNavigationProp<

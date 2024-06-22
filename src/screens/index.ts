@@ -15,6 +15,7 @@ import SettingsScreen from './SettingsScreen';
 import SplashScreen from './SplashScreen';
 import VersionGuard from './VersionGuard';
 import TypeWriterFeaturePresentation from './TypeWriterFeaturePresentation';
+import ManagePassword from './ManagePassword';
 
 export {
   CtaScreen,
@@ -34,4 +35,5 @@ export {
   SplashScreen,
   VersionGuard,
   TypeWriterFeaturePresentation,
+  ManagePassword,
 };

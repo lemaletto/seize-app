@@ -82,7 +82,7 @@ const Input = React.forwardRef<any, Props>(
         />
         {type === 'password' && (
           <View
-            style={tw`absolute right-2 bottom-0.5 items-center justify-center w-10 h-1/2`}>
+            style={tw`absolute right-2 bottom-0 items-center justify-center w-10 h-1/2`}>
             <TouchableOpacity
               onPress={e => {
                 e.stopPropagation();
