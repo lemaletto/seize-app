@@ -134,7 +134,7 @@ const LyricsScreen = () => {
 
   useEffect(() => {
     const soundtrack = lyrics?.soundtrack;
-    if (soundtrack && lyrics.restricted && restrictedUiDisplayed) {
+    if (soundtrack && !lyrics.restricted && !restrictedUiDisplayed) {
       (async () => {
         await initializeSound(soundtrack);
       })();

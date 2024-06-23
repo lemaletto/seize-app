@@ -7,7 +7,6 @@ import {
   TextInputSubmitEditingEventData,
 } from 'react-native';
 import tw from 'twrnc';
-// todo - FlatList from react-native-gesture-handler
 import {ScrollView} from 'react-native-gesture-handler';
 
 type Props = {
@@ -40,6 +39,7 @@ const LyricsOptionsActionSheet = ({onSelectHashTags, hashtags}: Props) => {
     setTags(prev =>
       prev.filter(t => t.trim().toLowerCase() !== tag.trim().toLowerCase()),
     );
+    onSelectHashTags(tag);
   };
 
   return (

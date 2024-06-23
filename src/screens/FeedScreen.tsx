@@ -3,7 +3,7 @@ import {View, ListRenderItemInfo, FlatList, RefreshControl} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
 import {LyricsPreview} from '../features/feed/components';
-import {Layout, Text, Card, Gutter, Loader, Button} from '../theme/components';
+import {Layout, Text, Card, Gutter, Loader} from '../theme/components';
 import {RootNavigationProp} from '../types';
 import {useLazyQuery} from '@apollo/client';
 import {
@@ -86,7 +86,9 @@ const FeedScreen = () => {
         <Text type="semiBold" style="text-[18px] mx-4 mb-6">
           Top lyrics of the day
         </Text>
-        <TopLikedLyricsContainer />
+        <Gutter style="h-22 mb-10">
+          <TopLikedLyricsContainer />
+        </Gutter>
       </View>
     );
   };

@@ -31,7 +31,6 @@ const FeedHeader = () => {
               {me.artistName}
             </Text>
           </Fallback>
-          <Icon name="pen" style="text-sm text-white ml-2" />
         </View>
         <View style={tw`flex-row items-end gap-4  justify-end`}>
           {/* // todo - feature notif */}

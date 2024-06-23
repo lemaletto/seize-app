@@ -108,9 +108,11 @@ const LyricsInfos = ({
       const picture = await uploadImageFromURI(compressedImage, me.id || '');
 
       let music = undefined;
-      if (lyricsInput.soundtrack && isPlaying) {
+      if (lyricsInput.soundtrack) {
         music = await uploadMusicFromURI(lyricsInput.soundtrack, me.id || '');
       }
+
+      await removeTrack();
 
       await createLyrics({
         variables: {
@@ -127,6 +129,7 @@ const LyricsInfos = ({
         },
       });
     } catch (error) {
+      console.error(error);
       display('error', 'Cannot add this lyrics', 'Please try later');
     }
   };

@@ -1,11 +1,11 @@
-import React from 'react';
-import {View} from 'react-native';
-import tw from 'twrnc';
+import React, {useState} from 'react';
+import {TouchableOpacity} from 'react-native';
 import {Lyrics, User} from '../../../generated';
 import {Text} from '../../../theme/components';
 import {RootNavigationProp} from '../../../types';
 import {useNavigation} from '@react-navigation/native';
 import {useMe} from '../../../hooks';
+import {FallbackImage} from '../../../shared/components';
 
 type Props = {
   lyrics: Lyrics;
@@ -14,42 +14,49 @@ type Props = {
 const TopLikedLyrics = ({lyrics, user}: Props) => {
   const navigation = useNavigation<RootNavigationProp>();
   const {me} = useMe();
+  const [loading, setLoading] = useState(false);
 
   return (
-    <View style={tw`gap-6 flex-1`}>
-      <Text
-        style="text-center"
-        type="AlexBrush"
-        onPress={() => {
-          navigation.navigate('LyricsScreen', {data: {lyricsId: lyrics.id}});
-        }}>
-        {lyrics.text[0].line} - {lyrics.title}
+    <TouchableOpacity
+      onPress={() =>
+        navigation.navigate('LyricsScreen', {data: {lyricsId: lyrics.id}})
+      }
+      style={{gap: 8}}
+      className="flex-1 flex-row w-full rounded-lg items-center justify-center">
+      <FallbackImage
+        loading={loading}
+        setLoading={setLoading}
+        image={lyrics.picture}
+        resizeMode="cover"
+        blurRadius={20}
+        style="w-full h-full absolute top-0 rounded-lg"
+      />
+      <Text style="text-lg" type="Asar">
+        {lyrics.title}
       </Text>
-      <View style={tw`flex-row gap-1 justify-center`}>
-        <Text style="" type="AlexBrush">
-          by
-        </Text>
-        <Text
-          onPress={() => {
-            if (me.id === lyrics.userId) {
-              navigation.navigate('UserScreen');
-            } else {
-              navigation.navigate('ProfileScreen', {
-                data: {
-                  userId: lyrics.userId,
-                },
-              });
-            }
-          }}
-          style="text-[#7D7AFF]"
-          type="AlexBrush">
-          {me.id === lyrics.userId
-            ? 'me'
-            : user?.artistName ||
-              "Seems like this lyrics doesn't have an author"}
-        </Text>
-      </View>
-    </View>
+      <Text style="text-lg" type="AlexBrush">
+        by
+      </Text>
+      <Text
+        onPress={e => {
+          e?.stopPropagation();
+          if (me.id === lyrics.userId) {
+            navigation.navigate('UserScreen');
+          } else {
+            navigation.navigate('ProfileScreen', {
+              data: {
+                userId: lyrics.userId,
+              },
+            });
+          }
+        }}
+        style="text-[#7D7AFF] text-lg"
+        type="AlexBrush">
+        {me.id === lyrics.userId
+          ? 'me'
+          : user?.artistName || "Seems like this lyrics doesn't have an author"}
+      </Text>
+    </TouchableOpacity>
   );
 };
 

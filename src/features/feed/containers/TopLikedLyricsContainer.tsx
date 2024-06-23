@@ -2,7 +2,7 @@ import React, {useEffect} from 'react';
 import {GetTopLikedLyricsQuery} from '../../../generated';
 import tw from 'twrnc';
 import {View} from 'react-native';
-import {Skeleton, Text} from '../../../theme/components';
+import {Gutter, Skeleton, Text} from '../../../theme/components';
 import {GET_TOP_LIKED_LYRICS} from '../queries';
 import {useLazyQuery} from '@apollo/client';
 import {useToast} from '../../../context';
@@ -47,5 +47,5 @@ export const TopLikedLyricsContainer = () => {
     }
     return <TopLikedLyrics lyrics={topLiked.lyrics} user={topLiked.user} />;
   };
-  return <View style={tw`h-22 items-center justify-center`}>{render()}</View>;
+  return <View style={tw`h-full items-center justify-center`}>{render()}</View>;
 };
