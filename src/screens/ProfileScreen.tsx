@@ -3,7 +3,7 @@ import {useMemo} from 'react';
 import tw from 'twrnc';
 import {Layout, Text, Icon, Gutter, Button, Avatar} from '../theme/components';
 import {useLazyQuery, useMutation} from '@apollo/client';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import {useRoute} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {LyricsPreview} from '../features/feed/components';
 import {GET_PROFILE_BY_USER_ID} from '../features/user';
@@ -19,12 +19,11 @@ import {RootParamProp} from '../types';
 import {useToast} from '../context';
 import {useMe} from '../hooks';
 import {client} from '../services';
-import {PaginationList} from '../common';
+import {PaginationList} from '../shared/components';
 
 const ProfileScreen = () => {
   const route = useRoute<RootParamProp>();
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
-  const navigation = useNavigation();
   const {display} = useToast();
 
   const {me} = useMe();
@@ -70,10 +69,6 @@ const ProfileScreen = () => {
     return <LyricsPreview user={user} lyrics={item} />;
   };
 
-  const goBack = () => {
-    navigation.goBack();
-  };
-
   const handleSubscribe = async () => {
     try {
       await subscribe({
@@ -91,14 +86,6 @@ const ProfileScreen = () => {
   const renderHeader = () => {
     return (
       <View style={tw`w-full items-center mt-[${topInset}px] `}>
-        <View style={tw`flex-row justify-between w-full`}>
-          <Button
-            variant="ghost"
-            icon="chevronBack"
-            onPress={goBack}
-            style="rounded-full w-1/5"
-          />
-        </View>
         {user && (
           <Avatar
             size={30}

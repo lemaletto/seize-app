@@ -1,19 +1,10 @@
 import {View, ListRenderItemInfo, Linking} from 'react-native';
-import {useEffect, useMemo, useState} from 'react';
+import {useMemo} from 'react';
 import tw from 'twrnc';
-import {
-  Layout,
-  Text,
-  Icon,
-  Gutter,
-  Button,
-  Avatar,
-  Loader,
-} from '../theme/components';
+import {Layout, Text, Icon, Gutter, Button, Avatar} from '../theme/components';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {LyricsPreview} from '../features/feed/components';
-import {useToast} from '../context';
-import {OperationVariables, QueryResult, useLazyQuery} from '@apollo/client';
+import {useLazyQuery} from '@apollo/client';
 import {
   GetProfileByUserIdQuery,
   GetProfileByUserIdQueryVariables,
@@ -24,7 +15,7 @@ import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../types';
 import {useMe} from '../hooks';
 import {GET_PROFILE_BY_USER_ID} from '../features/user';
-import {PaginationList} from '../common';
+import {PaginationList} from '../shared/components';
 
 const ProfileScreen = () => {
   const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();

@@ -17,7 +17,7 @@ import {
   RecommendedProfileContainer,
 } from '../features/feed';
 import {imgs} from '../theme/image';
-import {PaginationList} from '../common';
+import {PaginationList} from '../shared/components';
 
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();

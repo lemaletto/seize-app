@@ -121,7 +121,7 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
         <Text shadow style="mb-10">
           {line.line}
         </Text>
-        <Input onChangeText={t => setMeaning(t)} multiline style="h-8/12" />
+        <Input onChangeText={t => setMeaning(t)} multiline className="h-8/12" />
         <Button
           disabled={addMeaningLoading}
           loading={addMeaningLoading}

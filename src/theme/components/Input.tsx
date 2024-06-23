@@ -1,6 +1,5 @@
 import React, {useState} from 'react';
 import {TextInput, TextInputProps, View, TouchableOpacity} from 'react-native';
-import tw from 'twrnc';
 import Text from './Text';
 import Icon from './icons/Icon';
 
@@ -15,16 +14,16 @@ type Props = {
   type?: 'password' | 'text';
   variant?: `${InputVariant}`;
   disabled?: boolean;
-  style?: string;
+  className?: string;
   error?: boolean;
-} & Omit<TextInputProps, 'style'>;
+} & Omit<TextInputProps, 'className'>;
 
 const Input = React.forwardRef<any, Props>(
   (
     {
       variant = 'primary',
       title,
-      style,
+      className,
       disabled,
       type = 'text',
       error,
@@ -70,19 +69,16 @@ const Input = React.forwardRef<any, Props>(
           editable={!disabled}
           placeholderTextColor="#ffffff42"
           secureTextEntry={!showPassword && type === 'password'}
-          style={tw.style(
-            {fontFamily: 'Montserrat', fontWeight: getFontWeight()},
-            `${getInputStyle()} ${
-              disabled ? 'bg-[#000000e1]' : ''
-            } py-2 rounded-md text-white ${style || ''} ${
-              error ? 'border border-red-400' : ''
-            }`,
-          )}
+          className={`py-2 rounded-md text-white ${className || ''} ${
+            error ? 'border border-red-400' : ''
+          } font-[${getFontWeight()}] ${getInputStyle()} ${
+            disabled ? 'bg-[#000000e1]' : ''
+          }`}
+          style={{fontFamily: 'Montserrat'}}
           {...props}
         />
         {type === 'password' && (
-          <View
-            style={tw`absolute right-2 bottom-0 items-center justify-center w-10 h-1/2`}>
+          <View className="absolute h-full top-1/2 right-3 transform -translate-y-1/2">
             <TouchableOpacity
               onPress={e => {
                 e.stopPropagation();

@@ -80,7 +80,7 @@ const LyricsOptionsActionSheet = ({onSelectHashTags, hashtags}: Props) => {
           </ScrollView>
           <View>
             <Input
-              style={`bg-transparent border ${
+              className={`bg-transparent border ${
                 tags.length >= 4 ? 'border-gray-700' : 'border-white'
               }`}
               maxLength={20}

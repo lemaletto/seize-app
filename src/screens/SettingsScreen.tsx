@@ -217,7 +217,7 @@ const SettingsScreen = () => {
                 <Text>Votre nom d'artiste</Text>
                 <Input
                   disabled
-                  style="text-sm"
+                  className="text-sm"
                   value={userData.artistName || ''}
                   onChangeText={t => updateUserData('artistName', t)}
                 />
@@ -226,7 +226,7 @@ const SettingsScreen = () => {
               <View style={tw`gap-2`}>
                 <Text>Nom</Text>
                 <Input
-                  style="text-sm"
+                  className="text-sm"
                   value={userData.lastName}
                   onChangeText={t => updateUserData('lastName', t)}
                 />
@@ -234,7 +234,7 @@ const SettingsScreen = () => {
               <View style={tw`gap-2`}>
                 <Text>Prénom</Text>
                 <Input
-                  style="text-sm"
+                  className="text-sm"
                   value={userData.firstName}
                   onChangeText={t => updateUserData('firstName', t)}
                 />
@@ -242,7 +242,7 @@ const SettingsScreen = () => {
               <View style={tw`gap-2`}>
                 <Text>Instagram</Text>
                 <Input
-                  style="text-sm text-blue-400"
+                  className="text-sm text-blue-400"
                   value={userData.instagram}
                   onChangeText={t => updateUserData('instagram', t)}
                 />
@@ -252,7 +252,7 @@ const SettingsScreen = () => {
                 <Text>Bio</Text>
                 <Input
                   multiline
-                  style="h-32 text-sm"
+                  className="h-32 text-sm"
                   maxLength={100}
                   value={userData.bio}
                   onChangeText={t => updateUserData('bio', t)}

@@ -6,7 +6,6 @@ import tw from 'twrnc';
 const ManagePassword = () => {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
-
   return (
     <Layout variant="secondary">
       <Gutter>
@@ -22,16 +21,16 @@ const ManagePassword = () => {
               <Text>Votre mot de passe actuel</Text>
               <Input
                 type="password"
-                style="text-sm"
+                className="text-sm"
                 value={currentPassword}
                 onChangeText={t => setCurrentPassword(t)}
               />
             </View>
-            <View style={tw`gap-2 mb-2`}>
+            <View className="gap-2 mb-2">
               <Text>Votre nouveau mot de passe</Text>
               <Input
                 type="password"
-                style="text-sm"
+                className="text-sm"
                 value={newPassword}
                 onChangeText={t => setNewPassword(t)}
               />

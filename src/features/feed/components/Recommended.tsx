@@ -1,13 +1,13 @@
-import {View, TouchableOpacity, FlatList} from 'react-native';
+import {View, TouchableOpacity} from 'react-native';
 import tw from 'twrnc';
 import {Avatar, Text} from '../../../theme/components';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../../../types';
-import {GetRecommendedProfileQuery, User} from '../../../generated';
+import {GetRecommendedProfileQuery} from '../../../generated';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {Fallback} from '../../../shared/components';
 import {useMe} from '../../../hooks';
-import {PaginationList} from '../../../common';
+import {PaginationList} from '../../../shared/components';
 
 type Props = {
   recommended: GetRecommendedProfileQuery['getRecommendedProfile'];
