@@ -1,11 +1,21 @@
-import {View, ListRenderItemInfo, Linking} from 'react-native';
-import {useMemo} from 'react';
+import {View, ListRenderItemInfo, Linking, FlatList} from 'react-native';
+import {useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
-import {Layout, Text, Icon, Gutter, Button, Avatar} from '../theme/components';
+import {
+  Layout,
+  Text,
+  Icon,
+  Gutter,
+  Button,
+  Avatar,
+  Loader,
+} from '../theme/components';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {LyricsPreview} from '../features/feed/components';
 import {useLazyQuery} from '@apollo/client';
 import {
+  GetMyProfileQuery,
+  GetMyProfileQueryVariables,
   GetProfileByUserIdQuery,
   GetProfileByUserIdQueryVariables,
   Lyrics,
@@ -15,30 +25,26 @@ import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../types';
 import {useMe} from '../hooks';
 import {GET_PROFILE_BY_USER_ID} from '../features/user';
-import {PaginationList} from '../shared/components';
 
 const ProfileScreen = () => {
-  const {top: topInset, bottom: bottomInset} = useSafeAreaInsets();
+  const {top: topInset} = useSafeAreaInsets();
   const navigation = useNavigation<RootNavigationProp>();
+  const [preventFetch, setPreventFetch] = useState(false);
 
   const {me, loading: getMeLoading} = useMe();
 
   const [
     getProfile,
-    {
-      data: getProfileData,
-      loading: getProfileLoading,
-      called: getProfileCalled,
-    },
-  ] = useLazyQuery<GetProfileByUserIdQuery, GetProfileByUserIdQueryVariables>(
+    {data: getProfileData, loading: getProfileLoading, fetchMore},
+  ] = useLazyQuery<GetMyProfileQuery, GetMyProfileQueryVariables>(
     GET_PROFILE_BY_USER_ID,
-    {fetchPolicy: 'no-cache'},
+    {fetchPolicy: 'cache-and-network'},
   );
 
-  const query = async (limit: number) => {
+  const query = async (offset: number) => {
     return await getProfile({
       variables: {
-        limit: limit,
+        offset,
         userId: me.id || '',
       },
     });
@@ -58,6 +64,19 @@ const ProfileScreen = () => {
   const renderItem = ({item}: ListRenderItemInfo<Lyrics>) => {
     return <LyricsPreview user={me} lyrics={item} />;
   };
+
+  useEffect(() => {
+    (async () => {
+      const res = await query(0);
+
+      if (
+        res.data?.getProfileByUserId &&
+        res.data?.getProfileByUserId.lyrics.length < 5
+      ) {
+        setPreventFetch(true);
+      }
+    })();
+  }, []);
 
   const renderHeader = () => {
     return (
@@ -133,20 +152,82 @@ const ProfileScreen = () => {
     );
   };
 
+  const more = () => {
+    if (!getProfileData?.getProfileByUserId || preventFetch) {
+      return;
+    }
+
+    fetchMore<GetProfileByUserIdQuery, GetProfileByUserIdQueryVariables>({
+      variables: {
+        offset: getProfileData.getProfileByUserId.lyrics.length || 0,
+      },
+      updateQuery: (prev, {fetchMoreResult}) => {
+        if (!fetchMoreResult) {
+          setPreventFetch(true);
+          return prev;
+        }
+
+        if (
+          fetchMoreResult.getProfileByUserId &&
+          fetchMoreResult.getProfileByUserId?.lyrics.length < 5
+        ) {
+          setPreventFetch(true);
+        }
+        return Object.assign({}, prev, {
+          getProfileByUserId: {
+            user: me,
+            lyrics: [
+              ...(prev.getProfileByUserId
+                ? prev.getProfileByUserId?.lyrics
+                : []),
+              ...(fetchMoreResult.getProfileByUserId
+                ? fetchMoreResult.getProfileByUserId?.lyrics
+                : []),
+            ],
+          },
+        });
+      },
+    });
+  };
+
+  const onEndReached = ({distanceFromEnd}: {distanceFromEnd: number}) => {
+    if (
+      getProfileData?.getProfileByUserId?.lyrics?.length === 0 ||
+      distanceFromEnd < 0 ||
+      getProfileLoading ||
+      preventFetch
+    ) {
+      return;
+    }
+    more();
+  };
+
   return (
     <Layout variant="secondary">
       <Gutter>
-        <View style={tw`gap-6 flex-1 mb-[${bottomInset}px]`}>
-          <PaginationList
+        <View style={tw`gap-6 flex-1`}>
+          <FlatList
             showsVerticalScrollIndicator={false}
             ListHeaderComponent={renderHeader()}
             data={getProfileData?.getProfileByUserId?.lyrics}
             ItemSeparatorComponent={() => <View style={tw`h-10`} />}
             keyExtractor={({id}, index) => `${id}_${index}`}
             renderItem={renderItem}
-            loading={getProfileLoading}
-            query={query}
-            arrayEmptyText={'Start by writing your first masterpiece'}
+            onEndReachedThreshold={0.3}
+            onEndReached={onEndReached}
+            ListFooterComponent={() =>
+              getProfileLoading ? (
+                <View style={tw`h-[200px] items-center justify-center`}>
+                  <Loader />
+                </View>
+              ) : getProfileData?.getProfileByUserId?.lyrics?.length === 0 ? (
+                <View style={tw`h-[200px] items-center justify-center`}>
+                  <Text>Start by writing your first masterpiece</Text>
+                </View>
+              ) : (
+                <View style={tw`h-[200px] items-center justify-center`} />
+              )
+            }
           />
         </View>
       </Gutter>

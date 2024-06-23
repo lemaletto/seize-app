@@ -303,13 +303,13 @@ export type QueryGetLyricsArgs = {
 
 
 export type QueryGetProfileByUserIdArgs = {
-  limit: Scalars['Int']['input'];
+  offset: Scalars['Int']['input'];
   userId: Scalars['String']['input'];
 };
 
 
 export type QueryGetRecommendedProfileArgs = {
-  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset: Scalars['Int']['input'];
 };
 
 
@@ -430,7 +430,7 @@ export type GetFeedQueryVariables = Exact<{
 export type GetFeedQuery = { __typename?: 'Query', getFeed: Array<{ __typename?: 'GetFeedResponse', lyrics: { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, hashtags: Array<string>, locale: string, restricted: boolean, reportCount: number, hidden: boolean, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string, accepted: boolean } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, createdAt?: string, likes: Array<string> }> }, user?: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, followings: Array<string>, followers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number, instagram?: string, drafts: Array<{ __typename?: 'Draft', createdAt?: string, picture?: string, soundtrack?: string, title: string, id?: string, text: Array<{ __typename?: 'DraftText', index: number, line: string }> }> } }> };
 
 export type GetRecommendedProfileQueryVariables = Exact<{
-  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset: Scalars['Int']['input'];
 }>;
 
 
@@ -627,11 +627,19 @@ export type GetVersionGuardQuery = { __typename?: 'Query', getVersionGuard?: boo
 
 export type GetProfileByUserIdQueryVariables = Exact<{
   userId: Scalars['String']['input'];
-  limit: Scalars['Int']['input'];
+  offset: Scalars['Int']['input'];
 }>;
 
 
 export type GetProfileByUserIdQuery = { __typename?: 'Query', getProfileByUserId?: { __typename?: 'GetProfileByUserIdResponse', lyrics: Array<{ __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, hashtags: Array<string>, locale: string, restricted: boolean, reportCount: number, hidden: boolean, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string, accepted: boolean } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, createdAt?: string, likes: Array<string> }> }>, user: { __typename?: 'User', id?: string, firstName?: string, lastName?: string, email: string, password: string, role: string, picture?: string, artistName: string, followings: Array<string>, followers: Array<string>, platform?: string, location?: string, createdAt: string, bio?: string, interestedIn: Array<string>, points?: number, lastSignIn?: string, lastActivity?: string, searchHistory: Array<string>, hasNotificationsEnabled: boolean, locale: string, experience: string, ban?: string, viewCount: number, instagram?: string, drafts: Array<{ __typename?: 'Draft', createdAt?: string, picture?: string, soundtrack?: string, title: string, id?: string, text: Array<{ __typename?: 'DraftText', index: number, line: string }> }> } } };
+
+export type GetMyProfileQueryVariables = Exact<{
+  userId: Scalars['String']['input'];
+  offset: Scalars['Int']['input'];
+}>;
+
+
+export type GetMyProfileQuery = { __typename?: 'Query', getProfileByUserId?: { __typename?: 'GetProfileByUserIdResponse', lyrics: Array<{ __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, hashtags: Array<string>, locale: string, restricted: boolean, reportCount: number, hidden: boolean, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string, accepted: boolean } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, createdAt?: string, likes: Array<string> }> }> } };
 
 export type LyricsFragmentFragment = { __typename?: 'Lyrics', id?: string, userId: string, title: string, picture: string, likes: Array<string>, dislikes: Array<string>, shares: Array<string>, createdAt: string, categories: Array<string>, score: number, viewedCount: number, soundtrack?: string, hashtags: Array<string>, locale: string, restricted: boolean, reportCount: number, hidden: boolean, text: Array<{ __typename?: 'Text', id?: string, index: number, line: string, likeCount?: Array<string>, meaning?: { __typename?: 'Meaning', id?: string, description: string, userId: string, accepted: boolean } }>, comments: Array<{ __typename?: 'Comment', id?: string, userId: string, comment: string, createdAt?: string, likes: Array<string> }> };
 

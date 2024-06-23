@@ -26,8 +26,8 @@ const GET_VERSION_GUARD = gql`
 `;
 
 const GET_PROFILE_BY_USER_ID = gql`
-  query GetProfileByUserId($userId: String!, $limit: Int!) {
-    getProfileByUserId(userId: $userId, limit: $limit) {
+  query GetProfileByUserId($userId: String!, $offset: Int!) {
+    getProfileByUserId(userId: $userId, offset: $offset) {
       lyrics {
         ...LyricsFragment
       }
@@ -40,4 +40,21 @@ const GET_PROFILE_BY_USER_ID = gql`
   ${LyricsFragment}
 `;
 
-export {GET_ME, GET_USER_BY_ID, GET_VERSION_GUARD, GET_PROFILE_BY_USER_ID};
+const GET_MY_PROFILE = gql`
+  query GetMyProfile($userId: String!, $offset: Int!) {
+    getProfileByUserId(userId: $userId, offset: $offset) {
+      lyrics {
+        ...LyricsFragment
+      }
+    }
+  }
+  ${LyricsFragment}
+`;
+
+export {
+  GET_MY_PROFILE,
+  GET_ME,
+  GET_USER_BY_ID,
+  GET_VERSION_GUARD,
+  GET_PROFILE_BY_USER_ID,
+};

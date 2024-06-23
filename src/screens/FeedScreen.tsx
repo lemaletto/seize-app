@@ -49,11 +49,15 @@ const FeedScreen = () => {
 
   useEffect(() => {
     (async () => {
-      await getFeed({
+      const res = await getFeed({
         variables: {
           offset: 0,
         },
       });
+
+      if (res.data?.getFeed && res.data?.getFeed.length < 5) {
+        setPreventFetch(true);
+      }
     })();
   }, []);
 
@@ -102,7 +106,7 @@ const FeedScreen = () => {
           return prev;
         }
 
-        if (fetchMoreResult.getFeed.length < 4) {
+        if (fetchMoreResult.getFeed.length < 5) {
           setPreventFetch(true);
         }
         return Object.assign({}, prev, {
