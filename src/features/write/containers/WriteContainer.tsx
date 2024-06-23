@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {FadeIn, FadeOut} from 'react-native-reanimated';
 import {LyricsInfos, TypeWriter} from '../components';
 import {WriteStepsEnum} from '../steps';
@@ -12,7 +12,6 @@ import {useSound} from '../../../hooks';
 const WriteContainer = () => {
   const {currentStep, lyricsInput} = useTypeWriterContext();
   const {display} = useToast();
-
   const [soundLink, setSoundLink] = useState('');
 
   const {
@@ -24,6 +23,38 @@ const WriteContainer = () => {
     removeTrack,
   } = useSound({title: lyricsInput.title, setSoundLink});
 
+  useEffect(() => {
+    if (lyricsInput.soundtrack) {
+      setSoundLink(lyricsInput.soundtrack);
+    }
+  }, [lyricsInput.soundtrack]);
+
+  useEffect(() => {
+    if (soundLink && !isPlaying) {
+      (async () => {
+        try {
+          await initializeSound(soundLink);
+        } catch {
+          setSoundLink('');
+          display('error', 'Cannot use this instrumental..');
+        }
+      })();
+    }
+  }, [soundLink]);
+
+  useEffect(() => {
+    if (soundLink && !isPlaying) {
+      (async () => {
+        try {
+          await initializeSound(soundLink);
+        } catch {
+          setSoundLink('');
+          display('error', 'Cannot use this instrumental..');
+        }
+      })();
+    }
+  }, [soundLink]);
+
   const renderWriteBySteps = () => {
     switch (currentStep) {
       case WriteStepsEnum.WriteASeize:
@@ -33,7 +64,6 @@ const WriteContainer = () => {
               soundLink={soundLink}
               setSoundLink={setSoundLink}
               duration={duration}
-              initializeSound={initializeSound}
               isPlaying={isPlaying}
               playPause={playPause}
               removeTrack={removeTrack}
@@ -45,8 +75,6 @@ const WriteContainer = () => {
         return (
           <MotiView entering={FadeIn} exiting={FadeOut}>
             <LyricsInfos
-              initializeSound={initializeSound}
-              setSoundLink={setSoundLink}
               soundLink={soundLink}
               duration={duration}
               isPlaying={isPlaying}

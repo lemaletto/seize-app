@@ -2,6 +2,8 @@ import {Dispatch, SetStateAction, useEffect, useState} from 'react';
 import TrackPlayer, {useProgress, Event} from 'react-native-track-player';
 import useMe from './useMe';
 import {useIsFocused} from '@react-navigation/native';
+import {useTypeWriterContext} from '../features/write/contexts';
+import {WriteStepsEnum} from '../features/write/steps';
 
 type Props = {
   title?: string;
@@ -12,6 +14,7 @@ export const useSound = ({title, setSoundLink}: Props) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const progress = useProgress();
   const isScreenFocused = useIsFocused();
+  const {currentStep, previousStep} = useTypeWriterContext();
 
   useEffect(() => {
     const pauseListener = TrackPlayer.addEventListener(
@@ -26,8 +29,8 @@ export const useSound = ({title, setSoundLink}: Props) => {
     });
 
     return () => {
-      // playListener.remove();
-      // pauseListener.remove();
+      playListener.remove();
+      pauseListener.remove();
     };
   }, []);
 
@@ -35,9 +38,11 @@ export const useSound = ({title, setSoundLink}: Props) => {
     (async () => {
       // todo - review this
       if (!isScreenFocused) {
-        await TrackPlayer.reset();
         setIsPlaying(false);
-        setSoundLink && setSoundLink('');
+        await removeTrack();
+        if (currentStep === WriteStepsEnum.SelectInfos) {
+          previousStep();
+        }
       }
     })();
   }, [isScreenFocused]);

@@ -1,5 +1,4 @@
 import {S3} from 'aws-sdk';
-import {ManagedUpload} from 'aws-sdk/clients/s3';
 import {AWS_KEY_ID, AWS_SECRET} from '@env';
 
 const s3 = new S3({
@@ -28,16 +27,8 @@ const uploadImageFromURI = async (uri: string, userId?: string) => {
       ACL: 'public-read',
     };
 
-    s3.upload(
-      {...params, ContentType: ''},
-      function (err: Error, data: ManagedUpload.SendData) {
-        if (err) {
-          throw err;
-        }
-        return data.Location;
-      },
-    );
-    return getUrlFromBucket(fileName);
+    const res = await s3.upload({...params}).promise();
+    return res.Location;
   } catch {
     return 'https://seize-content.s3.eu-west-3.amazonaws.com/DEFAULT_TYPEWRITER.jpeg';
   }
@@ -60,22 +51,10 @@ const uploadMusicFromURI = async (uri: string, userId: string) => {
       ACL: 'public-read',
     };
 
-    s3.upload(
-      {...params, ContentType: ''},
-      function (err: Error, data: ManagedUpload.SendData) {
-        if (err) {
-          throw `error uploading audio file : ${err}`;
-        }
-      },
-    );
-    return getUrlFromBucket(fileName);
+    const progress = await s3.upload({...params}).promise();
+    return progress.Location;
   } catch (err) {
-    throw err;
+    return null;
   }
 };
-
-const getUrlFromBucket = (fileName: string) => {
-  return `https://seize-content.s3.eu-west-3.amazonaws.com/${fileName}`;
-};
-
 export {uploadImageFromURI, uploadMusicFromURI};

@@ -1,10 +1,4 @@
-import React, {
-  Dispatch,
-  SetStateAction,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {View, ScrollView} from 'react-native';
 import {Button, Gutter, Text} from '../../../theme/components';
 import tw from 'twrnc';
@@ -34,8 +28,6 @@ type Props = {
   playPause: () => Promise<void>;
   resetTrack: () => Promise<void>;
   removeTrack: () => Promise<void>;
-  initializeSound: (sound: string) => Promise<void>;
-  setSoundLink: Dispatch<SetStateAction<string>>;
 };
 
 const LyricsInfos = ({
@@ -45,8 +37,6 @@ const LyricsInfos = ({
   playPause,
   removeTrack,
   resetTrack,
-  setSoundLink,
-  initializeSound,
 }: Props) => {
   const {lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
@@ -84,19 +74,6 @@ const LyricsInfos = ({
   };
 
   useEffect(() => {
-    if (soundLink && !isPlaying) {
-      (async () => {
-        try {
-          await initializeSound(soundLink);
-        } catch {
-          setSoundLink('');
-          display('error', 'Cannot use this instrumental..');
-        }
-      })();
-    }
-  }, [soundLink]);
-
-  useEffect(() => {
     setCurrentLyricsInput('hashtags', [...hashtags]);
   }, [hashtags]);
 
@@ -107,9 +84,9 @@ const LyricsInfos = ({
       const compressedImage = await Image.compress(lyricsInput.picture);
       const picture = await uploadImageFromURI(compressedImage, me.id || '');
 
-      let music = undefined;
-      if (lyricsInput.soundtrack) {
-        music = await uploadMusicFromURI(lyricsInput.soundtrack, me.id || '');
+      let music: string | null = null;
+      if (soundLink) {
+        music = await uploadMusicFromURI(soundLink, me.id || '');
       }
 
       await removeTrack();
@@ -120,7 +97,7 @@ const LyricsInfos = ({
             hashtags: lyricsInput.hashtags,
             picture,
             title: lyricsInput.title,
-            soundtrack: music,
+            ...(music && {soundtrack: music}),
             text: lyricsInput.text.map(text => ({
               index: text.index,
               line: text.line,

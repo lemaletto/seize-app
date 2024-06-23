@@ -35,7 +35,6 @@ type Props = {
   setSoundLink: Dispatch<SetStateAction<string>>;
   isPlaying: boolean;
   duration: number;
-  initializeSound: (soundLink: string) => Promise<void>;
   playPause: () => Promise<void>;
   resetTrack: () => Promise<void>;
   removeTrack: () => Promise<void>;
@@ -44,7 +43,6 @@ const TypeWriter = ({
   soundLink,
   setSoundLink,
   duration,
-  initializeSound,
   isPlaying,
   playPause,
   removeTrack,
@@ -58,7 +56,6 @@ const TypeWriter = ({
     nextLine,
     selectLine,
     setTextLines,
-    handleCopyPaste,
     textLines,
     refs,
   } = useTypeWriter({lyricsInputText: lyricsInput.text});
@@ -78,25 +75,6 @@ const TypeWriter = ({
 
   const {bottom: bottomInset, top: topInset} = useSafeAreaInsets();
 
-  useEffect(() => {
-    if (lyricsInput.soundtrack) {
-      setSoundLink(lyricsInput.soundtrack);
-    }
-  }, [lyricsInput.soundtrack]);
-
-  useEffect(() => {
-    if (soundLink && !isPlaying) {
-      (async () => {
-        try {
-          await initializeSound(soundLink);
-        } catch {
-          setSoundLink('');
-          display('error', 'Cannot use this instrumental..');
-        }
-      })();
-    }
-  }, [soundLink]);
-
   const handleDocumentSelection = useCallback(async () => {
     try {
       const response = await DocumentPicker.pick({
@@ -105,7 +83,6 @@ const TypeWriter = ({
       });
       if (response[0] && response[0].uri) {
         setSoundLink(response[0].uri);
-        setCurrentLyricsInput('soundtrack', response[0].uri);
       }
     } catch (err: any) {
       if (err?.message && err.message.includes('canceled the document')) {
@@ -193,7 +170,6 @@ const TypeWriter = ({
   };
 
   const onSaveOrUpdateDraft = async () => {
-    // await removeTrack();
     await saveOrUpdateDraft(!!lyricsInput.id);
   };
 
