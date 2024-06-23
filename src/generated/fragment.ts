@@ -68,6 +68,8 @@ const UserFragment = gql`
     ban
     viewCount
     instagram
+    twitter
+    tiktok
     drafts {
       createdAt
       picture

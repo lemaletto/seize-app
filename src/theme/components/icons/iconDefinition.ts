@@ -1,5 +1,7 @@
+import {IconType} from '@rneui/base';
+
 // https://oblador.github.io/react-native-vector-icons/
-export const IconVariant = {
+export const IconVariant: {[key: string]: {name: string; type: IconType}} = {
   bell: {
     name: 'bell',
     type: 'font-awesome-5',
@@ -168,5 +170,9 @@ export const IconVariant = {
   password: {
     name: 'password',
     type: 'materialicon',
+  },
+  x_twitter: {
+    name: 'twitter',
+    type: 'antdesign',
   },
 };

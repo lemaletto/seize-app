@@ -109,22 +109,58 @@ const ProfileScreen = () => {
             {me.artistName}
           </Text>
 
-          {me.instagram ? (
-            <Text
-              onPress={() => {
-                Linking.openURL(
-                  `instagram://user?username=${me.instagram}`,
-                ).catch(() => {
-                  Linking.openURL(`https://www.instagram.com/${me.instagram}`);
-                });
-              }}
-              type="light"
-              style="text-sm text-center text-blue-400">
-              @{me.instagram}
-            </Text>
-          ) : (
-            <></>
-          )}
+          <View className="flex-row w-4/12">
+            {me.tiktok ? (
+              <Button
+                onPress={() => {
+                  Linking.openURL(`tiktok://user?username=${me.tiktok}`).catch(
+                    () => {
+                      Linking.openURL(`https://www.tiktok.com/@${me.tiktok}`);
+                    },
+                  );
+                }}
+                icon="tiktok"
+                style="flex-1"
+                variant="ghost"
+              />
+            ) : (
+              <></>
+            )}
+            {me.twitter ? (
+              <Button
+                onPress={() => {
+                  Linking.openURL(
+                    `twitter://user?screen_name=${me.twitter}`,
+                  ).catch(() => {
+                    Linking.openURL(`https://www.twitter.com/${me.twitter}`);
+                  });
+                }}
+                icon="x_twitter"
+                style="flex-1"
+                variant="ghost"
+              />
+            ) : (
+              <></>
+            )}
+            {me.instagram ? (
+              <Button
+                onPress={() => {
+                  Linking.openURL(
+                    `instagram://user?username=${me.instagram}`,
+                  ).catch(() => {
+                    Linking.openURL(
+                      `https://www.instagram.com/${me.instagram}`,
+                    );
+                  });
+                }}
+                icon="instagram"
+                style="text-sm flex-1 text-center text-blue-400"
+                variant="ghost"
+              />
+            ) : (
+              <></>
+            )}
+          </View>
 
           <Text type="extraLight" style="text-sm text-center">
             {me?.bio || 'No bio written yet'}
