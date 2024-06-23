@@ -1,9 +1,9 @@
-import {View, ListRenderItemInfo} from 'react-native';
+import {View, ListRenderItemInfo, FlatList, RefreshControl} from 'react-native';
 // todo - use FlashList instead
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
 import {LyricsPreview} from '../features/feed/components';
-import {Layout, Text, Card, Gutter} from '../theme/components';
+import {Layout, Text, Card, Gutter, Loader, Button} from '../theme/components';
 import {RootNavigationProp} from '../types';
 import {useLazyQuery} from '@apollo/client';
 import {
@@ -17,23 +17,45 @@ import {
   RecommendedProfileContainer,
 } from '../features/feed';
 import {imgs} from '../theme/image';
-import {PaginationList} from '../shared/components';
+import {useCallback, useEffect, useState} from 'react';
 
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
 
-  const [getFeed, {data: feedData, loading: feedLoading}] = useLazyQuery<
-    GetFeedQuery,
-    GetFeedQueryVariables
-  >(GET_FEED, {fetchPolicy: 'no-cache'});
+  const [preventFetch, setPreventFetch] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
-  const query = async (limit: number) => {
+  const [getFeed, {data: feedData, loading: feedLoading, fetchMore}] =
+    useLazyQuery<GetFeedQuery, GetFeedQueryVariables>(GET_FEED, {
+      fetchPolicy: 'cache-and-network',
+    });
+
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    setPreventFetch(false);
+    setTimeout(async () => {
+      await query(0);
+      setRefreshing(false);
+    }, 1000);
+  }, []);
+
+  const query = async (offset: number) => {
     return await getFeed({
       variables: {
-        limit,
+        offset,
       },
     });
   };
+
+  useEffect(() => {
+    (async () => {
+      await getFeed({
+        variables: {
+          offset: 0,
+        },
+      });
+    })();
+  }, []);
 
   const renderItem = ({item}: ListRenderItemInfo<GetFeedResponse>) => {
     if (!item) return <></>;
@@ -65,19 +87,79 @@ const FeedScreen = () => {
     );
   };
 
+  const more = () => {
+    if (!feedData?.getFeed || preventFetch) {
+      return;
+    }
+
+    fetchMore<GetFeedQuery, GetFeedQueryVariables>({
+      variables: {
+        offset: feedData.getFeed.length || 0,
+      },
+      updateQuery: (prev, {fetchMoreResult}) => {
+        if (!fetchMoreResult) {
+          setPreventFetch(true);
+          return prev;
+        }
+
+        if (fetchMoreResult.getFeed.length < 4) {
+          setPreventFetch(true);
+        }
+        return Object.assign({}, prev, {
+          getFeed: [...prev.getFeed, ...fetchMoreResult.getFeed],
+        });
+      },
+    });
+  };
+
+  const onEndReached = ({distanceFromEnd}: {distanceFromEnd: number}) => {
+    if (
+      feedData?.getFeed.length === 0 ||
+      distanceFromEnd < 0 ||
+      feedLoading ||
+      preventFetch
+    ) {
+      return;
+    }
+    more();
+  };
+
+  const refreshControl = () => {
+    return (
+      <RefreshControl
+        tintColor="#fff"
+        refreshing={refreshing}
+        onRefresh={onRefresh}
+      />
+    );
+  };
+
   return (
     <Layout variant="secondary">
-      <PaginationList
-        showsVerticalScrollIndicator={false}
+      <FlatList
         data={feedData?.getFeed || []}
+        showsVerticalScrollIndicator={false}
         renderItem={renderItem}
-        keyExtractor={({lyrics}, index) => `${lyrics.id}_${index}`}
+        keyExtractor={(item, index) => `${item?.lyrics?.id}_${index}`}
         ListHeaderComponent={renderHeader()}
         ItemSeparatorComponent={() => <View style={tw`h-10`} />}
-        loading={feedLoading}
-        query={query}
-        canRefresh
-        arrayEmptyText={'Start by adding new people'}
+        refreshControl={refreshControl()}
+        refreshing={refreshing}
+        onEndReachedThreshold={0.3}
+        onEndReached={onEndReached}
+        ListFooterComponent={() =>
+          feedLoading ? (
+            <View style={tw`h-[200px] items-center justify-center`}>
+              <Loader />
+            </View>
+          ) : feedData?.getFeed.length === 0 ? (
+            <View style={tw`h-[200px] items-center justify-center`}>
+              <Text>Start by adding new people</Text>
+            </View>
+          ) : (
+            <View style={tw`h-[200px] items-center justify-center`} />
+          )
+        }
       />
     </Layout>
   );

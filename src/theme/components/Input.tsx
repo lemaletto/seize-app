@@ -54,6 +54,9 @@ const Input = React.forwardRef<any, Props>(
       }
     };
 
+    const getErrorStyle = () => (error ? 'border border-red-400' : '');
+
+    const getDisableStyle = () => (disabled ? 'bg-[#000000e1]' : '');
     return (
       <View>
         {title && (
@@ -69,16 +72,15 @@ const Input = React.forwardRef<any, Props>(
           editable={!disabled}
           placeholderTextColor="#ffffff42"
           secureTextEntry={!showPassword && type === 'password'}
-          className={`py-2 rounded-md text-white ${className || ''} ${
-            error ? 'border border-red-400' : ''
-          } font-[${getFontWeight()}] ${getInputStyle()} ${
-            disabled ? 'bg-[#000000e1]' : ''
-          }`}
-          style={{fontFamily: 'Montserrat'}}
+          className={`py-2 rounded-md text-white ${getErrorStyle()} 
+          ${getInputStyle()} 
+          ${getDisableStyle()} 
+          ${className || ''}`}
+          style={{fontFamily: 'Montserrat', fontWeight: getFontWeight()}}
           {...props}
         />
         {type === 'password' && (
-          <View className="absolute h-full top-1/2 right-3 transform -translate-y-1/2">
+          <View className="absolute h-full right-3 items-center justify-center">
             <TouchableOpacity
               onPress={e => {
                 e.stopPropagation();

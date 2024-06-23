@@ -22,6 +22,12 @@ export type AddDraftInput = {
   title: Scalars['String']['input'];
 };
 
+export type ChangePasswordInput = {
+  currentPassword: Scalars['String']['input'];
+  newPassword: Scalars['String']['input'];
+  userId: Scalars['String']['input'];
+};
+
 export type Comment = {
   __typename?: 'Comment';
   comment: Scalars['String']['output'];
@@ -136,6 +142,7 @@ export type Mutation = {
   addComment?: Maybe<Lyrics>;
   addDraft?: Maybe<User>;
   addMeaning: Lyrics;
+  changePassword: Scalars['Boolean']['output'];
   createLyrics?: Maybe<Lyrics>;
   deleteDraft?: Maybe<User>;
   deleteLyrics: Scalars['String']['output'];
@@ -145,6 +152,7 @@ export type Mutation = {
   increaseViewCount?: Maybe<Lyrics>;
   like?: Maybe<Lyrics>;
   reportLyrics: Scalars['Boolean']['output'];
+  resetPassword: Scalars['Boolean']['output'];
   signIn?: Maybe<SignInResult>;
   signUp?: Maybe<SignUpResult>;
   subscribe?: Maybe<User>;
@@ -175,6 +183,11 @@ export type MutationAddMeaningArgs = {
   description: Scalars['String']['input'];
   lineIndex: Scalars['Int']['input'];
   lyricsId: Scalars['String']['input'];
+};
+
+
+export type MutationChangePasswordArgs = {
+  changePasswordInput: ChangePasswordInput;
 };
 
 
@@ -216,6 +229,11 @@ export type MutationLikeArgs = {
 
 export type MutationReportLyricsArgs = {
   lyricsId: Scalars['String']['input'];
+};
+
+
+export type MutationResetPasswordArgs = {
+  userId: Scalars['String']['input'];
 };
 
 
@@ -270,7 +288,7 @@ export type QueryGetCommentsByLyricsIdArgs = {
 
 
 export type QueryGetFeedArgs = {
-  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset: Scalars['Int']['input'];
 };
 
 
@@ -405,7 +423,7 @@ export type User = {
 };
 
 export type GetFeedQueryVariables = Exact<{
-  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset: Scalars['Int']['input'];
 }>;
 
 
@@ -545,6 +563,20 @@ export type DeleteUserMutationVariables = Exact<{ [key: string]: never; }>;
 
 
 export type DeleteUserMutation = { __typename?: 'Mutation', deleteUser?: boolean };
+
+export type ResetPasswordMutationVariables = Exact<{
+  userId: Scalars['String']['input'];
+}>;
+
+
+export type ResetPasswordMutation = { __typename?: 'Mutation', resetPassword: boolean };
+
+export type ChangePasswordMutationVariables = Exact<{
+  changePasswordInput: ChangePasswordInput;
+}>;
+
+
+export type ChangePasswordMutation = { __typename?: 'Mutation', changePassword: boolean };
 
 export type SubscribeMutationVariables = Exact<{
   userId: Scalars['String']['input'];

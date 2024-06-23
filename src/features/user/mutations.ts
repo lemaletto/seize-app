@@ -32,6 +32,18 @@ const DELETE_USER = gql`
   }
 `;
 
+const RESET_PASSWORD = gql`
+  mutation ResetPassword($userId: String!) {
+    resetPassword(userId: $userId)
+  }
+`;
+
+const CHANGE_PASSWORD = gql`
+  mutation ChangePassword($changePasswordInput: ChangePasswordInput!) {
+    changePassword(changePasswordInput: $changePasswordInput)
+  }
+`;
+
 const SUBSCRIBE = gql`
   mutation Subscribe($userId: String!) {
     subscribe(userId: $userId) {
@@ -78,9 +90,13 @@ const DELETE_DRAFT = gql`
 `;
 
 export {
-  UPDATE_USER,
+  //AUTH
   SIGN_IN,
   SIGN_UP,
+  RESET_PASSWORD,
+  CHANGE_PASSWORD,
+  // USER
+  UPDATE_USER,
   DELETE_USER,
   SUBSCRIBE,
   ADD_DRAFT,

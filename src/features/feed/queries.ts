@@ -2,8 +2,8 @@ import gql from 'graphql-tag';
 import {LyricsFragment, UserFragment} from '../../generated';
 
 const GET_FEED = gql`
-  query GetFeed($limit: Int) {
-    getFeed(limit: $limit) {
+  query GetFeed($offset: Int!) {
+    getFeed(offset: $offset) {
       lyrics {
         ...LyricsFragment
       }

@@ -9,9 +9,10 @@ type Props<T> = {
   canRefresh?: boolean;
   query: (limit: number) => any;
   arrayEmptyText: string;
-} & FlatListProps<T>;
+  data?: any[];
+} & Omit<FlatListProps<T>, 'data'>;
 
-const DEFAULT_LIMIT = 10;
+const DEFAULT_LIMIT = 5;
 
 export const PaginationList = <T,>({
   canRefresh,
@@ -62,7 +63,7 @@ export const PaginationList = <T,>({
       );
 
       if (resData) {
-        if (resData.length < 10) {
+        if (resData.length < DEFAULT_LIMIT) {
           setPreventFetch(true);
         }
         setData(resData);
@@ -112,6 +113,7 @@ export const PaginationList = <T,>({
           <View style={tw`h-[100px]`} />
         )
       }
+      data={props.data ? props.data : data}
       {...props}
     />
   );
