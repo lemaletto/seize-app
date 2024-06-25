@@ -130,10 +130,10 @@ const LoginScreen = () => {
             />
             <Button
               loading={loading}
-              variant="gradientPrimary"
+              variant="outlined"
               text="Se connecter"
               onPress={login}
-              style={`w-8/12 mx-auto mt-4 h-10 rounded-xl`}
+              style={`w-8/12 mx-auto mt-4 h-10`}
             />
           </View>
           <View style={tw`mt-7`}>

@@ -35,7 +35,7 @@ const Input = React.forwardRef<any, Props>(
     const getInputStyle = () => {
       switch (variant) {
         case 'primary':
-          return 'bg-[#2424249a] text-[16px] px-3';
+          return 'bg-[#2424249a] text-[14px] px-3';
         case 'tertiary':
           return 'bg-[#ffffff2d] text-[16px] px-3';
         case 'secondary':
@@ -66,30 +66,32 @@ const Input = React.forwardRef<any, Props>(
             {title}
           </Text>
         )}
-        <TextInput
-          ref={ref}
-          autoCapitalize="none"
-          editable={!disabled}
-          placeholderTextColor="#ffffff42"
-          secureTextEntry={!showPassword && type === 'password'}
-          className={`py-2 rounded-md text-white ${getErrorStyle()} 
+        <View>
+          <TextInput
+            ref={ref}
+            autoCapitalize="none"
+            editable={!disabled}
+            placeholderTextColor="#ffffff42"
+            secureTextEntry={!showPassword && type === 'password'}
+            className={`py-2 rounded-md text-white ${getErrorStyle()} 
           ${getInputStyle()} 
           ${getDisableStyle()} 
           ${className || ''}`}
-          style={{fontFamily: 'Montserrat', fontWeight: getFontWeight()}}
-          {...props}
-        />
-        {type === 'password' && (
-          <View className="absolute h-full right-3 items-center justify-center">
-            <TouchableOpacity
-              onPress={e => {
-                e.stopPropagation();
-                setShowPassword(prev => !prev);
-              }}>
-              <Icon name="eye" size={17} color="#424242" />
-            </TouchableOpacity>
-          </View>
-        )}
+            style={{fontFamily: 'Montserrat', fontWeight: getFontWeight()}}
+            {...props}
+          />
+          {type === 'password' && (
+            <View className="absolute h-full right-3 items-center justify-center">
+              <TouchableOpacity
+                onPress={e => {
+                  e.stopPropagation();
+                  setShowPassword(prev => !prev);
+                }}>
+                <Icon name="eye" size={17} color="#424242" />
+              </TouchableOpacity>
+            </View>
+          )}
+        </View>
       </View>
     );
   },

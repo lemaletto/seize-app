@@ -7,7 +7,7 @@ import {useAuthContext} from '../context';
 import {useEffect} from 'react';
 
 const GetStarted = () => {
-  const {setIsLoggedIn} = useAuthContext();
+  const {setIsFirstTimeConnected} = useAuthContext();
 
   useEffect(() => {
     (async () => {
@@ -20,7 +20,7 @@ const GetStarted = () => {
   };
 
   const goToFeed = () => {
-    setIsLoggedIn(true);
+    setIsFirstTimeConnected(false);
   };
 
   return (

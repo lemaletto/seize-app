@@ -22,7 +22,7 @@ import {
   SignUpMutationVariables,
 } from '../generated';
 import {GET_ME, SIGN_UP, getSystemLocale} from '../features/user';
-import {useToast} from '../context';
+import {useAuthContext, useToast} from '../context';
 import {storeData} from '../services';
 
 const RegisterScreen = () => {
@@ -35,6 +35,7 @@ const RegisterScreen = () => {
     artistName: '',
   });
   const {display} = useToast();
+  const {setIsFirstTimeConnected, setIsLoggedIn} = useAuthContext();
 
   const validateEmail = (email: string) => {
     return String(email)
@@ -86,7 +87,8 @@ const RegisterScreen = () => {
       await storeData('token', token);
       await getMe();
 
-      return navigation.navigate('GetStartedScreen');
+      setIsFirstTimeConnected(true);
+      setIsLoggedIn(true);
     } catch (error: any) {
       let message = 'please try later';
       if (error?.message?.match(/USER_EXISTS/)) {
@@ -155,16 +157,16 @@ const RegisterScreen = () => {
               value={credential.password}
               title="Mot de passe"
               type="password"
-              placeholder="****"
+              placeholder="******"
               onFocus={onFocus}
               error={inputError}
             />
             <Button
               loading={loading}
-              variant="gradientPrimary"
+              variant="outlined"
               text="Créer un compte"
               onPress={handleSignUp}
-              style={`w-8/12 mx-auto mt-4 h-10 rounded-xl`}
+              style={`w-8/12 mx-auto mt-4 h-10`}
             />
           </View>
           <View style={tw`mt-7`}>

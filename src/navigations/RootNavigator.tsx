@@ -19,7 +19,7 @@ import {useAuthContext} from '../context';
 
 const RootNavigator = () => {
   const Stack = createStackNavigator();
-  const {isLoggedIn} = useAuthContext();
+  const {isLoggedIn, isFirstTimeConnected} = useAuthContext();
   const modalOptions = {
     ...TransitionPresets.ModalSlideFromBottomIOS,
   };
@@ -41,6 +41,9 @@ const RootNavigator = () => {
           <Stack.Screen name="SplashScreen" component={SplashScreen} />
           <Stack.Screen name="RegisterScreen" component={RegisterScreen} />
           <Stack.Screen name="LoginScreen" component={LoginScreen} />
+        </Stack.Group>
+      ) : isFirstTimeConnected ? (
+        <Stack.Group>
           <Stack.Screen name="GetStartedScreen" component={GetStartedScreen} />
         </Stack.Group>
       ) : (
