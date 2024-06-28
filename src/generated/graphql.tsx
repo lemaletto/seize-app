@@ -142,6 +142,7 @@ export type Mutation = {
   addComment?: Maybe<Lyrics>;
   addDraft?: Maybe<User>;
   addMeaning: Lyrics;
+  addSoundtrack: Soundtrack;
   changePassword: Scalars['Boolean']['output'];
   createLyrics?: Maybe<Lyrics>;
   deleteDraft?: Maybe<User>;
@@ -183,6 +184,11 @@ export type MutationAddMeaningArgs = {
   description: Scalars['String']['input'];
   lineIndex: Scalars['Int']['input'];
   lyricsId: Scalars['String']['input'];
+};
+
+
+export type MutationAddSoundtrackArgs = {
+  soundtrackInput?: InputMaybe<SoundtrackInput>;
 };
 
 
@@ -274,6 +280,8 @@ export type Query = {
   getMe: User;
   getProfileByUserId?: Maybe<GetProfileByUserIdResponse>;
   getRecommendedProfile: Array<Maybe<User>>;
+  getSoundtrack?: Maybe<Soundtrack>;
+  getSoundtracksByOffset: Array<Maybe<Soundtrack>>;
   getTopLikedLyrics?: Maybe<GetTopLikedLyricsResponse>;
   getUserById?: Maybe<User>;
   getVersionGuard?: Maybe<Scalars['Boolean']['output']>;
@@ -309,6 +317,16 @@ export type QueryGetProfileByUserIdArgs = {
 
 
 export type QueryGetRecommendedProfileArgs = {
+  offset: Scalars['Int']['input'];
+};
+
+
+export type QueryGetSoundtrackArgs = {
+  soundtrackId: Scalars['String']['input'];
+};
+
+
+export type QueryGetSoundtracksByOffsetArgs = {
   offset: Scalars['Int']['input'];
 };
 
@@ -356,6 +374,18 @@ export type SignUpInput = {
 export type SignUpResult = {
   __typename?: 'SignUpResult';
   token: Scalars['String']['output'];
+};
+
+export type Soundtrack = {
+  __typename?: 'Soundtrack';
+  id: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+  userId: Scalars['String']['output'];
+};
+
+export type SoundtrackInput = {
+  url: Scalars['String']['input'];
+  userId: Scalars['String']['input'];
 };
 
 export type Text = {
@@ -540,6 +570,25 @@ export type SearchQueryVariables = Exact<{
 
 
 export type SearchQuery = { __typename?: 'Query', search: { __typename?: 'SearchResult', lyricsResult: Array<{ __typename?: 'SearchLyricsResponse', user?: { __typename?: 'User', artistName: string }, lyrics?: { __typename?: 'Lyrics', id?: string, title: string, picture: string, categories: Array<string>, text: Array<{ __typename?: 'Text', line: string, index: number }> } }>, users: Array<{ __typename?: 'User', id?: string, firstName?: string, lastName?: string, picture?: string, artistName: string, points?: number }> } };
+
+export type AddSoundtrackMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type AddSoundtrackMutation = { __typename?: 'Mutation', addSoundtrack: { __typename?: 'Soundtrack', id: string, url: string, userId: string } };
+
+export type GetSoundtrackQueryVariables = Exact<{
+  soundtrackId: Scalars['String']['input'];
+}>;
+
+
+export type GetSoundtrackQuery = { __typename?: 'Query', getSoundtrack?: { __typename?: 'Soundtrack', userId: string, id: string, url: string } };
+
+export type GetSoundtracksByOffsetQueryVariables = Exact<{
+  offset: Scalars['Int']['input'];
+}>;
+
+
+export type GetSoundtracksByOffsetQuery = { __typename?: 'Query', getSoundtracksByOffset: Array<{ __typename?: 'Soundtrack', url: string, userId: string, id: string }> };
 
 export type MutationMutationVariables = Exact<{
   password: Scalars['String']['input'];

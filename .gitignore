@@ -24,6 +24,7 @@ DerivedData
 *.xcuserstate
 ios/.xcode.env.local
 
+android/app/release
 # Android/IntelliJ
 #
 build/

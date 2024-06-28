@@ -7,7 +7,9 @@ export type RootStackParamList = {
   GetStartedScreen: undefined;
   EditorScreen: undefined;
   HomeScreen: undefined;
-  WriteScreen: undefined;
+  WriteScreen: {
+    soundtrackUrl?: string;
+  };
 
   //* Login Section
   RegisterScreen: undefined;
@@ -40,4 +42,4 @@ export type RootNavigationProp = StackNavigationProp<
   keyof RootStackParamList
 >;
 
-export type RootParamProp = RouteProp<ParamListBase> & {params: {data: any}};
+export type RootParamProp = RouteProp<ParamListBase> & {params?: any};

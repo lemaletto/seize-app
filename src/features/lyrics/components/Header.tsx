@@ -1,25 +1,44 @@
 import React from 'react';
 import {TouchableOpacity, View} from 'react-native';
 import tw from 'twrnc';
-import {Icon, Text} from '../../../theme/components';
+import {Button, Icon, Text} from '../../../theme/components';
 
 type Props = {
   onBackPress: () => void;
   likeCount: number;
   hasLiked: boolean;
+  soundtrack?: string;
   restricted?: boolean;
+  onGoToWrite: () => void;
 };
 
-const Header = ({hasLiked, onBackPress, likeCount, restricted}: Props) => {
+const Header = ({
+  hasLiked,
+  soundtrack,
+  onGoToWrite,
+  likeCount,
+  restricted,
+}: Props) => {
   return (
-    <View style={tw`flex-row justify-between w-full items-center h-10`}>
-      <TouchableOpacity onPress={onBackPress}>
-        <Icon name="chevronBack" size={20} />
-      </TouchableOpacity>
-      {restricted && <Text type="semiBold">+18</Text>}
-      <View style={tw`items-center gap-1`}>
-        <Icon name={hasLiked ? 'heartFilled' : 'heartOutline'} />
-        <Text>{likeCount}</Text>
+    <View style={tw`flex-row w-full items-center h-10 gap-3 justify-between`}>
+      <View className="items-end  flex-1">
+        {restricted && <Text type="semiBold">+18</Text>}
+      </View>
+      <View style={{gap: 12}} className="flex-row">
+        {soundtrack && (
+          <View>
+            <Button
+              style="w-9 h-9"
+              icon="music_user"
+              variant="quiet"
+              onPress={onGoToWrite}
+            />
+          </View>
+        )}
+        <View style={tw`items-center gap-1`}>
+          <Icon name={hasLiked ? 'heartFilled' : 'heartOutline'} />
+          <Text>{likeCount}</Text>
+        </View>
       </View>
     </View>
   );

@@ -89,6 +89,28 @@ const LyricsScreen = () => {
     // );
   };
 
+  const goToWrite = async () => {
+    await removeTrack();
+    navigation.reset({
+      index: 0,
+      routes: [
+        {
+          name: 'HomeScreen',
+          state: {
+            routes: [
+              {
+                name: 'WriteScreen',
+                params: {
+                  soundtrackUrl: lyrics?.soundtrack,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    });
+  };
+
   useFocusEffect(
     useCallback(() => {
       const backHandler = BackHandler.addEventListener(
@@ -168,9 +190,11 @@ const LyricsScreen = () => {
       <ScrollView style={tw`h-full`}>
         <View style={tw`w-11/12 mx-auto  mt-[${topInset}px]`}>
           <LyricsHeader
+            soundtrack={lyrics?.soundtrack}
             restricted={lyrics?.restricted}
             hasLiked={lyrics?.likes.includes(me.id || '') || false}
             onBackPress={goBack}
+            onGoToWrite={goToWrite}
             likeCount={lyrics?.likes.length || 0}
           />
 

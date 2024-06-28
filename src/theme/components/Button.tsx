@@ -70,7 +70,7 @@ const Button = ({
         return ['transparent', 'transparent'];
       case 'primary':
       default:
-        return ['#615eff', '#615eff'];
+        return ['#615eff2c', '#615eff71'];
     }
   };
 
@@ -126,7 +126,15 @@ const Button = ({
               <Icon
                 name={icon}
                 size={iconSize}
-                color={iconColor ? iconColor : active ? '#615eff' : 'white'}
+                color={
+                  disabled
+                    ? '#c2c2c2'
+                    : iconColor
+                    ? iconColor
+                    : active
+                    ? '#615eff'
+                    : 'white'
+                }
               />
             )}
             {text && (

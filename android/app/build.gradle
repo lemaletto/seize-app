@@ -64,13 +64,13 @@ def jscFlavor = 'org.webkit:android-jsc:+'
 android {
     ndkVersion rootProject.ext.ndkVersion
     compileSdkVersion rootProject.ext.compileSdkVersion
-    namespace "com.seize"
+    namespace "com.xand974.seize"
     defaultConfig {
-        applicationId "com.seize"
+        applicationId "com.xand974.seize"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 100100000
+        versionName "1.0.1"
     }
     signingConfigs {
         debug {

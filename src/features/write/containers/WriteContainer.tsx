@@ -8,11 +8,14 @@ import {MotiImage, MotiView} from 'moti';
 import tw from 'twrnc';
 import {useToast} from '../../../context';
 import {useSound} from '../../../hooks';
+import {useRoute} from '@react-navigation/native';
+import {RootParamProp} from '../../../types';
 
 const WriteContainer = () => {
   const {currentStep, lyricsInput} = useTypeWriterContext();
   const {display} = useToast();
   const [soundLink, setSoundLink] = useState('');
+  const route = useRoute<RootParamProp>();
 
   const {
     isPlaying,
@@ -22,6 +25,13 @@ const WriteContainer = () => {
     resetTrack,
     removeTrack,
   } = useSound({title: lyricsInput.title, setSoundLink});
+
+  useEffect(() => {
+    console.log(route.params);
+    if (route.params?.soundtrackUrl) {
+      setSoundLink(route.params.soundtrackUrl);
+    }
+  }, [route.params?.soundtrackUrl]);
 
   useEffect(() => {
     if (lyricsInput.soundtrack) {
@@ -34,7 +44,8 @@ const WriteContainer = () => {
       (async () => {
         try {
           await initializeSound(soundLink);
-        } catch {
+        } catch (err) {
+          console.error(err);
           setSoundLink('');
           display('error', 'Cannot use this instrumental..');
         }

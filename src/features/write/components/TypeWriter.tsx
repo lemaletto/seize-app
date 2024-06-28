@@ -124,9 +124,6 @@ const TypeWriter = ({
           setCurrentLyricsInput('picture', imageGenerated || '');
         }
         break;
-      case 'music':
-        await handleDocumentSelection();
-        break;
       default:
         break;
     }
@@ -138,6 +135,8 @@ const TypeWriter = ({
     showActionSheet(
       ctaActionSheetRef.current,
       <WriteMachineActionSheet actions={handleActions} />,
+      undefined,
+      {height: ['50%']},
     );
   };
 
@@ -156,10 +155,6 @@ const TypeWriter = ({
   };
 
   const getSavedDisabledState = () => {
-    return textLines.length <= 5 || !!!lyricsInput.title;
-  };
-
-  const getDraftDisabledState = () => {
     return (
       !!!lyricsInput.title ||
       addDraftLoading ||
@@ -173,10 +168,22 @@ const TypeWriter = ({
     await saveOrUpdateDraft(!!lyricsInput.id);
   };
 
+  const handleMusic = () => {
+    handleDocumentSelection();
+  };
+
   const renderHeader = () => {
     return (
       <View style={tw`gap-3`}>
         <View style={tw`flex-row justify-end items-center gap-4`}>
+          <Button
+            disabled={addDraftLoading || updateDraftLoading}
+            iconSize={15}
+            variant="info"
+            style="w-9 h-9 rounded-full"
+            onPress={handleMusic}
+            icon="musicalNote"
+          />
           <Button
             disabled={getSavedDisabledState()}
             iconSize={15}
@@ -186,7 +193,7 @@ const TypeWriter = ({
             icon="check"
           />
           <Button
-            disabled={getDraftDisabledState()}
+            disabled={getSavedDisabledState()}
             iconSize={15}
             style="w-9 h-9 rounded-full"
             variant="quiet"
@@ -214,33 +221,35 @@ const TypeWriter = ({
           <></>
         )}
 
-        <View style={tw`flex-1 flex-row`} />
+        <View className="flex-1 flex-row" />
         {soundLink ? (
-          <View style={tw`flex-row`}>
+          <View
+            style={{gap: 42}}
+            className="flex-row justify-center items-center">
             <Button
               variant="ghost"
               onPress={resetTrack}
-              style="flex-1"
+              style=""
               icon="skipBack"
             />
 
             <Button
               variant="ghost"
               onPress={playPause}
-              style="flex-1"
+              style=""
               icon={isPlaying ? 'pause' : 'playOutline'}
             />
             <Button
               icon="square"
               variant="ghost"
               onPress={removeTrack}
-              style="flex-1"
+              style=""
             />
           </View>
         ) : (
           <></>
         )}
-        <View style={tw`mt-2 mb-10`}>
+        <View className="mt-2 mb-10">
           <Input
             autoCapitalize="sentences"
             variant="tertiary"

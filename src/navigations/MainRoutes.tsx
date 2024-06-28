@@ -4,14 +4,11 @@ import {NavigationContainer} from '@react-navigation/native';
 import RootNavigator from './RootNavigator';
 import SplashScreen from 'react-native-splash-screen';
 import {AuthContextProvider} from '../context';
-import {removeData} from '../services';
 
 const MainRoutes = () => {
   useEffect(() => {
     const ac = new AbortController();
     SplashScreen.hide();
-    removeData('token');
-    removeData('firstConnection');
 
     return function cleanup() {
       ac.abort();
