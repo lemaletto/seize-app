@@ -79,7 +79,7 @@ const FeedScreen = () => {
           <Card
             image={imgs.dark_room}
             sideImage
-            onPress={() => navigation.navigate('WriteScreen')}
+            onPress={() => navigation.navigate('WriteScreen', {})}
             text="ÉCRIRE"
           />
         </View>

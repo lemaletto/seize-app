@@ -9,4 +9,5 @@ import {PlaybackService} from './src/services';
 import TrackPlayer from 'react-native-track-player';
 
 AppRegistry.registerComponent(appName, () => App);
+TrackPlayer.setupPlayer();
 TrackPlayer.registerPlaybackService(() => PlaybackService);

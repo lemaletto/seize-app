@@ -49,7 +49,7 @@ const ActionSheetComponent = forwardRef(
         onDismiss={hideActionSheet}
         backdropComponent={renderBackdrop}>
         <BottomSheetView>
-          <CustomBlurView blurAmount={0} className="rounded-lg">
+          <CustomBlurView blurAmount={0} className="rounded-lg ">
             <Gutter>
               <View style={tw`flex-1 pt-10 mb-[${bottom}px]`}>{children}</View>
             </Gutter>

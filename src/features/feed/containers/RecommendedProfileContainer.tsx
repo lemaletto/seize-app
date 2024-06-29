@@ -126,6 +126,7 @@ export const RecommendedProfileContainer = () => {
       <FlatList
         data={data?.getRecommendedProfile || []}
         horizontal
+        showsHorizontalScrollIndicator={false}
         keyExtractor={({id}, index) => `${id}_${index}` || ''}
         renderItem={renderItem}
         onEndReachedThreshold={0.3}

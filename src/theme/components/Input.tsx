@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useCallback, useRef, useState} from 'react';
 import {TextInput, TextInputProps, View, TouchableOpacity} from 'react-native';
 import Text from './Text';
 import Icon from './icons/Icon';
@@ -29,7 +29,7 @@ const Input = React.forwardRef<any, Props>(
       error,
       ...props
     }: Props,
-    ref,
+    ref: any,
   ): JSX.Element => {
     const [showPassword, setShowPassword] = useState(false);
     const getInputStyle = () => {
@@ -43,6 +43,12 @@ const Input = React.forwardRef<any, Props>(
           return 'bg-transparent text-[20px]';
       }
     };
+
+    const inputRef = ref || useRef<TextInput>(null);
+
+    const focusInput = useCallback(() => {
+      inputRef.current?.focus();
+    }, []);
 
     const getFontWeight = () => {
       switch (variant) {
@@ -68,7 +74,8 @@ const Input = React.forwardRef<any, Props>(
         )}
         <View>
           <TextInput
-            ref={ref}
+            onPressIn={focusInput}
+            ref={inputRef}
             autoCapitalize="none"
             editable={!disabled}
             placeholderTextColor="#ffffff42"

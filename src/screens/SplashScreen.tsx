@@ -12,7 +12,6 @@ import {GET_ME, GET_VERSION_GUARD} from '../features/user';
 import {GetMeQuery, GetVersionGuardQuery} from '../generated';
 import {useSplashScreen} from '../features/splashScreen';
 import VersionGuard from './VersionGuard';
-import {BlurView} from '@react-native-community/blur';
 import DeviceInfo from 'react-native-device-info';
 import {CustomBlurView} from '../shared/components';
 
@@ -127,9 +126,8 @@ const SplashScreen = () => {
                   shadowOpacity: 1,
                   shadowRadius: 3,
                 },
-                tw`w-7/12`,
               ]}>
-              <Text style="w-full px-10 py-2 border border-r-0 border-white rounded-md">
+              <Text style=" px-10 py-2 border border-white rounded-md">
                 Start writing
               </Text>
             </View>

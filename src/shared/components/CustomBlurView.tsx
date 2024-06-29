@@ -2,13 +2,13 @@ import {BlurView, BlurViewProps} from '@react-native-community/blur';
 import React from 'react';
 import {Platform, View} from 'react-native';
 
-type Props = {} & BlurViewProps;
+type Props = {children: React.ReactNode} & BlurViewProps;
 
-const CustomBlurView = ({...props}: Props) => {
+const CustomBlurView = ({children, ...props}: Props) => {
   return Platform.OS === 'android' ? (
-    <View className="" />
+    <View className=" bg-black h-full">{children}</View>
   ) : (
-    <BlurView {...props} />
+    <BlurView {...props}>{children}</BlurView>
   );
 };
 
