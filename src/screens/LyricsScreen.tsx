@@ -24,7 +24,7 @@ import {
 } from '../generated';
 import {useToast} from '../context';
 import {useMe, useSound} from '../hooks';
-import {BlurView} from '@react-native-community/blur';
+import {CustomBlurView} from '../shared/components';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
@@ -232,9 +232,10 @@ const LyricsScreen = () => {
       </ScrollView>
 
       {lyrics?.restricted && !restrictedUiDisplayed ? (
-        <BlurView
+        <CustomBlurView
           blurAmount={10}
-          style={tw`items-center absolute w-full h-full top-0 justify-center px-10 gap-4`}>
+          style={{gap: 16}}
+          className="items-center absolute w-full h-full top-0 justify-center px-10">
           <Text style="w-full">
             Lyrics is +18, do you want to read it anyway ?
           </Text>
@@ -256,7 +257,7 @@ const LyricsScreen = () => {
               }}
             />
           </View>
-        </BlurView>
+        </CustomBlurView>
       ) : (
         <></>
       )}

@@ -7,15 +7,13 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {BlurView} from '@react-native-community/blur';
 import Text from './Text';
 import LinearGradient from 'react-native-linear-gradient';
 import tw from 'twrnc';
-import {TouchableOpacity} from 'react-native-gesture-handler';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
-const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
+const AnimatedView = Animated.createAnimatedComponent(View);
 
 type Props = {
   type: `${ToastType}`;
@@ -53,7 +51,7 @@ const Toast = ({type, title, message}: Props) => {
   }, [mounted]);
 
   return (
-    <AnimatedBlurView blurAmount={0} style={[styles.blurView, style]}>
+    <AnimatedView style={[styles.blurView, style]}>
       <LinearGradient
         start={{x: 1, y: 0.1}}
         end={{x: 0.1, y: 0.9}}
@@ -71,7 +69,7 @@ const Toast = ({type, title, message}: Props) => {
           )}
         </View>
       </LinearGradient>
-    </AnimatedBlurView>
+    </AnimatedView>
   );
 };
 
