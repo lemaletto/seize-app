@@ -54,8 +54,6 @@ const RegisterScreen = () => {
     SignUpMutationVariables
   >(SIGN_UP);
 
-  console.log(getSystemLocale());
-
   const handleSignUp = async () => {
     const {email, artistName, password} = credential;
 
