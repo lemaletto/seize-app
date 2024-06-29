@@ -64,9 +64,9 @@ def jscFlavor = 'org.webkit:android-jsc:+'
 android {
     ndkVersion rootProject.ext.ndkVersion
     compileSdkVersion rootProject.ext.compileSdkVersion
-    namespace "com.xand974.seize"
+    namespace "com.seize"
     defaultConfig {
-        applicationId "com.xand974.seize"
+        applicationId "com.seize"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 100100000

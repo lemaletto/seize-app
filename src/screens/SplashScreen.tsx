@@ -14,6 +14,7 @@ import {useSplashScreen} from '../features/splashScreen';
 import VersionGuard from './VersionGuard';
 import {BlurView} from '@react-native-community/blur';
 import DeviceInfo from 'react-native-device-info';
+import {CustomBlurView} from '../shared/components';
 
 const SplashScreen = () => {
   const {setIsLoggedIn, logout} = useAuthContext();
@@ -144,9 +145,10 @@ const SplashScreen = () => {
         </View>
       </SafeAreaView>
       {!isConnectedToInternet && (
-        <BlurView
+        <CustomBlurView
           blurAmount={10}
-          style={tw`items-center absolute w-full h-full top-0 justify-center px-10 gap-4`}>
+          style={{gap: 16}}
+          className="items-center absolute w-full h-full top-0 justify-center px-10">
           <Text style="w-full">Vous n'êtes pas connecté à internet..</Text>
           <Button
             loading={getVersionGuardLoading}
@@ -160,7 +162,7 @@ const SplashScreen = () => {
               })
             }
           />
-        </BlurView>
+        </CustomBlurView>
       )}
     </>
   );

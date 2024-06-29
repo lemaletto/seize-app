@@ -54,6 +54,8 @@ const RegisterScreen = () => {
     SignUpMutationVariables
   >(SIGN_UP);
 
+  console.log(getSystemLocale());
+
   const handleSignUp = async () => {
     const {email, artistName, password} = credential;
 
@@ -90,6 +92,7 @@ const RegisterScreen = () => {
       setIsFirstTimeConnected(true);
       setIsLoggedIn(true);
     } catch (error: any) {
+      console.error(error);
       let message = 'please try later';
       if (error?.message?.match(/USER_EXISTS/)) {
         message = 'Utilisateur existant';
