@@ -80,7 +80,7 @@ const ProfileScreen = () => {
 
   const renderHeader = () => {
     return (
-      <View style={tw`w-full items-center mt-[${topInset}px]`}>
+      <View style={tw`w-full items-center`}>
         <View style={tw`flex-1 flex-row justify-end w-full`}>
           <Button
             variant="quiet"
@@ -88,7 +88,6 @@ const ProfileScreen = () => {
             onPress={() => {
               navigation.navigate('SettingsScreen');
             }}
-            style="rounded-full w-1/5"
           />
         </View>
         <View style={tw`flex-1 rounded-full overflow-hidden`}>
@@ -241,7 +240,7 @@ const ProfileScreen = () => {
   return (
     <Layout variant="secondary">
       <Gutter>
-        <View style={tw`gap-6 flex-1`}>
+        <View style={tw`gap-6 flex-1 mt-4`}>
           <FlatList
             showsVerticalScrollIndicator={false}
             ListHeaderComponent={renderHeader()}

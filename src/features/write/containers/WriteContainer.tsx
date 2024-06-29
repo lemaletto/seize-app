@@ -130,7 +130,7 @@ const WriteContainer = () => {
           duration: 200,
         }}
       />
-      {renderWriteBySteps()}
+      <View className="mt-6">{renderWriteBySteps()}</View>
     </KeyboardAvoidingView>
   );
 };

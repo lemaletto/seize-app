@@ -171,24 +171,29 @@ const LyricsScreen = () => {
           Dimensions.get('window').height
         }px] w-full top-0 left-0 bg-black`}
       />
-      <MotiImage
-        source={{uri: lyrics?.picture}}
-        resizeMode="cover"
-        blurRadius={20}
-        style={tw`absolute w-full h-[${
-          Dimensions.get('window').height
-        }px] top-0 left-0`}
-        from={{opacity: 0}}
-        animate={{opacity: 0.9}}
-        transition={{
-          opacity: {
-            type: 'timing',
-            duration: 300,
-          },
-        }}
-      />
+      {lyrics?.picture ? (
+        <MotiImage
+          source={{uri: lyrics.picture}}
+          resizeMode="cover"
+          blurRadius={20}
+          style={tw`absolute w-full h-[${
+            Dimensions.get('window').height
+          }px] top-0 left-0`}
+          from={{opacity: 0}}
+          animate={{opacity: 0.9}}
+          transition={{
+            opacity: {
+              type: 'timing',
+              duration: 300,
+            },
+          }}
+        />
+      ) : (
+        <></>
+      )}
+
       <ScrollView style={tw`h-full`}>
-        <View style={tw`w-11/12 mx-auto  mt-[${topInset}px]`}>
+        <View className="w-11/12 mx-auto  mt-8">
           <LyricsHeader
             soundtrack={lyrics?.soundtrack}
             restricted={lyrics?.restricted}
@@ -221,7 +226,7 @@ const LyricsScreen = () => {
                 </View>
               )}
             </View>
-            <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#6e6e6e]`} />
+            <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#bcbcbc]`} />
             <Text type="light" style="text-xl text-center">
               {lyrics?.title}
             </Text>

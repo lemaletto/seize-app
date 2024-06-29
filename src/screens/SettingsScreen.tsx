@@ -171,14 +171,14 @@ const SettingsScreen = () => {
             scrollEventThrottle={16}
             onScroll={onScroll}>
             <View style={tw`w-full`}>
-              <View style={tw`flex-row justify-end mb-4`}>
+              <View style={tw`flex-row justify-end my-4`}>
                 <Button
+                  style="px-4"
                   variant="ghost"
                   icon="cross"
                   onPress={() => {
                     navigation.goBack();
                   }}
-                  style="rounded-full w-1/5"
                 />
               </View>
             </View>

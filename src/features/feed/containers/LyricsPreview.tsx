@@ -279,7 +279,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
           iconSize={10}
           icon="threeDots"
           variant="ghost"
-          style="w-8 h-8"
           onPress={openThreeDotMenu}
         />
       </View>
@@ -303,7 +302,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
         <View style={tw`flex-row items-center gap-3`}>
           <Button
             active={likes.includes(me.id || '')}
-            style="flex-1"
             variant="ghost"
             iconColor={likes.includes(me.id || '') ? '#6678fd' : '#fff'}
             onPress={handleLike}
@@ -313,7 +311,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
           <Button
             iconColor={dislikes.includes(me.id || '') ? '#ff2c5a' : '#fff'}
             active={dislikes.includes(me.id || '')}
-            style="flex-1"
             variant="ghost"
             onPress={handleDislike}
             icon="trash"
@@ -321,7 +318,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             text={`${dislikes.length}`}
           />
           <Button
-            style="flex-1"
             variant="ghost"
             onPress={openCommentsActionSheet}
             icon="commentOutline"

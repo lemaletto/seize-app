@@ -1,11 +1,5 @@
-import React, {
-  Dispatch,
-  SetStateAction,
-  useCallback,
-  useEffect,
-  useRef,
-} from 'react';
-import {FlatList} from 'react-native';
+import React, {Dispatch, SetStateAction, useCallback, useRef} from 'react';
+import {FlatList, TextInput} from 'react-native';
 import DocumentPicker from 'react-native-document-picker';
 import {View} from 'react-native';
 import tw from 'twrnc';
@@ -180,14 +174,13 @@ const TypeWriter = ({
             disabled={addDraftLoading || updateDraftLoading}
             iconSize={15}
             variant="info"
-            style="w-9 h-9 rounded-full"
             onPress={handleMusic}
             icon="musicalNote"
           />
           <Button
             disabled={getSavedDisabledState()}
             iconSize={15}
-            style="w-9 h-9 rounded-full"
+            // style="w-9 h-9 rounded-full"
             variant="primary"
             onPress={complete}
             icon="check"
@@ -195,7 +188,7 @@ const TypeWriter = ({
           <Button
             disabled={getSavedDisabledState()}
             iconSize={15}
-            style="w-9 h-9 rounded-full"
+            // style="w-9 h-9 rounded-full"
             variant="quiet"
             onPress={onSaveOrUpdateDraft}
             loading={addDraftLoading || updateDraftLoading}
@@ -203,7 +196,7 @@ const TypeWriter = ({
           />
           <Button
             iconSize={15}
-            style="w-9 h-9 rounded-full"
+            // style="w-9 h-9 rounded-full"
             variant="quiet"
             onPress={openCTA}
             icon="threeDots"
@@ -282,9 +275,10 @@ const TypeWriter = ({
               }
               renderItem={({item: lineItem, index}) => (
                 <Animated.View entering={FadeIn} exiting={FadeOut}>
-                  <Input
+                  <TextInput
+                    style={{fontFamily: 'Montserrat', fontWeight: '800'}}
+                    className="bg-transparent text-xl text-white py-2 "
                     ref={refs[lineItem.index]}
-                    variant="secondary"
                     onFocus={() => selectLine(lineItem.index)}
                     placeholder="Enter your line here"
                     onChangeText={line => {

@@ -134,7 +134,7 @@ const SplashScreen = () => {
           </Animated.View>
         </View>
 
-        <View style={tw`mt-auto`}>
+        <View style={tw`mt-auto mb-10`}>
           <Animated.View
             style={[mentionAnimatedStyle, tw` items-center flex-row gap-1`]}>
             <Text>An app from</Text>
