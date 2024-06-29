@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {TouchableOpacity} from 'react-native';
+import {TouchableOpacity} from 'react-native-gesture-handler';
 import {Lyrics, User} from '../../../generated';
 import {Text} from '../../../theme/components';
 import {RootNavigationProp} from '../../../types';

@@ -1,5 +1,6 @@
 import React, {Dispatch, SetStateAction, useCallback, useRef} from 'react';
-import {FlatList, TextInput} from 'react-native';
+import {TextInput} from 'react-native';
+import {FlatList} from 'react-native-gesture-handler';
 import DocumentPicker from 'react-native-document-picker';
 import {View} from 'react-native';
 import tw from 'twrnc';

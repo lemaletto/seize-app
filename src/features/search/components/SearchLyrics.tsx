@@ -1,6 +1,7 @@
 import React, {Fragment} from 'react';
 import tw from 'twrnc';
-import {View, Image, TouchableOpacity} from 'react-native';
+import {View, Image} from 'react-native';
+import {TouchableOpacity} from 'react-native-gesture-handler';
 import {Badge, Text} from '../../../theme/components';
 import {Lyrics, User} from '../../../generated';
 

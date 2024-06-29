@@ -1,4 +1,5 @@
-import {View, ListRenderItemInfo, Linking, FlatList} from 'react-native';
+import {View, ListRenderItemInfo, Linking} from 'react-native';
+import {FlatList} from 'react-native-gesture-handler';
 import {useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
 import {
@@ -240,7 +241,7 @@ const ProfileScreen = () => {
   return (
     <Layout variant="secondary">
       <Gutter>
-        <View style={tw`gap-6 flex-1 mt-4`}>
+        <View style={tw`gap-6 flex-1 mt-10`}>
           <FlatList
             showsVerticalScrollIndicator={false}
             ListHeaderComponent={renderHeader()}

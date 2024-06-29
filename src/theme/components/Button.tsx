@@ -68,6 +68,8 @@ const Button = ({
         return ['#c32121', '#c32121'];
       case 'outlined':
         return ['transparent', 'transparent'];
+      case 'info':
+        return ['#003df5', '#4161ef'];
       case 'primary':
       default:
         return ['#615eff2c', '#615eff71'];
@@ -105,13 +107,13 @@ const Button = ({
         colors={
           !disabled ? getGradientColorByVariant() : ['#00000043', '#0000002a']
         }
-        className={`rounded-full px-2 py-3 ${
+        className={`rounded-full px-3 py-3 ${
           disabled ? 'bg-transparent' : ''
         } flex-row items-center justify-center ${getGradientStyleByVariant()} ${
           style || ''
         } `}>
         {loading && (
-          <View style={tw`items-center  h-full justify-center`}>
+          <View style={tw`items-center justify-center`}>
             <ActivityIndicator color="white" />
           </View>
         )}

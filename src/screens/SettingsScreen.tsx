@@ -7,9 +7,9 @@ import {
   NativeSyntheticEvent,
   NativeScrollEvent,
   SafeAreaView,
-  TouchableOpacity,
   Alert,
 } from 'react-native';
+import {TouchableOpacity} from 'react-native-gesture-handler';
 import tw from 'twrnc';
 import {useNavigation} from '@react-navigation/native';
 import {Picker} from '@react-native-picker/picker';

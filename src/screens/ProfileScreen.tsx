@@ -1,4 +1,5 @@
-import {View, ListRenderItemInfo, FlatList, Linking} from 'react-native';
+import {View, ListRenderItemInfo, Linking} from 'react-native';
+import {FlatList} from 'react-native-gesture-handler';
 import {useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
 import {
@@ -110,7 +111,7 @@ const ProfileScreen = () => {
 
   const renderHeader = () => {
     return (
-      <View style={tw`w-full items-center mt-[${topInset}px] `}>
+      <View style={tw`w-full items-center `}>
         {user && (
           <Avatar
             size={30}
@@ -197,7 +198,6 @@ const ProfileScreen = () => {
                 : "S'abonner"
             }
             onPress={handleSubscribe}
-            style="rounded-lg w-5/12"
           />
         </View>
         <View
@@ -271,9 +271,9 @@ const ProfileScreen = () => {
   };
 
   return (
-    <Layout variant="secondary" style="pb-0">
+    <Layout variant="secondary">
       <Gutter>
-        <View>
+        <View className="mt-10">
           <View style={tw`gap-6`}>
             <FlatList
               showsVerticalScrollIndicator={false}

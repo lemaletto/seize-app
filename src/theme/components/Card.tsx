@@ -1,10 +1,10 @@
 import React, {useState} from 'react';
-import {TouchableOpacity, View, ImageSourcePropType} from 'react-native';
+import {View, ImageSourcePropType} from 'react-native';
 import Text from './Text';
 import tw from 'twrnc';
 import LinearGradient from 'react-native-linear-gradient';
 import {FallbackImage} from '../../shared/components';
-import {Swipeable} from 'react-native-gesture-handler';
+import {Swipeable, TouchableOpacity} from 'react-native-gesture-handler';
 import Button from './Button';
 
 enum CardSize {

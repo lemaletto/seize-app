@@ -1,5 +1,6 @@
 import React from 'react';
-import {TouchableOpacity, View} from 'react-native';
+import {View} from 'react-native';
+import {TouchableOpacity} from 'react-native-gesture-handler';
 import tw from 'twrnc';
 import {Avatar, Icon, Text} from '../../../theme/components';
 import {User} from '../../../generated';

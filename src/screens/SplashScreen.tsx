@@ -145,21 +145,22 @@ const SplashScreen = () => {
       {!isConnectedToInternet && (
         <CustomBlurView
           blurAmount={10}
-          style={{gap: 16}}
-          className="items-center absolute w-full h-full top-0 justify-center px-10">
-          <Text style="w-full">Vous n'êtes pas connecté à internet..</Text>
-          <Button
-            loading={getVersionGuardLoading}
-            variant="outlined"
-            text="Retry"
-            onPress={() =>
-              getVersionGuard({
-                variables: {
-                  version: DeviceInfo.getVersion(),
-                },
-              })
-            }
-          />
+          className="items-center absolute w-full h-full top-0 justify-center">
+          <View style={{gap: 12}} className="w-10/12 justify-center">
+            <Text type="dark">Vous n'êtes pas connecté à internet..</Text>
+            <Button
+              loading={getVersionGuardLoading}
+              variant="outlined"
+              text="Retry"
+              onPress={() =>
+                getVersionGuard({
+                  variables: {
+                    version: DeviceInfo.getVersion(),
+                  },
+                })
+              }
+            />
+          </View>
         </CustomBlurView>
       )}
     </>

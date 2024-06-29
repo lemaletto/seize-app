@@ -1,8 +1,9 @@
-import {View, ListRenderItemInfo, FlatList, RefreshControl} from 'react-native';
+import {View, ListRenderItemInfo, RefreshControl} from 'react-native';
 // todo - use FlashList instead
+import {FlatList} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
-import {LyricsPreview} from '../features/feed/components';
+import {FeedHeader, LyricsPreview} from '../features/feed/components';
 import {Layout, Text, Card, Gutter, Loader} from '../theme/components';
 import {RootNavigationProp} from '../types';
 import {useLazyQuery} from '@apollo/client';
@@ -17,7 +18,7 @@ import {
   RecommendedProfileContainer,
 } from '../features/feed';
 import {imgs} from '../theme/image';
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useLayoutEffect, useState} from 'react';
 
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
@@ -60,6 +61,19 @@ const FeedScreen = () => {
       }
     })();
   }, []);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      title: '',
+      headerStyle: {
+        backgroundColor: '#0F1112',
+      },
+      header: () => {
+        return <FeedHeader />;
+      },
+      headerShadowVisible: false,
+    });
+  });
 
   const renderItem = ({item}: ListRenderItemInfo<GetFeedResponse>) => {
     if (!item) return <></>;

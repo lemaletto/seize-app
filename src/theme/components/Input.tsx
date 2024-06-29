@@ -1,5 +1,6 @@
 import React, {useCallback, useRef, useState} from 'react';
-import {TextInput, TextInputProps, View, TouchableOpacity} from 'react-native';
+import {TextInput, TextInputProps, View} from 'react-native';
+import {TouchableOpacity} from 'react-native-gesture-handler';
 import Text from './Text';
 import Icon from './icons/Icon';
 
@@ -90,8 +91,7 @@ const Input = React.forwardRef<any, Props>(
           {type === 'password' && (
             <View className="absolute h-full right-3 items-center justify-center">
               <TouchableOpacity
-                onPress={e => {
-                  e.stopPropagation();
+                onPress={() => {
                   setShowPassword(prev => !prev);
                 }}>
                 <Icon name="eye" size={17} color="#424242" />

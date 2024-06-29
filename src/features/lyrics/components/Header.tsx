@@ -1,5 +1,5 @@
 import React from 'react';
-import {TouchableOpacity, View} from 'react-native';
+import {View} from 'react-native';
 import tw from 'twrnc';
 import {Button, Icon, Text} from '../../../theme/components';
 
@@ -27,12 +27,7 @@ const Header = ({
       <View style={{gap: 12}} className="flex-row">
         {soundtrack && (
           <View>
-            <Button
-              style="w-9 h-9"
-              icon="music_user"
-              variant="quiet"
-              onPress={onGoToWrite}
-            />
+            <Button icon="music_user" variant="quiet" onPress={onGoToWrite} />
           </View>
         )}
         <View style={tw`items-center gap-1`}>

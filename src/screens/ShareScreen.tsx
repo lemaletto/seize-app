@@ -1,7 +1,8 @@
 import {Text, Icon, IconVariant} from '../theme/components';
 import {Button} from '../theme/components';
 import {LinearGradient} from 'react-native-linear-gradient';
-import {View, Image, TouchableOpacity} from 'react-native';
+import {View, Image} from 'react-native';
+import {TouchableOpacity} from 'react-native-gesture-handler';
 import tw from 'twrnc';
 import {COLORFUL_IMG} from '../theme/constant';
 import {useNavigation} from '@react-navigation/native';

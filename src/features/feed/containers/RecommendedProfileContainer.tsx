@@ -5,7 +5,8 @@ import {
   GetRecommendedProfileQueryVariables,
 } from '../../../generated';
 import {GET_RECOMMENDED_PROFILE} from '../queries';
-import {View, TouchableOpacity, FlatList} from 'react-native';
+import {View, FlatList} from 'react-native';
+import {TouchableOpacity} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../../../types';
 import tw from 'twrnc';

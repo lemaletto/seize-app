@@ -1,6 +1,7 @@
 import {memo, useCallback, useEffect, useRef, useState} from 'react';
 import tw from 'twrnc';
-import {View, TouchableOpacity} from 'react-native';
+import {View} from 'react-native';
+import {TouchableOpacity} from 'react-native-gesture-handler';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,

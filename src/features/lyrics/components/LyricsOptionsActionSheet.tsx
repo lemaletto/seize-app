@@ -2,12 +2,11 @@ import React, {useState} from 'react';
 import {Text, Badge, Input} from '../../../theme/components';
 import {
   View,
-  TouchableOpacity,
   NativeSyntheticEvent,
   TextInputSubmitEditingEventData,
 } from 'react-native';
 import tw from 'twrnc';
-import {ScrollView} from 'react-native-gesture-handler';
+import {ScrollView, TouchableOpacity} from 'react-native-gesture-handler';
 
 type Props = {
   onSelectHashTags: (moodName: string) => void;
