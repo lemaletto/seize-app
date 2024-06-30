@@ -1,10 +1,5 @@
 import React, {useEffect, useRef} from 'react';
-import {
-  ScrollView,
-  View,
-  SafeAreaView,
-  KeyboardAvoidingView,
-} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import {useLazyQuery} from '@apollo/client';
 import {
   Layout,

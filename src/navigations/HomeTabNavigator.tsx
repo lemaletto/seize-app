@@ -37,7 +37,15 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
             onPress={() => {
               navigation.navigate(route.name);
             }}>
-            <HomeIcons route={route} key={index} />
+            <HomeIcons
+              focused={
+                state.index
+                  ? state.routeNames[state.index] === route.name
+                  : undefined
+              }
+              route={route}
+              key={index}
+            />
           </TouchableWithoutFeedback>
         ))}
       </View>
