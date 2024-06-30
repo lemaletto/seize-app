@@ -150,16 +150,15 @@ const CommentActionSheet = ({lyricsId, setComments}: Props) => {
                   size={10}
                 />
                 <View style={tw`gap-1`}>
-                  <Text style="">{item.artistName}</Text>
-                  <View style={tw`flex-row items-center gap-1`}>
-                    <Text type="light" style="">
-                      {item.comment}
-                    </Text>
-                    <Text style="">•</Text>
+                  <View style={{gap: 4}} className="flex-row items-center">
+                    <Text>{item.artistName}</Text>
+                    <Text>•</Text>
                     <Text type="extraLight" style="text-[13px]">
                       {dayjs(item.createdAt || Date.now()).fromNow()}
                     </Text>
                   </View>
+
+                  <Text type="light">{item.comment}</Text>
                 </View>
               </View>
             </View>

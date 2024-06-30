@@ -5,20 +5,14 @@ import {
   createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
 import {FeedScreen, WriteScreen, SearchScreen, UserScreen} from '../screens';
-import {ParamListBase, RouteProp} from '@react-navigation/native';
 import {HomeIcons} from '../features/home/components';
 import {TouchableWithoutFeedback} from 'react-native-gesture-handler';
-
-type ScreenOptionProps = {
-  route: RouteProp<ParamListBase>;
-};
 
 const Tab = createBottomTabNavigator();
 
 const TabBar = ({state, navigation}: BottomTabBarProps) => {
   return (
     <View
-      className=""
       style={{
         position: 'absolute',
         bottom: 0,
@@ -57,7 +51,9 @@ const HomeTabNavigator = () => {
   };
 
   return (
-    <Tab.Navigator tabBar={props => <TabBar {...props} />}>
+    <Tab.Navigator
+      screenOptions={{tabBarHideOnKeyboard: true}}
+      tabBar={props => <TabBar {...props} />}>
       <Tab.Screen name="FeedScreen" component={FeedScreen} />
       <Tab.Screen
         name="WriteScreen"

@@ -1,6 +1,11 @@
 import React from 'react';
+import {ActivityIndicatorProps} from 'react-native';
 import {ActivityIndicator} from 'react-native';
 
-export default function Loader() {
-  return <ActivityIndicator />;
+type Props = {
+  className?: string;
+} & ActivityIndicatorProps;
+
+export default function Loader({...props}: Props) {
+  return <ActivityIndicator color="#fff" {...props} />;
 }

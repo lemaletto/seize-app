@@ -4,7 +4,7 @@ import {View, SafeAreaView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Animated from 'react-native-reanimated';
 import tw from 'twrnc';
-import {Button, Text} from '../theme/components';
+import {Button, Loader, Text} from '../theme/components';
 import {getData} from '../services';
 import {useAuthContext, useToast} from '../context';
 import {RootNavigationProp} from '../types';
@@ -17,7 +17,7 @@ import {CustomBlurView} from '../shared/components';
 
 const SplashScreen = () => {
   const {setIsLoggedIn, logout} = useAuthContext();
-  const [getMe] = useLazyQuery<GetMeQuery>(GET_ME);
+  const [getMe, {loading: getMeLoading}] = useLazyQuery<GetMeQuery>(GET_ME);
   const navigation = useNavigation<RootNavigationProp>();
   const {display} = useToast();
   const [
@@ -28,17 +28,24 @@ const SplashScreen = () => {
       loading: getVersionGuardLoading,
     },
   ] = useLazyQuery<GetVersionGuardQuery>(GET_VERSION_GUARD);
-
   const [isConnectedToInternet, setIsConnectedToInternet] = useState(true);
 
+  const {
+    animateElements,
+    mentionAnimatedStyle,
+    buttonAnimatedStyle,
+    shineAnimatedStyle,
+    titleAnimatedStyle,
+    isEndAnimation,
+  } = useSplashScreen({onDidAnimated: async () => {}});
+
   useEffect(() => {
-    (async () => {
-      await getVersionGuard({
-        variables: {
-          version: DeviceInfo.getVersion(),
-        },
-      });
-    })();
+    getVersionGuard({
+      variables: {
+        version: DeviceInfo.getVersion(),
+      },
+    });
+    animateElements();
   }, []);
 
   useEffect(() => {
@@ -52,51 +59,25 @@ const SplashScreen = () => {
   }, [getVersionGuardError]);
 
   useEffect(() => {
-    if (getVersionGuardData?.getVersionGuard) {
-      setIsConnectedToInternet(true);
-      if (isEndAnimation) {
+    if (!isEndAnimation || !isConnectedToInternet) {
+      return;
+    }
+
+    (async () => {
+      const token = await getData('token');
+      if (!token) {
         navigation.replace('LoginScreen');
+        return;
       }
-    }
-  }, [getVersionGuardData]);
-
-  const didAnimated = async () => {
-    const {data: getVersionGuard2} = await getVersionGuard({
-      variables: {
-        version: DeviceInfo.getVersion(),
-      },
-    });
-    if (!getVersionGuard2?.getVersionGuard) {
-      return;
-    }
-    const token = await getData('token');
-    if (!token) {
-      navigation.replace('LoginScreen');
-      return;
-    }
-    const {data, error} = await getMe();
-    if (!data && error) {
-      display('error', 'An Error Occured', 'Your have been disconnected');
-      return await logout();
-    }
-    await getMe();
-    setIsLoggedIn(true);
-  };
-
-  const {
-    animateElements,
-    mentionAnimatedStyle,
-    buttonAnimatedStyle,
-    shineAnimatedStyle,
-    titleAnimatedStyle,
-    isEndAnimation,
-  } = useSplashScreen({onDidAnimated: didAnimated});
-
-  useEffect(() => {
-    (() => {
-      animateElements();
+      const {data, error} = await getMe();
+      if (!data && error) {
+        display('error', 'An Error Occured', 'Your have been disconnected');
+        return await logout();
+      }
+      await getMe();
+      setIsLoggedIn(true);
     })();
-  }, []);
+  }, [isEndAnimation, isConnectedToInternet]);
 
   if (getVersionGuardData?.getVersionGuard === false) {
     return <VersionGuard />;
@@ -121,10 +102,11 @@ const SplashScreen = () => {
             <View
               style={[
                 {
-                  shadowColor: '#615eff',
-                  shadowOffset: {width: 0, height: 0},
-                  shadowOpacity: 1,
-                  shadowRadius: 3,
+                  shadowColor: '#ffffff',
+                  shadowOffset: {width: 10, height: 10},
+                  shadowOpacity: 0.2,
+                  shadowRadius: 10,
+                  elevation: 20,
                 },
               ]}>
               <Text style=" px-10 py-2 border border-white rounded-md">
@@ -132,9 +114,18 @@ const SplashScreen = () => {
               </Text>
             </View>
           </Animated.View>
+          <>
+            <Animated.View style={[mentionAnimatedStyle]}>
+              {getMeLoading || getVersionGuardLoading ? (
+                <Loader />
+              ) : (
+                <View className="h-5" />
+              )}
+            </Animated.View>
+          </>
         </View>
 
-        <View style={tw`mt-auto mb-10`}>
+        <View className="mt-auto mb-10">
           <Animated.View
             style={[mentionAnimatedStyle, tw` items-center flex-row gap-1`]}>
             <Text>An app from</Text>
@@ -152,13 +143,15 @@ const SplashScreen = () => {
               loading={getVersionGuardLoading}
               variant="outlined"
               text="Retry"
-              onPress={() =>
-                getVersionGuard({
+              onPress={async () => {
+                const {data} = await getVersionGuard({
                   variables: {
                     version: DeviceInfo.getVersion(),
                   },
-                })
-              }
+                });
+                console.log();
+                setIsConnectedToInternet(data?.getVersionGuard || false);
+              }}
             />
           </View>
         </CustomBlurView>

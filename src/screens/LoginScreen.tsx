@@ -133,7 +133,6 @@ const LoginScreen = () => {
               variant="outlined"
               text="Se connecter"
               onPress={login}
-              style={`w-8/12 mx-auto mt-4 h-10`}
             />
           </View>
           <View style={tw`mt-7`}>

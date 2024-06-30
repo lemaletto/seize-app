@@ -29,7 +29,7 @@ import {DELETE_LYRICS, DISLIKE, LIKE, REPORT_LYRICS} from '../../lyrics';
 import {useActionSheet, useToast} from '../../../context';
 import {useMe} from '../../../hooks';
 import {TediousSectionActionSheet} from '../components';
-import {client} from '../../../services';
+import {client, dayjs} from '../../../services';
 import {CommentActionSheet} from '../components';
 import {BottomSheetModal} from '@gorhom/bottom-sheet';
 
@@ -244,8 +244,8 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
   return (
     <View>
       {/* HEADER */}
-      <View style={tw`flex-row items-center mb-2`}>
-        <View style={tw`flex-1 flex-row items-center`}>
+      <View className="flex-row items-center mb-2">
+        <View className="flex-1 flex-row items-center">
           <TouchableOpacity
             onPress={navigateToProfile}
             activeOpacity={0.1}
@@ -263,18 +263,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
               : user.artistName}
           </Text>
           <Text style="mx-2">•</Text>
-          <Text
-            onPress={() =>
-              navigation.navigate('LyricsScreen', {
-                data: {
-                  lyricsId: lyrics.id,
-                },
-              })
-            }>
-            {lyrics.title.length > 30
-              ? `${lyrics.title.substring(0, 30)}...`
-              : lyrics.title}
-          </Text>
+          <Text>{dayjs(lyrics.createdAt || Date.now()).fromNow()}</Text>
         </View>
         <Button
           iconSize={10}
@@ -292,7 +281,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             },
           })
         }
-        text={lyrics.text[0].line}
+        text={lyrics.title}
         image={lyrics.picture}
         style="mb-3"
         type="body"

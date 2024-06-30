@@ -29,7 +29,12 @@ const LyricsOptionsActionSheet = ({onSelectHashTags, hashtags}: Props) => {
       setCurrentTag('');
       return;
     }
-    setTags(prev => [...prev, currentTag]);
+    setTags(prev => [
+      ...prev,
+      currentTag[0] === '#'
+        ? currentTag.substring(1, currentTag.length)
+        : currentTag,
+    ]);
     setCurrentTag('');
     onSelectHashTags(currentTag);
   };
