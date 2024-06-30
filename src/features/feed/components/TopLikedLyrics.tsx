@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {TouchableOpacity} from 'react-native-gesture-handler';
+import {View} from 'react-native';
 import {Lyrics, User} from '../../../generated';
 import {Text} from '../../../theme/components';
 import {RootNavigationProp} from '../../../types';
@@ -31,31 +32,36 @@ const TopLikedLyrics = ({lyrics, user}: Props) => {
         blurRadius={20}
         style="w-full h-full absolute top-0 rounded-lg"
       />
-      <Text style="text-lg" type="Asar">
-        {lyrics.title}
-      </Text>
-      <Text style="text-lg" type="AlexBrush">
-        by
-      </Text>
-      <Text
-        onPress={e => {
-          e?.stopPropagation();
-          if (me.id === lyrics.userId) {
-            navigation.navigate('UserScreen');
-          } else {
-            navigation.navigate('ProfileScreen', {
-              data: {
-                userId: lyrics.userId,
-              },
-            });
-          }
-        }}
-        style="text-[#7D7AFF] text-lg"
-        type="AlexBrush">
-        {me.id === lyrics.userId
-          ? 'me'
-          : user?.artistName || "Seems like this lyrics doesn't have an author"}
-      </Text>
+      <View
+        style={{gap: 4}}
+        className="w-full items-center justify-center flex-row">
+        <Text style="text-lg" type="Asar">
+          {lyrics.title}
+        </Text>
+        <Text style="text-lg" type="AlexBrush">
+          by
+        </Text>
+        <Text
+          onPress={e => {
+            e?.stopPropagation();
+            if (me.id === lyrics.userId) {
+              navigation.navigate('UserScreen');
+            } else {
+              navigation.navigate('ProfileScreen', {
+                data: {
+                  userId: lyrics.userId,
+                },
+              });
+            }
+          }}
+          style="text-[#7D7AFF] text-lg"
+          type="AlexBrush">
+          {me.id === lyrics.userId
+            ? 'me'
+            : user?.artistName ||
+              "Seems like this lyrics doesn't have an author"}
+        </Text>
+      </View>
     </TouchableOpacity>
   );
 };
