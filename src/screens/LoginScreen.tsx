@@ -18,6 +18,7 @@ import {getData, storeData} from '../services';
 import {useAuthContext, useToast} from '../context';
 import {GetMeQuery, MutationSignInArgs} from '../generated';
 import {GET_ME} from '../features/user';
+import {imgs} from '../theme/image';
 
 const LoginScreen = () => {
   const [credential, setCredential] = useState<MutationSignInArgs>({
@@ -100,9 +101,9 @@ const LoginScreen = () => {
   };
 
   return (
-    <Layout variant="primary" image={COLORFUL_IMG}>
+    <Layout variant="primary" image={imgs.nono}>
       <HideKeyboard>
-        <Gutter>
+        <Gutter style="h-11/12 justify-center">
           <Text style={`font-bold text-2xl`} type="semiBold">
             Welcome Back !
           </Text>

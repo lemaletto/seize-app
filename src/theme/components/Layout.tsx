@@ -5,6 +5,7 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
+  ImageSourcePropType,
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import tw from 'twrnc';
@@ -17,7 +18,7 @@ enum LayoutVariant {
 type Props = {
   variant: `${LayoutVariant}`;
   children: React.ReactElement;
-  image?: string;
+  image?: string | any;
   style?: string;
   top?: boolean;
 };
@@ -47,6 +48,14 @@ const Layout = ({variant, image, children, style, top = true}: Props) => {
         return '#010507';
     }
   };
+
+  const getImage = (): ImageSourcePropType => {
+    if (image && JSON.stringify(image).match('http|file')) {
+      return {uri: image};
+    }
+    return image || '';
+  };
+
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -59,7 +68,7 @@ const Layout = ({variant, image, children, style, top = true}: Props) => {
         {image ? (
           <View style={styles.container__img}>
             <Image
-              source={{uri: image}}
+              source={getImage()}
               style={tw`h-full`}
               resizeMode="cover"
               blurRadius={10}
@@ -81,8 +90,8 @@ const Layout = ({variant, image, children, style, top = true}: Props) => {
 
 const styles = StyleSheet.create({
   container__img: {
-    position: 'relative',
-    height: '30%',
+    position: 'absolute',
+    height: '100%',
   },
   container__img__layer: {
     position: 'absolute',

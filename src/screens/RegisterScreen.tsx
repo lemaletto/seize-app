@@ -24,6 +24,7 @@ import {
 import {GET_ME, SIGN_UP, getSystemLocale} from '../features/user';
 import {useAuthContext, useToast} from '../context';
 import {storeData} from '../services';
+import {imgs} from '../theme/image';
 
 const RegisterScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
@@ -128,9 +129,9 @@ const RegisterScreen = () => {
   };
 
   return (
-    <Layout variant="primary" image={COLORFUL_IMG}>
+    <Layout variant="primary" image={imgs.boite}>
       <HideKeyboard>
-        <Gutter>
+        <Gutter style="justify-center">
           <Text type="semiBold" style={`font-bold text-2xl`}>
             Ready to become {'\n'}the best artist !
           </Text>
