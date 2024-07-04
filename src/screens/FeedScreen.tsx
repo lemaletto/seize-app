@@ -102,7 +102,7 @@ const FeedScreen = () => {
         <Text type="semiBold" style="text-[18px] mx-4 mb-6">
           Top lyrics of the day
         </Text>
-        <Gutter style="h-22">
+        <Gutter style="h-22 mb-6">
           <TopLikedLyricsContainer />
         </Gutter>
       </View>

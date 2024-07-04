@@ -51,8 +51,14 @@ const LyricsScreen = () => {
     {data: getLyricsByIdData, loading: getLyricsByIdLoading},
   ] = useLazyQuery<GetLyricsQuery, GetLyricsQueryVariables>(GET_LYRICS_BY_ID);
 
-  const {isPlaying, initializeSound, playPause, removeTrack, resetTrack} =
-    useSound({title: getLyricsByIdData?.getLyrics.lyrics?.title});
+  const {
+    isPlaying,
+    duration,
+    initializeSound,
+    playPause,
+    removeTrack,
+    resetTrack,
+  } = useSound({title: getLyricsByIdData?.getLyrics.lyrics?.title});
 
   const lyrics = useMemo<Lyrics | null>(() => {
     return getLyricsByIdData?.getLyrics.lyrics as Lyrics | null;
@@ -193,7 +199,7 @@ const LyricsScreen = () => {
       )}
 
       <ScrollView style={tw`h-full`}>
-        <View className="w-11/12 mx-auto  mt-8">
+        <View style={{paddingTop: topInset}} className={`w-11/12 mx-auto`}>
           <LyricsHeader
             soundtrack={lyrics?.soundtrack}
             restricted={lyrics?.restricted}
@@ -206,21 +212,28 @@ const LyricsScreen = () => {
           <View style={tw`w-8/12 mx-auto mb-5`}>
             <View style={tw`gap-4 items-center justify-center`}>
               <Text type="semiBold" style="text-2xl text-center">
-                {user?.artistName || 'Deleted user'}
+                {user?.artistName || ''}
               </Text>
+
+              {lyrics?.soundtrack && duration ? (
+                <Text style="text-center">
+                  {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
+                </Text>
+              ) : (
+                <></>
+              )}
+
               {lyrics?.soundtrack != null && (
-                <View style={tw`flex-row`}>
+                <View style={tw`flex-row gap-3`}>
                   <Button
                     variant="ghost"
                     onPress={resetTrack}
-                    style="flex-1"
                     icon="skipBack"
                   />
 
                   <Button
                     variant="ghost"
                     onPress={playPause}
-                    style="flex-1"
                     icon={isPlaying ? 'pause' : 'playOutline'}
                   />
                 </View>
