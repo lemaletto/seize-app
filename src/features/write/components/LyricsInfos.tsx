@@ -45,7 +45,8 @@ const LyricsInfos = ({
   const {top: topInset} = useSafeAreaInsets();
   const {display} = useToast();
   const {me} = useMe();
-  const [createLyrics, {data, loading, error}] = useMutation<
+  const [loading, setLoading] = useState(false);
+  const [createLyrics, {data, error}] = useMutation<
     CreateLyricsMutation,
     CreateLyricsMutationVariables
   >(CREATE_LYRICS);
@@ -79,6 +80,7 @@ const LyricsInfos = ({
 
   const shareLyrics = async () => {
     try {
+      setLoading(true);
       TrackPlayer.reset();
 
       const compressedImage = await Image.compress(lyricsInput.picture);
@@ -108,6 +110,8 @@ const LyricsInfos = ({
     } catch (error) {
       console.error(error);
       display('error', 'Cannot add this lyrics', 'Please try later');
+    } finally {
+      setLoading(false);
     }
   };
 

@@ -123,58 +123,62 @@ const ProfileScreen = () => {
           <Text type="semiBold" style="text-2xl">
             {user?.artistName}
           </Text>
-          <View className="flex-row w-4/12">
-            {user?.tiktok ? (
-              <Button
-                onPress={() => {
-                  Linking.openURL(`tiktok://user?username=${me.tiktok}`).catch(
-                    () => {
-                      Linking.openURL(`https://www.tiktok.com/@${me.tiktok}`);
-                    },
-                  );
-                }}
-                icon="tiktok"
-                style="flex-1"
-                variant="ghost"
-              />
-            ) : (
-              <></>
-            )}
-            {user?.twitter ? (
-              <Button
-                onPress={() => {
-                  Linking.openURL(
-                    `twitter://user?screen_name=${me.twitter}`,
-                  ).catch(() => {
-                    Linking.openURL(`https://www.twitter.com/${me.twitter}`);
-                  });
-                }}
-                icon="x_twitter"
-                style="flex-1"
-                variant="ghost"
-              />
-            ) : (
-              <></>
-            )}
-            {user?.instagram ? (
-              <Button
-                onPress={() => {
-                  Linking.openURL(
-                    `instagram://user?username=${me.instagram}`,
-                  ).catch(() => {
+          {user?.tiktok || user?.instagram || user?.twitter ? (
+            <View className="flex-row w-4/12">
+              {user?.tiktok ? (
+                <Button
+                  onPress={() => {
                     Linking.openURL(
-                      `https://www.instagram.com/${me.instagram}`,
-                    );
-                  });
-                }}
-                icon="instagram"
-                style="text-sm flex-1 text-center text-blue-400"
-                variant="ghost"
-              />
-            ) : (
-              <></>
-            )}
-          </View>
+                      `tiktok://user?username=${user.tiktok}`,
+                    ).catch(() => {
+                      Linking.openURL(`https://www.tiktok.com/@${user.tiktok}`);
+                    });
+                  }}
+                  icon="tiktok"
+                  variant="ghost"
+                />
+              ) : (
+                <></>
+              )}
+              {user?.twitter ? (
+                <Button
+                  onPress={() => {
+                    Linking.openURL(
+                      `twitter://user?screen_name=${user.twitter}`,
+                    ).catch(() => {
+                      Linking.openURL(
+                        `https://www.twitter.com/${user.twitter}`,
+                      );
+                    });
+                  }}
+                  icon="x_twitter"
+                  variant="ghost"
+                />
+              ) : (
+                <></>
+              )}
+              {user?.instagram ? (
+                <Button
+                  onPress={() => {
+                    Linking.openURL(
+                      `instagram://user?username=${user.instagram}`,
+                    ).catch(() => {
+                      Linking.openURL(
+                        `https://www.instagram.com/${user.instagram}`,
+                      );
+                    });
+                  }}
+                  icon="instagram"
+                  variant="ghost"
+                />
+              ) : (
+                <></>
+              )}
+            </View>
+          ) : (
+            <></>
+          )}
+
           <Text type="extraLight" style="text-sm text-center">
             {user?.bio || 'No bio written yet'}
           </Text>

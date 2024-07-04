@@ -27,7 +27,10 @@ const FeedHeader = () => {
         style={tw`w-11/12 mx-auto flex-row items-center gap-10 justify-between`}>
         <View style={tw.style(`flex-row items-center flex-1 flex-1`)}>
           <Fallback style="flex-1" loading={loading}>
-            <Text type="semiBold" style="text-3xl h-full" numberOfLines={1}>
+            <Text
+              type="semiBold"
+              style="text-4xl top-4 h-full"
+              numberOfLines={1}>
               {me.artistName}
             </Text>
           </Fallback>

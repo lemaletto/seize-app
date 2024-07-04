@@ -1,4 +1,4 @@
-import {View, ListRenderItemInfo, Linking} from 'react-native';
+import {View, ListRenderItemInfo, Linking, SafeAreaView} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
 import {useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
@@ -109,58 +109,60 @@ const ProfileScreen = () => {
             {me.artistName}
           </Text>
 
-          <View className="flex-row w-4/12">
-            {me.tiktok ? (
-              <Button
-                onPress={() => {
-                  Linking.openURL(`tiktok://user?username=${me.tiktok}`).catch(
-                    () => {
-                      Linking.openURL(`https://www.tiktok.com/@${me.tiktok}`);
-                    },
-                  );
-                }}
-                icon="tiktok"
-                style="flex-1"
-                variant="ghost"
-              />
-            ) : (
-              <></>
-            )}
-            {me.twitter ? (
-              <Button
-                onPress={() => {
-                  Linking.openURL(
-                    `twitter://user?screen_name=${me.twitter}`,
-                  ).catch(() => {
-                    Linking.openURL(`https://www.twitter.com/${me.twitter}`);
-                  });
-                }}
-                icon="x_twitter"
-                style="flex-1"
-                variant="ghost"
-              />
-            ) : (
-              <></>
-            )}
-            {me.instagram ? (
-              <Button
-                onPress={() => {
-                  Linking.openURL(
-                    `instagram://user?username=${me.instagram}`,
-                  ).catch(() => {
+          {me.tiktok || me.instagram || me.twitter ? (
+            <View className="flex-row w-4/12 ">
+              {me.tiktok ? (
+                <Button
+                  onPress={() => {
                     Linking.openURL(
-                      `https://www.instagram.com/${me.instagram}`,
-                    );
-                  });
-                }}
-                icon="instagram"
-                style="text-sm flex-1 text-center text-blue-400"
-                variant="ghost"
-              />
-            ) : (
-              <></>
-            )}
-          </View>
+                      `tiktok://user?username=${me.tiktok}`,
+                    ).catch(() => {
+                      Linking.openURL(`https://www.tiktok.com/@${me.tiktok}`);
+                    });
+                  }}
+                  icon="tiktok"
+                  style=""
+                  variant="ghost"
+                />
+              ) : (
+                <></>
+              )}
+              {me.twitter ? (
+                <Button
+                  onPress={() => {
+                    Linking.openURL(
+                      `twitter://user?screen_name=${me.twitter}`,
+                    ).catch(() => {
+                      Linking.openURL(`https://www.twitter.com/${me.twitter}`);
+                    });
+                  }}
+                  icon="x_twitter"
+                  variant="ghost"
+                />
+              ) : (
+                <></>
+              )}
+              {me.instagram ? (
+                <Button
+                  onPress={() => {
+                    Linking.openURL(
+                      `instagram://user?username=${me.instagram}`,
+                    ).catch(() => {
+                      Linking.openURL(
+                        `https://www.instagram.com/${me.instagram}`,
+                      );
+                    });
+                  }}
+                  icon="instagram"
+                  variant="ghost"
+                />
+              ) : (
+                <></>
+              )}
+            </View>
+          ) : (
+            <></>
+          )}
 
           <Text type="extraLight" style="text-sm text-center">
             {me?.bio || 'No bio written yet'}
@@ -241,7 +243,7 @@ const ProfileScreen = () => {
   return (
     <Layout variant="secondary">
       <Gutter>
-        <View style={tw`gap-6 flex-1 mt-10`}>
+        <View style={tw`gap-6 flex-1`}>
           <FlatList
             showsVerticalScrollIndicator={false}
             ListHeaderComponent={renderHeader()}

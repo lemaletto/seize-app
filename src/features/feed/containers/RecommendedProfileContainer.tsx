@@ -116,7 +116,7 @@ export const RecommendedProfileContainer = () => {
   };
 
   return (
-    <View style={tw`gap-3 mb-4`}>
+    <View style={tw`gap-3`}>
       {data?.getRecommendedProfile.length ? (
         <Text type="semiBold" style="text-[18px] mx-4">
           Recommandé

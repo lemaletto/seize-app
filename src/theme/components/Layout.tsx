@@ -19,10 +19,11 @@ type Props = {
   children: React.ReactElement;
   image?: string;
   style?: string;
+  top?: boolean;
 };
 
-const Layout = ({variant, image, children, style}: Props) => {
-  const {bottom} = useSafeAreaInsets();
+const Layout = ({variant, image, children, style, top = true}: Props) => {
+  const {top: topInset} = useSafeAreaInsets();
   const getGradientColorByVariant = () => {
     switch (variant) {
       case 'primary':
@@ -51,7 +52,10 @@ const Layout = ({variant, image, children, style}: Props) => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{flex: 1, height: '100%'}}>
       <View
-        style={tw`flex-1 ${style || ''} bg-[${getContainerStyleByVariant()}]`}>
+        style={tw.style(
+          {paddingTop: top && topInset},
+          `flex-1 ${style || ''} bg-[${getContainerStyleByVariant()}]`,
+        )}>
         {image ? (
           <View style={styles.container__img}>
             <Image

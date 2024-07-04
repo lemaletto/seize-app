@@ -149,7 +149,6 @@ const SplashScreen = () => {
                     version: DeviceInfo.getVersion(),
                   },
                 });
-                console.log();
                 setIsConnectedToInternet(data?.getVersionGuard || false);
               }}
             />

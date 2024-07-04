@@ -87,9 +87,11 @@ const FeedScreen = () => {
 
   const renderHeader = () => {
     return (
-      <View style={tw`mt-10`}>
-        <RecommendedProfileContainer />
-        <View style={tw`mb-10`}>
+      <View>
+        <View className="mb-4">
+          <RecommendedProfileContainer />
+        </View>
+        <View className="mb-10">
           <Card
             image={imgs.dark_room}
             sideImage
@@ -155,8 +157,9 @@ const FeedScreen = () => {
   };
 
   return (
-    <Layout variant="secondary">
+    <Layout variant="secondary" top={false}>
       <FlatList
+        className="pt-10"
         data={feedData?.getFeed || []}
         showsVerticalScrollIndicator={false}
         renderItem={renderItem}

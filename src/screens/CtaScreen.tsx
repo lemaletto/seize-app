@@ -34,7 +34,7 @@ const CtaScreen = () => {
   return (
     <Layout variant="secondary">
       <SafeAreaView>
-        <View style={tw`mt-10 w-11/12 mx-auto`}>
+        <View style={tw`w-11/12 mx-auto`}>
           <Text type="thin" style="text-center text-2xl">
             Choose a
           </Text>

@@ -36,7 +36,7 @@ const SearchScreen = () => {
   const [search, {error}] = useLazyQuery<SearchQuery, SearchQueryVariables>(
     SEARCH,
   );
-  const {bottom, top} = useSafeAreaInsets();
+  const {bottom} = useSafeAreaInsets();
   const {display} = useToast();
   const timeoutRef = useRef<NodeJS.Timeout>();
   const {me} = useMe();
@@ -47,6 +47,12 @@ const SearchScreen = () => {
   };
 
   const changeText = (text: string) => {
+    if (text.length === 0) {
+      setSearchText('');
+      clearTimeout(timeoutRef.current);
+      resetSearch();
+      return;
+    }
     setSearchText(text);
     setLoading(true);
     resetSearch();
@@ -181,6 +187,7 @@ const SearchScreen = () => {
             index < 4 ? (
               <Text
                 onPress={() => {
+                  setLoading(true);
                   setSearchText(searchH);
                   setCanSearch(true);
                 }}
@@ -196,7 +203,7 @@ const SearchScreen = () => {
   return (
     <Layout variant="secondary">
       <HideKeyboard>
-        <View style={tw`mt-[${top}]px mb-[${bottom}]px`}>
+        <View style={tw` mb-[${bottom}]px`}>
           <Gutter>
             <View style={tw.style('mb-3')}>
               <Text style="mb-5 text-2xl text-center" type="bold">

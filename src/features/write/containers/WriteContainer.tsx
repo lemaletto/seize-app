@@ -27,7 +27,6 @@ const WriteContainer = () => {
   } = useSound({title: lyricsInput.title, setSoundLink});
 
   useEffect(() => {
-    console.log(route.params);
     if (route.params?.soundtrackUrl) {
       setSoundLink(route.params.soundtrackUrl);
     }
@@ -130,7 +129,7 @@ const WriteContainer = () => {
           duration: 200,
         }}
       />
-      <View className="mt-6">{renderWriteBySteps()}</View>
+      <View className="">{renderWriteBySteps()}</View>
     </KeyboardAvoidingView>
   );
 };

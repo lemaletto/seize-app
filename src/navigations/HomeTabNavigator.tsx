@@ -22,6 +22,7 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
         marginHorizontal: 'auto',
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
+        paddingBottom: 20,
       }}>
       <View
         style={{
