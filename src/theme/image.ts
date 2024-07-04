@@ -4,4 +4,5 @@ export const imgs = {
   typewriter_feature_presentation: require('../../assets/imgs/TYPEWRITER_FEATURE_PRESENTATION.jpg'),
   nono: require('../../assets/imgs/NONO.jpg'),
   boite: require('../../assets/imgs/TEBOI.jpg'),
+  melo: require('../../assets/imgs/MELO.jpg'),
 };

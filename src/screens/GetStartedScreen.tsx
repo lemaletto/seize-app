@@ -1,10 +1,9 @@
 import {View} from 'react-native';
-import {Button, Text, Layout} from '../theme/components';
-import {COLORFUL_IMG} from '../theme/constant';
-import tw from 'twrnc';
+import {Button, Text, Layout, Gutter} from '../theme/components';
 import {storeData} from '../services';
 import {useAuthContext} from '../context';
 import {useEffect} from 'react';
+import {imgs} from '../theme/image';
 
 const GetStarted = () => {
   const {setIsFirstTimeConnected} = useAuthContext();
@@ -24,8 +23,8 @@ const GetStarted = () => {
   };
 
   return (
-    <Layout variant="primary" image={COLORFUL_IMG}>
-      <View style={tw`w-10/12 mx-auto flex-1`}>
+    <Layout variant="primary" image={imgs.melo}>
+      <Gutter style="justify-center">
         <Text
           type="semiBold"
           style="text-center text-white font-bold text-[30px] tracking-wide">
@@ -43,7 +42,7 @@ const GetStarted = () => {
           variant="outlined"
           style="rounded-md"
         />
-      </View>
+      </Gutter>
     </Layout>
   );
 };
