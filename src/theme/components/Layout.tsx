@@ -92,6 +92,7 @@ const styles = StyleSheet.create({
   container__img: {
     position: 'absolute',
     height: '100%',
+    zIndex: 0,
   },
   container__img__layer: {
     position: 'absolute',
