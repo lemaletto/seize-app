@@ -132,11 +132,10 @@ const RegisterScreen = () => {
     <Layout variant="primary" image={imgs.boite}>
       <HideKeyboard>
         <Gutter style="justify-center">
-          <Text type="semiBold" style={`font-bold text-2xl`}>
-            Ready to become {'\n'}the best artist !
-          </Text>
-
-          <View style={tw`mt-10 w-full gap-5`}>
+          <View style={tw`w-full gap-5`}>
+            <Text type="semiBold" style={`font-bold text-2xl`}>
+              Ready to become {'\n'}the best artist !
+            </Text>
             <Input
               onChangeText={t => onChangeText(t, 'email')}
               value={credential.email}

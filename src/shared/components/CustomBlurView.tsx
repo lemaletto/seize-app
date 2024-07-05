@@ -11,7 +11,9 @@ const CustomBlurView = ({children, className, ...props}: Props) => {
   return Platform.OS === 'android' ? (
     <View className={`${className || ''} bg-black h-full`}>{children}</View>
   ) : (
-    <BlurView {...props}>{children}</BlurView>
+    <BlurView className={`${className || ''}`} {...props}>
+      {children}
+    </BlurView>
   );
 };
 

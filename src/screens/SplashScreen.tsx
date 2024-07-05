@@ -51,7 +51,7 @@ const SplashScreen = () => {
   useEffect(() => {
     if (getVersionGuardError) {
       if (getVersionGuardError.message.match(/Network request failed/)) {
-        display('error', 'Check your internet connection');
+        display('error', 'Veuillez essayer plus tard');
         setIsConnectedToInternet(false);
         return;
       }
@@ -136,9 +136,16 @@ const SplashScreen = () => {
       {!isConnectedToInternet && (
         <CustomBlurView
           blurAmount={10}
-          className="items-center absolute w-full h-full top-0 justify-center">
+          style={{
+            position: 'absolute',
+            width: '100%',
+            height: '100%',
+            top: 0,
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
           <View style={{gap: 12}} className="w-10/12 justify-center">
-            <Text type="dark">Vous n'êtes pas connecté à internet..</Text>
+            <Text type="dark">Petit probleme de notre côté..</Text>
             <Button
               loading={getVersionGuardLoading}
               variant="outlined"

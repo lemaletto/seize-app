@@ -104,10 +104,10 @@ const LoginScreen = () => {
     <Layout variant="primary" image={imgs.nono}>
       <HideKeyboard>
         <Gutter style="h-11/12 justify-center">
-          <Text style={`font-bold text-2xl`} type="semiBold">
-            Welcome Back !
-          </Text>
-          <View style={tw`mt-10 w-full gap-4`}>
+          <View style={tw`w-full gap-4`}>
+            <Text style={`font-bold text-2xl`} type="semiBold">
+              Welcome Back !
+            </Text>
             <Input
               textContentType="oneTimeCode"
               value={credential.name}

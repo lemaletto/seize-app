@@ -40,7 +40,7 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
             }}>
             <HomeIcons
               focused={
-                state.index
+                state.index != undefined
                   ? state.routeNames[state.index] === route.name
                   : undefined
               }

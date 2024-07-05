@@ -252,14 +252,22 @@ const LyricsScreen = () => {
       {lyrics?.restricted && !restrictedUiDisplayed ? (
         <CustomBlurView
           blurAmount={10}
-          style={{gap: 16}}
-          className="items-center absolute w-full h-full top-0 justify-center px-10">
+          style={{
+            gap: 16,
+            position: 'absolute',
+            width: '100%',
+            height: '100%',
+            top: 0,
+            justifyContent: 'center',
+            alignItems: 'center',
+            paddingHorizontal: 30,
+          }}>
           <Text style="w-full">
             Lyrics is +18, do you want to read it anyway ?
           </Text>
-          <View style={tw`flex-row items-center gap-3`}>
+          <View style={tw`flex-row items-center gap-3 px-10`}>
             <Button
-              style="flex-1"
+              style="w-full"
               variant="outlined"
               text="Ok"
               onPress={() => {
@@ -267,9 +275,9 @@ const LyricsScreen = () => {
               }}
             />
             <Button
+              style="w-full"
               variant="quiet"
               text="No"
-              style="flex-1"
               onPress={() => {
                 navigation.goBack();
               }}
