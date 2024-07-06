@@ -49,7 +49,8 @@ const RegisterScreen = () => {
   const canRegister =
     validateEmail(credential.email) &&
     credential.password.length > 5 &&
-    credential.artistName.length >= 3;
+    credential.artistName.length >= 3 &&
+    credential.artistName.length <= 10;
 
   const [emailError, setEmailError] = useState<string>();
   const [artistNameError, setArtistNameError] = useState<string>();
@@ -152,7 +153,10 @@ const RegisterScreen = () => {
                 artistNameError && setArtistNameError(undefined);
               }}
               onBlur={() => {
-                if (credential.artistName.length < 3) {
+                if (
+                  credential.artistName.length < 3 ||
+                  credential.artistName.length > 10
+                ) {
                   setArtistNameError('at least three characters');
                 }
               }}
