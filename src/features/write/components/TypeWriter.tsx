@@ -169,8 +169,8 @@ const TypeWriter = ({
 
   const renderHeader = () => {
     return (
-      <View style={tw`gap-3`}>
-        <View style={tw`flex-row justify-end items-center gap-4`}>
+      <View style={{marginTop: 0}} className="gap-3">
+        <View style={{gap: 16}} className="flex-row justify-end items-center">
           <Button
             disabled={addDraftLoading || updateDraftLoading}
             iconSize={15}
@@ -200,9 +200,11 @@ const TypeWriter = ({
             icon="threeDots"
           />
         </View>
-        <Text type="semiBold" style="text-2xl flex-1 text-center">
-          {me.artistName}
-        </Text>
+        <View>
+          <Text type="semiBold" style="text-2xl flex-1 text-center">
+            {me.artistName}
+          </Text>
+        </View>
 
         {soundLink && duration ? (
           <Animated.View entering={FadeIn} exiting={FadeOut}>

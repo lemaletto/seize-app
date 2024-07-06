@@ -243,7 +243,7 @@ const ProfileScreen = () => {
   return (
     <Layout variant="secondary">
       <Gutter>
-        <View style={tw`gap-6 flex-1`}>
+        <View style={{gap: 24, marginTop: 0}} className="gap-6 flex-1">
           <FlatList
             showsVerticalScrollIndicator={false}
             ListHeaderComponent={renderHeader()}

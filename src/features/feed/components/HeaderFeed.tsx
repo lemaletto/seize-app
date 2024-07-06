@@ -11,6 +11,7 @@ import Animated, {
   SharedValue,
   useAnimatedStyle,
 } from 'react-native-reanimated';
+import {IS_ANDROID} from '../../../config/constants';
 
 type Props = {
   scrollY: SharedValue<number>;
@@ -22,7 +23,7 @@ const FeedHeader = ({scrollY}: Props) => {
     return {
       color: 'white',
       fontFamily: 'Montserrat',
-      fontWeight: '600',
+      fontWeight: IS_ANDROID ? '800' : '600',
       fontSize: interpolate(
         scrollY.value,
         [0, 200],
@@ -44,7 +45,7 @@ const FeedHeader = ({scrollY}: Props) => {
     <View
       style={tw.style(
         styles.shadow,
-        `bg-[#000] pt-14 pb-3 w-full items-center`,
+        `bg-[#000] pt-10 pb-3 w-full items-center`,
       )}>
       <LinearGradient
         start={{x: 0.5, y: 0}}

@@ -125,7 +125,7 @@ const LyricsInfos = ({
   return (
     <ScrollView showsVerticalScrollIndicator={false} style={tw`h-full`}>
       <Gutter>
-        <View style={tw`mb-20 mt-[${topInset - 10}px] `}>
+        <View style={tw`mb-20 mt-[${topInset}px] `}>
           {/* Header */}
           <Button
             icon="chevronBack"
@@ -133,7 +133,7 @@ const LyricsInfos = ({
             variant="ghost"
             onPress={previousStep}
           />
-          <View style={tw`items-center mb-10`}>
+          <View className="items-center mb-10">
             <Text type="semiBold" style="text-2xl mb-3 text-center">
               {me.artistName}
             </Text>
