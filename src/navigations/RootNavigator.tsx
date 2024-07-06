@@ -16,15 +16,13 @@ import {
 } from '../screens';
 import HomeScreen from '../screens/HomeScreen';
 import {useAuthContext} from '../context';
-import {Platform} from 'react-native';
+import {IS_IOS} from '../config/constants';
 
 const RootNavigator = () => {
   const Stack = createStackNavigator();
   const {isLoggedIn, isFirstTimeConnected} = useAuthContext();
   const modalOptions = {
-    ...(Platform.OS === 'ios'
-      ? {...TransitionPresets.ModalSlideFromBottomIOS}
-      : {}),
+    ...(IS_IOS ? {...TransitionPresets.ModalSlideFromBottomIOS} : {}),
   };
 
   const hiddenHeader = {

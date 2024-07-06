@@ -181,7 +181,6 @@ const TypeWriter = ({
           <Button
             disabled={getSavedDisabledState()}
             iconSize={15}
-            // style="w-9 h-9 rounded-full"
             variant="primary"
             onPress={complete}
             icon="check"
@@ -189,7 +188,6 @@ const TypeWriter = ({
           <Button
             disabled={getSavedDisabledState()}
             iconSize={15}
-            // style="w-9 h-9 rounded-full"
             variant="quiet"
             onPress={onSaveOrUpdateDraft}
             loading={addDraftLoading || updateDraftLoading}
@@ -197,7 +195,6 @@ const TypeWriter = ({
           />
           <Button
             iconSize={15}
-            // style="w-9 h-9 rounded-full"
             variant="quiet"
             onPress={openCTA}
             icon="threeDots"

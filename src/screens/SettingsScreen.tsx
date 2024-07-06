@@ -28,6 +28,7 @@ import {client} from '../services';
 import {useMe} from '../hooks';
 import {getImageFromGallery} from '../features/write';
 import {uploadImageFromURI} from '../lib';
+import {IS_IOS} from '../config/constants';
 
 const SettingsScreen = () => {
   const {logout} = useAuthContext();
@@ -275,25 +276,30 @@ const SettingsScreen = () => {
                 />
               </View>
 
-              <View style={tw`gap-2`}>
-                <Text>Experience</Text>
-                <View style={tw`h-32`}>
-                  <Picker
-                    itemStyle={{
-                      color: 'white',
-                      height: '100%',
-                      fontSize: 16,
-                    }}
-                    selectedValue={userData.experience}
-                    onValueChange={value =>
-                      updateUserData('experience', value)
-                    }>
-                    <Picker.Item label="newbies" value="newbies" />
-                    <Picker.Item label="amateur" value="amateur" />
-                    <Picker.Item label="experimented" value="experimented" />
-                  </Picker>
+              {IS_IOS ? (
+                <View style={tw`gap-2`}>
+                  <Text>Experience</Text>
+                  <View style={tw`h-32`}>
+                    <Picker
+                      itemStyle={{
+                        color: 'white',
+                        height: '100%',
+                        fontSize: 16,
+                      }}
+                      selectedValue={userData.experience}
+                      onValueChange={value =>
+                        updateUserData('experience', value)
+                      }>
+                      <Picker.Item label="newbies" value="newbies" />
+                      <Picker.Item label="amateur" value="amateur" />
+                      <Picker.Item label="experimented" value="experimented" />
+                    </Picker>
+                  </View>
                 </View>
-              </View>
+              ) : (
+                <></>
+              )}
+
               <Button
                 variant="primary"
                 onPress={save}

@@ -4,11 +4,11 @@ import {
   View,
   StyleSheet,
   KeyboardAvoidingView,
-  Platform,
   ImageSourcePropType,
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import tw from 'twrnc';
+import {IS_IOS} from '../../config/constants';
 
 enum LayoutVariant {
   primary = 'primary',
@@ -58,7 +58,7 @@ const Layout = ({variant, image, children, style, top = true}: Props) => {
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={IS_IOS ? 'padding' : 'height'}
       style={{flex: 1, height: '100%'}}>
       <View
         style={tw.style(

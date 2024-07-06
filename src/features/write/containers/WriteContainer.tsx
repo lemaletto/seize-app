@@ -3,13 +3,14 @@ import {FadeIn, FadeOut} from 'react-native-reanimated';
 import {LyricsInfos, TypeWriter} from '../components';
 import {WriteStepsEnum} from '../steps';
 import {useTypeWriterContext} from '../contexts/TypeWriterContext';
-import {Dimensions, KeyboardAvoidingView, Platform, View} from 'react-native';
+import {Dimensions, KeyboardAvoidingView, View} from 'react-native';
 import {MotiImage, MotiView} from 'moti';
 import tw from 'twrnc';
 import {useToast} from '../../../context';
 import {useSound} from '../../../hooks';
 import {useRoute} from '@react-navigation/native';
 import {RootParamProp} from '../../../types';
+import {IS_IOS} from '../../../config/constants';
 
 const WriteContainer = () => {
   const {currentStep, lyricsInput} = useTypeWriterContext();
@@ -88,7 +89,7 @@ const WriteContainer = () => {
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={IS_IOS ? 'padding' : 'height'}
       style={{flex: 1, height: '100%'}}>
       <View
         style={tw`absolute h-[${
@@ -116,7 +117,7 @@ const WriteContainer = () => {
           duration: 200,
         }}
       />
-      <View className="">{renderWriteBySteps()}</View>
+      <View>{renderWriteBySteps()}</View>
     </KeyboardAvoidingView>
   );
 };
