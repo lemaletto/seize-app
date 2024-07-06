@@ -2,6 +2,7 @@ import {View, Dimensions, ScrollView, BackHandler} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {MotiImage} from 'moti';
 import LinearGradient from 'react-native-linear-gradient';
+import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
 import {Button, Skeleton, Text} from '../theme/components';
@@ -216,15 +217,21 @@ const LyricsScreen = () => {
               </Text>
 
               {lyrics?.soundtrack && duration ? (
-                <Text style="text-center">
-                  {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
-                </Text>
+                <Animated.View entering={FadeIn} exiting={FadeOut}>
+                  <Text style="text-center">
+                    {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
+                  </Text>
+                </Animated.View>
               ) : (
                 <></>
               )}
 
               {lyrics?.soundtrack != null && (
-                <View style={tw`flex-row gap-3`}>
+                <Animated.View
+                  entering={FadeIn}
+                  exiting={FadeOut}
+                  style={{gap: 12}}
+                  className="flex-row">
                   <Button
                     variant="ghost"
                     onPress={resetTrack}
@@ -236,7 +243,7 @@ const LyricsScreen = () => {
                     onPress={playPause}
                     icon={isPlaying ? 'pause' : 'playOutline'}
                   />
-                </View>
+                </Animated.View>
               )}
             </View>
             <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#bcbcbc]`} />

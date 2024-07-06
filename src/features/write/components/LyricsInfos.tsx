@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {View, ScrollView} from 'react-native';
+import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {Button, Gutter, Text} from '../../../theme/components';
 import tw from 'twrnc';
 import {LyricsOptionsActionSheet, LyricsText} from '../../lyrics/components';
@@ -140,15 +141,20 @@ const LyricsInfos = ({
               {lyricsInput.title}
             </Text>
             {soundLink && duration ? (
-              <Text style="text-center mb-3">
-                {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
-              </Text>
+              <Animated.View entering={FadeIn} exiting={FadeOut}>
+                <Text style="text-center mb-3">
+                  {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
+                </Text>
+              </Animated.View>
             ) : (
               <></>
             )}
 
             {soundLink ? (
-              <View style={tw`flex-row`}>
+              <Animated.View
+                entering={FadeIn}
+                exiting={FadeOut}
+                className="flex-row">
                 <Button
                   variant="ghost"
                   onPress={resetTrack}
@@ -168,7 +174,7 @@ const LyricsInfos = ({
                   onPress={removeTrack}
                   style="flex-1"
                 />
-              </View>
+              </Animated.View>
             ) : (
               <></>
             )}

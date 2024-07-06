@@ -208,16 +208,20 @@ const TypeWriter = ({
         </Text>
 
         {soundLink && duration ? (
-          <Text style="text-center">
-            {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
-          </Text>
+          <Animated.View entering={FadeIn} exiting={FadeOut}>
+            <Text style="text-center">
+              {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
+            </Text>
+          </Animated.View>
         ) : (
           <></>
         )}
 
         <View className="flex-1 flex-row" />
         {soundLink ? (
-          <View
+          <Animated.View
+            entering={FadeIn}
+            exiting={FadeOut}
             style={{gap: 42}}
             className="flex-row justify-center items-center">
             <Button
@@ -239,7 +243,7 @@ const TypeWriter = ({
               onPress={removeTrack}
               style=""
             />
-          </View>
+          </Animated.View>
         ) : (
           <></>
         )}

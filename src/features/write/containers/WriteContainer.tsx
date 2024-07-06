@@ -52,19 +52,6 @@ const WriteContainer = () => {
     }
   }, [soundLink]);
 
-  useEffect(() => {
-    if (soundLink && !isPlaying) {
-      (async () => {
-        try {
-          await initializeSound(soundLink);
-        } catch {
-          setSoundLink('');
-          display('error', 'Cannot use this instrumental..');
-        }
-      })();
-    }
-  }, [soundLink]);
-
   const renderWriteBySteps = () => {
     switch (currentStep) {
       case WriteStepsEnum.WriteASeize:
