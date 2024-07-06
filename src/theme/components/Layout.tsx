@@ -17,7 +17,7 @@ enum LayoutVariant {
 
 type Props = {
   variant: `${LayoutVariant}`;
-  children: React.ReactElement;
+  children: React.ReactElement | React.ReactElement[];
   image?: string | any;
   style?: string;
   top?: boolean;

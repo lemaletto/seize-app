@@ -65,15 +65,9 @@ const FeedScreen = () => {
   useLayoutEffect(() => {
     navigation.setOptions({
       title: '',
-      headerStyle: {
-        backgroundColor: '#0F1112',
-      },
-      header: () => {
-        return <FeedHeader />;
-      },
-      headerShadowVisible: false,
+      headerShown: false,
     });
-  });
+  }, [navigation]);
 
   const renderItem = ({item}: ListRenderItemInfo<GetFeedResponse>) => {
     if (!item) return <></>;
@@ -88,6 +82,8 @@ const FeedScreen = () => {
   const renderHeader = () => {
     return (
       <View>
+        <View className="h-24" />
+
         <View className="mb-4">
           <RecommendedProfileContainer />
         </View>
@@ -158,6 +154,7 @@ const FeedScreen = () => {
 
   return (
     <Layout variant="secondary" top={false}>
+      <FeedHeader />
       <FlatList
         className="pt-10"
         data={feedData?.getFeed || []}

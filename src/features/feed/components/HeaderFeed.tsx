@@ -5,28 +5,41 @@ import {Text, Icon, Button} from '../../../theme/components';
 import {useToast} from '../../../context';
 import LinearGradient from 'react-native-linear-gradient';
 import {useMe} from '../../../hooks';
-import {Fallback} from '../../../shared/components';
+import {CustomBlurView, Fallback} from '../../../shared/components';
 
 const FeedHeader = () => {
   const {display} = useToast();
 
   const {me, loading} = useMe();
   return (
-    <View
-      style={tw.style(
-        styles.shadow,
-        `bg-[#000] pt-14 pb-3 w-full items-center`,
-      )}>
+    <CustomBlurView
+      blurAmount={10}
+      style={{
+        position: 'absolute',
+        width: '100%',
+        height: '15%',
+        top: 0,
+        zIndex: 10,
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}>
       <LinearGradient
         start={{x: 0.5, y: 0}}
         locations={[0.3, 0.9]}
-        colors={['#282774', '#060611']}
-        style={tw`w-full h-30 bottom-0 absolute`}
+        colors={['#28277447', '#2f2f892c']}
+        style={tw`w-full h-full bottom-0 absolute`}
+      />
+      <LinearGradient
+        start={{x: 0.5, y: 0}}
+        locations={[0.3, 0.9]}
+        colors={['#01050741', '#000000']}
+        style={tw`w-full h-full bottom-0 absolute`}
       />
       <View
-        style={tw`w-11/12 mx-auto flex-row items-center gap-10 justify-between`}>
-        <View style={tw.style(`flex-row items-center flex-1 flex-1`)}>
-          <Fallback style="flex-1" loading={loading}>
+        style={{gap: 40}}
+        className="w-11/12 mx-auto flex-row items-center justify-between">
+        <View className="flex-row items-center">
+          <Fallback loading={loading}>
             <Text
               type="semiBold"
               style="text-4xl top-4 h-full"
@@ -35,7 +48,7 @@ const FeedHeader = () => {
             </Text>
           </Fallback>
         </View>
-        <View style={tw`flex-row items-end gap-4  justify-end`}>
+        <View style={{gap: 12}} className="flex-row items-end justify-end">
           {/* // todo - feature notif */}
           {/* <Button
             style="h-9 w-9 rounded-full"
@@ -51,7 +64,7 @@ const FeedHeader = () => {
           /> */}
         </View>
       </View>
-    </View>
+    </CustomBlurView>
   );
 };
 
