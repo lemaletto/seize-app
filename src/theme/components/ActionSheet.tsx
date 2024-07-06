@@ -30,10 +30,10 @@ const ActionSheetComponent = forwardRef(
     const renderBackdrop = useCallback(
       (props: BottomSheetBackdropProps) => (
         <BottomSheetBackdrop
-          {...props}
           pressBehavior="close"
           appearsOnIndex={0}
           disappearsOnIndex={-1}
+          {...props}
         />
       ),
       [],

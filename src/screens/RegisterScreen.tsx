@@ -25,6 +25,7 @@ import {GET_ME, SIGN_UP, getSystemLocale} from '../features/user';
 import {useAuthContext, useToast} from '../context';
 import {storeData} from '../services';
 import {imgs} from '../theme/image';
+import {validateEmail} from '../features/auth/utils';
 
 const RegisterScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
@@ -38,30 +39,24 @@ const RegisterScreen = () => {
   const {display} = useToast();
   const {setIsFirstTimeConnected, setIsLoggedIn} = useAuthContext();
 
-  const validateEmail = (email: string) => {
-    return String(email)
-      .toLowerCase()
-      .match(
-        /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
-      );
-  };
-
   const [getMe] = useLazyQuery<GetMeQuery, GetMeQueryVariables>(GET_ME);
-
-  const [inputError, setInputError] = useState(false);
 
   const [signUp, {loading}] = useMutation<
     SignUpMutation,
     SignUpMutationVariables
   >(SIGN_UP);
 
+  const canRegister =
+    validateEmail(credential.email) &&
+    credential.password.length > 5 &&
+    credential.artistName.length >= 3;
+
+  const [emailError, setEmailError] = useState<string>();
+  const [artistNameError, setArtistNameError] = useState<string>();
+  const [passwordError, setPasswordError] = useState<string>();
+
   const handleSignUp = async () => {
     const {email, artistName, password} = credential;
-
-    if (!email || !validateEmail(email) || !artistName || !password) {
-      setInputError(true);
-      return;
-    }
 
     try {
       const {data} = await signUp({
@@ -115,16 +110,10 @@ const RegisterScreen = () => {
     }));
   };
 
-  const onFocus = () => {
-    inputError && setInputError(false);
-  };
-
   const onChangeText = (
     text: string,
     name: keyof MutationSignUpArgs['signUpInput'],
   ) => {
-    inputError && setInputError(false);
-
     changeText(text, name);
   };
 
@@ -141,8 +130,16 @@ const RegisterScreen = () => {
               value={credential.email}
               title="Email"
               placeholder="je@gmail.fr"
-              onFocus={onFocus}
-              error={inputError}
+              keyboardType="email-address"
+              error={emailError}
+              onFocus={() => {
+                emailError && setEmailError(undefined);
+              }}
+              onBlur={() => {
+                if (!validateEmail(credential.email)) {
+                  setEmailError('invalid email');
+                }
+              }}
             />
             <Input
               onChangeText={t => onChangeText(t, 'artistName')}
@@ -150,8 +147,15 @@ const RegisterScreen = () => {
               title="Nom d'artiste"
               type="text"
               placeholder="sunly"
-              onFocus={onFocus}
-              error={inputError}
+              error={artistNameError}
+              onFocus={() => {
+                artistNameError && setArtistNameError(undefined);
+              }}
+              onBlur={() => {
+                if (credential.artistName.length < 3) {
+                  setArtistNameError('at least three characters');
+                }
+              }}
             />
             <Input
               onChangeText={t => onChangeText(t, 'password')}
@@ -159,15 +163,22 @@ const RegisterScreen = () => {
               title="Mot de passe"
               type="password"
               placeholder="******"
-              onFocus={onFocus}
-              error={inputError}
+              error={passwordError}
+              onFocus={() => {
+                passwordError && setPasswordError(undefined);
+              }}
+              onBlur={() => {
+                if (credential.password.length < 6) {
+                  setPasswordError('at least six characters');
+                }
+              }}
             />
             <Button
               loading={loading}
               variant="outlined"
               text="Créer un compte"
               onPress={handleSignUp}
-              style={`w-8/12 mx-auto mt-4 h-10`}
+              disabled={!canRegister}
             />
           </View>
           <View style={tw`mt-7`}>

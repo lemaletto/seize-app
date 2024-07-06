@@ -87,7 +87,7 @@ const Button = ({
       case 'secondary':
         return 'text-black';
       case 'outlined':
-        return 'border border-white';
+        return disabled ? 'border border-gray-400' : 'border border-white';
       case 'primary':
       default:
         return '';

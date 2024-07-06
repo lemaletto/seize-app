@@ -33,7 +33,6 @@ const FallbackImage = ({
   return (
     <>
       <MotiImage
-        {...props}
         key={key}
         onLoadStart={() => {
           setLoading(true);
@@ -62,6 +61,7 @@ const FallbackImage = ({
           type: 'timing',
           duration: 200,
         }}
+        {...props}
       />
       {loading && <Skeleton style={` ${style ? style : ''}`} />}
     </>

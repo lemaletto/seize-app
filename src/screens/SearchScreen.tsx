@@ -1,10 +1,9 @@
-import React, {Fragment, useEffect, useRef} from 'react';
+import React, {useEffect, useRef} from 'react';
 import {View, ScrollView} from 'react-native';
 import {useLazyQuery} from '@apollo/client';
 import {Layout, Text, Input, Gutter, Skeleton} from '../theme/components';
 import {useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
-import tw from 'twrnc';
 import {RootNavigationProp} from '../types';
 import {SEARCH, SearchLyrics, SearchUser} from '../features/search';
 import {Lyrics, SearchQuery, SearchQueryVariables, User} from '../generated';
@@ -138,7 +137,7 @@ const SearchScreen = () => {
   const renderHeader = () => {
     if (loading) {
       return (
-        <View style={tw`mb-3`}>
+        <View className="mb-3">
           <Skeleton width="80%" height={30} />
         </View>
       );
@@ -193,7 +192,7 @@ const SearchScreen = () => {
     <Layout variant="secondary">
       <View>
         <Gutter>
-          <View style={tw.style('mb-3')}>
+          <View className="mb-3">
             <Text style="mb-5 text-2xl text-center" type="bold">
               Search
             </Text>
@@ -207,7 +206,7 @@ const SearchScreen = () => {
           </View>
           <ScrollView showsVerticalScrollIndicator={false}>
             {renderHeader()}
-            <View style={tw`gap-5`}>{renderResult()}</View>
+            <View style={{gap: 20}}>{renderResult()}</View>
             <View className="h-24" />
           </ScrollView>
         </Gutter>

@@ -16,7 +16,7 @@ type Props = {
   variant?: `${InputVariant}`;
   disabled?: boolean;
   className?: string;
-  error?: boolean;
+  error?: string;
 } & Omit<TextInputProps, 'className'>;
 
 const Input = React.forwardRef<any, Props>(
@@ -88,6 +88,7 @@ const Input = React.forwardRef<any, Props>(
             style={{fontFamily: 'Montserrat', fontWeight: getFontWeight()}}
             {...props}
           />
+          {error ? <Text style="text-red-400 mt-1">{error}</Text> : <></>}
           {type === 'password' && (
             <View className="absolute h-full right-3 items-center justify-center">
               <TouchableOpacity

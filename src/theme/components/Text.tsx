@@ -86,9 +86,9 @@ const Text = ({
   };
   return (
     <RnText
-      {...props}
       style={tw.style(getStyle(), `text-white ${style ? style : ''}`)}
-      onPress={onPress}>
+      onPress={onPress}
+      {...props}>
       {children}
     </RnText>
   );

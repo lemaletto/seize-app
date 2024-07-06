@@ -7,7 +7,6 @@ import {
   HideKeyboard,
   Gutter,
 } from '../theme/components';
-import {COLORFUL_IMG} from '../theme/constant';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../types';
 import {useEffect, useState} from 'react';
@@ -115,8 +114,6 @@ const LoginScreen = () => {
               title="Email / Nom d'artiste"
               type="text"
               placeholder="sunly"
-              onFocus={onFocus}
-              error={inputError}
             />
             <Input
               textContentType="oneTimeCode"
@@ -126,7 +123,6 @@ const LoginScreen = () => {
               type="password"
               placeholder="*******"
               onFocus={onFocus}
-              error={inputError}
               blurOnSubmit
             />
             <Button
