@@ -1,4 +1,10 @@
-import {View, ListRenderItemInfo, RefreshControl} from 'react-native';
+import {useCallback, useEffect, useLayoutEffect, useState} from 'react';
+import {
+  View,
+  ListRenderItemInfo,
+  RefreshControl,
+  Text as RNText,
+} from 'react-native';
 // todo - use FlashList instead
 import {FlatList} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
@@ -18,13 +24,17 @@ import {
   RecommendedProfileContainer,
 } from '../features/feed';
 import {imgs} from '../theme/image';
-import {useCallback, useEffect, useLayoutEffect, useState} from 'react';
+import Animated, {
+  useAnimatedScrollHandler,
+  useSharedValue,
+} from 'react-native-reanimated';
 
 const FeedScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
 
   const [preventFetch, setPreventFetch] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const scrollY = useSharedValue(0);
 
   const [getFeed, {data: feedData, loading: feedLoading, fetchMore}] =
     useLazyQuery<GetFeedQuery, GetFeedQueryVariables>(GET_FEED, {
@@ -62,6 +72,12 @@ const FeedScreen = () => {
     })();
   }, []);
 
+  const onScroll = useAnimatedScrollHandler({
+    onScroll: (e: {contentOffset: {y: number}}) => {
+      scrollY.value = e.contentOffset.y;
+    },
+  });
+
   useLayoutEffect(() => {
     navigation.setOptions({
       title: '',
@@ -69,11 +85,11 @@ const FeedScreen = () => {
         backgroundColor: '#0F1112',
       },
       header: () => {
-        return <FeedHeader />;
+        return <FeedHeader scrollY={scrollY} />;
       },
       headerShadowVisible: false,
     });
-  });
+  }, [navigation]);
 
   const renderItem = ({item}: ListRenderItemInfo<GetFeedResponse>) => {
     if (!item) return <></>;
@@ -158,7 +174,8 @@ const FeedScreen = () => {
 
   return (
     <Layout variant="secondary" top={false}>
-      <FlatList
+      <Animated.FlatList
+        onScroll={onScroll}
         className="pt-10"
         data={feedData?.getFeed || []}
         showsVerticalScrollIndicator={false}

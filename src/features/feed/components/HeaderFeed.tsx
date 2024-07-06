@@ -1,14 +1,43 @@
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import tw from 'twrnc';
-import {Text, Icon, Button} from '../../../theme/components';
 import {useToast} from '../../../context';
 import LinearGradient from 'react-native-linear-gradient';
 import {useMe} from '../../../hooks';
 import {Fallback} from '../../../shared/components';
+import Animated, {
+  Extrapolation,
+  interpolate,
+  SharedValue,
+  useAnimatedStyle,
+} from 'react-native-reanimated';
 
-const FeedHeader = () => {
+type Props = {
+  scrollY: SharedValue<number>;
+};
+const FeedHeader = ({scrollY}: Props) => {
   const {display} = useToast();
+
+  const textStyles = useAnimatedStyle(() => {
+    return {
+      color: 'white',
+      fontFamily: 'Montserrat',
+      fontWeight: '600',
+      fontSize: interpolate(
+        scrollY.value,
+        [0, 200],
+        [30, 20],
+        Extrapolation.CLAMP,
+      ),
+      alignSelf: 'center',
+      marginTop: interpolate(
+        scrollY.value,
+        [0, 100, 200],
+        [20, 10, 5],
+        Extrapolation.CLAMP,
+      ),
+    };
+  });
 
   const {me, loading} = useMe();
   return (
@@ -27,12 +56,9 @@ const FeedHeader = () => {
         style={tw`w-11/12 mx-auto flex-row items-center gap-10 justify-between`}>
         <View style={tw.style(`flex-row items-center flex-1 flex-1`)}>
           <Fallback style="flex-1" loading={loading}>
-            <Text
-              type="semiBold"
-              style="text-4xl top-4 h-full"
-              numberOfLines={1}>
+            <Animated.Text style={textStyles} numberOfLines={1}>
               {me.artistName}
-            </Text>
+            </Animated.Text>
           </Fallback>
         </View>
         <View style={tw`flex-row items-end gap-4  justify-end`}>
