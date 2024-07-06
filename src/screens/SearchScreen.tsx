@@ -1,14 +1,7 @@
-import React, {useEffect, useRef} from 'react';
-import {ScrollView, View} from 'react-native';
+import React, {Fragment, useEffect, useRef} from 'react';
+import {View, ScrollView} from 'react-native';
 import {useLazyQuery} from '@apollo/client';
-import {
-  Layout,
-  Text,
-  Input,
-  Gutter,
-  HideKeyboard,
-  Skeleton,
-} from '../theme/components';
+import {Layout, Text, Input, Gutter, Skeleton} from '../theme/components';
 import {useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
@@ -48,6 +41,7 @@ const SearchScreen = () => {
 
   const changeText = (text: string) => {
     if (text.length === 0) {
+      setLoading(false);
       setSearchText('');
       clearTimeout(timeoutRef.current);
       resetSearch();
@@ -112,11 +106,6 @@ const SearchScreen = () => {
     (async () => {
       if (canSearch) {
         setCanSearch(false);
-        if (searchText.length === 0) {
-          resetSearch();
-          setLoading(false);
-          return;
-        }
         const {data} = await search({
           variables: {
             term: searchText.trim(),
@@ -202,30 +191,27 @@ const SearchScreen = () => {
 
   return (
     <Layout variant="secondary">
-      <HideKeyboard>
-        <View style={tw` mb-[${bottom}]px`}>
-          <Gutter>
-            <View style={tw.style('mb-3')}>
-              <Text style="mb-5 text-2xl text-center" type="bold">
-                Search
-              </Text>
-              <Input
-                title="What are you looking for ?"
-                type="text"
-                placeholder="search for lyrics, artist,.."
-                onChangeText={changeText}
-                value={searchText}
-              />
-            </View>
-            <ScrollView
-              showsVerticalScrollIndicator={false}
-              scrollEventThrottle={100}>
-              {renderHeader()}
-              <View style={tw`gap-5`}>{renderResult()}</View>
-            </ScrollView>
-          </Gutter>
-        </View>
-      </HideKeyboard>
+      <View>
+        <Gutter>
+          <View style={tw.style('mb-3')}>
+            <Text style="mb-5 text-2xl text-center" type="bold">
+              Search
+            </Text>
+            <Input
+              title="What are you looking for ?"
+              type="text"
+              placeholder="search for lyrics, artist,.."
+              onChangeText={changeText}
+              value={searchText}
+            />
+          </View>
+          <ScrollView showsVerticalScrollIndicator={false}>
+            {renderHeader()}
+            <View style={tw`gap-5`}>{renderResult()}</View>
+            <View className="h-24" />
+          </ScrollView>
+        </Gutter>
+      </View>
     </Layout>
   );
 };
