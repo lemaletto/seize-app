@@ -16,9 +16,9 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
       style={{
         position: 'absolute',
         bottom: 0,
-        left: '5%',
-        width: '90%',
-        backgroundColor: '#21111177',
+        left: '2.5%',
+        width: '95%',
+        backgroundColor: '#00000077',
         marginHorizontal: 'auto',
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
