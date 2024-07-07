@@ -1,4 +1,4 @@
-import {View, ListRenderItemInfo, Linking, SafeAreaView} from 'react-native';
+import {View, ListRenderItemInfo, Linking} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
 import {useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
@@ -11,7 +11,6 @@ import {
   Avatar,
   Loader,
 } from '../theme/components';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {LyricsPreview} from '../features/feed/components';
 import {useLazyQuery} from '@apollo/client';
 import {
@@ -28,7 +27,6 @@ import {useMe} from '../hooks';
 import {GET_PROFILE_BY_USER_ID} from '../features/user';
 
 const ProfileScreen = () => {
-  const {top: topInset} = useSafeAreaInsets();
   const navigation = useNavigation<RootNavigationProp>();
   const [preventFetch, setPreventFetch] = useState(false);
 
