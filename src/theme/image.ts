@@ -5,4 +5,5 @@ export const imgs = {
   nono: require('../../assets/imgs/NONO.jpg'),
   boite: require('../../assets/imgs/TEBOI.jpg'),
   melo: require('../../assets/imgs/MELO.jpg'),
+  logo: require('../../assets/imgs/LOGO.png'),
 };

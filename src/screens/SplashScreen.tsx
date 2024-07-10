@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {useLazyQuery} from '@apollo/client';
-import {View, SafeAreaView} from 'react-native';
+import {View, SafeAreaView, Image} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Animated from 'react-native-reanimated';
 import tw from 'twrnc';
@@ -14,6 +14,7 @@ import {useSplashScreen} from '../features/splashScreen';
 import VersionGuard from './VersionGuard';
 import DeviceInfo from 'react-native-device-info';
 import {CustomBlurView} from '../shared/components';
+import {imgs} from '../theme/image';
 
 const SplashScreen = () => {
   const {setIsLoggedIn, logout} = useAuthContext();
@@ -85,12 +86,10 @@ const SplashScreen = () => {
 
   return (
     <>
-      <SafeAreaView style={tw`flex-1 w-full h-full bg-[#060815] items-center`}>
+      <SafeAreaView style={tw`flex-1 w-full h-full bg-[#030A1F] items-center`}>
         <View style={tw`mt-auto items-center justify-center gap-6`}>
           <Animated.View style={[titleAnimatedStyle]}>
-            <Text type="semiBold" style="text-[40px]">
-              Seize
-            </Text>
+            <Image source={imgs.logo} style={{height: 110, width: 200}} />
           </Animated.View>
           <Animated.View style={[buttonAnimatedStyle, tw`overflow-hidden`]}>
             <Animated.View
