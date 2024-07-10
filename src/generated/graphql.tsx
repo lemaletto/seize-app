@@ -47,6 +47,7 @@ export type CreateLyricsInput = {
   picture: Scalars['String']['input'];
   soundtrack?: InputMaybe<Scalars['String']['input']>;
   soundtrackId?: InputMaybe<Scalars['String']['input']>;
+  soundtrackName?: InputMaybe<Scalars['String']['input']>;
   text: Array<InputMaybe<TextInput>>;
   title: Scalars['String']['input'];
 };

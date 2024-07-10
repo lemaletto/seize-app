@@ -77,6 +77,10 @@ const TypeWriter = ({
         type: [DocumentPicker.types.audio],
       });
       if (response[0] && response[0].uri) {
+        setCurrentLyricsInput(
+          'soundtrackName',
+          response[0].name?.toString() || '',
+        );
         setSoundLink(response[0].uri);
       }
     } catch (err: any) {
