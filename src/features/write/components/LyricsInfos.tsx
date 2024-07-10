@@ -105,6 +105,7 @@ const LyricsInfos = ({
               index: text.index,
               line: text.line,
             })),
+            soundtrackId: lyricsInput.soundtrackId,
           },
         },
       });

@@ -1058,7 +1058,7 @@
             "deprecationReason": null
           },
           {
-            "name": "soundtrack",
+            "name": "soundtrackId",
             "description": null,
             "args": [],
             "type": {
@@ -2300,7 +2300,7 @@
             "description": null,
             "args": [
               {
-                "name": "soundtrackId",
+                "name": "id",
                 "description": null,
                 "type": {
                   "kind": "NON_NULL",

@@ -8,7 +8,7 @@ export type RootStackParamList = {
   EditorScreen: undefined;
   HomeScreen: undefined;
   WriteScreen: {
-    soundtrackUrl?: string;
+    soundtrackId?: string;
   };
 
   //* Login Section

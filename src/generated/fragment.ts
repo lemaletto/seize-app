@@ -32,7 +32,7 @@ const LyricsFragment = gql`
     categories
     score
     viewedCount
-    soundtrack
+    soundtrackId
     hashtags
     locale
     restricted

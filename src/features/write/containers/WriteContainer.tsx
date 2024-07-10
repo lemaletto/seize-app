@@ -11,9 +11,16 @@ import {useSound} from '../../../hooks';
 import {useRoute} from '@react-navigation/native';
 import {RootParamProp} from '../../../types';
 import {IS_IOS} from '../../../config/constants';
+import {client} from '../../../services';
+import {
+  GetSoundtrackQuery,
+  GetSoundtrackQueryVariables,
+} from '../../../generated';
+import {GET_SOUNDTRACK} from '../../soundtrack/queries';
 
 const WriteContainer = () => {
-  const {currentStep, lyricsInput} = useTypeWriterContext();
+  const {currentStep, lyricsInput, setCurrentLyricsInput} =
+    useTypeWriterContext();
   const {display} = useToast();
   const [soundLink, setSoundLink] = useState('');
   const route = useRoute<RootParamProp>();
@@ -28,10 +35,27 @@ const WriteContainer = () => {
   } = useSound({title: lyricsInput.title, setSoundLink});
 
   useEffect(() => {
-    if (route.params?.soundtrackUrl) {
-      setSoundLink(route.params.soundtrackUrl);
-    }
-  }, [route.params?.soundtrackUrl]);
+    (async () => {
+      if (route.params?.soundtrackId) {
+        setCurrentLyricsInput('soundtrackId', route.params.soundtrackId);
+        const {data} = await client.query<
+          GetSoundtrackQuery,
+          GetSoundtrackQueryVariables
+        >({
+          query: GET_SOUNDTRACK,
+          variables: {
+            id: route.params.soundtrackId,
+          },
+        });
+
+        const soundlinkUrl = data.getSoundtrack?.url;
+        if (!soundlinkUrl) {
+          return display('error', 'This soundtrack cannot be used');
+        }
+        setSoundLink(soundlinkUrl);
+      }
+    })();
+  }, [route.params?.soundtrackId]);
 
   useEffect(() => {
     if (lyricsInput.soundtrack) {

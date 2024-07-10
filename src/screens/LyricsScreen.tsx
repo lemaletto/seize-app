@@ -18,6 +18,8 @@ import {GET_LYRICS_BY_ID, INCREASE_VIEW_COUNT} from '../features/lyrics';
 import {
   GetLyricsQuery,
   GetLyricsQueryVariables,
+  GetSoundtrackQuery,
+  GetSoundtrackQueryVariables,
   IncreaseViewCountMutation,
   IncreaseViewCountMutationVariables,
   Lyrics,
@@ -26,6 +28,8 @@ import {
 import {useToast} from '../context';
 import {useMe, useSound} from '../hooks';
 import {CustomBlurView} from '../shared/components';
+import {client} from '../services';
+import {GET_SOUNDTRACK} from '../features/soundtrack/queries';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
@@ -108,7 +112,7 @@ const LyricsScreen = () => {
               {
                 name: 'WriteScreen',
                 params: {
-                  soundtrackUrl: lyrics?.soundtrack,
+                  soundtrackId: lyrics?.soundtrackId,
                 },
               },
             ],
@@ -162,13 +166,30 @@ const LyricsScreen = () => {
   };
 
   useEffect(() => {
-    const soundtrack = lyrics?.soundtrack;
-    if (soundtrack && !lyrics.restricted && !restrictedUiDisplayed) {
+    const soundtrackId = lyrics?.soundtrackId;
+    if (soundtrackId) {
+      if (lyrics.restricted && !restrictedUiDisplayed) {
+        return;
+      }
       (async () => {
-        await initializeSound(soundtrack);
+        const {data} = await client.query<
+          GetSoundtrackQuery,
+          GetSoundtrackQueryVariables
+        >({
+          query: GET_SOUNDTRACK,
+          variables: {
+            id: soundtrackId,
+          },
+        });
+
+        const soundlinkUrl = data.getSoundtrack?.url;
+        if (!soundlinkUrl) {
+          return display('error', 'This soundtrack cannot be used');
+        }
+        await initializeSound(soundlinkUrl);
       })();
     }
-  }, [lyrics?.soundtrack, lyrics?.restricted, restrictedUiDisplayed]);
+  }, [lyrics?.soundtrackId, lyrics?.restricted, restrictedUiDisplayed]);
 
   return (
     <View>
@@ -202,7 +223,7 @@ const LyricsScreen = () => {
       <ScrollView style={tw`h-full`}>
         <View style={{paddingTop: topInset}} className={`w-11/12 mx-auto`}>
           <LyricsHeader
-            soundtrack={lyrics?.soundtrack}
+            soundtrack={lyrics?.soundtrackId}
             restricted={lyrics?.restricted}
             hasLiked={lyrics?.likes.includes(me.id || '') || false}
             onBackPress={goBack}
@@ -216,7 +237,7 @@ const LyricsScreen = () => {
                 {user?.artistName || ''}
               </Text>
 
-              {lyrics?.soundtrack && duration ? (
+              {lyrics?.soundtrackId && duration ? (
                 <Animated.View entering={FadeIn} exiting={FadeOut}>
                   <Text style="text-center">
                     {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
@@ -226,7 +247,7 @@ const LyricsScreen = () => {
                 <></>
               )}
 
-              {lyrics?.soundtrack != null && (
+              {lyrics?.soundtrackId != null && (
                 <Animated.View
                   entering={FadeIn}
                   exiting={FadeOut}

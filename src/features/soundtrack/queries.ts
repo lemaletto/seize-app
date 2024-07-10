@@ -11,8 +11,8 @@ const ADD_SOUNDTRACK = gql`
 `;
 
 const GET_SOUNDTRACK = gql`
-  query GetSoundtrack($soundtrackId: String!) {
-    getSoundtrack(soundtrackId: $soundtrackId) {
+  query GetSoundtrack($id: String!) {
+    getSoundtrack(id: $id) {
       userId
       id
       url
