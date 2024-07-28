@@ -1,6 +1,14 @@
 import React, {useEffect, useState} from 'react';
 import {Image} from 'react-native-compressor';
-import {Gutter, Input, Layout, Text, Button, Avatar} from '../theme/components';
+import {
+  Gutter,
+  Input,
+  Layout,
+  Text,
+  Button,
+  Avatar,
+  Skeleton,
+} from '../theme/components';
 import {
   ScrollView,
   View,
@@ -52,7 +60,7 @@ const SettingsScreen = () => {
   >(UPDATE_USER);
 
   const [deleteUser] = useMutation<DeleteUserMutation>(DELETE_USER);
-
+  const [updatePhotoLoading, setUpdatePhotoLoading] = useState(false);
   const {display} = useToast();
 
   const save = async () => {
@@ -130,8 +138,9 @@ const SettingsScreen = () => {
     try {
       const imageUrl = await getImageFromGallery();
       if (!imageUrl) {
-        throw new Error();
+        return;
       }
+      setUpdatePhotoLoading(true);
       const compressedImage = await Image.compress(imageUrl);
 
       const url = await uploadImageFromURI(compressedImage, me.id);
@@ -147,6 +156,8 @@ const SettingsScreen = () => {
         'Your picture cannot be uploaded...',
         'Please try another one',
       );
+    } finally {
+      setUpdatePhotoLoading(false);
     }
   };
 
@@ -185,11 +196,17 @@ const SettingsScreen = () => {
             </View>
             <View style={tw`items-center mb-4`}>
               <TouchableOpacity onPress={updatePP}>
-                <Avatar
-                  picture={me.picture}
-                  artistName={me.artistName}
-                  size={30}
-                />
+                {updatePhotoLoading ? (
+                  <View className="h-28 w-28 overflow-hidden rounded-full">
+                    <Skeleton />
+                  </View>
+                ) : (
+                  <Avatar
+                    picture={me.picture}
+                    artistName={me.artistName}
+                    size={30}
+                  />
+                )}
               </TouchableOpacity>
             </View>
             <View style={tw`gap-4`}>

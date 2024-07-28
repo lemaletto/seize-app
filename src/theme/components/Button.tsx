@@ -69,7 +69,7 @@ const Button = ({
       case 'outlined':
         return ['transparent', 'transparent'];
       case 'info':
-        return ['#3452af', '#455abb'];
+        return ['#3453af6e', '#b9c6fd88'];
       case 'primary':
       default:
         return ['#615eff2c', '#615eff71'];
