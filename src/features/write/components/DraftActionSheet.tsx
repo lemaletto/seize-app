@@ -18,7 +18,7 @@ type Props = {
   onSelectDraft: (item: Draft) => void;
 };
 
-const DraftActionSheet = ({onSelectDraft}: Props) => {
+export const DraftActionSheet = ({onSelectDraft}: Props) => {
   const {me} = useMe();
   const {display} = useToast();
   const [drafts, setDrafts] = useState<Draft[]>(me.drafts || []);
@@ -104,5 +104,3 @@ const DraftActionSheet = ({onSelectDraft}: Props) => {
     </View>
   );
 };
-
-export default DraftActionSheet;

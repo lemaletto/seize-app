@@ -14,7 +14,7 @@ import {
 } from '../../../generated';
 import {useTypeWriterContext} from '../contexts';
 import {useMe} from '../../../hooks';
-import {useActionSheet, useToast} from '../../../context';
+import {useActionSheet, useSound, useToast} from '../../../context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useMutation} from '@apollo/client';
 import {CREATE_LYRICS} from '../../lyrics';
@@ -24,21 +24,9 @@ import {BottomSheetModal} from '@gorhom/bottom-sheet';
 
 type Props = {
   soundLink: string;
-  duration: number;
-  isPlaying: boolean;
-  playPause: () => Promise<void>;
-  resetTrack: () => Promise<void>;
-  removeTrack: () => Promise<void>;
 };
 
-const LyricsInfos = ({
-  duration,
-  soundLink,
-  isPlaying,
-  playPause,
-  removeTrack,
-  resetTrack,
-}: Props) => {
+const LyricsInfos = ({soundLink}: Props) => {
   const {lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
   const [hashtags, setHashtags] = useState([...(lyricsInput.hashtags || '')]);
@@ -51,6 +39,8 @@ const LyricsInfos = ({
     CreateLyricsMutation,
     CreateLyricsMutationVariables
   >(CREATE_LYRICS);
+
+  const {duration, isPlaying, removeTrack, resetTrack, playPause} = useSound();
 
   const {showActionSheet} = useActionSheet();
   const aboutLyricsActionSheet = useRef<BottomSheetModal>(null);

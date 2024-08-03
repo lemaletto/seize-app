@@ -59,6 +59,7 @@ const LyricsScreen = () => {
   const {
     isPlaying,
     duration,
+    position,
     initializeSound,
     playPause,
     removeTrack,
@@ -82,6 +83,14 @@ const LyricsScreen = () => {
     }
     navigation.goBack();
     return true;
+  };
+
+  const format = (seconds: number) => {
+    let mins = (seconds / 60).toString().padStart(2, '0');
+
+    const minFormat = mins.split('.') ? mins.split('.')[0] : '1';
+    let secs = (Math.trunc(seconds) % 60).toString().padStart(2, '0');
+    return `${minFormat}:${secs}`;
   };
 
   const handleMeaning = (lineIndex: number) => {
@@ -240,7 +249,7 @@ const LyricsScreen = () => {
               {lyrics?.soundtrackId && duration ? (
                 <Animated.View entering={FadeIn} exiting={FadeOut}>
                   <Text style="text-center">
-                    {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
+                    {format(position)} / {format(duration)}
                   </Text>
                 </Animated.View>
               ) : (

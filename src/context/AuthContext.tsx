@@ -24,7 +24,7 @@ const AuthContext = createContext<ContextProps>({
   logout: async () => {},
 });
 
-const AuthContextProvider = ({children}: {children: ReactNode}) => {
+export const AuthContextProvider = ({children}: {children: ReactNode}) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isFirstTimeConnected, setIsFirstTimeConnected] = useState(false);
 
@@ -47,7 +47,5 @@ const AuthContextProvider = ({children}: {children: ReactNode}) => {
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
-
-export default AuthContextProvider;
 
 export const useAuthContext = () => useContext(AuthContext);

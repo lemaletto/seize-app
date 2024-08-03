@@ -6,9 +6,8 @@ import {useTypeWriterContext} from '../contexts/TypeWriterContext';
 import {Dimensions, KeyboardAvoidingView, View} from 'react-native';
 import {MotiImage, MotiView} from 'moti';
 import tw from 'twrnc';
-import {useToast} from '../../../context';
-import {useSound} from '../../../hooks';
-import {useRoute} from '@react-navigation/native';
+import {useToast, useSound} from '../../../context';
+import {useIsFocused, useRoute} from '@react-navigation/native';
 import {RootParamProp} from '../../../types';
 import {IS_IOS} from '../../../config/constants';
 import {client} from '../../../services';
@@ -17,22 +16,18 @@ import {
   GetSoundtrackQueryVariables,
 } from '../../../generated';
 import {GET_SOUNDTRACK} from '../../soundtrack/queries';
+import {useMe} from '../../../hooks';
 
 const WriteContainer = () => {
-  const {currentStep, lyricsInput, setCurrentLyricsInput} =
+  const {currentStep, lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
   const {display} = useToast();
   const [soundLink, setSoundLink] = useState('');
   const route = useRoute<RootParamProp>();
+  const {me} = useMe();
 
-  const {
-    isPlaying,
-    duration,
-    initializeSound,
-    playPause,
-    resetTrack,
-    removeTrack,
-  } = useSound({title: lyricsInput.title, setSoundLink});
+  const {isPlaying, initializeSound, removeTrack} = useSound();
+  const isScreenFocused = useIsFocused();
 
   useEffect(() => {
     (async () => {
@@ -67,7 +62,11 @@ const WriteContainer = () => {
     if (soundLink && !isPlaying) {
       (async () => {
         try {
-          await initializeSound(soundLink);
+          await initializeSound(soundLink, {
+            artistName: me.artistName,
+            picture: me.picture,
+            title: lyricsInput.title,
+          });
         } catch (err) {
           console.error(err);
           setSoundLink('');
@@ -77,33 +76,30 @@ const WriteContainer = () => {
     }
   }, [soundLink]);
 
+  useEffect(() => {
+    (async () => {
+      if (!isScreenFocused) {
+        await removeTrack();
+        setSoundLink('');
+        if (currentStep === WriteStepsEnum.SelectInfos) {
+          previousStep();
+        }
+      }
+    })();
+  }, [isScreenFocused]);
+
   const renderWriteBySteps = () => {
     switch (currentStep) {
       case WriteStepsEnum.WriteASeize:
         return (
           <MotiView entering={FadeIn} exiting={FadeOut}>
-            <TypeWriter
-              soundLink={soundLink}
-              setSoundLink={setSoundLink}
-              duration={duration}
-              isPlaying={isPlaying}
-              playPause={playPause}
-              removeTrack={removeTrack}
-              resetTrack={resetTrack}
-            />
+            <TypeWriter soundLink={soundLink} setSoundLink={setSoundLink} />
           </MotiView>
         );
       case WriteStepsEnum.SelectInfos:
         return (
           <MotiView entering={FadeIn} exiting={FadeOut}>
-            <LyricsInfos
-              soundLink={soundLink}
-              duration={duration}
-              isPlaying={isPlaying}
-              playPause={playPause}
-              removeTrack={removeTrack}
-              resetTrack={resetTrack}
-            />
+            <LyricsInfos soundLink={soundLink} />
           </MotiView>
         );
       default:

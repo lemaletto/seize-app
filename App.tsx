@@ -9,6 +9,7 @@ import {
   AuthContextProvider,
   ToastContextProvider,
   ActionSheetProvider,
+  SoundProvider,
 } from './src/context';
 import 'react-native-gesture-handler';
 import 'react-native-reanimated';
@@ -18,15 +19,17 @@ const App = () => {
     <GestureHandlerRootView style={{flex: 1}}>
       <ApolloProvider client={client}>
         <SafeAreaProvider>
-          <BottomSheetModalProvider>
-            <ActionSheetProvider>
-              <ToastContextProvider>
-                <AuthContextProvider>
-                  <MainRoutes />
-                </AuthContextProvider>
-              </ToastContextProvider>
-            </ActionSheetProvider>
-          </BottomSheetModalProvider>
+          <SoundProvider>
+            <BottomSheetModalProvider>
+              <ActionSheetProvider>
+                <ToastContextProvider>
+                  <AuthContextProvider>
+                    <MainRoutes />
+                  </AuthContextProvider>
+                </ToastContextProvider>
+              </ActionSheetProvider>
+            </BottomSheetModalProvider>
+          </SoundProvider>
         </SafeAreaProvider>
       </ApolloProvider>
     </GestureHandlerRootView>

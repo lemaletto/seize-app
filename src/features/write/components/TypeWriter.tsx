@@ -13,7 +13,7 @@ import {
   Gutter,
   HideKeyboard,
 } from '../../../theme/components';
-import {useActionSheet, useToast} from '../../../context';
+import {useActionSheet, useSound, useToast} from '../../../context';
 import WriteMachineActionSheet, {
   ActionSelectionType,
 } from './WriteMachineActionSheet';
@@ -23,26 +23,14 @@ import {generateRandomImage, getImageFromGallery} from '../utils';
 import {useMe} from '../../../hooks';
 import {CreateLyricsInput, Draft} from '../../../generated';
 import {BottomSheetModal} from '@gorhom/bottom-sheet';
-import DraftActionSheet from './DraftActionSheet';
+import {DraftActionSheet} from './DraftActionSheet';
+import {SoundtrackActionSheet} from './SoundtrackActionSheet';
 
 type Props = {
   soundLink: string;
   setSoundLink: Dispatch<SetStateAction<string>>;
-  isPlaying: boolean;
-  duration: number;
-  playPause: () => Promise<void>;
-  resetTrack: () => Promise<void>;
-  removeTrack: () => Promise<void>;
 };
-const TypeWriter = ({
-  soundLink,
-  setSoundLink,
-  duration,
-  isPlaying,
-  playPause,
-  removeTrack,
-  resetTrack,
-}: Props) => {
+const TypeWriter = ({soundLink, setSoundLink}: Props) => {
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
     useTypeWriterContext();
   const {
@@ -55,6 +43,9 @@ const TypeWriter = ({
     refs,
   } = useTypeWriter({lyricsInputText: lyricsInput.text});
 
+  const {duration, position, isPlaying, resetTrack, playPause, removeTrack} =
+    useSound();
+
   const {addDraftLoading, saveOrUpdateDraft, updateDraftLoading} = useDraft({
     lyricsInput,
     setCurrentLyricsInput,
@@ -66,6 +57,7 @@ const TypeWriter = ({
 
   const ctaActionSheetRef = useRef<BottomSheetModal>(null);
   const draftActionSheetRef = useRef<BottomSheetModal>(null);
+  const soundtrackActionSheetRef = useRef<BottomSheetModal>(null);
   const {showActionSheet, hideActionSheet} = useActionSheet();
 
   const {bottom: bottomInset, top: topInset} = useSafeAreaInsets();
@@ -153,6 +145,22 @@ const TypeWriter = ({
     );
   };
 
+  const onSelectSoundtrack = (url: string) => {
+    setSoundLink(url);
+    hideActionSheet();
+  };
+
+  const openSoundtrackActionSheet = () => {
+    showActionSheet(
+      soundtrackActionSheetRef.current,
+      <SoundtrackActionSheet
+        onOpenMusicDocument={handleDocumentSelection}
+        onSelectSoundtrack={onSelectSoundtrack}
+        lyricsInput={lyricsInput}
+      />,
+    );
+  };
+
   const getSavedDisabledState = () => {
     return (
       !!!lyricsInput.title ||
@@ -167,19 +175,28 @@ const TypeWriter = ({
     await saveOrUpdateDraft(!!lyricsInput.id);
   };
 
-  const handleMusic = () => {
-    handleDocumentSelection();
+  const format = (seconds: number) => {
+    let mins = (seconds / 60).toString().padStart(2, '0');
+
+    const minFormat = mins.split('.') ? mins.split('.')[0] : '1';
+    let secs = (Math.trunc(seconds) % 60).toString().padStart(2, '0');
+    return `${minFormat}:${secs}`;
+  };
+
+  const handleRemoveTrack = async () => {
+    await removeTrack();
+    setSoundLink('');
   };
 
   const renderHeader = () => {
     return (
-      <View style={{marginTop: 0}} className="gap-3">
+      <View style={{marginTop: 0, gap: 12}}>
         <View style={{gap: 16}} className="flex-row justify-end items-center">
           <Button
             disabled={addDraftLoading || updateDraftLoading}
             iconSize={15}
             variant="info"
-            onPress={handleMusic}
+            onPress={openSoundtrackActionSheet}
             icon="musicalNote"
           />
           <Button
@@ -205,7 +222,7 @@ const TypeWriter = ({
           />
         </View>
         <View>
-          <Text type="semiBold" style="text-2xl flex-1 text-center">
+          <Text type="semiBold" style="text-2xl text-center">
             {me.artistName}
           </Text>
         </View>
@@ -213,7 +230,7 @@ const TypeWriter = ({
         {soundLink && duration ? (
           <Animated.View entering={FadeIn} exiting={FadeOut}>
             <Text style="text-center">
-              {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
+              {format(position)} / {format(duration)}
             </Text>
           </Animated.View>
         ) : (
@@ -243,7 +260,7 @@ const TypeWriter = ({
             <Button
               icon="square"
               variant="ghost"
-              onPress={removeTrack}
+              onPress={handleRemoveTrack}
               style=""
             />
           </Animated.View>

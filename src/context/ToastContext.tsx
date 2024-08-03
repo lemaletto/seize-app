@@ -16,7 +16,7 @@ const ToastContext = createContext<ContextProps>({
   display: (type: ToastType) => {},
 });
 
-const ToastContextProvider = ({children}: {children: ReactNode}) => {
+export const ToastContextProvider = ({children}: {children: ReactNode}) => {
   const [toastComponent, setToastComponent] = useState<ReactNode>(<></>);
 
   const display = (type: ToastType, title: string, message?: string) => {
@@ -45,7 +45,5 @@ const ToastContextProvider = ({children}: {children: ReactNode}) => {
     </ToastContext.Provider>
   );
 };
-
-export default ToastContextProvider;
 
 export const useToast = () => useContext(ToastContext);

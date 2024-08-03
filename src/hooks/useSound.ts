@@ -12,8 +12,8 @@ type Props = {
 export const useSound = ({title, setSoundLink}: Props) => {
   const {me} = useMe();
   const [isPlaying, setIsPlaying] = useState(false);
-  const progress = useProgress();
-  const isScreenFocused = useIsFocused();
+  const progress = useProgress(200);
+  // const isScreenFocused = useIsFocused();
   const {currentStep, previousStep} = useTypeWriterContext();
 
   useEffect(() => {
@@ -34,18 +34,18 @@ export const useSound = ({title, setSoundLink}: Props) => {
     };
   }, []);
 
-  useEffect(() => {
-    (async () => {
-      // todo - review this
-      if (!isScreenFocused) {
-        setIsPlaying(false);
-        await removeTrack();
-        if (currentStep === WriteStepsEnum.SelectInfos) {
-          previousStep();
-        }
-      }
-    })();
-  }, [isScreenFocused]);
+  // useEffect(() => {
+  //   (async () => {
+  //     // todo - review this
+  //     if (!isScreenFocused) {
+  //       setIsPlaying(false);
+  //       await removeTrack();
+  //       if (currentStep === WriteStepsEnum.SelectInfos) {
+  //         previousStep();
+  //       }
+  //     }
+  //   })();
+  // }, [isScreenFocused]);
 
   useEffect(() => {
     // end of the sound

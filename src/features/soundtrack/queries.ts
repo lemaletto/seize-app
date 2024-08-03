@@ -16,6 +16,7 @@ const GET_SOUNDTRACK = gql`
       userId
       id
       url
+      name
     }
   }
 `;
@@ -26,6 +27,7 @@ const GET_SOUNDTRACKS_BY_OFFSET = gql`
       url
       userId
       id
+      name
     }
   }
 `;

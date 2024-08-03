@@ -29,7 +29,7 @@ const ActionSheetContext = createContext<ContextProps>({
   hideActionSheet: () => {},
 });
 
-const ActionSheetProvider = ({children}: {children: ReactNode}) => {
+export const ActionSheetProvider = ({children}: {children: ReactNode}) => {
   const [actionSheetComponent, setActionSheetComponent] = useState<ReactNode>(
     <></>,
   );
@@ -91,7 +91,5 @@ const ActionSheetProvider = ({children}: {children: ReactNode}) => {
     </ActionSheetContext.Provider>
   );
 };
-
-export default ActionSheetProvider;
 
 export const useActionSheet = () => useContext(ActionSheetContext);

@@ -50,7 +50,7 @@ const FeedHeader = ({scrollY}: Props) => {
       <LinearGradient
         start={{x: 0.5, y: 0}}
         locations={[0.3, 0.9]}
-        colors={['#282774', '#060611']}
+        colors={['#02091F', '#060611']}
         style={tw`w-full h-30 bottom-0 absolute`}
       />
       <View

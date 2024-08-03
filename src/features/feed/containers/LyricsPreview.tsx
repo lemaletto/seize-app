@@ -241,6 +241,14 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
         });
   }, []);
 
+  const createdAt = dayjs(
+    parseInt(lyrics.createdAt || Date.now().toString()),
+  ).isBefore(dayjs().add(2, 'day'))
+    ? dayjs(parseInt(lyrics.createdAt) || Date.now()).fromNow()
+    : dayjs(parseInt(lyrics.createdAt) || Date.now().toString()).format(
+        'DD MMMM YYYY',
+      );
+
   return (
     <View>
       {/* HEADER */}
@@ -263,7 +271,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
               : user.artistName}
           </Text>
           <Text style="mx-2">•</Text>
-          <Text>{dayjs(lyrics.createdAt || Date.now()).fromNow()}</Text>
+          <Text>{createdAt}</Text>
         </View>
         <Button
           iconSize={10}
@@ -324,6 +332,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
 
 function propsAreEqual(prevProps: Props, nextProps: Props) {
   return (
+    prevProps.lyrics.createdAt === nextProps.lyrics.createdAt &&
     prevProps.user?.picture === nextProps.user?.picture &&
     prevProps.user?.id === nextProps.user?.id &&
     prevProps.user?.firstName === nextProps.user?.firstName &&

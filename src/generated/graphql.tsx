@@ -381,11 +381,13 @@ export type SignUpResult = {
 export type Soundtrack = {
   __typename?: 'Soundtrack';
   id: Scalars['String']['output'];
+  name?: Maybe<Scalars['String']['output']>;
   url: Scalars['String']['output'];
   userId: Scalars['String']['output'];
 };
 
 export type SoundtrackInput = {
+  name: Scalars['String']['input'];
   url: Scalars['String']['input'];
   userId: Scalars['String']['input'];
 };
@@ -583,14 +585,14 @@ export type GetSoundtrackQueryVariables = Exact<{
 }>;
 
 
-export type GetSoundtrackQuery = { __typename?: 'Query', getSoundtrack?: { __typename?: 'Soundtrack', userId: string, id: string, url: string } };
+export type GetSoundtrackQuery = { __typename?: 'Query', getSoundtrack?: { __typename?: 'Soundtrack', userId: string, id: string, url: string, name?: string } };
 
 export type GetSoundtracksByOffsetQueryVariables = Exact<{
   offset: Scalars['Int']['input'];
 }>;
 
 
-export type GetSoundtracksByOffsetQuery = { __typename?: 'Query', getSoundtracksByOffset: Array<{ __typename?: 'Soundtrack', url: string, userId: string, id: string }> };
+export type GetSoundtracksByOffsetQuery = { __typename?: 'Query', getSoundtracksByOffset: Array<{ __typename?: 'Soundtrack', url: string, userId: string, id: string, name?: string }> };
 
 export type MutationMutationVariables = Exact<{
   password: Scalars['String']['input'];

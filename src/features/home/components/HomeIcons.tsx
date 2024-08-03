@@ -20,7 +20,7 @@ const HomeIcons = ({
   ]);
   const iconName = iconOptionsMap.get(route.name) as keyof typeof IconVariant;
   color = focused ? 'white' : '#b8b8b8';
-  size = 20;
+  size = 22;
 
   return <Icon name={iconName} size={size} color={color} />;
 };
