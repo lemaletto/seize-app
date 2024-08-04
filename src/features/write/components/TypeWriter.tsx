@@ -150,7 +150,11 @@ const TypeWriter = ({soundLink, setSoundLink}: Props) => {
     hideActionSheet();
   };
 
-  const openSoundtrackActionSheet = () => {
+  const openSoundtrackActionSheet = async () => {
+    if (isPlaying) {
+      await removeTrack();
+      setSoundLink('');
+    }
     showActionSheet(
       soundtrackActionSheetRef.current,
       <SoundtrackActionSheet

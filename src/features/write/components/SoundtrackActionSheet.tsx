@@ -56,9 +56,7 @@ export const SoundtrackActionSheet = ({
     })();
 
     return () => {
-      (async () => {
-        await removeTrack();
-      })();
+      removeTrack();
     };
   }, []);
 
@@ -94,9 +92,15 @@ export const SoundtrackActionSheet = ({
   };
 
   const listen = async (e: GestureResponderEvent, url: string) => {
+    if (loadingId === url) {
+      await removeTrack();
+      setLoadingId(null);
+      return;
+    }
+
     try {
       await removeTrack();
-      e.stopPropagation();
+      e.persist();
       setLoadingId(url);
       await initializeSound(url, {
         artistName: me.artistName,
@@ -132,7 +136,12 @@ export const SoundtrackActionSheet = ({
               </Pressable>
             ))}
           {loading && <Skeleton style="w-full h-12" />}
-          {preventFetch ? (
+          {data?.getSoundtracksByOffset.length === 0 && (
+            <View className="flex-1 items-center">
+              <Text style="text-gray-500 text-[12px]">No soundtracks yet</Text>
+            </View>
+          )}
+          {preventFetch && data?.getSoundtracksByOffset.length !== 0 ? (
             <View className="items-center">
               <Text style="text-gray-500 text-[12px]">No more soundtracks</Text>
             </View>

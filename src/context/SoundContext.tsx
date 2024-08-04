@@ -76,16 +76,11 @@ const SoundProvider = ({children}: {children: ReactNode}) => {
     metaData: SoundMetaData,
   ) => {
     try {
-      console.log('initializing sound : ', soundLink);
       const queue = await TrackPlayer.getQueue();
       if (queue.length) {
-        console.log(`queue not empty : ${queue.length} ${queue[0].title}`);
         await TrackPlayer.pause();
         await TrackPlayer.reset();
-        setIsPlaying(false);
       }
-
-      console.log('adding track');
 
       await TrackPlayer.add([
         {
@@ -97,7 +92,6 @@ const SoundProvider = ({children}: {children: ReactNode}) => {
       ]);
       await TrackPlayer.play();
 
-      console.log('playing');
       setIsPlaying(true);
     } catch (err) {
       setIsPlaying(false);

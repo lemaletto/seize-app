@@ -65,7 +65,6 @@ const LyricsScreen = () => {
     removeTrack,
     resetTrack,
   } = useSound({title: getLyricsByIdData?.getLyrics.lyrics?.title});
-
   const lyrics = useMemo<Lyrics | null>(() => {
     return getLyricsByIdData?.getLyrics.lyrics as Lyrics | null;
   }, [getLyricsByIdData?.getLyrics.lyrics]);
@@ -110,7 +109,6 @@ const LyricsScreen = () => {
   };
 
   const goToWrite = async () => {
-    await removeTrack();
     navigation.reset({
       index: 0,
       routes: [
@@ -153,6 +151,10 @@ const LyricsScreen = () => {
         display('error', 'Error getting the lyrics', 'Please try later');
       }
     })();
+
+    return () => {
+      removeTrack();
+    };
   }, []);
 
   const renderText = () => {

@@ -29,6 +29,7 @@ const WriteContainer = () => {
   const {isPlaying, initializeSound, removeTrack} = useSound();
   const isScreenFocused = useIsFocused();
 
+  // todo - rewrite this
   useEffect(() => {
     (async () => {
       if (route.params?.soundtrackId) {
