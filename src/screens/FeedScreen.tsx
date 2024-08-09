@@ -74,7 +74,9 @@ const FeedScreen = () => {
 
   const onScroll = useAnimatedScrollHandler({
     onScroll: (e: {contentOffset: {y: number}}) => {
-      scrollY.value = e.contentOffset.y;
+      if (feedData?.getFeed.length !== 0) {
+        scrollY.value = e.contentOffset.y;
+      }
     },
   });
 
@@ -189,15 +191,17 @@ const FeedScreen = () => {
         onEndReached={onEndReached}
         ListFooterComponent={() =>
           feedLoading ? (
-            <View style={tw`h-[200px] items-center justify-center`}>
+            <View className="items-center justify-center">
               <Loader />
             </View>
           ) : feedData?.getFeed.length === 0 ? (
-            <View style={tw`h-[200px] items-center justify-center`}>
-              <Text>Start by adding new people</Text>
+            <View className="items-center justify-center">
+              <Text type="AlexBrush" style="text-center">
+                Start by adding new people
+              </Text>
             </View>
           ) : (
-            <View style={tw`h-[200px] items-center justify-center`} />
+            <View className="h-[200px] items-center justify-center" />
           )
         }
       />
