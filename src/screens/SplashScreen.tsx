@@ -38,6 +38,7 @@ const SplashScreen = () => {
     shineAnimatedStyle,
     titleAnimatedStyle,
     isEndAnimation,
+    logoAnimatedStyle,
   } = useSplashScreen({onDidAnimated: async () => {}});
 
   useEffect(() => {
@@ -91,7 +92,13 @@ const SplashScreen = () => {
       <SafeAreaView style={tw`flex-1 w-full h-full bg-[#030A1F] items-center`}>
         <View style={tw`mt-auto items-center justify-center gap-6`}>
           <Animated.View style={[titleAnimatedStyle]}>
-            <Image source={imgs.logo} style={{height: 110, width: 200}} />
+            <Animated.Image
+              source={imgs.logo}
+              style={[
+                logoAnimatedStyle,
+                {height: 44, width: 80, transform: [{scale: 1.2}]},
+              ]}
+            />
           </Animated.View>
           <Animated.View style={[buttonAnimatedStyle, tw`overflow-hidden`]}>
             <Animated.View

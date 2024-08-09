@@ -1,10 +1,12 @@
 import React, {useState} from 'react';
 import {
   Easing,
+  ReduceMotion,
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
+  withRepeat,
   withTiming,
 } from 'react-native-reanimated';
 
@@ -17,11 +19,18 @@ const useSplashScreen = ({onDidAnimated}: Props) => {
   const titleShadowValue = useSharedValue(0);
   const buttonShadowValue = useSharedValue(0);
   const mentionShadowValue = useSharedValue(0);
+  const logoOpacityValue = useSharedValue(0);
 
   const titleValue = useSharedValue(-10);
   const buttonValue = useSharedValue(-10);
   const mentionValue = useSharedValue(-10);
   const shineValue = useSharedValue(-100);
+  const logoScaleValue = useSharedValue(1);
+
+  const logoAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: logoOpacityValue.value,
+    transform: [{scale: logoScaleValue.value}],
+  }));
 
   const titleAnimatedStyle = useAnimatedStyle(() => ({
     transform: [{translateY: titleValue.value}],
@@ -55,6 +64,18 @@ const useSplashScreen = ({onDidAnimated}: Props) => {
     titleValue.value = withDelay(500, withTiming(0));
     titleShadowValue.value = withDelay(400, withTiming(1));
 
+    logoOpacityValue.value = withDelay(500, withTiming(1));
+    logoScaleValue.value = withDelay(
+      900,
+      withRepeat(
+        withTiming(1.2, {duration: 1000}),
+        -1,
+        true,
+        () => {},
+        ReduceMotion.System,
+      ),
+    );
+
     mentionValue.value = withDelay(1000, withTiming(0));
     mentionShadowValue.value = withDelay(900, withTiming(1));
 
@@ -80,6 +101,7 @@ const useSplashScreen = ({onDidAnimated}: Props) => {
     buttonAnimatedStyle,
     shineAnimatedStyle,
     mentionAnimatedStyle,
+    logoAnimatedStyle,
     animateElements,
   };
 };
