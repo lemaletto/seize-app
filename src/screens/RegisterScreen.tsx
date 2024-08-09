@@ -148,15 +148,13 @@ const RegisterScreen = () => {
               title="Nom d'artiste"
               type="text"
               placeholder="sunly"
+              maxLength={10}
               error={artistNameError}
               onFocus={() => {
                 artistNameError && setArtistNameError(undefined);
               }}
               onBlur={() => {
-                if (
-                  credential.artistName.length < 3 ||
-                  credential.artistName.length > 10
-                ) {
+                if (credential.artistName.length < 3) {
                   setArtistNameError('at least three characters');
                 }
               }}

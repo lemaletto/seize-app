@@ -22,14 +22,12 @@ const WriteContainer = () => {
   const {currentStep, lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
   const {display} = useToast();
-  const [soundLink, setSoundLink] = useState('');
   const route = useRoute<RootParamProp>();
   const {me} = useMe();
 
-  const {isPlaying, initializeSound, removeTrack} = useSound();
+  const {setSoundtrack, removeTrack} = useSound();
   const isScreenFocused = useIsFocused();
 
-  // todo - rewrite this
   useEffect(() => {
     (async () => {
       if (route.params?.soundtrackId) {
@@ -48,40 +46,22 @@ const WriteContainer = () => {
         if (!soundlinkUrl) {
           return display('error', 'This soundtrack cannot be used');
         }
-        setSoundLink(soundlinkUrl);
+
+        setTimeout(() => setSoundtrack(soundlinkUrl), 1000);
       }
     })();
   }, [route.params?.soundtrackId]);
 
   useEffect(() => {
     if (lyricsInput.soundtrack) {
-      setSoundLink(lyricsInput.soundtrack);
+      setSoundtrack(lyricsInput.soundtrack);
     }
   }, [lyricsInput.soundtrack]);
-
-  useEffect(() => {
-    if (soundLink && !isPlaying) {
-      (async () => {
-        try {
-          await initializeSound(soundLink, {
-            artistName: me.artistName,
-            picture: me.picture,
-            title: lyricsInput.title,
-          });
-        } catch (err) {
-          console.error(err);
-          setSoundLink('');
-          display('error', 'Cannot use this instrumental..');
-        }
-      })();
-    }
-  }, [soundLink]);
 
   useEffect(() => {
     (async () => {
       if (!isScreenFocused) {
         await removeTrack();
-        setSoundLink('');
         if (currentStep === WriteStepsEnum.SelectInfos) {
           previousStep();
         }
@@ -94,13 +74,13 @@ const WriteContainer = () => {
       case WriteStepsEnum.WriteASeize:
         return (
           <MotiView entering={FadeIn} exiting={FadeOut}>
-            <TypeWriter soundLink={soundLink} setSoundLink={setSoundLink} />
+            <TypeWriter />
           </MotiView>
         );
       case WriteStepsEnum.SelectInfos:
         return (
           <MotiView entering={FadeIn} exiting={FadeOut}>
-            <LyricsInfos soundLink={soundLink} />
+            <LyricsInfos />
           </MotiView>
         );
       default:

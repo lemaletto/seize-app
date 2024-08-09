@@ -22,11 +22,9 @@ import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
 import TrackPlayer from 'react-native-track-player';
 import {BottomSheetModal} from '@gorhom/bottom-sheet';
 
-type Props = {
-  soundLink: string;
-};
+type Props = {};
 
-const LyricsInfos = ({soundLink}: Props) => {
+const LyricsInfos = ({}: Props) => {
   const {lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
   const [hashtags, setHashtags] = useState([...(lyricsInput.hashtags || '')]);
@@ -40,7 +38,8 @@ const LyricsInfos = ({soundLink}: Props) => {
     CreateLyricsMutationVariables
   >(CREATE_LYRICS);
 
-  const {duration, isPlaying, removeTrack, resetTrack, playPause} = useSound();
+  const {duration, isPlaying, soundtrack, removeTrack, resetTrack, playPause} =
+    useSound();
 
   const {showActionSheet} = useActionSheet();
   const aboutLyricsActionSheet = useRef<BottomSheetModal>(null);
@@ -78,8 +77,8 @@ const LyricsInfos = ({soundLink}: Props) => {
       const picture = await uploadImageFromURI(compressedImage, me.id || '');
 
       let music: string | null = null;
-      if (soundLink) {
-        music = await uploadMusicFromURI(soundLink, me.id || '');
+      if (soundtrack) {
+        music = await uploadMusicFromURI(soundtrack, me.id || '');
       }
 
       await removeTrack();
@@ -132,7 +131,7 @@ const LyricsInfos = ({soundLink}: Props) => {
             <Text type="light" style="text-xl mb-3">
               {lyricsInput.title}
             </Text>
-            {soundLink && duration ? (
+            {soundtrack ? (
               <Animated.View entering={FadeIn} exiting={FadeOut}>
                 <Text style="text-center mb-3">
                   {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
@@ -142,7 +141,7 @@ const LyricsInfos = ({soundLink}: Props) => {
               <></>
             )}
 
-            {soundLink ? (
+            {soundtrack ? (
               <Animated.View
                 entering={FadeIn}
                 exiting={FadeOut}
@@ -186,10 +185,9 @@ const LyricsInfos = ({soundLink}: Props) => {
             />
             <Button
               loading={loading}
-              variant="primary"
+              variant="outlined"
               onPress={shareLyrics}
               text="SHARE"
-              style="rounded-lg"
             />
           </View>
         </View>

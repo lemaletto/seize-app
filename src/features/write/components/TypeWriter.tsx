@@ -26,11 +26,8 @@ import {BottomSheetModal} from '@gorhom/bottom-sheet';
 import {DraftActionSheet} from './DraftActionSheet';
 import {SoundtrackActionSheet} from './SoundtrackActionSheet';
 
-type Props = {
-  soundLink: string;
-  setSoundLink: Dispatch<SetStateAction<string>>;
-};
-const TypeWriter = ({soundLink, setSoundLink}: Props) => {
+type Props = {};
+const TypeWriter = ({}: Props) => {
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
     useTypeWriterContext();
   const {
@@ -43,8 +40,16 @@ const TypeWriter = ({soundLink, setSoundLink}: Props) => {
     refs,
   } = useTypeWriter({lyricsInputText: lyricsInput.text});
 
-  const {duration, position, isPlaying, resetTrack, playPause, removeTrack} =
-    useSound();
+  const {
+    duration,
+    soundtrack,
+    position,
+    isPlaying,
+    setSoundtrack,
+    resetTrack,
+    playPause,
+    removeTrack,
+  } = useSound();
 
   const {addDraftLoading, saveOrUpdateDraft, updateDraftLoading} = useDraft({
     lyricsInput,
@@ -73,7 +78,7 @@ const TypeWriter = ({soundLink, setSoundLink}: Props) => {
           'soundtrackName',
           response[0].name?.toString() || '',
         );
-        setSoundLink(response[0].uri);
+        setSoundtrack(response[0].uri);
       }
     } catch (err: any) {
       if (err?.message && err.message.includes('canceled the document')) {
@@ -145,23 +150,16 @@ const TypeWriter = ({soundLink, setSoundLink}: Props) => {
     );
   };
 
-  const onSelectSoundtrack = (url: string) => {
-    setSoundLink(url);
-    hideActionSheet();
-  };
-
   const openSoundtrackActionSheet = async () => {
     if (isPlaying) {
       await removeTrack();
-      setSoundLink('');
+      setSoundtrack(null);
     }
     showActionSheet(
       soundtrackActionSheetRef.current,
-      <SoundtrackActionSheet
-        onOpenMusicDocument={handleDocumentSelection}
-        onSelectSoundtrack={onSelectSoundtrack}
-        lyricsInput={lyricsInput}
-      />,
+      <SoundtrackActionSheet onOpenMusicDocument={handleDocumentSelection} />,
+      () => {},
+      {height: ['70%']},
     );
   };
 
@@ -189,7 +187,7 @@ const TypeWriter = ({soundLink, setSoundLink}: Props) => {
 
   const handleRemoveTrack = async () => {
     await removeTrack();
-    setSoundLink('');
+    setSoundtrack('');
   };
 
   const renderHeader = () => {
@@ -231,7 +229,7 @@ const TypeWriter = ({soundLink, setSoundLink}: Props) => {
           </Text>
         </View>
 
-        {soundLink && duration ? (
+        {soundtrack ? (
           <Animated.View entering={FadeIn} exiting={FadeOut}>
             <Text style="text-center">
               {format(position)} / {format(duration)}
@@ -242,7 +240,7 @@ const TypeWriter = ({soundLink, setSoundLink}: Props) => {
         )}
 
         <View className="flex-1 flex-row" />
-        {soundLink ? (
+        {soundtrack ? (
           <Animated.View
             entering={FadeIn}
             exiting={FadeOut}

@@ -25,8 +25,8 @@ import {
   Lyrics,
   User,
 } from '../generated';
-import {useToast} from '../context';
-import {useMe, useSound} from '../hooks';
+import {useSound, useToast} from '../context';
+import {useMe} from '../hooks';
 import {CustomBlurView} from '../shared/components';
 import {client} from '../services';
 import {GET_SOUNDTRACK} from '../features/soundtrack/queries';
@@ -60,11 +60,11 @@ const LyricsScreen = () => {
     isPlaying,
     duration,
     position,
-    initializeSound,
+    setSoundtrack,
     playPause,
     removeTrack,
     resetTrack,
-  } = useSound({title: getLyricsByIdData?.getLyrics.lyrics?.title});
+  } = useSound();
   const lyrics = useMemo<Lyrics | null>(() => {
     return getLyricsByIdData?.getLyrics.lyrics as Lyrics | null;
   }, [getLyricsByIdData?.getLyrics.lyrics]);
@@ -197,7 +197,7 @@ const LyricsScreen = () => {
         if (!soundlinkUrl) {
           return display('error', 'This soundtrack cannot be used');
         }
-        await initializeSound(soundlinkUrl);
+        setSoundtrack(soundlinkUrl);
       })();
     }
   }, [lyrics?.soundtrackId, lyrics?.restricted, restrictedUiDisplayed]);

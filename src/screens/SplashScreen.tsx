@@ -73,7 +73,9 @@ const SplashScreen = () => {
       const {data, error} = await getMe();
       if (!data && error) {
         display('error', 'An Error Occured', 'Your have been disconnected');
-        return await logout();
+        await logout();
+        navigation.replace('LoginScreen');
+        return;
       }
       await getMe();
       setIsLoggedIn(true);

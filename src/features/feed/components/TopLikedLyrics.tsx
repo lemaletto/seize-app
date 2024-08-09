@@ -34,8 +34,11 @@ const TopLikedLyrics = ({lyrics, user}: Props) => {
       />
       <View
         style={{gap: 4}}
-        className="w-full items-center justify-center flex-row">
-        <Text style="text-lg" type="Asar">
+        className="w-9/12 overflow-hidden items-center justify-center flex-row">
+        <Text
+          numberOfLines={1}
+          style={`text-lg ${lyrics.title.length > 20 ? 'flex-1' : ''}`}
+          type="Asar">
           {lyrics.title}
         </Text>
         <Text style="text-lg" type="AlexBrush">
@@ -56,10 +59,7 @@ const TopLikedLyrics = ({lyrics, user}: Props) => {
           }}
           style="text-[#7D7AFF] text-lg"
           type="AlexBrush">
-          {me.id === lyrics.userId
-            ? 'me'
-            : user?.artistName ||
-              "Seems like this lyrics doesn't have an author"}
+          {me.id === lyrics.userId ? 'me' : user?.artistName || 'No author'}
         </Text>
       </View>
     </TouchableOpacity>

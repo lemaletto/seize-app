@@ -1,5 +1,7 @@
 import React, {
+  Dispatch,
   ReactNode,
+  SetStateAction,
   createContext,
   useContext,
   useEffect,
@@ -18,28 +20,31 @@ type ContextProps = {
   isPlaying: boolean;
   duration: number;
   position: number;
-  initializeSound: (url: string, metaData: SoundMetaData) => Promise<void>;
+  soundtrack: string | null;
   playPause: () => Promise<void>;
   resetTrack: () => Promise<void>;
   removeTrack: () => Promise<void>;
   pause: () => Promise<void>;
   play: () => Promise<void>;
+  setSoundtrack: Dispatch<SetStateAction<string | null>>;
 };
 
 const SoundContext = createContext<ContextProps>({
+  soundtrack: null,
   duration: 0,
   isPlaying: false,
   position: 0,
-  initializeSound: async () => {},
   playPause: async () => {},
   removeTrack: async () => {},
   resetTrack: async () => {},
   pause: async () => {},
   play: async () => {},
+  setSoundtrack: () => {},
 });
 
 const SoundProvider = ({children}: {children: ReactNode}) => {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [soundtrack, setSoundtrack] = useState<string | null>(null);
   const {duration, position} = useProgress(200);
 
   useEffect(() => {
@@ -71,23 +76,30 @@ const SoundProvider = ({children}: {children: ReactNode}) => {
     })();
   }, [position]);
 
+  useEffect(() => {
+    (async () => {
+      if (soundtrack) {
+        await initializeSound(soundtrack);
+      }
+    })();
+  }, [soundtrack]);
+
   const initializeSound = async (
     soundLink: string,
-    metaData: SoundMetaData,
+    // metaData: SoundMetaData,
   ) => {
     try {
       const queue = await TrackPlayer.getQueue();
       if (queue.length) {
-        await TrackPlayer.pause();
         await TrackPlayer.reset();
       }
 
       await TrackPlayer.add([
         {
           url: soundLink,
-          artist: metaData.artistName,
-          artwork: metaData.picture,
-          title: metaData.title,
+          // artist: metaData.artistName,
+          // artwork: metaData.picture,
+          // title: metaData.title,
         },
       ]);
       await TrackPlayer.play();
@@ -133,21 +145,23 @@ const SoundProvider = ({children}: {children: ReactNode}) => {
     // 1. stop current track
     // 2. clear the queue
     await TrackPlayer.reset();
+    setSoundtrack(null);
   };
 
   const value = useMemo<ContextProps>(
     () => ({
+      soundtrack,
       isPlaying,
       duration,
       position,
-      initializeSound,
       playPause,
       resetTrack,
       removeTrack,
       play,
       pause,
+      setSoundtrack,
     }),
-    [isPlaying, duration, position],
+    [soundtrack, isPlaying, duration, position],
   );
 
   return (
