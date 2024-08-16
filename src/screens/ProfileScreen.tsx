@@ -1,4 +1,4 @@
-import {View, ListRenderItemInfo, Linking} from 'react-native';
+import {View, ListRenderItemInfo, Linking, Pressable} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
 import {useEffect, useMemo, useState} from 'react';
 import tw from 'twrnc';
@@ -12,8 +12,7 @@ import {
   Loader,
 } from '../theme/components';
 import {useLazyQuery, useMutation} from '@apollo/client';
-import {useRoute} from '@react-navigation/native';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {LyricsPreview} from '../features/feed/components';
 import {GET_PROFILE_BY_USER_ID} from '../features/user';
 import {
@@ -24,16 +23,14 @@ import {
   SubscribeMutationVariables,
 } from '../generated';
 import {SUBSCRIBE} from '../features/user';
-import {RootParamProp} from '../types';
+import {RootNavigationProp, RootStackParamList} from '../types';
 import {useToast} from '../context';
 import {useMe} from '../hooks';
 import {client} from '../services';
 
-// todo add cooldown
-
 const ProfileScreen = () => {
-  const route = useRoute<RootParamProp>();
-  const {top: topInset} = useSafeAreaInsets();
+  const navigation = useNavigation<RootNavigationProp>();
+  const route = useRoute<RouteProp<RootStackParamList, 'ProfileScreen'>>();
   const {display} = useToast();
   const [preventFetch, setPreventFetch] = useState(false);
 
@@ -46,8 +43,6 @@ const ProfileScreen = () => {
     GET_PROFILE_BY_USER_ID,
     {fetchPolicy: 'cache-and-network'},
   );
-
-  const params = route.params as any | undefined;
 
   const [subscribe, {loading: subscribeLoading}] = useMutation<
     SubscribeMutation,
@@ -75,9 +70,13 @@ const ProfileScreen = () => {
     return await getProfile({
       variables: {
         offset,
-        userId: params?.data.userId,
+        userId: route.params?.data.userId,
       },
     });
+  };
+
+  const goBack = () => {
+    navigation.goBack();
   };
 
   const renderItem = ({item}: ListRenderItemInfo<Lyrics>) => {
@@ -114,6 +113,11 @@ const ProfileScreen = () => {
   const renderHeader = () => {
     return (
       <View style={tw`w-full items-center `}>
+        <View className="w-full flex-row">
+          <Pressable onPress={goBack}>
+            <Icon name="chevronBack" color="#fff" />
+          </Pressable>
+        </View>
         {user && (
           <Avatar
             size={30}

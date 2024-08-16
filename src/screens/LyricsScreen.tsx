@@ -8,11 +8,12 @@ import tw from 'twrnc';
 import {Button, Skeleton, Text} from '../theme/components';
 import {LyricsHeader, LyricsText} from '../features/lyrics/components';
 import {
+  RouteProp,
   useFocusEffect,
   useNavigation,
   useRoute,
 } from '@react-navigation/native';
-import {RootNavigationProp, RootParamProp} from '../types';
+import {RootNavigationProp, RootStackParamList} from '../types';
 import {useLazyQuery, useMutation} from '@apollo/client';
 import {GET_LYRICS_BY_ID, INCREASE_VIEW_COUNT} from '../features/lyrics';
 import {
@@ -33,12 +34,11 @@ import {GET_SOUNDTRACK} from '../features/soundtrack/queries';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
-  const route = useRoute<RootParamProp>();
-  const params = route.params as any | undefined;
+  const route = useRoute<RouteProp<RootStackParamList, 'LyricsScreen'>>();
 
   const lyricsId = useMemo<string | undefined>(() => {
-    return params?.data.lyricsId;
-  }, [params?.data.lyricsId]);
+    return route.params?.data?.lyricsId;
+  }, [route.params?.data?.lyricsId]);
 
   const [restrictedUiDisplayed, setRestrictedUiDisplayed] = useState(false);
 

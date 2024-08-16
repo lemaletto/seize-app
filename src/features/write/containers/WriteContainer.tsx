@@ -12,8 +12,8 @@ import {
 import {MotiImage, MotiView} from 'moti';
 import tw from 'twrnc';
 import {useToast, useSound} from '../../../context';
-import {useIsFocused, useRoute} from '@react-navigation/native';
-import {RootParamProp} from '../../../types';
+import {RouteProp, useIsFocused, useRoute} from '@react-navigation/native';
+import {RootStackParamList} from '../../../types';
 import {IS_IOS} from '../../../config/constants';
 import {client} from '../../../services';
 import {
@@ -26,23 +26,22 @@ const WriteContainer = () => {
   const {currentStep, lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
   const {display} = useToast();
-  const route = useRoute<RootParamProp>();
-  const params = route.params as any | undefined;
+  const route = useRoute<RouteProp<RootStackParamList, 'WriteScreen'>>();
 
   const {setSoundtrack, removeTrack} = useSound();
   const isScreenFocused = useIsFocused();
 
   useEffect(() => {
     (async () => {
-      if (params?.soundtrackId) {
-        setCurrentLyricsInput('soundtrackId', params.soundtrackId);
+      if (route.params?.soundtrackId) {
+        setCurrentLyricsInput('soundtrackId', route.params.soundtrackId);
         const {data} = await client.query<
           GetSoundtrackQuery,
           GetSoundtrackQueryVariables
         >({
           query: GET_SOUNDTRACK,
           variables: {
-            id: params.soundtrackId,
+            id: route.params.soundtrackId,
           },
         });
 
@@ -54,7 +53,7 @@ const WriteContainer = () => {
         setTimeout(() => setSoundtrack(soundlinkUrl), 1000);
       }
     })();
-  }, [params?.soundtrackId]);
+  }, [route.params?.soundtrackId]);
 
   useEffect(() => {
     if (lyricsInput.soundtrack) {
