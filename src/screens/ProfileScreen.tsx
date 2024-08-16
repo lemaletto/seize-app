@@ -47,6 +47,8 @@ const ProfileScreen = () => {
     {fetchPolicy: 'cache-and-network'},
   );
 
+  const params = route.params as any | undefined;
+
   const [subscribe, {loading: subscribeLoading}] = useMutation<
     SubscribeMutation,
     SubscribeMutationVariables
@@ -73,7 +75,7 @@ const ProfileScreen = () => {
     return await getProfile({
       variables: {
         offset,
-        userId: route.params.data.userId,
+        userId: params?.data.userId,
       },
     });
   };

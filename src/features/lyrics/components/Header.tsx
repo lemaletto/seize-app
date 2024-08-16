@@ -1,5 +1,5 @@
 import React from 'react';
-import {View} from 'react-native';
+import {Pressable, View} from 'react-native';
 import tw from 'twrnc';
 import {Button, Icon, Text} from '../../../theme/components';
 
@@ -15,12 +15,17 @@ type Props = {
 const Header = ({
   hasLiked,
   soundtrack,
-  onGoToWrite,
   likeCount,
   restricted,
+  onGoToWrite,
+  onBackPress,
 }: Props) => {
   return (
     <View style={tw`flex-row w-full items-center h-10 gap-3 justify-between`}>
+      <Pressable onPress={onBackPress}>
+        <Icon name="chevronBack" color="#fff" />
+      </Pressable>
+
       <View className="items-end  flex-1">
         {restricted && <Text type="semiBold">+18</Text>}
       </View>

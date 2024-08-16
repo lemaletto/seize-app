@@ -52,9 +52,10 @@ const uploadMusicFromURI = async (uri: string, userId: string) => {
     };
 
     const progress = await s3.upload({...params}).promise();
+
     return progress.Location;
   } catch (err) {
-    return null;
+    return undefined;
   }
 };
 export {uploadImageFromURI, uploadMusicFromURI};

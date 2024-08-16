@@ -217,14 +217,18 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     if (lyrics.id) {
       showActionSheet(
         commentActionSheet.current,
-        <CommentActionSheet setComments={setComments} lyricsId={lyrics.id} />,
+        <CommentActionSheet
+          onNavigateToProfile={navigateToProfile}
+          setComments={setComments}
+          lyricsId={lyrics.id}
+        />,
         undefined,
         {height: ['70%']},
       );
     }
   }, [comments]);
 
-  const navigateToProfile = useCallback(() => {
+  const navigateToProfile = () => {
     if (!user) return;
     const history: any[] = navigation.getState().history || [];
     if (
@@ -233,13 +237,14 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     ) {
       return;
     }
+    hideActionSheet();
 
     user.id === me.id
       ? navigation.navigate('UserScreen')
       : navigation.navigate('ProfileScreen', {
           data: {userId: user.id},
         });
-  }, []);
+  };
 
   const createdAt = dayjs(
     parseInt(lyrics.createdAt || Date.now().toString()),

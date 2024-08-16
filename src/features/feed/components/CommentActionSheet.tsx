@@ -1,5 +1,5 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from 'react';
-import {View} from 'react-native';
+import {Pressable, View} from 'react-native';
 import tw from 'twrnc';
 import {
   BottomSheetTextInput,
@@ -24,8 +24,13 @@ import {useMe} from '../../../hooks';
 type Props = {
   setComments: Dispatch<SetStateAction<Comment[]>>;
   lyricsId: string;
+  onNavigateToProfile: () => void;
 };
-const CommentActionSheet = ({lyricsId, setComments}: Props) => {
+const CommentActionSheet = ({
+  lyricsId,
+  setComments,
+  onNavigateToProfile,
+}: Props) => {
   const {display} = useToast();
   const {me} = useMe();
   const [reachEndFetch, setIsEndFetch] = useState(false);
@@ -99,7 +104,7 @@ const CommentActionSheet = ({lyricsId, setComments}: Props) => {
       const newCommentsData = newComments.filter(
         (_, index) => index > commentsData.length - 1,
       );
-      if (newCommentsData.length === 0) {
+      if (newCommentsData.length < 10) {
         setIsEndFetch(true);
       }
     }
@@ -142,7 +147,7 @@ const CommentActionSheet = ({lyricsId, setComments}: Props) => {
           loading ? (
             <Loader />
           ) : (
-            <View style={tw`gap-2`}>
+            <Pressable style={tw`gap-2`} onPress={onNavigateToProfile}>
               <View style={tw`flex-row items-center gap-2`}>
                 <Avatar
                   artistName={item.artistName}
@@ -161,7 +166,7 @@ const CommentActionSheet = ({lyricsId, setComments}: Props) => {
                   <Text type="light">{item.comment}</Text>
                 </View>
               </View>
-            </View>
+            </Pressable>
           )
         }
       />

@@ -34,10 +34,11 @@ import {GET_SOUNDTRACK} from '../features/soundtrack/queries';
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
   const route = useRoute<RootParamProp>();
+  const params = route.params as any | undefined;
 
   const lyricsId = useMemo<string | undefined>(() => {
-    return route.params?.data.lyricsId;
-  }, [route.params?.data.lyricsId]);
+    return params?.data.lyricsId;
+  }, [params?.data.lyricsId]);
 
   const [restrictedUiDisplayed, setRestrictedUiDisplayed] = useState(false);
 

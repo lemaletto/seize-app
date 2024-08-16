@@ -27,12 +27,10 @@ const useTypeWriter = ({lyricsInputText}: Props) => {
     return refs[index]?.current;
   };
 
-  const nextLine = (
-    e: NativeSyntheticEvent<TextInputSubmitEditingEventData>,
-  ) => {
-    e.preventDefault();
+  const nextLine = () => {
     // add line each enter pressed
     const copyLines = [...textLines];
+
     // insert line - index not updated
     copyLines.splice(focusedLineIndex + 1, 0, {
       line: '',
@@ -83,6 +81,8 @@ const useTypeWriter = ({lyricsInputText}: Props) => {
     switch (e.nativeEvent.key) {
       case 'Backspace':
         return removeLine();
+      case 'Enter':
+        return nextLine();
       default:
         return;
     }

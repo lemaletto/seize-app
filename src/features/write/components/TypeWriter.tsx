@@ -286,7 +286,7 @@ const TypeWriter = ({}: Props) => {
   return (
     <Gutter>
       <HideKeyboard>
-        <View style={tw`flex-1 gap-3 mt-[${topInset}]px`}>
+        <View style={tw`flex-1 gap-3`}>
           <View style={tw`flex-1`}>
             <FlatList
               showsVerticalScrollIndicator={false}
@@ -303,14 +303,22 @@ const TypeWriter = ({}: Props) => {
               renderItem={({item: lineItem, index}) => (
                 <Animated.View entering={FadeIn} exiting={FadeOut}>
                   <TextInput
-                    style={{fontFamily: 'Montserrat', fontWeight: '800'}}
+                    style={{
+                      fontFamily: 'Montserrat',
+                      fontWeight: '800',
+                    }}
+                    multiline
                     className="bg-transparent text-xl text-white py-2 "
                     ref={refs[lineItem.index]}
                     onFocus={() => selectLine(lineItem.index)}
-                    placeholder="Enter your line here"
                     onChangeText={line => {
                       editLine(line, lineItem.index);
                     }}
+                    cursorColor="#fff"
+                    selectionColor="#fff"
+                    // ? ai help to create lyrics
+                    placeholder="First things first"
+                    returnKeyType="next"
                     onSubmitEditing={nextLine}
                     blurOnSubmit={false}
                     value={lineItem.line}

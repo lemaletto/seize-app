@@ -90,7 +90,7 @@ const ManagePassword = () => {
             <View style={tw`gap-2`}>
               <Text>Votre mot de passe actuel</Text>
               <Input
-                error={passwordsDontMatch}
+                error={passwordsDontMatch ? "Passwords don't match" : undefined}
                 type="password"
                 value={currentPassword}
                 onChangeText={t => {
@@ -102,7 +102,7 @@ const ManagePassword = () => {
             <View style={{gap: 8}}>
               <Text>Votre nouveau mot de passe</Text>
               <Input
-                error={passwordsDontMatch}
+                error={passwordsDontMatch ? "Passwords don't match" : undefined}
                 type="password"
                 value={newPassword}
                 onChangeText={t => setNewPassword(t)}

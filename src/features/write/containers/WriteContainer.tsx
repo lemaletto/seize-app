@@ -1,9 +1,14 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect} from 'react';
 import {FadeIn, FadeOut} from 'react-native-reanimated';
 import {LyricsInfos, TypeWriter} from '../components';
 import {WriteStepsEnum} from '../steps';
 import {useTypeWriterContext} from '../contexts/TypeWriterContext';
-import {Dimensions, KeyboardAvoidingView, View} from 'react-native';
+import {
+  Dimensions,
+  KeyboardAvoidingView,
+  SafeAreaView,
+  View,
+} from 'react-native';
 import {MotiImage, MotiView} from 'moti';
 import tw from 'twrnc';
 import {useToast, useSound} from '../../../context';
@@ -16,29 +21,28 @@ import {
   GetSoundtrackQueryVariables,
 } from '../../../generated';
 import {GET_SOUNDTRACK} from '../../soundtrack/queries';
-import {useMe} from '../../../hooks';
 
 const WriteContainer = () => {
   const {currentStep, lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
   const {display} = useToast();
   const route = useRoute<RootParamProp>();
-  const {me} = useMe();
+  const params = route.params as any | undefined;
 
   const {setSoundtrack, removeTrack} = useSound();
   const isScreenFocused = useIsFocused();
 
   useEffect(() => {
     (async () => {
-      if (route.params?.soundtrackId) {
-        setCurrentLyricsInput('soundtrackId', route.params.soundtrackId);
+      if (params?.soundtrackId) {
+        setCurrentLyricsInput('soundtrackId', params.soundtrackId);
         const {data} = await client.query<
           GetSoundtrackQuery,
           GetSoundtrackQueryVariables
         >({
           query: GET_SOUNDTRACK,
           variables: {
-            id: route.params.soundtrackId,
+            id: params.soundtrackId,
           },
         });
 
@@ -50,7 +54,7 @@ const WriteContainer = () => {
         setTimeout(() => setSoundtrack(soundlinkUrl), 1000);
       }
     })();
-  }, [route.params?.soundtrackId]);
+  }, [params?.soundtrackId]);
 
   useEffect(() => {
     if (lyricsInput.soundtrack) {
@@ -118,7 +122,7 @@ const WriteContainer = () => {
           duration: 200,
         }}
       />
-      <View>{renderWriteBySteps()}</View>
+      <SafeAreaView className="flex-1">{renderWriteBySteps()}</SafeAreaView>
     </KeyboardAvoidingView>
   );
 };

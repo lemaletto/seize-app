@@ -42,4 +42,4 @@ export type RootNavigationProp = StackNavigationProp<
   keyof RootStackParamList
 >;
 
-export type RootParamProp = RouteProp<ParamListBase> & {params?: any};
+export type RootParamProp = RouteProp<ParamListBase>;
