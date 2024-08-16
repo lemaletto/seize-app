@@ -320,7 +320,7 @@ const TypeWriter = ({}: Props) => {
                     placeholder="First things first"
                     returnKeyType="next"
                     onSubmitEditing={nextLine}
-                    blurOnSubmit={false}
+                    blurOnSubmit
                     value={lineItem.line}
                     placeholderTextColor="#a5b5bd"
                     onKeyPress={handleKeyPressed}
