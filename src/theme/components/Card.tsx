@@ -1,5 +1,6 @@
-import React, {useState} from 'react';
-import {View, ImageSourcePropType} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
+import {Image, ImageBackground, ImageSourcePropType, View} from 'react-native';
+import Canvas from 'react-native-canvas';
 import Text from './Text';
 import tw from 'twrnc';
 import LinearGradient from 'react-native-linear-gradient';
@@ -37,7 +38,21 @@ const Card = ({
   type = 'title',
   swipeableCb,
 }: Props) => {
+  const canvasRef = useRef<Canvas>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const ctx = canvasRef.current?.getContext('2d');
+    if (ctx) {
+      // ctx.drawImage(
+      //   image,
+      //   0,
+      //   0,
+      //   canvasRef.current?.width,
+      //   canvasRef.current?.height,
+      // );
+    }
+  }, []);
   const getCardSize = () => {
     switch (size) {
       case 'sm':
@@ -96,17 +111,43 @@ const Card = ({
     <View
       style={tw`w-full h-full flex-row justify-center items-center rounded-lg overflow-hidden`}>
       {image && (
-        <FallbackImage
-          sideImage={sideImage}
-          image={image}
-          resizeMode="cover"
-          blurRadius={10}
-          borderRadius={6}
-          style={`h-full w-full z-10 absolute left-0 top-0`}
-          loading={false}
-          setLoading={setLoading}
+        <View className="p-4 absolute left-0 top-0 z-20 w-full h-full">
+          <FallbackImage
+            sideImage={sideImage}
+            image={image}
+            resizeMode="cover"
+            blurRadius={10}
+            borderRadius={6}
+            style="h-full w-full "
+            loading={loading}
+            setLoading={setLoading}
+          />
+        </View>
+      )}
+
+      {image && (
+        // <Canvas
+        //   ref={canvasRef}
+        //   style={{
+        //     borderRadius: '10',
+        //     position: 'absolute',
+        //     zIndex: 10,
+        //     backgroundColor: 'red',
+        //     top: 0,
+        //     left: 0,
+        //     width: '100%',
+        //     height: '100%',
+        //     opacity: 0.5,
+        //   }}
+        // />
+        <ImageBackground
+          source={getImage()}
+          className="absolute z-10 bg-red-300 top-0 left-0 w-full h-full"
+          style={{opacity: 0.2}}
+          blurRadius={90}
         />
       )}
+
       <LinearGradient
         start={{x: 1, y: 0.1}}
         end={{x: 0.1, y: 0.9}}

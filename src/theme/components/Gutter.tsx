@@ -2,27 +2,30 @@ import React from 'react';
 import {View} from 'react-native';
 import tw from 'twrnc';
 
+export type GutterSize = 'sm' | 'md' | 'lg' | 'xl';
+
 type Props = {
   children: React.ReactNode;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: GutterSize;
   style?: string;
 };
 
+export const getGutterPaddingSize = (size: GutterSize) => {
+  switch (size) {
+    case 'sm':
+      return 'mx-2';
+    case 'md':
+      return 'mx-4';
+    case 'lg':
+      return 'mx-6';
+    case 'xl':
+      return 'mx-8';
+  }
+};
+
 const Gutter = ({children, size = 'md', style}: Props) => {
-  const getPaddingSize = () => {
-    switch (size) {
-      case 'sm':
-        return 'mx-2';
-      case 'md':
-        return 'mx-4';
-      case 'lg':
-        return 'mx-6';
-      case 'xl':
-        return 'mx-8';
-    }
-  };
   return (
-    <View style={tw`${getPaddingSize()} h-full ${style || ''}`}>
+    <View style={tw`${getGutterPaddingSize(size)} h-full ${style || ''}`}>
       {children}
     </View>
   );

@@ -1,6 +1,6 @@
 import {memo, useCallback, useEffect, useRef, useState} from 'react';
 import tw from 'twrnc';
-import {View} from 'react-native';
+import {View, ImageBackground} from 'react-native';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import Animated, {
   useAnimatedStyle,
@@ -218,7 +218,8 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
       showActionSheet(
         commentActionSheet.current,
         <CommentActionSheet
-          onNavigateToProfile={navigateToProfile}
+          closeActionSheet={hideActionSheet}
+          navigation={navigation}
           setComments={setComments}
           lyricsId={lyrics.id}
         />,

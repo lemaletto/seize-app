@@ -20,16 +20,19 @@ import {ADD_COMMENT, GET_COMMENTS_BY_LYRICS_ID} from '../../lyrics';
 import {useToast} from '../../../context';
 import {dayjs} from '../../../lib';
 import {useMe} from '../../../hooks';
+import {RootNavigationProp} from '../../../types';
 
 type Props = {
   setComments: Dispatch<SetStateAction<Comment[]>>;
+  closeActionSheet: () => void;
   lyricsId: string;
-  onNavigateToProfile: () => void;
+  navigation: RootNavigationProp;
 };
 const CommentActionSheet = ({
   lyricsId,
+  navigation,
   setComments,
-  onNavigateToProfile,
+  closeActionSheet,
 }: Props) => {
   const {display} = useToast();
   const {me} = useMe();
@@ -116,6 +119,15 @@ const CommentActionSheet = ({
     }
   }, [error]);
 
+  const navigateToProfile = (userId: string) => {
+    closeActionSheet();
+    userId === me.id
+      ? navigation.navigate('UserScreen')
+      : navigation.navigate('ProfileScreen', {
+          data: {userId: userId},
+        });
+  };
+
   return (
     <BottomSheetView style={tw`flex-1`}>
       <FlatList
@@ -147,7 +159,9 @@ const CommentActionSheet = ({
           loading ? (
             <Loader />
           ) : (
-            <Pressable style={tw`gap-2`} onPress={onNavigateToProfile}>
+            <Pressable
+              style={tw`gap-2`}
+              onPress={() => navigateToProfile(item.userId)}>
               <View style={tw`flex-row items-center gap-2`}>
                 <Avatar
                   artistName={item.artistName}
@@ -173,7 +187,7 @@ const CommentActionSheet = ({
       <BottomSheetTextInput
         style={tw.style(
           {fontFamily: 'Montserrat'},
-          `text-white py-2 rounded-md bg-[#2424249a] text-[16px] px-3`,
+          `text-white py-2 rounded-md bg-[#2424249a] text-[16px] px-3 mb-4`,
         )}
         onSubmitEditing={async e => {
           e.preventDefault();
