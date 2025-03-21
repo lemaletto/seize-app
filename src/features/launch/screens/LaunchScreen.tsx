@@ -95,15 +95,13 @@ export const LaunchScreen = () => {
               <Text>Start writing</Text>
             </View>
           </Animated.View>
-          <>
-            <Animated.View style={[mentionAnimatedStyle]}>
-              {getMeLoading || getVersionGuardLoading ? (
-                <Loader />
-              ) : (
-                <View className="h-5" />
-              )}
-            </Animated.View>
-          </>
+          <Animated.View style={[mentionAnimatedStyle]}>
+            {getMeLoading || getVersionGuardLoading ? (
+              <Loader />
+            ) : (
+              <View className="h-5" />
+            )}
+          </Animated.View>
         </View>
 
         <View className="absolute bottom-10">

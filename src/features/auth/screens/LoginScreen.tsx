@@ -1,4 +1,9 @@
+import {useEffect, useState} from 'react';
 import {View} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
+import {RootNavigationProp} from '@navigation';
+import {useLazyQuery, useMutation} from '@apollo/client';
+
 import {
   Input,
   Text,
@@ -6,17 +11,13 @@ import {
   Layout,
   HideKeyboard,
   Gutter,
-} from '../../../theme/components';
-import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../../../navigation';
-import {useEffect, useState} from 'react';
-import {useLazyQuery, useMutation} from '@apollo/client';
-import {SIGN_IN} from '../../user/mutations';
-import {storeData} from '../../../services';
-import {useAuthContext, useToast} from '../../../context';
-import {GetMeQuery, MutationSignInArgs} from '../../../generated';
-import {GET_ME} from '../../user';
-import {images} from '../../../theme/images';
+} from '@theme/components';
+import {SIGN_IN} from '@features/user/mutations';
+import {storeData} from '@services';
+import {useAuthContext, useToast} from '@context';
+import {GetMeQuery, MutationSignInArgs} from '@generated';
+import {GET_ME} from '@features/user/queries';
+import {images} from '@theme/images';
 
 export const LoginScreen = () => {
   const [credential, setCredential] = useState<MutationSignInArgs>({
