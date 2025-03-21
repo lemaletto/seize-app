@@ -1,20 +1,19 @@
 import React, {useEffect} from 'react';
-import {FadeIn, FadeOut} from 'react-native-reanimated';
 import {LyricsInfos, TypeWriter} from '../components';
 import {WriteStepsEnum} from '../steps';
 import {useTypeWriterContext} from '../contexts/TypeWriterContext';
 import {
   Dimensions,
+  Image,
   KeyboardAvoidingView,
   SafeAreaView,
   View,
 } from 'react-native';
-import {MotiImage, MotiView} from 'moti';
-import {useToast, useSound} from '../../../context';
+import {useToast, useSound} from '@context';
 import {RouteProp, useIsFocused, useRoute} from '@react-navigation/native';
-import {RootStackParamList} from '../../../navigation';
+import {RootStackParamList} from '@navigation';
 import {IS_IOS} from '../../../config/constants';
-import {client} from '../../../services';
+import {client} from '@services';
 import {GetSoundtrackQuery, GetSoundtrackQueryVariables} from '@generated';
 import {GET_SOUNDTRACK} from '../../soundtrack/queries';
 
@@ -72,15 +71,15 @@ const WriteContainer = () => {
     switch (currentStep) {
       case WriteStepsEnum.WriteASeize:
         return (
-          <MotiView entering={FadeIn} exiting={FadeOut}>
+          <View>
             <TypeWriter />
-          </MotiView>
+          </View>
         );
       case WriteStepsEnum.SelectInfos:
         return (
-          <MotiView entering={FadeIn} exiting={FadeOut}>
+          <View>
             <LyricsInfos />
-          </MotiView>
+          </View>
         );
       default:
         return <></>;
@@ -96,7 +95,7 @@ const WriteContainer = () => {
           Dimensions.get('window').height
         }px] w-full top-0 left-0 bg-black`}
       />
-      <MotiImage
+      <Image
         className={`absolute h-[${
           Dimensions.get('window').height
         }px] w-full top-0 left-0`}
@@ -109,9 +108,6 @@ const WriteContainer = () => {
         }}
         source={{uri: lyricsInput.picture}}
         resizeMode="cover"
-        from={{opacity: 0}}
-        animate={{opacity: 0.9}}
-        blurRadius={20}
       />
       <SafeAreaView className="flex-1">{renderWriteBySteps()}</SafeAreaView>
     </KeyboardAvoidingView>

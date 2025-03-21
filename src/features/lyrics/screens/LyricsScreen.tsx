@@ -1,6 +1,5 @@
-import {View, Dimensions, ScrollView, BackHandler} from 'react-native';
+import {View, Dimensions, ScrollView, BackHandler, Image} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {MotiImage} from 'moti';
 import LinearGradient from 'react-native-linear-gradient';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {useCallback, useEffect, useMemo, useState} from 'react';
@@ -210,21 +209,13 @@ export const LyricsScreen = () => {
         }px] w-full top-0 left-0 bg-black`}
       />
       {lyrics?.picture ? (
-        <MotiImage
+        <Image
           source={{uri: lyrics.picture}}
           resizeMode="cover"
           blurRadius={20}
           className={`absolute w-full h-[${
             Dimensions.get('window').height
           }px] top-0 left-0`}
-          from={{opacity: 0}}
-          animate={{opacity: 0.9}}
-          transition={{
-            opacity: {
-              type: 'timing',
-              duration: 300,
-            },
-          }}
         />
       ) : (
         <></>
