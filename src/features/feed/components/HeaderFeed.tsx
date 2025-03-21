@@ -3,7 +3,6 @@ import {View, StyleSheet} from 'react-native';
 import {useToast} from '../../../context';
 import LinearGradient from 'react-native-linear-gradient';
 import {useMe} from '../../../hooks';
-import {Fallback} from '../../../shared/components';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -50,11 +49,9 @@ const FeedHeader = ({scrollY}: Props) => {
       />
       <View className="w-11/12 mx-auto flex-row items-center gap-10 justify-between">
         <View className="flex-row items-center flex-1">
-          <Fallback style="flex-1" loading={loading}>
-            <Animated.Text style={textStyles} numberOfLines={1}>
-              {me.artistName}
-            </Animated.Text>
-          </Fallback>
+          <Animated.Text style={textStyles} numberOfLines={1}>
+            {me.artistName}
+          </Animated.Text>
         </View>
         <View className="flex-row items-end gap-4  justify-end">
           {/* // todo - feature notif */}

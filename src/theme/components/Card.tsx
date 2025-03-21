@@ -1,8 +1,6 @@
-import React, {useState} from 'react';
-import {View, ImageSourcePropType, TouchableOpacity} from 'react-native';
+import {View, ImageSourcePropType, TouchableOpacity, Image} from 'react-native';
 import Text from './Text';
 import LinearGradient from 'react-native-linear-gradient';
-import {FallbackImage} from '../../shared/components';
 import Button from './Button';
 
 enum CardSize {
@@ -35,7 +33,6 @@ const Card = ({
   type = 'title',
   swipeableCb,
 }: Props) => {
-  const [loading, setLoading] = useState(false);
   const getCardSize = () => {
     switch (size) {
       case 'sm':
@@ -93,15 +90,12 @@ const Card = ({
   const content = () => (
     <View className="w-full h-full flex-row justify-center items-center rounded-lg overflow-hidden">
       {image && (
-        <FallbackImage
-          sideImage={sideImage}
-          image={image}
+        <Image
+          src={image}
           resizeMode="cover"
           blurRadius={10}
           borderRadius={6}
-          style={`h-full w-full z-10 absolute left-0 top-0`}
-          loading={false}
-          setLoading={setLoading}
+          className="h-full w-full z-10 absolute left-0 top-0"
         />
       )}
       <LinearGradient

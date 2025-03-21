@@ -10,7 +10,6 @@ import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../../../navigation';
 import {Avatar, Text} from '../../../theme/components';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
-import {Fallback} from '../../../shared/components';
 import {useMe} from '../../../hooks';
 
 export const RecommendedProfileContainer = () => {
@@ -64,11 +63,9 @@ export const RecommendedProfileContainer = () => {
             picture={profile.picture}
             size={25}
           />
-          <Fallback style="flex-0 w-22" loading={loading}>
-            <Text type="light" style="text-[12px]">
-              {profile.artistName}
-            </Text>
-          </Fallback>
+          <Text type="light" style="text-[12px]">
+            {profile.artistName}
+          </Text>
         </View>
       </TouchableOpacity>
     </Animated.View>

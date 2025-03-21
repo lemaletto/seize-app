@@ -1,12 +1,9 @@
-import React, {useState} from 'react';
-import {TouchableOpacity} from 'react-native-gesture-handler';
-import {View} from 'react-native';
+import {Image, TouchableOpacity, View} from 'react-native';
 import {Lyrics, User} from '../../../generated';
 import {Text} from '../../../theme/components';
 import {RootNavigationProp} from '../../../navigation';
 import {useNavigation} from '@react-navigation/native';
 import {useMe} from '../../../hooks';
-import {FallbackImage} from '../../../shared/components';
 
 type Props = {
   lyrics: Lyrics;
@@ -15,22 +12,18 @@ type Props = {
 const TopLikedLyrics = ({lyrics, user}: Props) => {
   const navigation = useNavigation<RootNavigationProp>();
   const {me} = useMe();
-  const [loading, setLoading] = useState(false);
 
   return (
     <TouchableOpacity
       onPress={() =>
-        navigation.navigate('LyricsScreen', {data: {lyricsId: lyrics.id}})
+        navigation.navigate('Lyrics', {data: {lyricsId: lyrics.id}})
       }
       style={{gap: 8}}
       className="flex-1 flex-row w-full rounded-lg items-center justify-center">
-      <FallbackImage
-        loading={loading}
-        setLoading={setLoading}
-        image={lyrics.picture}
+      <Image
+        src={lyrics.picture}
         resizeMode="cover"
-        blurRadius={20}
-        style="w-full h-full absolute top-0 rounded-lg"
+        className="w-full h-full absolute top-0 rounded-lg"
       />
       <View
         style={{gap: 4}}
@@ -48,9 +41,9 @@ const TopLikedLyrics = ({lyrics, user}: Props) => {
           onPress={e => {
             e?.stopPropagation();
             if (me.id === lyrics.userId) {
-              navigation.navigate('UserScreen');
+              navigation.navigate('User');
             } else {
-              navigation.navigate('ProfileScreen', {
+              navigation.navigate('Profile', {
                 data: {
                   userId: lyrics.userId,
                 },

@@ -1,23 +1,21 @@
 import {
-  StyleSheet,
   View,
   ActivityIndicator,
   Dimensions,
   SafeAreaView,
+  Image,
 } from 'react-native';
 import {Text, Icon} from '../theme/components';
 import {useEffect, useState} from 'react';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {RootNavigationProp} from '../navigation';
 import {BEACH_IMG} from '../theme/constant';
-import {FallbackImage} from '../shared/components';
 
 const LoadingScreen = () => {
   const [loading, setLoading] = useState(true);
   const navigation = useNavigation<RootNavigationProp>();
   const route = useRoute<any>();
   const imageUrl = route.params?.imageUrl || BEACH_IMG;
-  const [imageLoading, setImageLoading] = useState(false);
 
   useEffect(() => {
     setTimeout(async () => {
@@ -32,15 +30,11 @@ const LoadingScreen = () => {
 
   return (
     <SafeAreaView className="flex-1 items-center justify-center">
-      <FallbackImage
-        loading={imageLoading}
-        setLoading={setImageLoading}
-        style={`absolute h-[${
+      <Image
+        className={`absolute h-[${
           Dimensions.get('window').height
         }px] w-full top-0 left-0`}
-        image={imageUrl}
-        resizeMode="cover"
-        blurRadius={20}
+        src={imageUrl}
       />
       <View className="w-10/12 mx-auto">
         <Text

@@ -19,7 +19,6 @@ import {
   GetProfileByUserIdQueryVariables,
   Lyrics,
 } from '../generated';
-import {Fallback} from '../shared/components';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../navigation';
 import {useMe} from '../hooks';
@@ -89,17 +88,7 @@ const ProfileScreen = () => {
           />
         </View>
         <View className="flex-1 rounded-full overflow-hidden">
-          <Fallback
-            style="rounded-full h-30 w-30"
-            loading={getMeLoading}
-            children={
-              <Avatar
-                size={30}
-                picture={me.picture}
-                artistName={me.artistName}
-              />
-            }
-          />
+          <Avatar size={30} picture={me.picture} artistName={me.artistName} />
         </View>
         <View className="flex-1 mt-4 items-center gap-4">
           <Text type="semiBold" numberOfLines={1} style="mx-4 text-2xl">

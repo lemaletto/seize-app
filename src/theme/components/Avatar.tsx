@@ -1,8 +1,6 @@
-import React, {useState} from 'react';
-import {View} from 'react-native';
+import {Image, View} from 'react-native';
 import Text from './Text';
 import {LinearGradient} from 'react-native-linear-gradient';
-import {FallbackImage} from '../../shared/components';
 
 type Props = {
   picture?: string;
@@ -11,17 +9,14 @@ type Props = {
   imageKey?: string;
 };
 const Avatar = ({picture, artistName, imageKey, size = 10}: Props) => {
-  const [loading, setLoading] = useState(false);
   return (
     <View className={`w-${size} h-${size} overflow-hidden rounded-full`}>
       {picture ? (
-        <FallbackImage
+        <Image
           key={imageKey}
-          image={picture}
-          style="h-full w-full"
+          src={picture}
+          className="h-full w-full"
           resizeMode="cover"
-          loading={loading}
-          setLoading={setLoading}
         />
       ) : (
         <View className="w-full h-full rounded-full bg-[#393939]">
