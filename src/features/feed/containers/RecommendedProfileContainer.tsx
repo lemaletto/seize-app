@@ -5,11 +5,9 @@ import {
   GetRecommendedProfileQueryVariables,
 } from '../../../generated';
 import {GET_RECOMMENDED_PROFILE} from '../queries';
-import {View, FlatList} from 'react-native';
-import {TouchableOpacity} from 'react-native-gesture-handler';
+import {View, FlatList, TouchableOpacity} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {RootNavigationProp} from '../../../navigation';
-import tw from 'twrnc';
 import {Avatar, Text} from '../../../theme/components';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {Fallback} from '../../../shared/components';
@@ -33,9 +31,9 @@ export const RecommendedProfileContainer = () => {
   };
   const goToProfile = (userId: string) => {
     if (me.id === userId) {
-      return navigation.navigate('UserScreen');
+      return navigation.navigate('User');
     }
-    navigation.navigate('ProfileScreen', {
+    navigation.navigate('Profile', {
       data: {
         userId: userId,
       },
@@ -58,9 +56,9 @@ export const RecommendedProfileContainer = () => {
   const renderItem = ({item: profile}: any) => (
     <Animated.View entering={FadeIn} exiting={FadeOut}>
       <TouchableOpacity
-        style={tw`items-center`}
+        className="items-center"
         onPress={() => profile.id && goToProfile(profile.id)}>
-        <View style={tw`flex-col items-center mx-2 gap-2`}>
+        <View className="flex-col items-center mx-2 gap-2">
           <Avatar
             artistName={profile.artistName}
             picture={profile.picture}
@@ -116,7 +114,7 @@ export const RecommendedProfileContainer = () => {
   };
 
   return (
-    <View style={tw`gap-3`}>
+    <View className="gap-3">
       {data?.getRecommendedProfile.length ? (
         <Text type="semiBold" style="text-[18px] mx-4">
           Recommandé

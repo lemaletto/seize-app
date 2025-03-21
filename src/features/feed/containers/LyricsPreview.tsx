@@ -1,7 +1,5 @@
 import {memo, useCallback, useEffect, useRef, useState} from 'react';
-import tw from 'twrnc';
-import {View} from 'react-native';
-import {TouchableOpacity} from 'react-native-gesture-handler';
+import {TouchableOpacity, View} from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -196,7 +194,8 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
   const renderHashtags = () => {
     return (
       <Animated.View
-        style={[commentAnimatedStyle, tw`flex-row items-center gap-2`]}>
+        className="flex-row items-center gap-2"
+        style={[commentAnimatedStyle]}>
         <Badge
           state="Active"
           text={
@@ -236,8 +235,8 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     hideActionSheet();
 
     user.id === me.id
-      ? navigation.navigate('UserScreen')
-      : navigation.navigate('ProfileScreen', {
+      ? navigation.navigate('User')
+      : navigation.navigate('Profile', {
           data: {userId: user.id},
         });
   };
@@ -258,7 +257,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
           <TouchableOpacity
             onPress={navigateToProfile}
             activeOpacity={0.1}
-            style={tw`mr-2`}>
+            className="mr-2">
             <Avatar
               picture={user?.picture}
               artistName={user?.artistName || ''}
@@ -284,7 +283,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
       {/* BODY */}
       <Card
         onPress={() =>
-          navigation.navigate('LyricsScreen', {
+          navigation.navigate('Lyrics', {
             data: {
               lyricsId: lyrics.id,
             },
@@ -297,8 +296,8 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
         size="lg"
       />
       {/* FOOTER */}
-      <View style={tw`flex-row items-center gap-3 mx-2`}>
-        <View style={tw`flex-row items-center gap-3`}>
+      <View className="flex-row items-center gap-3 mx-2">
+        <View className="flex-row items-center gap-3">
           <Button
             active={likes.includes(me.id || '')}
             variant="ghost"
@@ -322,7 +321,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
             icon="commentOutline"
             text={`${comments.length}`}
           />
-          <View style={tw`flex-4`}>
+          <View className="flex-4">
             {hashtags.length > 1 && renderHashtags()}
           </View>
         </View>

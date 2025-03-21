@@ -1,7 +1,6 @@
 import {View, ListRenderItemInfo, Linking} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
 import {useEffect, useMemo, useState} from 'react';
-import tw from 'twrnc';
 import {
   Layout,
   Text,
@@ -79,17 +78,17 @@ const ProfileScreen = () => {
 
   const renderHeader = () => {
     return (
-      <View style={tw`w-full items-center`}>
-        <View style={tw`flex-1 flex-row justify-end w-full`}>
+      <View className="w-full items-center">
+        <View className="flex-1 flex-row justify-end w-full">
           <Button
             variant="quiet"
             icon="settings"
             onPress={() => {
-              navigation.navigate('SettingsScreen');
+              navigation.navigate('Settings');
             }}
           />
         </View>
-        <View style={tw`flex-1 rounded-full overflow-hidden`}>
+        <View className="flex-1 rounded-full overflow-hidden">
           <Fallback
             style="rounded-full h-30 w-30"
             loading={getMeLoading}
@@ -102,7 +101,7 @@ const ProfileScreen = () => {
             }
           />
         </View>
-        <View style={tw`flex-1 mt-4 items-center gap-4 flex-1`}>
+        <View className="flex-1 mt-4 items-center gap-4">
           <Text type="semiBold" numberOfLines={1} style="mx-4 text-2xl">
             {me.artistName}
           </Text>
@@ -166,18 +165,17 @@ const ProfileScreen = () => {
             {me?.bio || 'No bio written yet'}
           </Text>
         </View>
-        <View
-          style={tw`my-4 w-7/12 border-[1px] border-[#3a3a3a] rounded-lg py-2 px-3 flex-row justify-between`}>
-          <View style={tw`flex-row items-center gap-3`}>
+        <View className="my-4 w-7/12 border-[1px] border-[#3a3a3a] rounded-lg py-2 px-3 flex-row justify-between">
+          <View className="flex-row items-center gap-3">
             <Icon size={15} name="heartOutline" />
             <Text>{amountLike}</Text>
           </View>
-          <View style={tw`flex-row items-center gap-3`}>
+          <View className="flex-row items-center gap-3">
             <Icon size={15} name="person" />
             <Text>{me?.followers.length || 0}</Text>
           </View>
 
-          <View style={tw`flex-row items-center gap-3`}>
+          <View className="flex-row items-center gap-3">
             <Icon size={15} name="pencil" />
             <Text>
               {getProfileData?.getProfileByUserId?.lyrics?.length || 0}
@@ -246,22 +244,22 @@ const ProfileScreen = () => {
             showsVerticalScrollIndicator={false}
             ListHeaderComponent={renderHeader()}
             data={getProfileData?.getProfileByUserId?.lyrics}
-            ItemSeparatorComponent={() => <View style={tw`h-10`} />}
+            ItemSeparatorComponent={() => <View className="h-10" />}
             keyExtractor={({id}, index) => `${id}_${index}`}
             renderItem={renderItem}
             onEndReachedThreshold={0.3}
             onEndReached={onEndReached}
             ListFooterComponent={() =>
               getProfileLoading ? (
-                <View style={tw`h-[200px] items-center justify-center`}>
+                <View className="h-[200px] items-center justify-center">
                   <Loader />
                 </View>
               ) : getProfileData?.getProfileByUserId?.lyrics?.length === 0 ? (
-                <View style={tw`h-[200px] items-center justify-center`}>
+                <View className="h-[200px] items-center justify-center">
                   <Text>Start by writing your first masterpiece</Text>
                 </View>
               ) : (
-                <View style={tw`h-[200px] items-center justify-center`} />
+                <View className="h-[200px] items-center justify-center" />
               )
             }
           />

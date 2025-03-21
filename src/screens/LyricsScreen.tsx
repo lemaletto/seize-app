@@ -4,7 +4,6 @@ import {MotiImage} from 'moti';
 import LinearGradient from 'react-native-linear-gradient';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import tw from 'twrnc';
 import {Button, Skeleton, Text} from '../theme/components';
 import {LyricsHeader, LyricsText} from '../features/lyrics/components';
 import {
@@ -33,7 +32,7 @@ import {GET_SOUNDTRACK} from '../features/soundtrack/queries';
 
 const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
-  const route = useRoute<RouteProp<RootStackParamList, 'LyricsScreen'>>();
+  const route = useRoute<RouteProp<RootStackParamList, 'Lyrics'>>();
 
   const lyricsId = useMemo<string | undefined>(() => {
     return route.params?.data?.lyricsId;
@@ -77,7 +76,7 @@ const LyricsScreen = () => {
     resetTrack();
     const canGoBack = navigation.canGoBack();
     if (!canGoBack) {
-      navigation.navigate('HomeScreen');
+      navigation.navigate('Home');
       return true;
     }
     navigation.goBack();
@@ -113,11 +112,11 @@ const LyricsScreen = () => {
       index: 0,
       routes: [
         {
-          name: 'HomeScreen',
+          name: 'Home',
           state: {
             routes: [
               {
-                name: 'WriteScreen',
+                name: 'Write',
                 params: {
                   soundtrackId: lyrics?.soundtrackId,
                 },
@@ -160,7 +159,7 @@ const LyricsScreen = () => {
   const renderText = () => {
     if (getLyricsByIdLoading) {
       return (
-        <View style={tw`w-full gap-3`}>
+        <View className="w-full gap-3">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(item => {
             const random = Math.floor((Math.random() + 1) * 50);
             return <Skeleton width={`${random}%`} height={40} key={item} />;
@@ -206,7 +205,7 @@ const LyricsScreen = () => {
     <View>
       <LinearGradient
         colors={['#1f1e1e', '#0e0c0f']}
-        style={tw`absolute h-[${
+        className={`absolute h-[${
           Dimensions.get('window').height
         }px] w-full top-0 left-0 bg-black`}
       />
@@ -215,7 +214,7 @@ const LyricsScreen = () => {
           source={{uri: lyrics.picture}}
           resizeMode="cover"
           blurRadius={20}
-          style={tw`absolute w-full h-[${
+          className={`absolute w-full h-[${
             Dimensions.get('window').height
           }px] top-0 left-0`}
           from={{opacity: 0}}
@@ -231,7 +230,7 @@ const LyricsScreen = () => {
         <></>
       )}
 
-      <ScrollView style={tw`h-full`}>
+      <ScrollView className="h-full">
         <View style={{paddingTop: topInset}} className={`w-11/12 mx-auto`}>
           <LyricsHeader
             soundtrack={lyrics?.soundtrackId}
@@ -242,8 +241,8 @@ const LyricsScreen = () => {
             likeCount={lyrics?.likes.length || 0}
           />
 
-          <View style={tw`w-8/12 mx-auto mb-5`}>
-            <View style={tw`gap-4 items-center justify-center`}>
+          <View className="w-8/12 mx-auto mb-5">
+            <View className="gap-4 items-center justify-center">
               <Text type="semiBold" style="text-2xl text-center">
                 {user?.artistName || ''}
               </Text>
@@ -278,7 +277,7 @@ const LyricsScreen = () => {
                 </Animated.View>
               )}
             </View>
-            <View style={tw`w-3/12 mx-auto my-4 h-[1px] bg-[#bcbcbc]`} />
+            <View className="w-3/12 mx-auto my-4 h-[1px] bg-[#bcbcbc]" />
             <Text type="light" style="text-xl text-center">
               {lyrics?.title}
             </Text>
@@ -293,7 +292,7 @@ const LyricsScreen = () => {
           <Text style="w-full">
             Lyrics is +18, do you want to read it anyway ?
           </Text>
-          <View style={tw`flex-row items-center gap-3 px-10`}>
+          <View className="flex-row items-center gap-3 px-10">
             <Button
               style="w-full"
               variant="outlined"

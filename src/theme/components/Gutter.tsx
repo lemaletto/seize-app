@@ -1,6 +1,5 @@
 import React from 'react';
 import {View} from 'react-native';
-import tw from 'twrnc';
 
 type Props = {
   children: React.ReactNode;
@@ -22,7 +21,7 @@ const Gutter = ({children, size = 'md', style}: Props) => {
     }
   };
   return (
-    <View style={tw`${getPaddingSize()} h-full ${style || ''}`}>
+    <View className={`${getPaddingSize()} h-full ${style || ''}`}>
       {children}
     </View>
   );

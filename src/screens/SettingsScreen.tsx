@@ -16,9 +16,8 @@ import {
   NativeScrollEvent,
   SafeAreaView,
   Alert,
+  TouchableOpacity,
 } from 'react-native';
-import {TouchableOpacity} from 'react-native-gesture-handler';
-import tw from 'twrnc';
 import {useNavigation} from '@react-navigation/native';
 import {useAuthContext, useToast} from '../context';
 import {RootNavigationProp} from '../navigation';
@@ -181,8 +180,8 @@ const SettingsScreen = () => {
             showsVerticalScrollIndicator={false}
             scrollEventThrottle={16}
             onScroll={onScroll}>
-            <View style={tw`w-full`}>
-              <View style={tw`flex-row justify-end my-4`}>
+            <View className="w-full">
+              <View className="flex-row justify-end my-4">
                 <Button
                   style="px-4"
                   variant="ghost"
@@ -193,7 +192,7 @@ const SettingsScreen = () => {
                 />
               </View>
             </View>
-            <View style={tw`items-center mb-4`}>
+            <View className="items-center mb-4">
               <TouchableOpacity onPress={updatePP}>
                 {updatePhotoLoading ? (
                   <View className="h-28 w-28 overflow-hidden rounded-full">
@@ -208,20 +207,20 @@ const SettingsScreen = () => {
                 )}
               </TouchableOpacity>
             </View>
-            <View style={tw`gap-4`}>
+            <View className="gap-4">
               <Text type="semiBold" style="text-xl">
                 Votre compte
               </Text>
-              <View style={tw`gap-2 flex-row items-center`}>
+              <View className="gap-2 flex-row items-center">
                 <Text>Compteur de vue :</Text>
                 <Text type="light">{me?.viewCount}</Text>
               </View>
               {/* // todo - percentage ratio de like / dislike */}
-              <View style={tw`gap-2 flex-row items-center`}>
+              <View className="gap-2 flex-row items-center">
                 <Text>Nombre de subs :</Text>
                 <Text type="light">{me?.followers.length}</Text>
               </View>
-              <View style={tw`gap-2 flex-row items-center`}>
+              <View className="gap-2 flex-row items-center">
                 <Text>Nombre de points :</Text>
                 <Text type="light">{me?.points}</Text>
               </View>
@@ -230,7 +229,7 @@ const SettingsScreen = () => {
                 Modifier vos informations
               </Text>
 
-              <View style={tw`gap-2`}>
+              <View className="gap-2">
                 <Text>Votre nom d'artiste</Text>
                 <Input
                   disabled
@@ -240,7 +239,7 @@ const SettingsScreen = () => {
                 />
               </View>
 
-              <View style={tw`gap-2`}>
+              <View className="gap-2">
                 <Text>Nom</Text>
                 <Input
                   className="text-sm"
@@ -248,7 +247,7 @@ const SettingsScreen = () => {
                   onChangeText={t => updateUserData('lastName', t)}
                 />
               </View>
-              <View style={tw`gap-2`}>
+              <View className="gap-2">
                 <Text>Prénom</Text>
                 <Input
                   className="text-sm"
@@ -256,7 +255,7 @@ const SettingsScreen = () => {
                   onChangeText={t => updateUserData('firstName', t)}
                 />
               </View>
-              <View style={tw`gap-2`}>
+              <View className="gap-2">
                 <Text>Instagram</Text>
                 <Input
                   className="text-sm text-blue-400"
@@ -264,7 +263,7 @@ const SettingsScreen = () => {
                   onChangeText={t => updateUserData('instagram', t)}
                 />
               </View>
-              <View style={tw`gap-2`}>
+              <View className="gap-2">
                 <Text>Twitter</Text>
                 <Input
                   className="text-sm text-blue-400"
@@ -272,7 +271,7 @@ const SettingsScreen = () => {
                   onChangeText={t => updateUserData('twitter', t)}
                 />
               </View>
-              <View style={tw`gap-2`}>
+              <View className="gap-2">
                 <Text>Tik Tok</Text>
                 <Input
                   className="text-sm text-blue-400"
@@ -281,7 +280,7 @@ const SettingsScreen = () => {
                 />
               </View>
 
-              <View style={tw`gap-2`}>
+              <View className="gap-2">
                 <Text>Bio</Text>
                 <Input
                   multiline
@@ -293,9 +292,10 @@ const SettingsScreen = () => {
               </View>
 
               {IS_IOS ? (
-                <View style={tw`gap-2`}>
+                <View className="gap-2">
                   <Text>Experience</Text>
-                  <View style={tw`h-32`}>
+                  <View className="h-32">
+                    {/* // todo - check this  */}
                     {/* <Picker
                       itemStyle={{
                         color: 'white',

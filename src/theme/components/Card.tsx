@@ -1,10 +1,8 @@
 import React, {useState} from 'react';
-import {View, ImageSourcePropType} from 'react-native';
+import {View, ImageSourcePropType, TouchableOpacity} from 'react-native';
 import Text from './Text';
-import tw from 'twrnc';
 import LinearGradient from 'react-native-linear-gradient';
 import {FallbackImage} from '../../shared/components';
-import {Swipeable, TouchableOpacity} from 'react-native-gesture-handler';
 import Button from './Button';
 
 enum CardSize {
@@ -93,8 +91,7 @@ const Card = ({
   };
 
   const content = () => (
-    <View
-      style={tw`w-full h-full flex-row justify-center items-center rounded-lg overflow-hidden`}>
+    <View className="w-full h-full flex-row justify-center items-center rounded-lg overflow-hidden">
       {image && (
         <FallbackImage
           sideImage={sideImage}
@@ -112,7 +109,7 @@ const Card = ({
         end={{x: 0.1, y: 0.9}}
         locations={[0.3, 0.9]}
         colors={['#000000', '#020105']}
-        style={tw`w-full h-full absolute`}
+        className="w-full h-full absolute"
       />
       <Text
         type={getFontByType()}
@@ -130,14 +127,8 @@ const Card = ({
   return (
     <TouchableOpacity
       onPress={onPress}
-      style={tw.style(`rounded-md h-[${getCardSize()}] w-full ${style || ''}`)}>
-      {swipeableCb ? (
-        <Swipeable cancelsTouchesInView renderRightActions={renderRightButtons}>
-          {content()}
-        </Swipeable>
-      ) : (
-        content()
-      )}
+      className={`rounded-md h-[${getCardSize()}] w-full ${style || ''}`}>
+      {content()}
     </TouchableOpacity>
   );
 };

@@ -3,7 +3,6 @@ import {View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Layout, Text, Button} from '../theme/components';
-import tw from 'twrnc';
 import {RootNavigationProp} from '../navigation';
 
 const CtaScreen = () => {
@@ -34,7 +33,7 @@ const CtaScreen = () => {
   return (
     <Layout variant="secondary">
       <SafeAreaView>
-        <View style={tw`w-11/12 mx-auto`}>
+        <View className="w-11/12 mx-auto">
           <Text type="thin" style="text-center text-2xl">
             Choose a
           </Text>
@@ -43,8 +42,7 @@ const CtaScreen = () => {
             style={`text-center text-[#7D7AFF] text-[40px]`}>
             action
           </Text>
-          <View
-            style={tw`w-9/12 mx-auto mt-5 h-10/12 items-center justify-center`}>
+          <View className="w-9/12 mx-auto mt-5 h-10/12 items-center justify-center">
             {cta.map((item, id) => (
               <Button
                 key={id}

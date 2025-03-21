@@ -1,6 +1,5 @@
 import React from 'react';
 import {Pressable, View} from 'react-native';
-import tw from 'twrnc';
 import {Button, Icon, Text} from '../../../theme/components';
 
 type Props = {
@@ -21,7 +20,7 @@ const Header = ({
   onBackPress,
 }: Props) => {
   return (
-    <View style={tw`flex-row w-full items-center h-10 gap-3 justify-between`}>
+    <View className="flex-row w-full items-center h-10 gap-3 justify-between">
       <Pressable onPress={onBackPress}>
         <Icon name="chevronBack" color="#fff" />
       </Pressable>
@@ -35,7 +34,7 @@ const Header = ({
             <Button icon="music_user" variant="quiet" onPress={onGoToWrite} />
           </View>
         )}
-        <View style={tw`items-center gap-1`}>
+        <View className="items-center gap-1">
           <Icon name={hasLiked ? 'heartFilled' : 'heartOutline'} />
           <Text>{likeCount}</Text>
         </View>

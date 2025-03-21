@@ -5,7 +5,6 @@ import {
   Dimensions,
   SafeAreaView,
 } from 'react-native';
-import tw from 'twrnc';
 import {Text, Icon} from '../theme/components';
 import {useEffect, useState} from 'react';
 import {useNavigation, useRoute} from '@react-navigation/native';
@@ -23,16 +22,16 @@ const LoadingScreen = () => {
   useEffect(() => {
     setTimeout(async () => {
       setLoading(false);
-      await new Promise(res => setTimeout(res, 2000));
+      await new Promise(res => setTimeout(() => {}, 2000));
       navigation.reset({
         index: 0,
-        routes: [{name: 'HomeScreen'}],
+        routes: [{name: 'Home'}],
       });
     }, 4500);
   }, []);
 
   return (
-    <SafeAreaView style={tw`flex-1 items-center justify-center`}>
+    <SafeAreaView className="flex-1 items-center justify-center">
       <FallbackImage
         loading={imageLoading}
         setLoading={setImageLoading}
@@ -43,7 +42,7 @@ const LoadingScreen = () => {
         resizeMode="cover"
         blurRadius={20}
       />
-      <View style={tw`w-10/12 mx-auto`}>
+      <View className="w-10/12 mx-auto">
         <Text
           type="dark"
           style={`text-center text-white font-bold text-[30px] tracking-wide`}>
@@ -65,7 +64,7 @@ const LoadingScreen = () => {
               style="text-center mt-10 mb-5 text-white font-thin text-[16px] tracking-wide">
               Success ! Redirecting to the feeds..
             </Text>
-            <View style={tw`flex-row justify-center`}>
+            <View className="flex-row justify-center">
               <Icon name="check" size={30} color="#9db7f2" />
             </View>
           </View>
@@ -76,21 +75,3 @@ const LoadingScreen = () => {
 };
 
 export default LoadingScreen;
-const styles = StyleSheet.create({
-  img: {},
-  container__img: {},
-  container__img__layer: {
-    position: 'absolute',
-    bottom: '0%',
-    width: '100%',
-    height: '100%',
-    zIndex: 10,
-    linearGradient: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 5,
-      height: 200,
-      width: 350,
-    },
-  },
-});

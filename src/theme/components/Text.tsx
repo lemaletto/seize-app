@@ -3,9 +3,10 @@ import {
   NativeSyntheticEvent,
   NativeTouchEvent,
   Text as RnText,
+  StyleProp,
   TextProps,
+  TextStyle,
 } from 'react-native';
-import tw from 'twrnc';
 
 export type TextDefinitions =
   | 'bold'
@@ -47,7 +48,7 @@ const Text = ({
     'light',
   ];
 
-  const getStyle = () => {
+  const getStyle = (): StyleProp<TextStyle> => {
     let st = {};
     if (shadow) {
       st = {
@@ -86,7 +87,8 @@ const Text = ({
   };
   return (
     <RnText
-      style={tw.style(getStyle(), `text-white ${style ? style : ''}`)}
+      style={getStyle()}
+      className={`text-white ${style || ''}`}
       onPress={onPress}
       {...props}>
       {children}

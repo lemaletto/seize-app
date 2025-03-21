@@ -1,9 +1,8 @@
 import React from 'react';
 import {useMemo, useState} from 'react';
-import tw from 'twrnc';
 import {View} from 'react-native';
-import {Text} from '../../../theme/components';
-import {Lyrics} from '../../../generated';
+import {Text} from '@theme/components';
+import {Lyrics} from '@generated';
 type Props = {
   lyrics: Lyrics;
   shrink?: boolean;
@@ -26,11 +25,11 @@ const LyricsText = ({lyrics, shrink = false, onSelectLine}: Props) => {
   return (
     <View>
       {lyrics.text.map((textItem, id) => (
-        <View style={tw`w-full`} key={id}>
+        <View className="w-full" key={id}>
           {expand ? (
             <>
               {id <= THRESHOLD ? (
-                <View style={tw`mb-5`}>
+                <View className="mb-5">
                   <Text
                     type="dark"
                     style="text-xl"
@@ -54,9 +53,9 @@ const LyricsText = ({lyrics, shrink = false, onSelectLine}: Props) => {
               )}
             </>
           ) : (
-            <View style={tw`mb-5`}>
+            <View className="mb-5">
               {open && (
-                <View style={tw`absolute z-30 top-0 right-0 bg-red-400`}>
+                <View className="absolute z-30 top-0 right-0 bg-red-400">
                   <Text>{textItem.meaning?.description}</Text>
                 </View>
               )}

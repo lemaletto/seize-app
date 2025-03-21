@@ -1,5 +1,4 @@
 import React from 'react';
-import tw from 'twrnc';
 import {View} from 'react-native';
 import {Text, Button} from '../../../theme/components';
 import {useMe} from '../../../hooks';
@@ -18,12 +17,12 @@ export const TediousSectionActionSheet = ({
 }: Props) => {
   const {me} = useMe();
   return (
-    <View style={tw`gap-4`}>
+    <View className="gap-4">
       <Text type="semiBold" style="text-xl">
         Tedious section
       </Text>
       {lyricsUserId === me.id ? (
-        <View style={tw`gap-2`}>
+        <View className="gap-2">
           <Button
             disabled={loading}
             loading={loading}
@@ -35,7 +34,7 @@ export const TediousSectionActionSheet = ({
           <Text>This action cannot be revert</Text>
         </View>
       ) : (
-        <View style={tw`gap-2`}>
+        <View className="gap-2">
           <Button
             onPress={onReportLyrics}
             text="Report this"

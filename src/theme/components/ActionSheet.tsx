@@ -1,8 +1,6 @@
 import React, {forwardRef, useCallback, useMemo} from 'react';
 import {View} from 'react-native';
-import tw from 'twrnc';
 import Gutter from './Gutter';
-import {BlurView} from '@react-native-community/blur';
 import {
   BottomSheetBackdrop,
   BottomSheetBackdropProps,
@@ -43,13 +41,13 @@ const ActionSheetComponent = forwardRef(
         backgroundStyle={{backgroundColor: 'transparent'}}
         ref={ref}
         snapPoints={snapPoints}
-        handleIndicatorStyle={tw`bg-white`}
+        handleIndicatorStyle={{backgroundColor: 'white'}}
         keyboardBehavior="extend"
         onDismiss={hideActionSheet}
         backdropComponent={renderBackdrop}>
         <BottomSheetView>
           <Gutter>
-            <View style={tw`flex-1 pt-10 mb-[${bottom}px]`}>{children}</View>
+            <View className={`flex-1 pt-10 mb-[${bottom}px]`}>{children}</View>
           </Gutter>
         </BottomSheetView>
       </BottomSheetModal>

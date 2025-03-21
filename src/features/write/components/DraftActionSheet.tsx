@@ -1,18 +1,17 @@
 import React, {useState} from 'react';
 import {View} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
-import {client, dayjs} from '../../../services';
-import tw from 'twrnc';
-import {Card, Skeleton, Text} from '../../../theme/components';
+import {client, dayjs} from '@services';
+import {Card, Skeleton, Text} from '@theme/components';
 import {
   DeleteDraftMutation,
   DeleteDraftMutationVariables,
   Draft,
-} from '../../../generated';
-import {useMe} from '../../../hooks';
+} from '@generated';
+import {useMe} from '@hooks';
 import {useMutation} from '@apollo/client';
-import {DELETE_DRAFT, GET_ME} from '../../user';
-import {useToast} from '../../../context';
+import {DELETE_DRAFT, GET_ME} from '@features/user';
+import {useToast} from '@context';
 
 type Props = {
   onSelectDraft: (item: Draft) => void;
@@ -50,7 +49,7 @@ export const DraftActionSheet = ({onSelectDraft}: Props) => {
 
   if (loading) {
     return (
-      <View style={tw`h-full gap-4`}>
+      <View className="h-full gap-4">
         <Text type="semiBold" style="text-[20px] mb-9">
           Vos brouillons
         </Text>
@@ -63,7 +62,7 @@ export const DraftActionSheet = ({onSelectDraft}: Props) => {
 
   if (!drafts.length) {
     return (
-      <View style={tw`h-full gap-4`}>
+      <View className="h-full gap-4">
         <Text type="semiBold" style="text-[20px] mb-9">
           Vos brouillons
         </Text>
@@ -73,9 +72,9 @@ export const DraftActionSheet = ({onSelectDraft}: Props) => {
   }
 
   return (
-    <View style={tw`flex-1`}>
+    <View className="flex-1">
       <FlatList
-        style={tw`flex-1`}
+        className="flex-1"
         scrollEnabled
         showsVerticalScrollIndicator={false}
         data={drafts}
@@ -85,9 +84,9 @@ export const DraftActionSheet = ({onSelectDraft}: Props) => {
             Vos brouillons
           </Text>
         )}
-        ItemSeparatorComponent={() => <View style={tw`h-3`} />}
+        ItemSeparatorComponent={() => <View className="h-3" />}
         renderItem={({item}) => (
-          <View style={tw`gap-2`}>
+          <View className="gap-2">
             <Card
               swipeableCb={() => handleDeleteDraft(item.id || '')}
               onPress={() => {

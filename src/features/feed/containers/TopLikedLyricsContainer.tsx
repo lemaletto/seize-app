@@ -1,6 +1,5 @@
 import React, {useEffect} from 'react';
 import {GetTopLikedLyricsQuery} from '../../../generated';
-import tw from 'twrnc';
 import {View} from 'react-native';
 import {Gutter, Skeleton, Text} from '../../../theme/components';
 import {GET_TOP_LIKED_LYRICS} from '../queries';
@@ -30,7 +29,7 @@ export const TopLikedLyricsContainer = () => {
   const render = () => {
     if (loading) {
       return (
-        <View style={tw`w-1/2 mx-auto`}>
+        <View className="w-1/2 mx-auto">
           <Skeleton height={10} width="100%" />
         </View>
       );
@@ -47,5 +46,5 @@ export const TopLikedLyricsContainer = () => {
     }
     return <TopLikedLyrics lyrics={topLiked.lyrics} user={topLiked.user} />;
   };
-  return <View style={tw`h-full items-center justify-center`}>{render()}</View>;
+  return <View className="h-full items-center justify-center">{render()}</View>;
 };

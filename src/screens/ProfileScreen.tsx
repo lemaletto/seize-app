@@ -1,7 +1,6 @@
 import {View, ListRenderItemInfo, Linking, Pressable} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
 import {useEffect, useMemo, useState} from 'react';
-import tw from 'twrnc';
 import {
   Layout,
   Text,
@@ -30,7 +29,7 @@ import {client} from '../services';
 
 const ProfileScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
-  const route = useRoute<RouteProp<RootStackParamList, 'ProfileScreen'>>();
+  const route = useRoute<RouteProp<RootStackParamList, 'Profile'>>();
   const {display} = useToast();
   const [preventFetch, setPreventFetch] = useState(false);
 
@@ -112,7 +111,7 @@ const ProfileScreen = () => {
 
   const renderHeader = () => {
     return (
-      <View style={tw`w-full items-center `}>
+      <View className="w-full items-center">
         <View className="w-full flex-row">
           <Pressable onPress={goBack}>
             <Icon name="chevronBack" color="#fff" />
@@ -125,7 +124,7 @@ const ProfileScreen = () => {
             artistName={user.artistName}
           />
         )}
-        <View style={tw`gap-2 flex-1 mt-4 items-center`}>
+        <View className="gap-2 flex-1 mt-4 items-center">
           <Text type="semiBold" style="text-2xl">
             {user?.artistName}
           </Text>
@@ -190,7 +189,7 @@ const ProfileScreen = () => {
           </Text>
         </View>
 
-        <View style={tw`my-4`}>
+        <View className="my-4">
           <Button
             variant={
               user?.followers.includes(me.id || '') ? 'quiet' : 'outlined'
@@ -210,18 +209,17 @@ const ProfileScreen = () => {
             onPress={handleSubscribe}
           />
         </View>
-        <View
-          style={tw`my-4 w-7/12 border-[1px] border-[#3a3a3a] rounded-lg py-2 px-3 flex-row justify-between`}>
-          <View style={tw`flex-row items-center gap-3`}>
+        <View className="my-4 w-7/12 border-[1px] border-[#3a3a3a] rounded-lg py-2 px-3 flex-row justify-between">
+          <View className="flex-row items-center gap-3">
             <Icon size={15} name="heartOutline" />
             <Text>{amountLike}</Text>
           </View>
-          <View style={tw`flex-row items-center gap-3`}>
+          <View className="flex-row items-center gap-3">
             <Icon size={15} name="person" />
             <Text>{user?.followers.length || 0}</Text>
           </View>
 
-          <View style={tw`flex-row items-center gap-3`}>
+          <View className="flex-row items-center gap-3">
             <Icon size={15} name="pencil" />
             <Text>{lyrics?.length || 0}</Text>
           </View>
@@ -284,27 +282,27 @@ const ProfileScreen = () => {
     <Layout variant="secondary">
       <Gutter>
         <View className="mt-10">
-          <View style={tw`gap-6`}>
+          <View className="gap-6">
             <FlatList
               showsVerticalScrollIndicator={false}
               ListHeaderComponent={renderHeader()}
               data={lyrics}
               keyExtractor={({id}, index) => `${id}_${index}`}
-              ItemSeparatorComponent={() => <View style={tw`h-10`} />}
+              ItemSeparatorComponent={() => <View className="h-10" />}
               renderItem={renderItem}
               onEndReachedThreshold={0.3}
               onEndReached={onEndReached}
               ListFooterComponent={() =>
                 getProfileLoading ? (
-                  <View style={tw`h-[200px] items-center justify-center`}>
+                  <View className="h-[200px] items-center justify-center">
                     <Loader />
                   </View>
                 ) : getProfileData?.getProfileByUserId?.lyrics?.length === 0 ? (
-                  <View style={tw`h-[200px] items-center justify-center`}>
+                  <View className="h-[200px] items-center justify-center">
                     <Text>No activity here</Text>
                   </View>
                 ) : (
-                  <View style={tw`h-[200px] items-center justify-center`} />
+                  <View className="h-[200px] items-center justify-center" />
                 )
               }
             />

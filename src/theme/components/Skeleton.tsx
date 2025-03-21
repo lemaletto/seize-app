@@ -1,5 +1,4 @@
 import {useEffect} from 'react';
-import tw from 'twrnc';
 import Animated, {
   withTiming,
   withRepeat,
@@ -48,8 +47,8 @@ const Skeleton = ({width = 200, height = 15, style}: Props) => {
           borderRadius: 5,
         },
         animatedStyle,
-        tw`${style || ''}`,
       ]}
+      className={style || ''}
     />
   );
 };

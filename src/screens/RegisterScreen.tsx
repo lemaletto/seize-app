@@ -1,7 +1,6 @@
 import {View, Platform} from 'react-native';
 import * as RNLocalize from 'react-native-localize';
 import {useNavigation} from '@react-navigation/native';
-import tw from 'twrnc';
 import {useLazyQuery, useMutation} from '@apollo/client';
 import {
   Input,
@@ -121,7 +120,7 @@ const RegisterScreen = () => {
     <Layout variant="primary" image={images.boite}>
       <HideKeyboard>
         <Gutter style="justify-center">
-          <View style={tw`w-full gap-5`}>
+          <View className="w-full gap-5">
             <Text type="semiBold" style={`font-bold text-2xl`}>
               Ready to become {'\n'}the best artist !
             </Text>
@@ -182,14 +181,14 @@ const RegisterScreen = () => {
               disabled={!canRegister}
             />
           </View>
-          <View style={tw`mt-7`}>
+          <View className="mt-7">
             <Text style="font-thin" type="thin">
               Vous avez déjà un compte ?{' '}
               <Text onPress={() => redirect()} style={`underline`} type="mid">
                 Connectez-vous
               </Text>
             </Text>
-            <View style={tw`pt-10`}>
+            <View className="pt-10">
               {/* <Button
                 text="Se connecter avec google"
                 variant="ghost"

@@ -2,7 +2,6 @@ import React, {useEffect, useRef, useState} from 'react';
 import {View, ScrollView} from 'react-native';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {Button, Gutter, Text} from '../../../theme/components';
-import tw from 'twrnc';
 import {LyricsOptionsActionSheet, LyricsText} from '../../lyrics/components';
 import {useNavigation} from '@react-navigation/native';
 import {Image} from 'react-native-compressor';
@@ -76,7 +75,7 @@ const LyricsInfos = ({}: Props) => {
       const compressedImage = await Image.compress(lyricsInput.picture);
       const picture = await uploadImageFromURI(compressedImage, me.id || '');
 
-      let music: string | null = null;
+      let music: string | undefined = undefined;
       if (soundtrack) {
         music = await uploadMusicFromURI(soundtrack, me.id || '');
       }
@@ -109,14 +108,14 @@ const LyricsInfos = ({}: Props) => {
 
   useEffect(() => {
     if (data) {
-      navigation.navigate('LoadingScreen', {imageUrl: lyricsInput.picture});
+      navigation.navigate('Loading', {imageUrl: lyricsInput.picture});
     }
   }, [data]);
 
   return (
-    <ScrollView showsVerticalScrollIndicator={false} style={tw`h-full`}>
+    <ScrollView showsVerticalScrollIndicator={false} className="h-full">
       <Gutter>
-        <View style={tw`mb-20 mt-[${topInset}px] `}>
+        <View className={`mb-20 mt-[${topInset}px]`}>
           {/* Header */}
           <Button
             icon="chevronBack"
@@ -172,11 +171,11 @@ const LyricsInfos = ({}: Props) => {
           </View>
 
           {/* Body */}
-          <View style={tw`mb-5`}>
+          <View className="mb-5">
             <LyricsText lyrics={lyricsInput as Lyrics} shrink />
           </View>
           {/* Footer */}
-          <View style={tw`gap-3 mb-10`}>
+          <View className="gap-3 mb-10">
             <Button
               disabled={loading}
               variant="quiet"

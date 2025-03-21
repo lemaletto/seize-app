@@ -4,9 +4,9 @@ import {
   View,
   NativeSyntheticEvent,
   TextInputSubmitEditingEventData,
+  TouchableOpacity,
 } from 'react-native';
-import tw from 'twrnc';
-import {ScrollView, TouchableOpacity} from 'react-native-gesture-handler';
+import {ScrollView} from 'react-native-gesture-handler';
 
 type Props = {
   onSelectHashTags: (moodName: string) => void;
@@ -51,11 +51,11 @@ const LyricsOptionsActionSheet = ({onSelectHashTags, hashtags}: Props) => {
       <Text type="regular" style="text-xl mb-5 text-center">
         About your lyrics
       </Text>
-      <View style={tw`gap-2 mb-5`}>
+      <View className="gap-2 mb-5">
         <Text type="light" style="text-[17px]">
           Tags
         </Text>
-        <View style={tw`flex-row items-center gap-1`}>
+        <View className="flex-row items-center gap-1">
           <Text type="extraLight" style="text-[14px]">
             Ajouter des tags pour exprimer votre
           </Text>
@@ -63,14 +63,14 @@ const LyricsOptionsActionSheet = ({onSelectHashTags, hashtags}: Props) => {
             mood
           </Text>
         </View>
-        <View style={tw`gap-3`}>
+        <View className="gap-3">
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            style={tw`flex-row gap-2`}>
+            className="flex-row gap-2">
             {tags.map((tag, id) => (
               <TouchableOpacity
-                style={tw`mr-2`}
+                className="mr-2"
                 key={id}
                 onPress={() => removeTag(tag)}>
                 <Badge

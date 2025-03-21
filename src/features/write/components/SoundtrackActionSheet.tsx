@@ -1,14 +1,13 @@
 import React, {useEffect, useState} from 'react';
 import {Pressable, View} from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
-import tw from 'twrnc';
 import {Button, Icon, Loader, Skeleton, Text} from '../../../theme/components';
 import {
   GetSoundtracksByOffsetQuery,
   GetSoundtracksByOffsetQueryVariables,
-} from '../../../generated';
+} from '@generated';
 import {useLazyQuery} from '@apollo/client';
-import {useSound} from '../../../context';
+import {useSound} from '@context';
 import {GET_SOUNDTRACKS_BY_OFFSET} from '../../soundtrack/queries';
 
 type Props = {
@@ -86,7 +85,7 @@ export const SoundtrackActionSheet = ({onOpenMusicDocument}: Props) => {
     try {
       setLoadingId(url);
       await removeTrack();
-      await new Promise(res => setTimeout(res, 1000));
+      await new Promise(() => setTimeout(() => {}, 1000));
       setSoundtrack(url);
     } catch {
       setLoadingId(null);
@@ -94,7 +93,7 @@ export const SoundtrackActionSheet = ({onOpenMusicDocument}: Props) => {
   };
 
   return (
-    <View style={tw`flex-1`}>
+    <View className="flex-1">
       <ScrollView>
         <View className="flex-1" style={{gap: 12}}>
           {!loading &&

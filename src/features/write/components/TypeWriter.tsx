@@ -1,27 +1,20 @@
-import React, {Dispatch, SetStateAction, useCallback, useRef} from 'react';
+import React, {useCallback, useRef} from 'react';
 import {TextInput} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
 import DocumentPicker from '@react-native-documents/picker';
 import {View} from 'react-native';
-import tw from 'twrnc';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {
-  Text,
-  Button,
-  Input,
-  Gutter,
-  HideKeyboard,
-} from '../../../theme/components';
-import {useActionSheet, useSound, useToast} from '../../../context';
+import {Text, Button, Input, Gutter, HideKeyboard} from '@theme/components';
+import {useActionSheet, useSound, useToast} from '@context';
 import WriteMachineActionSheet, {
   ActionSelectionType,
 } from './WriteMachineActionSheet';
 import {useDraft, useTypeWriter} from '../hooks';
 import {useTypeWriterContext} from '../contexts';
 import {generateRandomImage, getImageFromGallery} from '../utils';
-import {useMe} from '../../../hooks';
-import {CreateLyricsInput, Draft} from '../../../generated';
+import {useMe} from '@hooks';
+import {CreateLyricsInput, Draft} from '@generated';
 import {BottomSheetModal} from '@gorhom/bottom-sheet';
 import {DraftActionSheet} from './DraftActionSheet';
 import {SoundtrackActionSheet} from './SoundtrackActionSheet';
@@ -105,7 +98,7 @@ const TypeWriter = ({}: Props) => {
     switch (type) {
       case 'draft':
         hideActionSheet();
-        await new Promise(res => setTimeout(res, 750));
+        await new Promise(() => setTimeout(() => {}, 750));
         openDraftActionSheet();
         return;
       case 'image':
@@ -286,8 +279,8 @@ const TypeWriter = ({}: Props) => {
   return (
     <Gutter>
       <HideKeyboard>
-        <View style={tw`flex-1 gap-3`}>
-          <View style={tw`flex-1`}>
+        <View className="flex-1 gap-3">
+          <View className="flex-1">
             <FlatList
               showsVerticalScrollIndicator={false}
               scrollEnabled
@@ -326,7 +319,7 @@ const TypeWriter = ({}: Props) => {
                     onKeyPress={handleKeyPressed}
                   />
                   {index === textLines.length - 1 && (
-                    <View style={tw`h-[${bottomInset}]px`} />
+                    <View className={`h-[${bottomInset}]px`} />
                   )}
                 </Animated.View>
               )}

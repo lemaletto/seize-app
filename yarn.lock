@@ -9032,11 +9032,6 @@ tailwindcss@3.3.2:
     resolve "^1.22.2"
     sucrase "^3.32.0"
 
-tailwindcss@>=2.0.0:
-  version "4.0.15"
-  resolved "https://registry.yarnpkg.com/tailwindcss/-/tailwindcss-4.0.15.tgz#73933640624b4188fedb07492cd9b354643e6cb3"
-  integrity sha512-6ZMg+hHdMJpjpeCCFasX7K+U615U9D+7k5/cDK/iRwl6GptF24+I/AbKgOnXhVKePzrEyIXutLv36n4cRsq3Sg==
-
 terser@^5.15.0:
   version "5.39.0"
   resolved "https://registry.yarnpkg.com/terser/-/terser-5.39.0.tgz#0e82033ed57b3ddf1f96708d123cca717d86ca3a"
@@ -9189,13 +9184,6 @@ tsutils@^3.21.0:
   integrity sha512-mHKK3iUXL+3UF6xL5k0PEhKRUBKPBCv/+RkEOpjRWxxx27KKRBmmA60A9pgOUvMi8GKhRMPEmjBRPzs2W7O1OA==
   dependencies:
     tslib "^1.8.1"
-
-twrnc@^3.6.4:
-  version "3.6.8"
-  resolved "https://registry.yarnpkg.com/twrnc/-/twrnc-3.6.8.tgz#0e0de6be6da7960ce5b0194481c455413aceb2fa"
-  integrity sha512-fFSuApQSMJ1bExb4WnTVcgJeH4ookHdU6TARIOQTB0DWlESc7dVaoEIZEcmRVaRmhF/2JlfIwtghRucBJrwV2A==
-  dependencies:
-    tailwindcss ">=2.0.0"
 
 type-check@^0.4.0, type-check@~0.4.0:
   version "0.4.0"

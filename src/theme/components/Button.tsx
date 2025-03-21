@@ -4,11 +4,10 @@ import {
   ActivityIndicator,
   GestureResponderEvent,
   ButtonProps,
+  TouchableOpacity,
 } from 'react-native';
-import {TouchableOpacity} from 'react-native-gesture-handler';
 import Icon from './icons/Icon';
 import Text from './Text';
-import tw from 'twrnc';
 import {LinearGradient} from 'react-native-linear-gradient';
 import {IconVariant} from './icons/iconDefinition';
 
@@ -97,7 +96,7 @@ const Button = ({
   return (
     <TouchableOpacity
       disabled={disabled}
-      style={tw` `}
+      className={style ? style : ''}
       onPress={onPress}
       {...props}>
       <LinearGradient
@@ -113,14 +112,14 @@ const Button = ({
           style || ''
         } `}>
         {loading && (
-          <View style={tw`items-center justify-center`}>
+          <View className="items-center justify-center">
             <ActivityIndicator color="white" />
           </View>
         )}
         {image && !loading && (
           <Image
             resizeMode="cover"
-            style={tw`h-full w-full`}
+            className="h-full w-full"
             source={{uri: image}}
           />
         )}
@@ -144,7 +143,7 @@ const Button = ({
               />
             )}
             {text && (
-              <View style={tw`items-center justify-center`}>
+              <View className="items-center justify-center">
                 <Text style={`${disabled ? 'text-gray-500' : ''}`}>{text}</Text>
               </View>
             )}

@@ -9,7 +9,6 @@ import Animated, {
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Text from './Text';
 import LinearGradient from 'react-native-linear-gradient';
-import tw from 'twrnc';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
@@ -58,7 +57,7 @@ const Toast = ({type, title, message}: Props) => {
         locations={[0.3, 0.9]}
         style={styles.content}
         colors={['#00095a42', '#00095a42']}>
-        <View style={tw`items-center`}>
+        <View className="items-center">
           <Text style="text-white mb-1" type="semiBold">
             {title}
           </Text>

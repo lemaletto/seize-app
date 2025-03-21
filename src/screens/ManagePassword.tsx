@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import {SafeAreaView, View} from 'react-native';
 import {Button, Gutter, Input, Layout, Text} from '../theme/components';
-import tw from 'twrnc';
 import {useMutation} from '@apollo/client';
 import {CHANGE_PASSWORD, RESET_PASSWORD} from '../features/user';
 import {
@@ -80,14 +79,14 @@ const ManagePassword = () => {
     <Layout variant="secondary">
       <Gutter>
         <SafeAreaView>
-          <View style={tw`mb-10`}>
+          <View className="mb-10">
             <Text type="semiBold" style="text-2xl">
               Manage passwords
             </Text>
           </View>
 
-          <View style={tw`gap-4`}>
-            <View style={tw`gap-2`}>
+          <View className="gap-4">
+            <View className="gap-2">
               <Text>Votre mot de passe actuel</Text>
               <Input
                 error={passwordsDontMatch ? "Passwords don't match" : undefined}
@@ -112,7 +111,7 @@ const ManagePassword = () => {
               {/* // todo - change naming */}
               {passwordsDontMatch ? 'Passwords do not match' : ''}
             </Text>
-            <View style={tw`gap-3`}>
+            <View className="gap-3">
               <Button
                 loading={loadingState === 'change'}
                 text="Changer"

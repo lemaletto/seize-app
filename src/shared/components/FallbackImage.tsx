@@ -1,8 +1,9 @@
 import {ImageProps, ImageSourcePropType} from 'react-native';
 import React from 'react';
 import {MotiImage} from 'moti';
-import tw from 'twrnc';
-import {Skeleton} from '../../theme/components';
+import {Skeleton} from '@theme/components';
+
+// todo - delete this
 
 type Props = {
   loading: boolean;
@@ -43,24 +44,9 @@ const FallbackImage = ({
         onError={onError}
         source={getImage()}
         resizeMode="cover"
-        style={tw.style(
-          sideImage
-            ? {
-                transform: [
-                  {translateX: 190},
-                  {translateY: -30},
-                  {rotate: '50deg'},
-                ],
-              }
-            : {},
-          `${style ? style : ''}`,
-        )}
+        className={`${style ? style : ''}`}
         from={{opacity: 0}}
         animate={{opacity: 0.9}}
-        transition={{
-          type: 'timing',
-          duration: 200,
-        }}
         {...props}
       />
       {loading && <Skeleton style={` ${style ? style : ''}`} />}

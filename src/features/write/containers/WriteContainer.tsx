@@ -10,23 +10,19 @@ import {
   View,
 } from 'react-native';
 import {MotiImage, MotiView} from 'moti';
-import tw from 'twrnc';
 import {useToast, useSound} from '../../../context';
 import {RouteProp, useIsFocused, useRoute} from '@react-navigation/native';
 import {RootStackParamList} from '../../../navigation';
 import {IS_IOS} from '../../../config/constants';
 import {client} from '../../../services';
-import {
-  GetSoundtrackQuery,
-  GetSoundtrackQueryVariables,
-} from '../../../generated';
+import {GetSoundtrackQuery, GetSoundtrackQueryVariables} from '@generated';
 import {GET_SOUNDTRACK} from '../../soundtrack/queries';
 
 const WriteContainer = () => {
   const {currentStep, lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
   const {display} = useToast();
-  const route = useRoute<RouteProp<RootStackParamList, 'WriteScreen'>>();
+  const route = useRoute<RouteProp<RootStackParamList, 'Write'>>();
 
   const {setSoundtrack, removeTrack} = useSound();
   const isScreenFocused = useIsFocused();
@@ -96,12 +92,12 @@ const WriteContainer = () => {
       behavior={IS_IOS ? 'padding' : 'height'}
       style={{flex: 1, height: '100%'}}>
       <View
-        style={tw`absolute h-[${
+        className={`absolute h-[${
           Dimensions.get('window').height
         }px] w-full top-0 left-0 bg-black`}
       />
       <MotiImage
-        style={tw`absolute h-[${
+        className={`absolute h-[${
           Dimensions.get('window').height
         }px] w-full top-0 left-0`}
         onError={() => {
@@ -116,10 +112,6 @@ const WriteContainer = () => {
         from={{opacity: 0}}
         animate={{opacity: 0.9}}
         blurRadius={20}
-        transition={{
-          type: 'timing',
-          duration: 200,
-        }}
       />
       <SafeAreaView className="flex-1">{renderWriteBySteps()}</SafeAreaView>
     </KeyboardAvoidingView>

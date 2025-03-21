@@ -8,7 +8,6 @@ import {
 // todo - use FlashList instead
 import {FlatList} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
-import tw from 'twrnc';
 import {FeedHeader, LyricsPreview} from '../features/feed/components';
 import {Layout, Text, Card, Gutter, Loader} from '../theme/components';
 import {RootNavigationProp} from '../navigation';
@@ -113,7 +112,7 @@ const FeedScreen = () => {
           <Card
             image={images.dark_room}
             sideImage
-            onPress={() => navigation.navigate('WriteScreen', {})}
+            onPress={() => navigation.navigate('Write', {})}
             text="ÉCRIRE"
           />
         </View>
@@ -184,7 +183,7 @@ const FeedScreen = () => {
         renderItem={renderItem}
         keyExtractor={(item, index) => `${item?.lyrics?.id}_${index}`}
         ListHeaderComponent={renderHeader()}
-        ItemSeparatorComponent={() => <View style={tw`h-10`} />}
+        ItemSeparatorComponent={() => <View className="h-10" />}
         refreshControl={refreshControl()}
         refreshing={refreshing}
         onEndReachedThreshold={0.3}

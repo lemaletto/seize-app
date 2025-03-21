@@ -7,7 +7,6 @@ import {
   ImageSourcePropType,
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import tw from 'twrnc';
 import {IS_IOS} from '../../config/constants';
 
 enum LayoutVariant {
@@ -61,22 +60,20 @@ const Layout = ({variant, image, children, style, top = true}: Props) => {
       behavior={IS_IOS ? 'padding' : 'height'}
       style={{flex: 1, height: '100%'}}>
       <View
-        style={tw.style(
-          {paddingTop: top && topInset},
-          `flex-1 ${style || ''} bg-[${getContainerStyleByVariant()}]`,
-        )}>
+        className={`flex-1 ${
+          style || ''
+        } bg-[${getContainerStyleByVariant()}]`}>
         {image ? (
           <View style={styles.container__img}>
             <Image
               source={getImage()}
-              style={tw`h-full`}
+              className="h-full"
               resizeMode="cover"
               blurRadius={10}
             />
             <LinearGradient
               start={{x: 0.5, y: 0}}
               colors={['transparent', ...getGradientColorByVariant()]}
-              style={tw.style(styles.container__img__layer, ' h-full')}
             />
           </View>
         ) : (
@@ -100,13 +97,6 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     zIndex: 10,
-    linearGradient: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 5,
-      height: 200,
-      width: 350,
-    },
   },
 });
 

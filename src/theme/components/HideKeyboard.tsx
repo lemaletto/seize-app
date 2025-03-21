@@ -1,6 +1,5 @@
 import React from 'react';
 import {Keyboard, TouchableWithoutFeedback, View} from 'react-native';
-import tw from 'twrnc';
 type Props = {
   children: React.ReactElement;
 };

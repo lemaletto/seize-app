@@ -6,13 +6,12 @@ import {
   AddMeaningMutation,
   AddMeaningMutationVariables,
   Text as SeizeText,
-} from '../../../generated';
-import {Button, Input, Text} from '../../../theme/components';
-import tw from 'twrnc';
+} from '@generated';
+import {Button, Input, Text} from '@theme/components';
 import {useMutation} from '@apollo/client';
 import {ACCEPT_MEANING, ADD_MEANING} from '../mutations';
-import {useToast} from '../../../context';
-import {useMe} from '../../../hooks';
+import {useToast} from '@context';
+import {useMe} from '@hooks';
 
 type Props = {
   line: SeizeText;
@@ -96,7 +95,7 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
       line.meaning.userId !== me.id
     ) {
       return (
-        <View style={tw`gap-2`}>
+        <View className="gap-2">
           <Text style="mb-4 text-[12px]" type="thin">
             Visible aux autres utilisateurs uniquement sur votre approbation
           </Text>
@@ -135,7 +134,7 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
   };
 
   return (
-    <View style={tw`flex-1`}>
+    <View className="flex-1">
       <Text style="mb-2 text-xl" type="semiBold">
         Signication au texte
       </Text>

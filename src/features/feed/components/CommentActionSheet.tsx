@@ -1,6 +1,5 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from 'react';
 import {Pressable, View} from 'react-native';
-import tw from 'twrnc';
 import {
   BottomSheetTextInput,
   BottomSheetView,
@@ -117,14 +116,14 @@ const CommentActionSheet = ({
   }, [error]);
 
   return (
-    <BottomSheetView style={tw`flex-1`}>
+    <BottomSheetView className="flex-1">
       <FlatList
         ListHeaderComponent={() => (
           <Text type="semiBold" style="text-[20px] mb-6">
             Commentaires
           </Text>
         )}
-        ItemSeparatorComponent={() => <View style={tw`h-3`} />}
+        ItemSeparatorComponent={() => <View className="h-3" />}
         showsVerticalScrollIndicator={false}
         data={commentsData}
         keyExtractor={({id}) => id || (Math.random() * 1000).toString()}
@@ -132,13 +131,13 @@ const CommentActionSheet = ({
           loading ? (
             <></>
           ) : reachEndFetch ? (
-            <View style={tw`items-center h-10 justify-center mt-10`}>
+            <View className="items-center h-10 justify-center mt-10">
               <Text>Reach end comment</Text>
             </View>
           ) : (
             <TouchableOpacity
               onPress={() => setLimit(prev => (prev += 10))}
-              style={tw`items-center h-10 justify-center mt-10`}>
+              className="items-center h-10 justify-center mt-10">
               <Text>Load more</Text>
             </TouchableOpacity>
           )
@@ -147,14 +146,14 @@ const CommentActionSheet = ({
           loading ? (
             <Loader />
           ) : (
-            <Pressable style={tw`gap-2`} onPress={onNavigateToProfile}>
-              <View style={tw`flex-row items-center gap-2`}>
+            <Pressable className="gap-2" onPress={onNavigateToProfile}>
+              <View className="flex-row items-center gap-2">
                 <Avatar
                   artistName={item.artistName}
                   picture={item.picture}
                   size={10}
                 />
-                <View style={tw`gap-1`}>
+                <View className="gap-1">
                   <View style={{gap: 4}} className="flex-row items-center">
                     <Text>{item.artistName}</Text>
                     <Text>•</Text>
@@ -171,10 +170,8 @@ const CommentActionSheet = ({
         }
       />
       <BottomSheetTextInput
-        style={tw.style(
-          {fontFamily: 'Montserrat'},
-          `text-white py-2 rounded-md bg-[#2424249a] text-[16px] px-3`,
-        )}
+        className="text-white py-2 rounded-md bg-[#2424249a] text-[16px] px-3"
+        style={{fontFamily: 'Montserrat'}}
         onSubmitEditing={async e => {
           e.preventDefault();
           await saveComment();
