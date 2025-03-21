@@ -20,7 +20,6 @@ import {
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import tw from 'twrnc';
 import {useNavigation} from '@react-navigation/native';
-import {Picker} from '@react-native-picker/picker';
 import {useAuthContext, useToast} from '../context';
 import {RootNavigationProp} from '../types';
 import {
@@ -297,7 +296,7 @@ const SettingsScreen = () => {
                 <View style={tw`gap-2`}>
                   <Text>Experience</Text>
                   <View style={tw`h-32`}>
-                    <Picker
+                    {/* <Picker
                       itemStyle={{
                         color: 'white',
                         height: '100%',
@@ -310,7 +309,7 @@ const SettingsScreen = () => {
                       <Picker.Item label="newbies" value="newbies" />
                       <Picker.Item label="amateur" value="amateur" />
                       <Picker.Item label="experimented" value="experimented" />
-                    </Picker>
+                    </Picker> */}
                   </View>
                 </View>
               ) : (

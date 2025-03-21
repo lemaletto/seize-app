@@ -9,7 +9,6 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import {useNavigation} from '@react-navigation/native';
-import {trigger} from 'react-native-haptic-feedback';
 import {Text, Card, Avatar, Button, Badge} from '../../../theme/components';
 import {RootNavigationProp} from '../../../types';
 import {
@@ -84,7 +83,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
 
   const handleLike = useCallback(async () => {
     try {
-      trigger('impactLight', options);
       setLikes(prev => {
         if (prev.includes(me.id || '')) {
           return prev.filter(p => p !== me.id);
@@ -110,7 +108,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
   }, [likes, dislikes]);
 
   const handleDislike = useCallback(async () => {
-    trigger('impactLight', options);
     try {
       await dislike({
         variables: {
@@ -135,7 +132,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
   }, [dislikes]);
 
   const handleDeleteLyrics = useCallback(async () => {
-    trigger('impactLight', options);
     try {
       await deleteLyrics({
         variables: {

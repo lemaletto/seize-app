@@ -1,3 +1,4 @@
+// todo - delete this
 // https://oblador.github.io/react-native-vector-icons/
 export const IconVariant = {
   bell: {

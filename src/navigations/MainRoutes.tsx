@@ -2,19 +2,9 @@ import React, {useEffect} from 'react';
 import {View} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import RootNavigator from './RootNavigator';
-import SplashScreen from 'react-native-splash-screen';
 import {AuthContextProvider} from '../context';
 
 const MainRoutes = () => {
-  useEffect(() => {
-    const ac = new AbortController();
-    SplashScreen.hide();
-
-    return function cleanup() {
-      ac.abort();
-    };
-  }, []);
-
   return (
     <NavigationContainer>
       <AuthContextProvider>
