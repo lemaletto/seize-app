@@ -9,7 +9,7 @@ import tw from 'twrnc';
 import {Text, Icon} from '../theme/components';
 import {useEffect, useState} from 'react';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import {RootNavigationProp} from '../types';
+import {RootNavigationProp} from '../navigation';
 import {BEACH_IMG} from '../theme/constant';
 import {FallbackImage} from '../shared/components';
 

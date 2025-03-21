@@ -2,38 +2,38 @@ import {ParamListBase, RouteProp} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 
 export type RootStackParamList = {
-  SplashScreen: undefined;
+  Launch: undefined;
 
-  GetStartedScreen: undefined;
-  EditorScreen: undefined;
-  HomeScreen: undefined;
-  WriteScreen: {
+  GetStarted: undefined;
+  Editor: undefined;
+  Home: undefined;
+  Write: {
     soundtrackId?: string;
   };
 
   //* Login Section
-  RegisterScreen: undefined;
-  LoginScreen: undefined;
+  Register: undefined;
+  Login: undefined;
 
-  LyricsScreen: {
+  Lyrics: {
     data?: {
       lyricsId?: string;
     };
   };
-  RenderingScreen: undefined;
-  ShareScreen: undefined;
-  ProfileScreen: {
+  Rendering: undefined;
+  Share: undefined;
+  Profile: {
     data?: any;
   };
-  CtaScreen: undefined;
-  RecordScreen: undefined;
-  FeedScreen: undefined;
-  LoadingScreen: {
+  Cta: undefined;
+  Record: undefined;
+  Feed: undefined;
+  Loading: {
     imageUrl?: string;
   };
-  SettingsScreen: undefined;
-  UserScreen: undefined;
-  TypeWriterFeaturePresentationScreen: undefined;
+  Settings: undefined;
+  User: undefined;
+  TypeWriterFeaturePresentation: undefined;
   ManagePassword: undefined;
 };
 

@@ -4,7 +4,7 @@ import {useNavigation} from '@react-navigation/native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Layout, Text, Button} from '../theme/components';
 import tw from 'twrnc';
-import {RootNavigationProp} from '../types';
+import {RootNavigationProp} from '../navigation';
 
 const CtaScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();

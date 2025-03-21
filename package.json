@@ -76,6 +76,7 @@
     "@types/react-native-linear-gradient": "^2.4.0",
     "@types/react-test-renderer": "^19.0.0",
     "babel-jest": "^29.2.1",
+    "babel-plugin-module-resolver": "^5.0.2",
     "eslint": "^8.19.0",
     "jest": "^29.6.3",
     "metro-react-native-babel-preset": "0.76.5",

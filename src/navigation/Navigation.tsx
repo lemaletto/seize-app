@@ -1,19 +1,17 @@
-import React, {useEffect} from 'react';
 import {View} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
-import RootNavigator from './RootNavigator';
+
+import {Routes} from './Routes';
 import {AuthContextProvider} from '../context';
 
-const MainRoutes = () => {
+export const Navigation = () => {
   return (
     <NavigationContainer>
       <AuthContextProvider>
         <View style={{flex: 1}}>
-          <RootNavigator />
+          <Routes />
         </View>
       </AuthContextProvider>
     </NavigationContainer>
   );
 };
-
-export default MainRoutes;

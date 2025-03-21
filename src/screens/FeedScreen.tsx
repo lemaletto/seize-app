@@ -11,7 +11,7 @@ import {useNavigation} from '@react-navigation/native';
 import tw from 'twrnc';
 import {FeedHeader, LyricsPreview} from '../features/feed/components';
 import {Layout, Text, Card, Gutter, Loader} from '../theme/components';
-import {RootNavigationProp} from '../types';
+import {RootNavigationProp} from '../navigation';
 import {useLazyQuery} from '@apollo/client';
 import {
   GetFeedQuery,
@@ -23,7 +23,7 @@ import {
   TopLikedLyricsContainer,
   RecommendedProfileContainer,
 } from '../features/feed';
-import {imgs} from '../theme/image';
+import {images} from '../theme/images';
 import Animated, {
   useAnimatedScrollHandler,
   useSharedValue,
@@ -111,7 +111,7 @@ const FeedScreen = () => {
         </View>
         <View className="mb-10">
           <Card
-            image={imgs.dark_room}
+            image={images.dark_room}
             sideImage
             onPress={() => navigation.navigate('WriteScreen', {})}
             text="ÉCRIRE"

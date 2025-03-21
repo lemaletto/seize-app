@@ -12,8 +12,6 @@ import WriteScreen from './WriteScreen';
 import SearchScreen from './SearchScreen';
 import ProfileScreen from './ProfileScreen';
 import SettingsScreen from './SettingsScreen';
-import SplashScreen from './SplashScreen';
-import VersionGuard from './VersionGuard';
 import TypeWriterFeaturePresentation from './TypeWriterFeaturePresentation';
 import ManagePassword from './ManagePassword';
 
@@ -32,8 +30,6 @@ export {
   SearchScreen,
   ProfileScreen,
   SettingsScreen,
-  SplashScreen,
-  VersionGuard,
   TypeWriterFeaturePresentation,
   ManagePassword,
 };

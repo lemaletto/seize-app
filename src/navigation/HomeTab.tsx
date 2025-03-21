@@ -1,4 +1,4 @@
-import {View} from 'react-native';
+import {View, Pressable} from 'react-native';
 import {
   BottomTabBarProps,
   BottomTabNavigationOptions,
@@ -6,7 +6,6 @@ import {
 } from '@react-navigation/bottom-tabs';
 import {FeedScreen, WriteScreen, SearchScreen, UserScreen} from '../screens';
 import {HomeIcons} from '../features/home/components';
-import {TouchableWithoutFeedback} from 'react-native-gesture-handler';
 
 const Tab = createBottomTabNavigator();
 
@@ -33,7 +32,7 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
           paddingVertical: 16,
         }}>
         {state.routes.map((route, index) => (
-          <TouchableWithoutFeedback
+          <Pressable
             key={index}
             onPress={() => {
               navigation.navigate(route.name);
@@ -47,14 +46,14 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
               route={route}
               key={index}
             />
-          </TouchableWithoutFeedback>
+          </Pressable>
         ))}
       </View>
     </View>
   );
 };
 
-const HomeTabNavigator = () => {
+export const HomeTab = () => {
   const nestedScreenOptions: BottomTabNavigationOptions = {
     headerShown: false,
   };
@@ -82,5 +81,3 @@ const HomeTabNavigator = () => {
     </Tab.Navigator>
   );
 };
-
-export default HomeTabNavigator;

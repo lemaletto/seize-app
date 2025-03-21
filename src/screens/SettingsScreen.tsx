@@ -21,7 +21,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 import tw from 'twrnc';
 import {useNavigation} from '@react-navigation/native';
 import {useAuthContext, useToast} from '../context';
-import {RootNavigationProp} from '../types';
+import {RootNavigationProp} from '../navigation';
 import {
   DeleteUserMutation,
   GetMeQuery,

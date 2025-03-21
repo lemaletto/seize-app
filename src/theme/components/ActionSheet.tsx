@@ -10,10 +10,9 @@ import {
   BottomSheetView,
 } from '@gorhom/bottom-sheet';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {CustomBlurView} from '../../shared/components';
 
 type Props = {
-  children: JSX.Element;
+  children: React.ReactNode;
   hideActionSheet: () => void;
   snapPosition?: string[];
 };
@@ -49,11 +48,9 @@ const ActionSheetComponent = forwardRef(
         onDismiss={hideActionSheet}
         backdropComponent={renderBackdrop}>
         <BottomSheetView>
-          <CustomBlurView blurAmount={0} className="rounded-lg ">
-            <Gutter>
-              <View style={tw`flex-1 pt-10 mb-[${bottom}px]`}>{children}</View>
-            </Gutter>
-          </CustomBlurView>
+          <Gutter>
+            <View style={tw`flex-1 pt-10 mb-[${bottom}px]`}>{children}</View>
+          </Gutter>
         </BottomSheetView>
       </BottomSheetModal>
     );

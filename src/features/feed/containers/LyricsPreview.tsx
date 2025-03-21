@@ -10,7 +10,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import {useNavigation} from '@react-navigation/native';
 import {Text, Card, Avatar, Button, Badge} from '../../../theme/components';
-import {RootNavigationProp} from '../../../types';
+import {RootNavigationProp} from '../../../navigation';
 import {
   DeleteLyricsMutation,
   DeleteLyricsMutationVariables,

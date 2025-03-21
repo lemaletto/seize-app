@@ -14,7 +14,7 @@ type Props = {
   onDidAnimated: () => Promise<void>;
 };
 
-const useSplashScreen = ({onDidAnimated}: Props) => {
+export const useLaunchAnimation = ({onDidAnimated}: Props) => {
   const [isEndAnimation, setIsEndAnimation] = useState(false);
   const titleShadowValue = useSharedValue(0);
   const buttonShadowValue = useSharedValue(0);
@@ -25,11 +25,9 @@ const useSplashScreen = ({onDidAnimated}: Props) => {
   const buttonValue = useSharedValue(-10);
   const mentionValue = useSharedValue(-10);
   const shineValue = useSharedValue(-100);
-  const logoScaleValue = useSharedValue(1);
 
   const logoAnimatedStyle = useAnimatedStyle(() => ({
     opacity: logoOpacityValue.value,
-    transform: [{scale: logoScaleValue.value}],
   }));
 
   const titleAnimatedStyle = useAnimatedStyle(() => ({
@@ -65,16 +63,6 @@ const useSplashScreen = ({onDidAnimated}: Props) => {
     titleShadowValue.value = withDelay(400, withTiming(1));
 
     logoOpacityValue.value = withDelay(500, withTiming(1));
-    logoScaleValue.value = withDelay(
-      900,
-      withRepeat(
-        withTiming(1.2, {duration: 1000}),
-        -1,
-        true,
-        () => {},
-        ReduceMotion.System,
-      ),
-    );
 
     mentionValue.value = withDelay(1000, withTiming(0));
     mentionShadowValue.value = withDelay(900, withTiming(1));
@@ -105,5 +93,3 @@ const useSplashScreen = ({onDidAnimated}: Props) => {
     animateElements,
   };
 };
-
-export default useSplashScreen;

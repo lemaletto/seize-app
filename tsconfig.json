@@ -1,4 +1,23 @@
-// prettier-ignore
 {
-  "extends": "@react-native/typescript-config/tsconfig.json"   /* Recommended React Native TSConfig base */
+  "extends": "@react-native/typescript-config/tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@hooks": ["./src/hooks/"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@features": ["./src/features"],
+      "@features/*": ["./src/features/*"],
+      "@theme": ["./src/theme"],
+      "@theme/*": ["./src/theme/*"],
+      "@context": ["./src/context"],
+      "@context/*": ["./src/context/*"],
+      "@services": ["./src/services"],
+      "@services/*": ["./src/services/*"],
+      "@navigation": ["./src/navigation"],
+      "@navigation/*": ["./src/navigation/*"],
+      "@generated": ["./src/generated"],
+      "@generated/*": ["./src/generated/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "src"]
 }

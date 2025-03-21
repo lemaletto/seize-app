@@ -8,7 +8,7 @@ import {GET_RECOMMENDED_PROFILE} from '../queries';
 import {View, FlatList} from 'react-native';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../../../types';
+import {RootNavigationProp} from '../../../navigation';
 import tw from 'twrnc';
 import {Avatar, Text} from '../../../theme/components';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';

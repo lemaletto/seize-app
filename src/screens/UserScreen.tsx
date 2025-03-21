@@ -22,7 +22,7 @@ import {
 } from '../generated';
 import {Fallback} from '../shared/components';
 import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../types';
+import {RootNavigationProp} from '../navigation';
 import {useMe} from '../hooks';
 import {GET_PROFILE_BY_USER_ID} from '../features/user';
 

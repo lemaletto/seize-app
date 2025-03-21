@@ -4,7 +4,7 @@ import {useLazyQuery} from '@apollo/client';
 import {Layout, Text, Input, Gutter, Skeleton} from '../theme/components';
 import {useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../types';
+import {RootNavigationProp} from '../navigation';
 import {SEARCH, SearchLyrics, SearchUser} from '../features/search';
 import {Lyrics, SearchQuery, SearchQueryVariables, User} from '../generated';
 import {useToast} from '../context';

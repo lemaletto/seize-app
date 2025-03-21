@@ -4,7 +4,7 @@ import {DEFAULT_PERSON} from '../theme/constant';
 import {useEffect, useState} from 'react';
 import {SafeAreaView, View, Image, Dimensions} from 'react-native';
 import tw from 'twrnc';
-import {RootNavigationProp} from '../types';
+import {RootNavigationProp} from '../navigation';
 
 const RenderingScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();

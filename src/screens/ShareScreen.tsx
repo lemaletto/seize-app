@@ -6,7 +6,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 import tw from 'twrnc';
 import {COLORFUL_IMG} from '../theme/constant';
 import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../types';
+import {RootNavigationProp} from '../navigation';
 
 const ShareScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();

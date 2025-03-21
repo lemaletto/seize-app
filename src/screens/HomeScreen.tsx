@@ -1,7 +1,7 @@
-import HomeTabNavigator from '../navigations/HomeTabNavigator';
+import {HomeTab} from '@navigation';
 
 const HomeScreen = () => {
-  return <HomeTabNavigator />;
+  return <HomeTab />;
 };
 
 export default HomeScreen;

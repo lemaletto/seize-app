@@ -10,15 +10,15 @@ import {
   LoadingScreen,
   ProfileScreen,
   SettingsScreen,
-  SplashScreen,
   TypeWriterFeaturePresentation,
   ManagePassword,
 } from '../screens';
 import HomeScreen from '../screens/HomeScreen';
 import {useAuthContext} from '../context';
 import {IS_IOS} from '../config/constants';
+import {LaunchScreen} from '@features/launch/screens/LaunchScreen';
 
-const RootNavigator = () => {
+export const Routes = () => {
   const Stack = createStackNavigator();
   const {isLoggedIn, isFirstTimeConnected} = useAuthContext();
   const modalOptions = {
@@ -34,39 +34,37 @@ const RootNavigator = () => {
   };
 
   return (
-    <Stack.Navigator
-      screenOptions={hiddenHeader}
-      initialRouteName="SplashScreen">
+    <Stack.Navigator screenOptions={hiddenHeader} initialRouteName="Launch">
       {!isLoggedIn ? (
         <Stack.Group screenOptions={gestureDisabled}>
-          <Stack.Screen name="SplashScreen" component={SplashScreen} />
-          <Stack.Screen name="RegisterScreen" component={RegisterScreen} />
-          <Stack.Screen name="LoginScreen" component={LoginScreen} />
+          <Stack.Screen name="Launch" component={LaunchScreen} />
+          <Stack.Screen name="Register" component={RegisterScreen} />
+          <Stack.Screen name="Login" component={LoginScreen} />
         </Stack.Group>
       ) : isFirstTimeConnected ? (
         <Stack.Group>
-          <Stack.Screen name="GetStartedScreen" component={GetStartedScreen} />
+          <Stack.Screen name="GetStarted" component={GetStartedScreen} />
         </Stack.Group>
       ) : (
         <Stack.Group>
-          <Stack.Screen name="HomeScreen" component={HomeScreen} />
-          <Stack.Screen name="LyricsScreen" component={LyricsScreen} />
+          <Stack.Screen name="Home" component={HomeScreen} />
+          <Stack.Screen name="Lyrics" component={LyricsScreen} />
           <Stack.Screen
-            name="ShareScreen"
+            name="Share"
             options={modalOptions}
             component={ShareScreen}
           />
-          <Stack.Screen name="RenderingScreen" component={RenderingScreen} />
+          <Stack.Screen name="Rendering" component={RenderingScreen} />
           <Stack.Screen
-            name="SettingsScreen"
+            name="Settings"
             component={SettingsScreen}
             options={modalOptions}
           />
-          <Stack.Screen name="LoadingScreen" component={LoadingScreen} />
-          <Stack.Screen name="UserScreen" component={UserScreen} />
-          <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
+          <Stack.Screen name="Loading" component={LoadingScreen} />
+          <Stack.Screen name="User" component={UserScreen} />
+          <Stack.Screen name="Profile" component={ProfileScreen} />
           <Stack.Screen
-            name="TypeWriterFeaturePresentationScreen"
+            name="TypeWriterFeaturePresentation"
             component={TypeWriterFeaturePresentation}
           />
           <Stack.Screen name="ManagePassword" component={ManagePassword} />
@@ -75,5 +73,3 @@ const RootNavigator = () => {
     </Stack.Navigator>
   );
 };
-
-export default RootNavigator;

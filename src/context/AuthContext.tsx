@@ -5,8 +5,7 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import {client} from '../services';
-import {removeData} from '../services/asyncStorage';
+import {client, removeData} from '@services';
 
 type ContextProps = {
   isFirstTimeConnected: boolean;

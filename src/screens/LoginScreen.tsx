@@ -8,16 +8,15 @@ import {
   Gutter,
 } from '../theme/components';
 import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../types';
+import {RootNavigationProp} from '../navigation';
 import {useEffect, useState} from 'react';
 import {useLazyQuery, useMutation} from '@apollo/client';
-import tw from 'twrnc';
 import {SIGN_IN} from '../features/user/mutations';
-import {getData, storeData} from '../services';
+import {storeData} from '../services';
 import {useAuthContext, useToast} from '../context';
 import {GetMeQuery, MutationSignInArgs} from '../generated';
 import {GET_ME} from '../features/user';
-import {imgs} from '../theme/image';
+import {images} from '../theme/images';
 
 const LoginScreen = () => {
   const [credential, setCredential] = useState<MutationSignInArgs>({
@@ -100,10 +99,10 @@ const LoginScreen = () => {
   };
 
   return (
-    <Layout variant="primary" image={imgs.nono}>
+    <Layout variant="primary" image={images.nono}>
       <HideKeyboard>
         <Gutter style="h-11/12 justify-center">
-          <View style={tw`w-full gap-4`}>
+          <View className="w-full gap-4">
             <Text style={`font-bold text-2xl`} type="semiBold">
               Welcome Back !
             </Text>
@@ -132,17 +131,17 @@ const LoginScreen = () => {
               onPress={login}
             />
           </View>
-          <View style={tw`mt-7`}>
+          <View className="mt-7">
             <Text type="thin">
               Vous n'avez pas de compte ?{' '}
               <Text
-                onPress={() => navigation.navigate('RegisterScreen')}
+                onPress={() => navigation.navigate('Register')}
                 style={`underline`}
                 type="mid">
                 Créer un compte
               </Text>
             </Text>
-            <View style={tw`mt-7`}>
+            <View className="mt-7">
               {/* <Button
                 text="Se connecter avec google"
                 variant="ghost"

@@ -23,7 +23,7 @@ import {
   SubscribeMutationVariables,
 } from '../generated';
 import {SUBSCRIBE} from '../features/user';
-import {RootNavigationProp, RootStackParamList} from '../types';
+import {RootNavigationProp, RootStackParamList} from '../navigation';
 import {useToast} from '../context';
 import {useMe} from '../hooks';
 import {client} from '../services';

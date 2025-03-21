@@ -11,8 +11,7 @@ import {
   HideKeyboard,
   Gutter,
 } from '../theme/components';
-import {RootNavigationProp} from '../types';
-import {COLORFUL_IMG} from '../theme/constant';
+import {RootNavigationProp} from '../navigation';
 import {useState} from 'react';
 import {
   GetMeQuery,
@@ -24,7 +23,7 @@ import {
 import {GET_ME, SIGN_UP, getSystemLocale} from '../features/user';
 import {useAuthContext, useToast} from '../context';
 import {storeData} from '../services';
-import {imgs} from '../theme/image';
+import {images} from '../theme/images';
 import {validateEmail} from '../features/auth/utils';
 
 const RegisterScreen = () => {
@@ -97,7 +96,7 @@ const RegisterScreen = () => {
   };
 
   const redirect = () => {
-    navigation.navigate('LoginScreen');
+    navigation.navigate('Login');
   };
 
   const changeText = (
@@ -119,7 +118,7 @@ const RegisterScreen = () => {
   };
 
   return (
-    <Layout variant="primary" image={imgs.boite}>
+    <Layout variant="primary" image={images.boite}>
       <HideKeyboard>
         <Gutter style="justify-center">
           <View style={tw`w-full gap-5`}>

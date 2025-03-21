@@ -3,7 +3,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 import {View} from 'react-native';
 import {Lyrics, User} from '../../../generated';
 import {Text} from '../../../theme/components';
-import {RootNavigationProp} from '../../../types';
+import {RootNavigationProp} from '../../../navigation';
 import {useNavigation} from '@react-navigation/native';
 import {useMe} from '../../../hooks';
 import {FallbackImage} from '../../../shared/components';

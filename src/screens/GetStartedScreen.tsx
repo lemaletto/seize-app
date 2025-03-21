@@ -3,7 +3,7 @@ import {Button, Text, Layout, Gutter} from '../theme/components';
 import {storeData} from '../services';
 import {useAuthContext} from '../context';
 import {useEffect} from 'react';
-import {imgs} from '../theme/image';
+import {images} from '../theme/images';
 
 const GetStarted = () => {
   const {setIsFirstTimeConnected} = useAuthContext();
@@ -23,7 +23,7 @@ const GetStarted = () => {
   };
 
   return (
-    <Layout variant="primary" image={imgs.melo}>
+    <Layout variant="primary" image={images.melo}>
       <Gutter style="justify-center">
         <Text
           type="semiBold"

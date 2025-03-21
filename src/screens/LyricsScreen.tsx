@@ -13,7 +13,7 @@ import {
   useNavigation,
   useRoute,
 } from '@react-navigation/native';
-import {RootNavigationProp, RootStackParamList} from '../types';
+import {RootNavigationProp, RootStackParamList} from '../navigation';
 import {useLazyQuery, useMutation} from '@apollo/client';
 import {GET_LYRICS_BY_ID, INCREASE_VIEW_COUNT} from '../features/lyrics';
 import {
@@ -28,7 +28,6 @@ import {
 } from '../generated';
 import {useSound, useToast} from '../context';
 import {useMe} from '../hooks';
-import {CustomBlurView} from '../shared/components';
 import {client} from '../services';
 import {GET_SOUNDTRACK} from '../features/soundtrack/queries';
 
@@ -290,18 +289,7 @@ const LyricsScreen = () => {
       </ScrollView>
 
       {lyrics?.restricted && !restrictedUiDisplayed ? (
-        <CustomBlurView
-          blurAmount={10}
-          style={{
-            gap: 16,
-            position: 'absolute',
-            width: '100%',
-            height: '100%',
-            top: 0,
-            justifyContent: 'center',
-            alignItems: 'center',
-            paddingHorizontal: 30,
-          }}>
+        <View>
           <Text style="w-full">
             Lyrics is +18, do you want to read it anyway ?
           </Text>
@@ -323,7 +311,7 @@ const LyricsScreen = () => {
               }}
             />
           </View>
-        </CustomBlurView>
+        </View>
       ) : (
         <></>
       )}

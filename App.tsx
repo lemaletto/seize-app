@@ -3,8 +3,9 @@ import {ApolloProvider} from '@apollo/client';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {BottomSheetModalProvider} from '@gorhom/bottom-sheet';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
-import {MainRoutes} from './src/navigations';
-import {client} from './src/services';
+
+import {Navigation} from '@navigation';
+import {client} from '@services';
 import {
   AuthContextProvider,
   ToastContextProvider,
@@ -17,21 +18,21 @@ import 'react-native-reanimated';
 const App = () => {
   return (
     <GestureHandlerRootView style={{flex: 1}}>
-      <ApolloProvider client={client}>
-        <SafeAreaProvider>
-          <SoundProvider>
-            <BottomSheetModalProvider>
+      <BottomSheetModalProvider>
+        <ApolloProvider client={client}>
+          <SafeAreaProvider>
+            <SoundProvider>
               <ActionSheetProvider>
                 <ToastContextProvider>
                   <AuthContextProvider>
-                    <MainRoutes />
+                    <Navigation />
                   </AuthContextProvider>
                 </ToastContextProvider>
               </ActionSheetProvider>
-            </BottomSheetModalProvider>
-          </SoundProvider>
-        </SafeAreaProvider>
-      </ApolloProvider>
+            </SoundProvider>
+          </SafeAreaProvider>
+        </ApolloProvider>
+      </BottomSheetModalProvider>
     </GestureHandlerRootView>
   );
 };

@@ -14,5 +14,31 @@ module.exports = {
         verbose: false,
       },
     ],
+    [
+      'module-resolver',
+      {
+        root: ['./src'],
+        extensions: [
+          '.ios.ts',
+          '.ios.tsx',
+          '.android.ts',
+          '.android.tsx',
+          '.ts',
+          '.tsx',
+          '.js',
+          '.jsx',
+          '.json',
+        ],
+        alias: {
+          '@hooks': ['./src/hooks'],
+          '@features': ['./src/features'],
+          '@theme': ['./src/theme'],
+          '@context': ['./src/context'],
+          '@services': ['./src/services'],
+          '@navigation': ['./src/navigation'],
+          '@generated': ['./src/generated'],
+        },
+      },
+    ],
   ],
 };

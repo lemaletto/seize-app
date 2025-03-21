@@ -6,7 +6,7 @@ import tw from 'twrnc';
 import {LyricsOptionsActionSheet, LyricsText} from '../../lyrics/components';
 import {useNavigation} from '@react-navigation/native';
 import {Image} from 'react-native-compressor';
-import {RootNavigationProp} from '../../../types';
+import {RootNavigationProp} from '../../../navigation';
 import {
   CreateLyricsMutation,
   CreateLyricsMutationVariables,

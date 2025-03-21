@@ -13,7 +13,7 @@ import {MotiImage, MotiView} from 'moti';
 import tw from 'twrnc';
 import {useToast, useSound} from '../../../context';
 import {RouteProp, useIsFocused, useRoute} from '@react-navigation/native';
-import {RootStackParamList} from '../../../types';
+import {RootStackParamList} from '../../../navigation';
 import {IS_IOS} from '../../../config/constants';
 import {client} from '../../../services';
 import {
