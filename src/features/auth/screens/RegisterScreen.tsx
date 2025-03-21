@@ -9,8 +9,8 @@ import {
   Layout,
   HideKeyboard,
   Gutter,
-} from '../theme/components';
-import {RootNavigationProp} from '../navigation';
+} from '../../../theme/components';
+import {RootNavigationProp} from '../../../navigation';
 import {useState} from 'react';
 import {
   GetMeQuery,
@@ -18,14 +18,14 @@ import {
   MutationSignUpArgs,
   SignUpMutation,
   SignUpMutationVariables,
-} from '../generated';
-import {GET_ME, SIGN_UP, getSystemLocale} from '../features/user';
-import {useAuthContext, useToast} from '../context';
-import {storeData} from '../services';
-import {images} from '../theme/images';
-import {validateEmail} from '../features/auth/utils';
+} from '../../../generated';
+import {GET_ME, SIGN_UP, getSystemLocale} from '../../user';
+import {useAuthContext, useToast} from '../../../context';
+import {storeData} from '../../../services';
+import {images} from '../../../theme/images';
+import {validateEmail} from '../utils';
 
-const RegisterScreen = () => {
+export const RegisterScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
   const [credential, setCredential] = useState<
     MutationSignUpArgs['signUpInput']
@@ -202,5 +202,3 @@ const RegisterScreen = () => {
     </Layout>
   );
 };
-
-export default RegisterScreen;

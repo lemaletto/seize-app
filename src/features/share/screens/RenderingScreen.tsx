@@ -1,11 +1,11 @@
 import {useNavigation} from '@react-navigation/native';
-import {Text, Button} from '../theme/components';
-import {DEFAULT_PERSON} from '../theme/constant';
+import {Text, Button} from '../../../theme/components';
+import {DEFAULT_PERSON} from '../../../theme/constant';
 import {useEffect, useState} from 'react';
 import {SafeAreaView, View, Image, Dimensions} from 'react-native';
-import {RootNavigationProp} from '../navigation';
+import {RootNavigationProp} from '../../../navigation';
 
-const RenderingScreen = () => {
+export const RenderingScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
   const [timer, setTimer] = useState(0);
   useEffect(() => {
@@ -49,5 +49,3 @@ const RenderingScreen = () => {
     </SafeAreaView>
   );
 };
-
-export default RenderingScreen;

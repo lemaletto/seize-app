@@ -6,19 +6,19 @@ import {
   Layout,
   HideKeyboard,
   Gutter,
-} from '../theme/components';
+} from '../../../theme/components';
 import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../navigation';
+import {RootNavigationProp} from '../../../navigation';
 import {useEffect, useState} from 'react';
 import {useLazyQuery, useMutation} from '@apollo/client';
-import {SIGN_IN} from '../features/user/mutations';
-import {storeData} from '../services';
-import {useAuthContext, useToast} from '../context';
-import {GetMeQuery, MutationSignInArgs} from '../generated';
-import {GET_ME} from '../features/user';
-import {images} from '../theme/images';
+import {SIGN_IN} from '../../user/mutations';
+import {storeData} from '../../../services';
+import {useAuthContext, useToast} from '../../../context';
+import {GetMeQuery, MutationSignInArgs} from '../../../generated';
+import {GET_ME} from '../../user';
+import {images} from '../../../theme/images';
 
-const LoginScreen = () => {
+export const LoginScreen = () => {
   const [credential, setCredential] = useState<MutationSignInArgs>({
     password: '',
     name: '',
@@ -155,5 +155,3 @@ const LoginScreen = () => {
     </Layout>
   );
 };
-
-export default LoginScreen;

@@ -1,11 +1,11 @@
 import {View} from 'react-native';
-import {Button, Text, Layout, Gutter} from '../theme/components';
-import {storeData} from '../services';
-import {useAuthContext} from '../context';
+import {Button, Text, Layout, Gutter} from '../../../theme/components';
+import {storeData} from '../../../services';
+import {useAuthContext} from '../../../context';
 import {useEffect} from 'react';
-import {images} from '../theme/images';
+import {images} from '../../../theme/images';
 
-const GetStarted = () => {
+export const GetStartedScreen = () => {
   const {setIsFirstTimeConnected} = useAuthContext();
 
   useEffect(() => {
@@ -46,5 +46,3 @@ const GetStarted = () => {
     </Layout>
   );
 };
-
-export default GetStarted;

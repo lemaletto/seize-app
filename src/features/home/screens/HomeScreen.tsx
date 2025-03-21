@@ -1,7 +1,5 @@
 import {HomeTab} from '@navigation';
 
-const HomeScreen = () => {
+export const HomeScreen = () => {
   return <HomeTab />;
 };
-
-export default HomeScreen;

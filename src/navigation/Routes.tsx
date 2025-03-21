@@ -1,22 +1,19 @@
 import {createStackNavigator, TransitionPresets} from '@react-navigation/stack';
-import {
-  LyricsScreen,
-  ShareScreen,
-  RenderingScreen,
-  RegisterScreen,
-  LoginScreen,
-  GetStartedScreen,
-  UserScreen,
-  LoadingScreen,
-  ProfileScreen,
-  SettingsScreen,
-  TypeWriterFeaturePresentation,
-  ManagePassword,
-} from '../screens';
-import HomeScreen from '../screens/HomeScreen';
 import {useAuthContext} from '../context';
 import {IS_IOS} from '../config/constants';
-import {LaunchScreen} from '@features/launch/screens/LaunchScreen';
+import {LaunchScreen, GetStartedScreen} from '@features/launch/screens';
+import {HomeScreen} from '@features/home/screens';
+import {LoginScreen, RegisterScreen} from '@features/auth/screens';
+import {LyricsScreen} from '@features/lyrics/screens';
+import {ManagePassword, SettingsScreen} from '@features/settings/screens';
+import {TypeWriterFeaturePresentation} from '@features/write/screens';
+import {UserScreen} from '@features/user/screens';
+import {ProfileScreen} from '@features/profile/screens';
+import {
+  LoadingScreen,
+  RenderingScreen,
+  ShareScreen,
+} from '@features/share/screens';
 
 export const Routes = () => {
   const Stack = createStackNavigator();

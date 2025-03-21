@@ -9,8 +9,8 @@ import {
   Button,
   Avatar,
   Loader,
-} from '../theme/components';
-import {LyricsPreview} from '../features/feed/components';
+} from '../../../theme/components';
+import {LyricsPreview} from '../../feed/components';
 import {useLazyQuery} from '@apollo/client';
 import {
   GetMyProfileQuery,
@@ -18,13 +18,13 @@ import {
   GetProfileByUserIdQuery,
   GetProfileByUserIdQueryVariables,
   Lyrics,
-} from '../generated';
+} from '../../../generated';
 import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../navigation';
-import {useMe} from '../hooks';
-import {GET_PROFILE_BY_USER_ID} from '../features/user';
+import {RootNavigationProp} from '../../../navigation';
+import {useMe} from '../../../hooks';
+import {GET_PROFILE_BY_USER_ID} from '..';
 
-const ProfileScreen = () => {
+export const UserScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
   const [preventFetch, setPreventFetch] = useState(false);
 
@@ -257,5 +257,3 @@ const ProfileScreen = () => {
     </Layout>
   );
 };
-
-export default ProfileScreen;

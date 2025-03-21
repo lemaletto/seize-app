@@ -4,8 +4,11 @@ import {
   BottomTabNavigationOptions,
   createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
-import {FeedScreen, WriteScreen, SearchScreen, UserScreen} from '../screens';
 import {HomeIcons} from '../features/home/components';
+import {FeedScreen} from '@features/feed/screens';
+import {WriteScreen} from '@features/write/screens';
+import SearchScreen from '@features/search/screens/SearchScreen';
+import {UserScreen} from '@features/user/screens';
 
 const Tab = createBottomTabNavigator();
 

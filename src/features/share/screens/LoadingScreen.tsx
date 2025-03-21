@@ -5,13 +5,13 @@ import {
   SafeAreaView,
   Image,
 } from 'react-native';
-import {Text, Icon} from '../theme/components';
+import {Text, Icon} from '../../../theme/components';
 import {useEffect, useState} from 'react';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import {RootNavigationProp} from '../navigation';
-import {BEACH_IMG} from '../theme/constant';
+import {RootNavigationProp} from '../../../navigation';
+import {BEACH_IMG} from '../../../theme/constant';
 
-const LoadingScreen = () => {
+export const LoadingScreen = () => {
   const [loading, setLoading] = useState(true);
   const navigation = useNavigation<RootNavigationProp>();
   const route = useRoute<any>();
@@ -67,5 +67,3 @@ const LoadingScreen = () => {
     </SafeAreaView>
   );
 };
-
-export default LoadingScreen;

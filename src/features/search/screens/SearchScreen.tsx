@@ -1,17 +1,22 @@
 import React, {useEffect, useRef} from 'react';
 import {View, ScrollView} from 'react-native';
 import {useLazyQuery} from '@apollo/client';
-import {Layout, Text, Input, Gutter, Skeleton} from '../theme/components';
+import {Layout, Text, Input, Gutter, Skeleton} from '../../../theme/components';
 import {useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../navigation';
-import {SEARCH, SearchLyrics, SearchUser} from '../features/search';
-import {Lyrics, SearchQuery, SearchQueryVariables, User} from '../generated';
-import {useToast} from '../context';
-import {useMe} from '../hooks';
+import {RootNavigationProp} from '../../../navigation';
+import {SEARCH, SearchLyrics, SearchUser} from '..';
+import {
+  Lyrics,
+  SearchQuery,
+  SearchQueryVariables,
+  User,
+} from '../../../generated';
+import {useToast} from '../../../context';
+import {useMe} from '../../../hooks';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {client} from '../services';
-import {GET_ME} from '../features/user';
+import {client} from '../../../services';
+import {GET_ME} from '../../user';
 
 const SearchScreen = () => {
   const [searchText, setSearchText] = useState('');
@@ -30,7 +35,7 @@ const SearchScreen = () => {
   );
   const {bottom} = useSafeAreaInsets();
   const {display} = useToast();
-  const timeoutRef = useRef<NodeJS.Timeout>();
+  const timeoutRef = useRef<NodeJS.Timeout>(undefined);
   const {me} = useMe();
 
   const resetSearch = () => {
@@ -62,12 +67,8 @@ const SearchScreen = () => {
         <SearchUser
           onPress={() => {
             me.id === userMapped.id
-              ? navigation.navigate('UserScreen')
-              : navigation.navigate('ProfileScreen', {
-                  data: {
-                    userId: userMapped.id,
-                  },
-                });
+              ? navigation.navigate('User')
+              : navigation.navigate('Profile', {data: {userId: userMapped.id}});
           }}
           user={userMapped}
           key={index}
@@ -81,7 +82,7 @@ const SearchScreen = () => {
       return (
         <SearchLyrics
           onPress={() => {
-            navigation.navigate('LyricsScreen', {
+            navigation.navigate('Lyrics', {
               data: {
                 lyricsId: lyricsItem.lyrics?.id,
               },

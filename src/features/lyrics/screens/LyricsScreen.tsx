@@ -4,17 +4,17 @@ import {MotiImage} from 'moti';
 import LinearGradient from 'react-native-linear-gradient';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import {Button, Skeleton, Text} from '../theme/components';
-import {LyricsHeader, LyricsText} from '../features/lyrics/components';
+import {Button, Skeleton, Text} from '../../../theme/components';
+import {LyricsHeader, LyricsText} from '../components';
 import {
   RouteProp,
   useFocusEffect,
   useNavigation,
   useRoute,
 } from '@react-navigation/native';
-import {RootNavigationProp, RootStackParamList} from '../navigation';
+import {RootNavigationProp, RootStackParamList} from '../../../navigation';
 import {useLazyQuery, useMutation} from '@apollo/client';
-import {GET_LYRICS_BY_ID, INCREASE_VIEW_COUNT} from '../features/lyrics';
+import {GET_LYRICS_BY_ID, INCREASE_VIEW_COUNT} from '..';
 import {
   GetLyricsQuery,
   GetLyricsQueryVariables,
@@ -24,13 +24,13 @@ import {
   IncreaseViewCountMutationVariables,
   Lyrics,
   User,
-} from '../generated';
-import {useSound, useToast} from '../context';
-import {useMe} from '../hooks';
-import {client} from '../services';
-import {GET_SOUNDTRACK} from '../features/soundtrack/queries';
+} from '../../../generated';
+import {useSound, useToast} from '../../../context';
+import {useMe} from '../../../hooks';
+import {client} from '../../../services';
+import {GET_SOUNDTRACK} from '../../soundtrack/queries';
 
-const LyricsScreen = () => {
+export const LyricsScreen = () => {
   const {top: topInset} = useSafeAreaInsets();
   const route = useRoute<RouteProp<RootStackParamList, 'Lyrics'>>();
 
@@ -317,5 +317,3 @@ const LyricsScreen = () => {
     </View>
   );
 };
-
-export default LyricsScreen;

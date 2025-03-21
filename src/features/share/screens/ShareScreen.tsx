@@ -1,12 +1,12 @@
-import {Text, Icon, IconVariant} from '../theme/components';
-import {Button} from '../theme/components';
+import {Text, Icon, IconVariant} from '../../../theme/components';
+import {Button} from '../../../theme/components';
 import {LinearGradient} from 'react-native-linear-gradient';
 import {View, Image, TouchableOpacity} from 'react-native';
-import {COLORFUL_IMG} from '../theme/constant';
+import {COLORFUL_IMG} from '../../../theme/constant';
 import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../navigation';
+import {RootNavigationProp} from '../../../navigation';
 
-const ShareScreen = () => {
+export const ShareScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
   const shareButtons = [
     {
@@ -87,5 +87,3 @@ const ShareScreen = () => {
     </View>
   );
 };
-
-export default ShareScreen;

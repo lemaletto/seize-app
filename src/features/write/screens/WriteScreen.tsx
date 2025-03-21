@@ -1,11 +1,11 @@
-import {TypeWriterContextProvider} from '../features/write/contexts';
-import {WriteContainer} from '../features/write/containers';
+import {TypeWriterContextProvider} from '../contexts';
+import {WriteContainer} from '../containers';
 import {useEffect} from 'react';
-import {getData} from '../services';
+import {getData} from '../../../services';
 import {useNavigation} from '@react-navigation/native';
-import {RootNavigationProp} from '../navigation';
+import {RootNavigationProp} from '../../../navigation';
 
-const WriteScreen = () => {
+export const WriteScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
   // useEffect(() => {
   //   (async () => {
@@ -27,5 +27,3 @@ const WriteScreen = () => {
     </TypeWriterContextProvider>
   );
 };
-
-export default WriteScreen;

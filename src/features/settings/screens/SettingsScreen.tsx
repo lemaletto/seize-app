@@ -8,7 +8,7 @@ import {
   Button,
   Avatar,
   Skeleton,
-} from '../theme/components';
+} from '../../../theme/components';
 import {
   ScrollView,
   View,
@@ -19,24 +19,24 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import {useAuthContext, useToast} from '../context';
-import {RootNavigationProp} from '../navigation';
+import {useAuthContext, useToast} from '../../../context';
+import {RootNavigationProp} from '../../../navigation';
 import {
   DeleteUserMutation,
   GetMeQuery,
   UpdateUserInput,
   UpdateUserMutation,
   UpdateUserMutationVariables,
-} from '../generated';
+} from '../../../generated';
 import {useMutation} from '@apollo/client';
-import {DELETE_USER, GET_ME, UPDATE_USER} from '../features/user';
-import {client} from '../services';
-import {useMe} from '../hooks';
-import {getImageFromGallery} from '../features/write';
-import {uploadImageFromURI} from '../lib';
-import {IS_IOS} from '../config/constants';
+import {DELETE_USER, GET_ME, UPDATE_USER} from '../../user';
+import {client} from '../../../services';
+import {useMe} from '../../../hooks';
+import {getImageFromGallery} from '../../write';
+import {uploadImageFromURI} from '../../../lib';
+import {IS_IOS} from '../../../config/constants';
 
-const SettingsScreen = () => {
+export const SettingsScreen = () => {
   const {logout} = useAuthContext();
   const navigation = useNavigation<RootNavigationProp>();
 
@@ -346,5 +346,3 @@ const SettingsScreen = () => {
     </Layout>
   );
 };
-
-export default SettingsScreen;

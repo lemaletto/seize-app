@@ -1,18 +1,18 @@
 import React, {useState} from 'react';
 import {SafeAreaView, View} from 'react-native';
-import {Button, Gutter, Input, Layout, Text} from '../theme/components';
+import {Button, Gutter, Input, Layout, Text} from '../../../theme/components';
 import {useMutation} from '@apollo/client';
-import {CHANGE_PASSWORD, RESET_PASSWORD} from '../features/user';
+import {CHANGE_PASSWORD, RESET_PASSWORD} from '../../user';
 import {
   ChangePasswordMutation,
   ChangePasswordMutationVariables,
   ResetPasswordMutation,
   ResetPasswordMutationVariables,
-} from '../generated';
-import {useMe} from '../hooks';
-import {useToast} from '../context';
+} from '@generated';
+import {useMe} from '@hooks';
+import {useToast} from '@context';
 
-const ManagePassword = () => {
+export const ManagePassword = () => {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
 
@@ -130,5 +130,3 @@ const ManagePassword = () => {
     </Layout>
   );
 };
-
-export default ManagePassword;

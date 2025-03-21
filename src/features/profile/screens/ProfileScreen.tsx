@@ -9,25 +9,25 @@ import {
   Button,
   Avatar,
   Loader,
-} from '../theme/components';
+} from '../../../theme/components';
 import {useLazyQuery, useMutation} from '@apollo/client';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
-import {LyricsPreview} from '../features/feed/components';
-import {GET_PROFILE_BY_USER_ID} from '../features/user';
+import {LyricsPreview} from '../../feed/components';
+import {GET_PROFILE_BY_USER_ID} from '../../user';
 import {
   GetProfileByUserIdQuery,
   GetProfileByUserIdQueryVariables,
   Lyrics,
   SubscribeMutation,
   SubscribeMutationVariables,
-} from '../generated';
-import {SUBSCRIBE} from '../features/user';
-import {RootNavigationProp, RootStackParamList} from '../navigation';
-import {useToast} from '../context';
-import {useMe} from '../hooks';
-import {client} from '../services';
+} from '@generated';
+import {SUBSCRIBE} from '../../user';
+import {RootNavigationProp, RootStackParamList} from '@navigation';
+import {useToast} from '@context';
+import {useMe} from '@hooks';
+import {client} from '@services';
 
-const ProfileScreen = () => {
+export const ProfileScreen = () => {
   const navigation = useNavigation<RootNavigationProp>();
   const route = useRoute<RouteProp<RootStackParamList, 'Profile'>>();
   const {display} = useToast();
@@ -312,5 +312,3 @@ const ProfileScreen = () => {
     </Layout>
   );
 };
-
-export default ProfileScreen;
