@@ -183,7 +183,6 @@ export const SettingsScreen = () => {
             <View className="w-full">
               <View className="flex-row justify-end my-4">
                 <Button
-                  style="px-4"
                   variant="ghost"
                   icon="cross"
                   onPress={() => {
@@ -208,26 +207,22 @@ export const SettingsScreen = () => {
               </TouchableOpacity>
             </View>
             <View className="gap-4">
-              <Text type="semiBold" style="text-xl">
-                Votre compte
-              </Text>
+              <Text className="text-xl">Votre compte</Text>
               <View className="gap-2 flex-row items-center">
                 <Text>Compteur de vue :</Text>
-                <Text type="light">{me?.viewCount}</Text>
+                <Text>{me?.viewCount}</Text>
               </View>
               {/* // todo - percentage ratio de like / dislike */}
               <View className="gap-2 flex-row items-center">
                 <Text>Nombre de subs :</Text>
-                <Text type="light">{me?.followers.length}</Text>
+                <Text>{me?.followers.length}</Text>
               </View>
               <View className="gap-2 flex-row items-center">
                 <Text>Nombre de points :</Text>
-                <Text type="light">{me?.points}</Text>
+                <Text>{me?.points}</Text>
               </View>
 
-              <Text type="semiBold" style="text-xl mt-4">
-                Modifier vos informations
-              </Text>
+              <Text className="text-xl mt-4">Modifier vos informations</Text>
 
               <View className="gap-2">
                 <Text>Votre nom d'artiste</Text>

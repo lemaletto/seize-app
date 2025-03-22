@@ -23,7 +23,6 @@ const WriteMachineActionSheet = ({actions}: Props) => {
         </View>
         <View className="gap-2">
           <Button
-            style="w-full"
             variant="outlined"
             text="Votre image"
             onPress={() => actions('image')}

@@ -5,62 +5,23 @@ import {
   Text as RnText,
   TextProps,
 } from 'react-native';
-
-export type TextDefinitions =
-  | 'bold'
-  | 'Asar'
-  | 'AlexBrush'
-  | 'thin'
-  | 'light'
-  | 'extraLight'
-  | 'light'
-  | 'regular'
-  | 'mid'
-  | 'semiBold'
-  | 'bold'
-  | 'dark';
+import cls from 'classnames';
+import {twMerge} from 'tailwind-merge';
 
 type Props = {
-  style?: string;
   children: React.ReactNode | string;
-  type?: `${TextDefinitions}`;
-  shadow?: boolean;
   onPress?: (e?: NativeSyntheticEvent<NativeTouchEvent>) => void;
-} & Omit<TextProps, 'style'>;
-const Text = ({
-  style,
-  children,
-  type = 'regular',
-  shadow,
-  onPress,
-  ...props
-}: Props) => {
-  const getFontWeight = () => {
-    switch (type) {
-      case 'extraLight':
-        return '100';
-      case 'thin':
-        return '200';
-      case 'regular':
-        return '500';
-      case 'semiBold':
-        return '700';
-      case 'dark':
-        return '800';
-      case 'bold':
-        return '900';
-      case 'mid':
-      default:
-        return '400';
-    }
-  };
+} & Omit<TextProps, 'type'>;
+
+export const Text = ({children, className, onPress, ...props}: Props) => {
   return (
     <RnText
-      className={`${props.className} text-white`}
+      className={twMerge(
+        cls('font-primary font-semibold text-gray-800', className),
+      )}
       onPress={onPress}
       {...props}>
       {children}
     </RnText>
   );
 };
-export default Text;

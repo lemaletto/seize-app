@@ -33,21 +33,16 @@ export const ShareScreen = () => {
   return (
     <View className="bg-[#0F1112] w-full h-full justify-end">
       <View className="w-10/12 mx-auto">
-        <Text type="extraLight" style="text-2xl text-center">
+        <Text className="text-2xl text-center">
           Share this to your community
         </Text>
-        <Button
-          onPress={() => {}}
-          variant="gradientPrimary"
-          text="Publish"
-          style="h-10 w-7/12 rounded-lg my-5"
-        />
+        <Button onPress={() => {}} variant="gradientPrimary" text="Publish" />
       </View>
       <View className="w-full h-9/12 rounded-t-2xl overflow-hidden relative">
         <TouchableOpacity
           className="absolute top-5 left-5 z-2"
           onPress={() => cancel()}>
-          <Icon name="chevronDown" style="" />
+          <Icon name="chevronDown" />
         </TouchableOpacity>
         <LinearGradient
           start={{x: 1, y: 0.1}}
@@ -58,10 +53,7 @@ export const ShareScreen = () => {
           <View className="w-8/12 h-9/12 justify-between">
             <View className="h-8/12 w-full rounded-lg overflow-hidden relative">
               <View className="absolute top-0 left-0 h-full w-full items-center justify-center z-2">
-                <Icon
-                  name="playOutline"
-                  size={30}
-                  style="relative left-1"></Icon>
+                <Icon name="playOutline" size={30} />
               </View>
               <Image
                 blurRadius={10}

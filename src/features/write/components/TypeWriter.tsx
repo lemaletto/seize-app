@@ -217,14 +217,12 @@ const TypeWriter = ({}: Props) => {
           />
         </View>
         <View>
-          <Text type="semiBold" style="text-2xl text-center">
-            {me.artistName}
-          </Text>
+          <Text className="text-2xl text-center">{me.artistName}</Text>
         </View>
 
         {soundtrack ? (
           <Animated.View entering={FadeIn} exiting={FadeOut}>
-            <Text style="text-center">
+            <Text className="text-center">
               {format(position)} / {format(duration)}
             </Text>
           </Animated.View>
@@ -239,25 +237,14 @@ const TypeWriter = ({}: Props) => {
             exiting={FadeOut}
             style={{gap: 42}}
             className="flex-row justify-center items-center">
-            <Button
-              variant="ghost"
-              onPress={resetTrack}
-              style=""
-              icon="skipBack"
-            />
+            <Button variant="ghost" onPress={resetTrack} icon="skipBack" />
 
             <Button
               variant="ghost"
               onPress={playPause}
-              style=""
               icon={isPlaying ? 'pause' : 'playOutline'}
             />
-            <Button
-              icon="square"
-              variant="ghost"
-              onPress={handleRemoveTrack}
-              style=""
-            />
+            <Button icon="square" variant="ghost" onPress={handleRemoveTrack} />
           </Animated.View>
         ) : (
           <></>
@@ -313,7 +300,6 @@ const TypeWriter = ({}: Props) => {
                     placeholder="First things first"
                     returnKeyType="next"
                     onSubmitEditing={nextLine}
-                    blurOnSubmit
                     value={lineItem.line}
                     placeholderTextColor="#a5b5bd"
                     onKeyPress={handleKeyPressed}

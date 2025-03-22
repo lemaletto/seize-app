@@ -80,9 +80,7 @@ export const ManagePassword = () => {
       <Gutter>
         <SafeAreaView>
           <View className="mb-10">
-            <Text type="semiBold" style="text-2xl">
-              Manage passwords
-            </Text>
+            <Text className="text-2xl">Manage passwords</Text>
           </View>
 
           <View className="gap-4">
@@ -107,7 +105,7 @@ export const ManagePassword = () => {
                 onChangeText={t => setNewPassword(t)}
               />
             </View>
-            <Text style="text-red-400">
+            <Text className="text-red-400">
               {/* // todo - change naming */}
               {passwordsDontMatch ? 'Passwords do not match' : ''}
             </Text>

@@ -22,7 +22,13 @@ type Props = {
   top?: boolean;
 };
 
-const Layout = ({variant, image, children, style, top = true}: Props) => {
+export const Layout = ({
+  variant,
+  image,
+  children,
+  style,
+  top = true,
+}: Props) => {
   const {top: topInset} = useSafeAreaInsets();
   const getGradientColorByVariant = () => {
     switch (variant) {
@@ -99,5 +105,3 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
 });
-
-export default Layout;

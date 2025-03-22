@@ -30,13 +30,10 @@ const TopLikedLyrics = ({lyrics, user}: Props) => {
         className="w-9/12 overflow-hidden items-center justify-center flex-row">
         <Text
           numberOfLines={1}
-          style={`text-lg ${lyrics.title.length > 20 ? 'flex-1' : ''}`}
-          type="Asar">
+          className={`text-lg ${lyrics.title.length > 20 ? 'flex-1' : ''}`}>
           {lyrics.title}
         </Text>
-        <Text style="text-lg" type="AlexBrush">
-          by
-        </Text>
+        <Text className="text-lg">by</Text>
         <Text
           onPress={e => {
             e?.stopPropagation();
@@ -50,8 +47,7 @@ const TopLikedLyrics = ({lyrics, user}: Props) => {
               });
             }
           }}
-          style="text-[#7D7AFF] text-lg"
-          type="AlexBrush">
+          className="text-[#7D7AFF] text-lg">
           {me.id === lyrics.userId ? 'me' : user?.artistName || 'No author'}
         </Text>
       </View>

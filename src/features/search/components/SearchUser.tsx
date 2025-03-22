@@ -12,10 +12,10 @@ const SearchUser = ({user, onPress}: Props) => {
     <TouchableOpacity className="flex-row items-center gap-3" onPress={onPress}>
       <Avatar picture={user.picture} artistName={user.artistName} size={17} />
       <View className="gap-1">
-        <Text type="semiBold">{user.artistName}</Text>
+        <Text>{user.artistName}</Text>
         <View className="flex-row items-center gap-1">
           <Icon name="heartOutline" size={14} />
-          <Text style="text-[14px]">{user.points}</Text>
+          <Text className="text-sm">{user.points}</Text>
         </View>
       </View>
     </TouchableOpacity>

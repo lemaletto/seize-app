@@ -91,7 +91,7 @@ export const UserScreen = () => {
           <Avatar size={30} picture={me.picture} artistName={me.artistName} />
         </View>
         <View className="flex-1 mt-4 items-center gap-4">
-          <Text type="semiBold" numberOfLines={1} style="mx-4 text-2xl">
+          <Text numberOfLines={1} className="mx-4 text-2xl">
             {me.artistName}
           </Text>
 
@@ -107,7 +107,6 @@ export const UserScreen = () => {
                     });
                   }}
                   icon="tiktok"
-                  style=""
                   variant="ghost"
                 />
               ) : (
@@ -150,7 +149,7 @@ export const UserScreen = () => {
             <></>
           )}
 
-          <Text type="extraLight" style="text-sm text-center">
+          <Text className="text-sm text-center">
             {me?.bio || 'No bio written yet'}
           </Text>
         </View>

@@ -8,10 +8,8 @@ export const VersionGuard = () => {
     <View
       style={{gap: 12}}
       className="absolute px-10 w-full h-full flex-1 bg-black items-center justify-center">
-      <Text type="semiBold" style="text-[20px]">
-        Nouvelle Version disponible !
-      </Text>
-      <Text style="text-center">Mettez à jour l'application</Text>
+      <Text className="text-xl">Nouvelle Version disponible !</Text>
+      <Text className="text-center">Mettez à jour l'application</Text>
     </View>
   );
 };

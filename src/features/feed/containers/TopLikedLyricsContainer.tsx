@@ -38,11 +38,7 @@ export const TopLikedLyricsContainer = () => {
     const topLiked = data?.getTopLikedLyrics || null;
 
     if (!topLiked) {
-      return (
-        <Text type="AlexBrush" style="text-center">
-          No one yet, be the one !
-        </Text>
-      );
+      return <Text className="text-center">No one yet, be the one !</Text>;
     }
     return <TopLikedLyrics lyrics={topLiked.lyrics} user={topLiked.user} />;
   };

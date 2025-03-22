@@ -31,8 +31,7 @@ const LyricsText = ({lyrics, shrink = false, onSelectLine}: Props) => {
               {id <= THRESHOLD ? (
                 <View className="mb-5">
                   <Text
-                    type="dark"
-                    style="text-xl"
+                    className="text-xl"
                     onPress={() =>
                       onSelectLine && onSelectLine(textItem.index)
                     }>
@@ -42,10 +41,7 @@ const LyricsText = ({lyrics, shrink = false, onSelectLine}: Props) => {
               ) : (
                 <>
                   {id === lyrics.text.length - 1 && (
-                    <Text
-                      type="dark"
-                      style="text-xl mb-5"
-                      onPress={toggleExpand}>
+                    <Text className="text-xl mb-5" onPress={toggleExpand}>
                       ...
                     </Text>
                   )}
@@ -60,9 +56,7 @@ const LyricsText = ({lyrics, shrink = false, onSelectLine}: Props) => {
                 </View>
               )}
               <Text
-                type="dark"
-                shadow={!!textItem.meaning?.accepted}
-                style="text-xl text-white relative"
+                className="text-xl text-white relative"
                 // todo - enable on press when meaning done
                 // onPress={() =>
                 //   handler(textItem.index, textItem.meaning?.accepted || false)

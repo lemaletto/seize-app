@@ -119,20 +119,16 @@ const LyricsInfos = ({}: Props) => {
           {/* Header */}
           <Button
             icon="chevronBack"
-            style="w-10 rounded-full"
+            className="w-10 rounded-full"
             variant="ghost"
             onPress={previousStep}
           />
           <View className="items-center mb-10">
-            <Text type="semiBold" style="text-2xl mb-3 text-center">
-              {me.artistName}
-            </Text>
-            <Text type="light" style="text-xl mb-3">
-              {lyricsInput.title}
-            </Text>
+            <Text className="text-2xl mb-3 text-center">{me.artistName}</Text>
+            <Text className="text-xl mb-3">{lyricsInput.title}</Text>
             {soundtrack ? (
               <Animated.View entering={FadeIn} exiting={FadeOut}>
-                <Text style="text-center mb-3">
+                <Text className="text-center mb-3">
                   {Math.floor(duration / 60)}:{Math.floor(duration % 60)}
                 </Text>
               </Animated.View>
@@ -145,25 +141,14 @@ const LyricsInfos = ({}: Props) => {
                 entering={FadeIn}
                 exiting={FadeOut}
                 className="flex-row">
-                <Button
-                  variant="ghost"
-                  onPress={resetTrack}
-                  style="flex-1"
-                  icon="skipBack"
-                />
+                <Button variant="ghost" onPress={resetTrack} icon="skipBack" />
 
                 <Button
                   variant="ghost"
                   onPress={playPause}
-                  style="flex-1"
                   icon={isPlaying ? 'pause' : 'playOutline'}
                 />
-                <Button
-                  icon="square"
-                  variant="ghost"
-                  onPress={removeTrack}
-                  style="flex-1"
-                />
+                <Button icon="square" variant="ghost" onPress={removeTrack} />
               </Animated.View>
             ) : (
               <></>

@@ -1,8 +1,7 @@
 import React, {useCallback, useRef, useState} from 'react';
-import {TextInput, TextInputProps, View} from 'react-native';
-import {TouchableOpacity} from 'react-native-gesture-handler';
-import Text from './Text';
-import Icon from './icons/Icon';
+import {TextInput, TextInputProps, TouchableOpacity, View} from 'react-native';
+import {Text} from './Text';
+import {Icon} from './icons';
 
 enum InputVariant {
   primary = 'primary',
@@ -19,7 +18,7 @@ type Props = {
   error?: string;
 } & Omit<TextInputProps, 'className'>;
 
-const Input = React.forwardRef<any, Props>(
+export const Input = React.forwardRef<any, Props>(
   (
     {
       variant = 'primary',
@@ -67,9 +66,7 @@ const Input = React.forwardRef<any, Props>(
     return (
       <View>
         {title && (
-          <Text
-            style={`mb-2 text-sm ${error ? 'text-red-400' : ''}`}
-            type="light">
+          <Text className={`mb-2 text-sm ${error ? 'text-red-400' : ''}`}>
             {title}
           </Text>
         )}
@@ -88,7 +85,7 @@ const Input = React.forwardRef<any, Props>(
             style={{fontFamily: 'Montserrat', fontWeight: getFontWeight()}}
             {...props}
           />
-          {error ? <Text style="text-red-400 mt-1">{error}</Text> : <></>}
+          {error ? <Text className="text-red-400 mt-1">{error}</Text> : <></>}
           {type === 'password' && (
             <View className="absolute h-full right-3 items-center justify-center">
               <TouchableOpacity
@@ -104,5 +101,3 @@ const Input = React.forwardRef<any, Props>(
     );
   },
 );
-
-export default Input;

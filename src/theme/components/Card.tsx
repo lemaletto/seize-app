@@ -1,7 +1,7 @@
 import {View, ImageSourcePropType, TouchableOpacity, Image} from 'react-native';
-import Text from './Text';
+import {Text} from './Text';
 import LinearGradient from 'react-native-linear-gradient';
-import Button from './Button';
+import {Button} from './Button';
 
 enum CardSize {
   Sm = 'sm',
@@ -22,7 +22,7 @@ type Props = {
   bottomText?: string;
   swipeableCb?: () => void;
 };
-const Card = ({
+export const Card = ({
   onPress,
   image,
   text,
@@ -81,7 +81,6 @@ const Card = ({
       <Button
         icon="downloadOutline"
         variant="danger"
-        style="w-full h-full"
         onPress={() => swipeableCb && swipeableCb()}
       />
     );
@@ -106,14 +105,11 @@ const Card = ({
         className="w-full h-full absolute"
       />
       <Text
-        type={getFontByType()}
-        style={`z-30 w-8/12 text-center absolute ${getTextStyleByType()}`}>
+        className={`z-30 w-8/12 text-center absolute ${getTextStyleByType()}`}>
         {text}
       </Text>
       {bottomText && (
-        <Text type="extraLight" style="absolute right-2 bottom-2 z-30">
-          {bottomText}
-        </Text>
+        <Text className="absolute right-2 bottom-2 z-30">{bottomText}</Text>
       )}
     </View>
   );
@@ -126,5 +122,3 @@ const Card = ({
     </TouchableOpacity>
   );
 };
-
-export default Card;

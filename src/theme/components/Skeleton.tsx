@@ -10,9 +10,9 @@ import Animated, {
 type Props = {
   width?: number | `${number}%`;
   height?: number | `${number}%`;
-  style?: string;
+  className?: string;
 };
-const Skeleton = ({width = 200, height = 15, style}: Props) => {
+export const Skeleton = ({width = 200, height = 15, className}: Props) => {
   const opacity = useSharedValue(1);
 
   useEffect(() => {
@@ -48,9 +48,7 @@ const Skeleton = ({width = 200, height = 15, style}: Props) => {
         },
         animatedStyle,
       ]}
-      className={style || ''}
+      className={className || ''}
     />
   );
 };
-
-export default Skeleton;

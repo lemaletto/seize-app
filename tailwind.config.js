@@ -9,7 +9,18 @@ module.exports = {
     './src/theme/**/*.{js,jsx,ts,tsx}',
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        primary: ['Montserrat', 'sans-serif'],
+        brush: ['AlexBrush-Regular', 'cursive'],
+        asar: ['Asar-Regular', 'serif'],
+      },
+    },
+    screens: {
+      sm: '0px',
+      md: '360px',
+      lg: '748px',
+    },
   },
   plugins: [],
 };

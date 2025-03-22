@@ -234,13 +234,13 @@ export const LyricsScreen = () => {
 
           <View className="w-8/12 mx-auto mb-5">
             <View className="gap-4 items-center justify-center">
-              <Text type="semiBold" style="text-2xl text-center">
+              <Text className="text-2xl text-center">
                 {user?.artistName || ''}
               </Text>
 
               {lyrics?.soundtrackId && duration ? (
                 <Animated.View entering={FadeIn} exiting={FadeOut}>
-                  <Text style="text-center">
+                  <Text className="text-center">
                     {format(position)} / {format(duration)}
                   </Text>
                 </Animated.View>
@@ -269,9 +269,7 @@ export const LyricsScreen = () => {
               )}
             </View>
             <View className="w-3/12 mx-auto my-4 h-[1px] bg-[#bcbcbc]" />
-            <Text type="light" style="text-xl text-center">
-              {lyrics?.title}
-            </Text>
+            <Text className="text-xl text-center">{lyrics?.title}</Text>
           </View>
 
           {renderText()}
@@ -279,13 +277,10 @@ export const LyricsScreen = () => {
       </ScrollView>
 
       {lyrics?.restricted && !restrictedUiDisplayed ? (
-        <View>
-          <Text style="w-full">
-            Lyrics is +18, do you want to read it anyway ?
-          </Text>
+        <View className="w-full">
+          <Text>Lyrics is +18, do you want to read it anyway ?</Text>
           <View className="flex-row items-center gap-3 px-10">
             <Button
-              style="w-full"
               variant="outlined"
               text="Ok"
               onPress={() => {
@@ -293,7 +288,6 @@ export const LyricsScreen = () => {
               }}
             />
             <Button
-              style="w-full"
               variant="quiet"
               text="No"
               onPress={() => {

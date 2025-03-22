@@ -50,9 +50,7 @@ export const DraftActionSheet = ({onSelectDraft}: Props) => {
   if (loading) {
     return (
       <View className="h-full gap-4">
-        <Text type="semiBold" style="text-[20px] mb-9">
-          Vos brouillons
-        </Text>
+        <Text className="text-xl mb-9">Vos brouillons</Text>
         {[1, 2, 3].map(item => (
           <Skeleton height={100} width="100%" key={item} />
         ))}
@@ -63,10 +61,8 @@ export const DraftActionSheet = ({onSelectDraft}: Props) => {
   if (!drafts.length) {
     return (
       <View className="h-full gap-4">
-        <Text type="semiBold" style="text-[20px] mb-9">
-          Vos brouillons
-        </Text>
-        <Text type="extraLight">Pas encore de brouillons</Text>
+        <Text className="text-[20px] mb-9">Vos brouillons</Text>
+        <Text>Pas encore de brouillons</Text>
       </View>
     );
   }
@@ -80,9 +76,7 @@ export const DraftActionSheet = ({onSelectDraft}: Props) => {
         data={drafts}
         keyExtractor={(_, index) => `${index}`}
         ListHeaderComponent={() => (
-          <Text type="semiBold" style="text-[20px] mb-9">
-            Vos brouillons
-          </Text>
+          <Text className="text-xl mb-9">Vos brouillons</Text>
         )}
         ItemSeparatorComponent={() => <View className="h-3" />}
         renderItem={({item}) => (

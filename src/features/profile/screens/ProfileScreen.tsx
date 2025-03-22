@@ -125,9 +125,7 @@ export const ProfileScreen = () => {
           />
         )}
         <View className="gap-2 flex-1 mt-4 items-center">
-          <Text type="semiBold" style="text-2xl">
-            {user?.artistName}
-          </Text>
+          <Text className="text-2xl">{user?.artistName}</Text>
           {user?.tiktok || user?.instagram || user?.twitter ? (
             <View className="flex-row w-4/12">
               {user?.tiktok ? (
@@ -184,7 +182,7 @@ export const ProfileScreen = () => {
             <></>
           )}
 
-          <Text type="extraLight" style="text-sm text-center">
+          <Text className="text-sm text-center">
             {user?.bio || 'No bio written yet'}
           </Text>
         </View>

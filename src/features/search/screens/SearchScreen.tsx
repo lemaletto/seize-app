@@ -146,7 +146,9 @@ const SearchScreen = () => {
 
     if (searchText) {
       return (
-        <Text style="mb-5 text-xl">Top des résultats pour {searchText}</Text>
+        <Text className="mb-5 text-xl">
+          Top des résultats pour {searchText}
+        </Text>
       );
     }
 
@@ -164,9 +166,7 @@ const SearchScreen = () => {
         {renderUsers()}
         {!users.length && !lyricsResult.length && !loading && searchText && (
           <>
-            <Text type="semiBold" style="text-center text-xl">
-              No result
-            </Text>
+            <Text className="text-center text-xl">No result</Text>
           </>
         )}
         {me.searchHistory.length > 0 &&
@@ -194,9 +194,7 @@ const SearchScreen = () => {
       <View>
         <Gutter>
           <View className="mb-3">
-            <Text style="mb-5 text-2xl text-center" type="bold">
-              Search
-            </Text>
+            <Text className="mb-5 text-2xl text-center">Search</Text>
             <Input
               title="What are you looking for ?"
               type="text"

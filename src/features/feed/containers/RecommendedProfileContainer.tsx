@@ -63,9 +63,7 @@ export const RecommendedProfileContainer = () => {
             picture={profile.picture}
             size={25}
           />
-          <Text type="light" style="text-[12px]">
-            {profile.artistName}
-          </Text>
+          <Text className="text-sm">{profile.artistName}</Text>
         </View>
       </TouchableOpacity>
     </Animated.View>
@@ -113,9 +111,7 @@ export const RecommendedProfileContainer = () => {
   return (
     <View className="gap-3">
       {data?.getRecommendedProfile.length ? (
-        <Text type="semiBold" style="text-[18px] mx-4">
-          Recommandé
-        </Text>
+        <Text className="text-[18px] mx-4">Recommandé</Text>
       ) : (
         <></>
       )}

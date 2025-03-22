@@ -112,15 +112,19 @@ export const SoundtrackActionSheet = ({onOpenMusicDocument}: Props) => {
                 </View>
               </Pressable>
             ))}
-          {loading && <Skeleton style="w-full h-12" />}
+          {loading && <Skeleton />}
           {data?.getSoundtracksByOffset.length === 0 && (
             <View className="flex-1 items-center">
-              <Text style="text-gray-500 text-[12px]">No soundtracks yet</Text>
+              <Text className="text-gray-500 text-[12px]">
+                No soundtracks yet
+              </Text>
             </View>
           )}
           {preventFetch && data?.getSoundtracksByOffset.length !== 0 ? (
             <View className="items-center">
-              <Text style="text-gray-500 text-[12px]">No more soundtracks</Text>
+              <Text className="text-gray-500 text-[12px]">
+                No more soundtracks
+              </Text>
             </View>
           ) : (
             <Button

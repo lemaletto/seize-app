@@ -35,14 +35,12 @@ export const RenderingScreen = () => {
           onPress={() => {}}
           variant="gradientPrimary"
           text={`${timer}%`}
-          style="w-30 h-30 rounded-full"
+          className="w-30 h-30 rounded-full"
         />
         <View className="w-11/12 mx-auto mt-10 items-center">
-          <Text type="extraLight" style="text-2xl mb-3">
-            Wait !
-          </Text>
-          <Text type="extraLight" style="text-xl">
-            Your masterpiece is getting <Text type="bold">ready</Text>{' '}
+          <Text className="text-2xl mb-3">Wait !</Text>
+          <Text className="text-xl">
+            Your masterpiece is getting <Text>ready</Text>{' '}
           </Text>
         </View>
       </View>

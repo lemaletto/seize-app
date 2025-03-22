@@ -119,9 +119,7 @@ const CommentActionSheet = ({
     <BottomSheetView className="flex-1">
       <FlatList
         ListHeaderComponent={() => (
-          <Text type="semiBold" style="text-[20px] mb-6">
-            Commentaires
-          </Text>
+          <Text className="text-[20px] mb-6">Commentaires</Text>
         )}
         ItemSeparatorComponent={() => <View className="h-3" />}
         showsVerticalScrollIndicator={false}
@@ -157,12 +155,12 @@ const CommentActionSheet = ({
                   <View style={{gap: 4}} className="flex-row items-center">
                     <Text>{item.artistName}</Text>
                     <Text>•</Text>
-                    <Text type="extraLight" style="text-[13px]">
+                    <Text className="text-sm">
                       {dayjs(item.createdAt || Date.now()).fromNow()}
                     </Text>
                   </View>
 
-                  <Text type="light">{item.comment}</Text>
+                  <Text>{item.comment}</Text>
                 </View>
               </View>
             </Pressable>

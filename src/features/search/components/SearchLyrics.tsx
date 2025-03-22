@@ -31,17 +31,15 @@ const SearchLyrics = ({lyrics, user, onPress}: Props) => {
           </Text>
         </View>
         <View className="flex-row items-center">
-          <Text type="extraLight">{user.artistName}</Text>
+          <Text>{user.artistName}</Text>
         </View>
         <View className="flex-row items-center">
-          <Text type="thin" style="text-3">
-            {lyrics.text.length} mesures
-          </Text>
+          <Text className="text-3">{lyrics.text.length} mesures</Text>
         </View>
         <View className="flex-row items-center">
           {lyrics.hashtags?.map((hT, index) =>
             index < 2 ? (
-              <Badge key={index} state="Active" text={hT} style="mr-2" />
+              <Badge key={index} state="Active" text={hT} />
             ) : (
               <Fragment key={index} />
             ),

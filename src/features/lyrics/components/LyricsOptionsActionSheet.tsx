@@ -48,20 +48,14 @@ const LyricsOptionsActionSheet = ({onSelectHashTags, hashtags}: Props) => {
 
   return (
     <View>
-      <Text type="regular" style="text-xl mb-5 text-center">
-        About your lyrics
-      </Text>
+      <Text className="text-xl mb-5 text-center">About your lyrics</Text>
       <View className="gap-2 mb-5">
-        <Text type="light" style="text-[17px]">
-          Tags
-        </Text>
+        <Text className="text-[17px]">Tags</Text>
         <View className="flex-row items-center gap-1">
-          <Text type="extraLight" style="text-[14px]">
+          <Text className="text-[14px]">
             Ajouter des tags pour exprimer votre
           </Text>
-          <Text type="extraLight" style="text-purple-400 text-[14px]">
-            mood
-          </Text>
+          <Text className="text-purple-400 text-[14px]">mood</Text>
         </View>
         <View className="gap-3">
           <ScrollView

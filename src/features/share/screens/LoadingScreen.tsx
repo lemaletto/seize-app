@@ -38,24 +38,19 @@ export const LoadingScreen = () => {
       />
       <View className="w-10/12 mx-auto">
         <Text
-          type="dark"
-          style={`text-center text-white font-bold text-[30px] tracking-wide`}>
+          className={`text-center text-white font-bold text-[30px] tracking-wide`}>
           Seize
         </Text>
         {loading ? (
           <View>
-            <Text
-              type="extraLight"
-              style="text-center my-10 text-white font-thin text-[16px] tracking-wide">
+            <Text className="text-center my-10 text-white font-thin text-[16px] tracking-wide">
               Your masterpiece is being shared
             </Text>
             <ActivityIndicator />
           </View>
         ) : (
           <View>
-            <Text
-              type="light"
-              style="text-center mt-10 mb-5 text-white font-thin text-[16px] tracking-wide">
+            <Text className="text-center mt-10 mb-5 text-white font-thin text-[16px] tracking-wide">
               Success ! Redirecting to the feeds..
             </Text>
             <View className="flex-row justify-center">

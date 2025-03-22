@@ -1,6 +1,5 @@
-import {Button, Text} from '@theme/components';
 import React from 'react';
-import {View} from 'react-native';
+import {Button, Gutter, Text} from '@theme/components';
 
 type Props = {
   loading: boolean;
@@ -9,11 +8,11 @@ type Props = {
 
 export const NetworkIssue = ({loading, onPress}: Props) => {
   return (
-    <View
+    <Gutter
       style={{gap: 12}}
-      className="absolute bg-black w-full h-full items-center justify-center">
-      <Text type="dark">Petit probleme de notre côté..</Text>
-      <Button onPress={onPress} loading={loading} text="Retry" />
-    </View>
+      className="absolute bg-gray-200 w-full h-full items-center justify-center">
+      <Text>Petit probleme de notre côté..</Text>
+      <Button onPress={onPress} loading={loading} text="Ressayer" />
+    </Gutter>
   );
 };

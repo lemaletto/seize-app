@@ -4,12 +4,10 @@ type Props = {
   children: React.ReactElement;
 };
 
-const HideKeyboard = ({children}: Props) => {
+export const HideKeyboard = ({children}: Props) => {
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <View style={{flex: 1}}>{children}</View>
     </TouchableWithoutFeedback>
   );
 };
-
-export default HideKeyboard;

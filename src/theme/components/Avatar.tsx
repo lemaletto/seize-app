@@ -1,5 +1,5 @@
 import {Image, View} from 'react-native';
-import Text from './Text';
+import {Text} from './Text';
 import {LinearGradient} from 'react-native-linear-gradient';
 
 type Props = {
@@ -8,7 +8,7 @@ type Props = {
   size?: number;
   imageKey?: string;
 };
-const Avatar = ({picture, artistName, imageKey, size = 10}: Props) => {
+export const Avatar = ({picture, artistName, imageKey, size = 10}: Props) => {
   return (
     <View className={`w-${size} h-${size} overflow-hidden rounded-full`}>
       {picture ? (
@@ -26,7 +26,7 @@ const Avatar = ({picture, artistName, imageKey, size = 10}: Props) => {
             locations={[0.3, 0.9]}
             colors={['#282774', '#1b1a4a']}
             className="w-full h-full rounded-lg flex-row items-center justify-center">
-            <Text type="bold" style={`uppercase text-[${size}px]`}>
+            <Text className={`uppercase text-[${size}px]`}>
               {artistName[0]} {artistName[1]}
             </Text>
           </LinearGradient>
@@ -35,5 +35,3 @@ const Avatar = ({picture, artistName, imageKey, size = 10}: Props) => {
     </View>
   );
 };
-
-export default Avatar;

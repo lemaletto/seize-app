@@ -6,6 +6,6 @@ type Props = {
   className?: string;
 } & ActivityIndicatorProps;
 
-export default function Loader({...props}: Props) {
+export const Loader = ({...props}: Props) => {
   return <ActivityIndicator color="#fff" {...props} />;
-}
+};

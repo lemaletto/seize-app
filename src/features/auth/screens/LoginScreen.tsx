@@ -102,11 +102,9 @@ export const LoginScreen = () => {
   return (
     <Layout variant="primary" image={images.nono}>
       <HideKeyboard>
-        <Gutter style="h-11/12 justify-center">
+        <Gutter className="h-11/12 justify-center">
           <View className="w-full gap-4">
-            <Text style={`font-bold text-2xl`} type="semiBold">
-              Welcome Back !
-            </Text>
+            <Text className="font-bold text-2xl">Welcome Back !</Text>
             <Input
               textContentType="oneTimeCode"
               value={credential.name}
@@ -123,7 +121,6 @@ export const LoginScreen = () => {
               type="password"
               placeholder="*******"
               onFocus={onFocus}
-              blurOnSubmit
             />
             <Button
               loading={loading}
@@ -133,12 +130,11 @@ export const LoginScreen = () => {
             />
           </View>
           <View className="mt-7">
-            <Text type="thin">
+            <Text>
               Vous n'avez pas de compte ?{' '}
               <Text
                 onPress={() => navigation.navigate('Register')}
-                style={`underline`}
-                type="mid">
+                className="underline">
                 Créer un compte
               </Text>
             </Text>

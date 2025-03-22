@@ -263,14 +263,14 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
               artistName={user?.artistName || ''}
             />
           </TouchableOpacity>
-          <Text type="thin" onPress={navigateToProfile}>
+          <Text onPress={navigateToProfile}>
             {!user
               ? 'User has been deleted'
               : user.artistName.length > 20
-              ? `${user.artistName.substring(0, 20)}...`
-              : user.artistName}
+                ? `${user.artistName.substring(0, 20)}...`
+                : user.artistName}
           </Text>
-          <Text style="mx-2">•</Text>
+          <Text className="mx-2">•</Text>
           <Text>{createdAt}</Text>
         </View>
         <Button

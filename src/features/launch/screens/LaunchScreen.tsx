@@ -83,8 +83,8 @@ export const LaunchScreen = () => {
   }, [isEndAnimation, isConnectedToInternet]);
 
   return (
-    <>
-      <SafeAreaView className="flex-1 bg-black justify-center items-center">
+    <SafeAreaView className="flex-1 bg-gray-200 justify-center items-center">
+      <View className="flex-1">
         <View className="gap-5">
           <Animated.View className="relative" style={[buttonAnimatedStyle]}>
             <Animated.View
@@ -109,10 +109,10 @@ export const LaunchScreen = () => {
             className="items-center flex-row gap-1"
             style={[mentionAnimatedStyle]}>
             <Text>An app from</Text>
-            <Text style="text-purple-300">malet</Text>
+            <Text className="text-sky-800">malet</Text>
           </Animated.View>
         </View>
-      </SafeAreaView>
+      </View>
 
       {!isConnectedToInternet && (
         <NetworkIssue
@@ -129,6 +129,6 @@ export const LaunchScreen = () => {
       )}
 
       {getVersionGuardData?.getVersionGuard === false && <VersionGuard />}
-    </>
+    </SafeAreaView>
   );
 };

@@ -96,10 +96,10 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
     ) {
       return (
         <View className="gap-2">
-          <Text style="mb-4 text-[12px]" type="thin">
+          <Text className="mb-4 text-[12px]">
             Visible aux autres utilisateurs uniquement sur votre approbation
           </Text>
-          <Text style="mb-5">{line.meaning.description}</Text>
+          <Text className="mb-5">{line.meaning.description}</Text>
           <Button
             text="Accepter"
             variant="outlined"
@@ -113,18 +113,16 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
 
     return (
       <>
-        <Text style="mb-4 text-[12px]" type="thin">
+        <Text className="mb-4 text-[12px]">
           Ce sera visible aux autres utilisateurs uniquement sur approbation de
           l'auteur
         </Text>
-        <Text shadow style="mb-10">
-          {line.line}
-        </Text>
+        <Text className="mb-10">{line.line}</Text>
         <Input onChangeText={t => setMeaning(t)} multiline className="h-8/12" />
         <Button
           disabled={addMeaningLoading}
           loading={addMeaningLoading}
-          style="absolute bottom-0"
+          className="absolute bottom-0"
           onPress={handleMeaning}
           variant="outlined"
           text="Proposer ma signification"
@@ -135,9 +133,7 @@ const MeaningActionSheet = ({line, lyricsId}: Props) => {
 
   return (
     <View className="flex-1">
-      <Text style="mb-2 text-xl" type="semiBold">
-        Signication au texte
-      </Text>
+      <Text className="mb-2 text-xl">Signication au texte</Text>
       {renderMeaning()}
     </View>
   );

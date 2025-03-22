@@ -7,7 +7,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import Text from './Text';
+import {Text} from './Text';
 import LinearGradient from 'react-native-linear-gradient';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
@@ -58,11 +58,9 @@ const Toast = ({type, title, message}: Props) => {
         style={styles.content}
         colors={['#00095a42', '#00095a42']}>
         <View className="items-center">
-          <Text style="text-white mb-1" type="semiBold">
-            {title}
-          </Text>
+          <Text className="text-white mb-1">{title}</Text>
           {message && (
-            <Text style="text-white text-center text-xs w-10/12">
+            <Text className="text-white text-center text-xs w-10/12">
               {message}
             </Text>
           )}

@@ -53,21 +53,6 @@ const FeedHeader = ({scrollY}: Props) => {
             {me.artistName}
           </Animated.Text>
         </View>
-        <View className="flex-row items-end gap-4  justify-end">
-          {/* // todo - feature notif */}
-          {/* <Button
-            style="h-9 w-9 rounded-full"
-            variant="quiet"
-            icon="bell"
-            onPress={() =>
-              display(
-                'info',
-                'Prochainement Disponible',
-                'Cette fonctionnalité sera bientôt implémentée',
-              )
-            }
-          /> */}
-        </View>
       </View>
     </View>
   );

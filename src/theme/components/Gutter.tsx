@@ -1,30 +1,19 @@
 import React from 'react';
-import {View} from 'react-native';
+import {View, ViewProps} from 'react-native';
+import {twMerge} from 'tailwind-merge';
+import cls from 'classnames';
 
 type Props = {
   children: React.ReactNode;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
-  style?: string;
-};
+} & ViewProps;
 
-const Gutter = ({children, size = 'md', style}: Props) => {
-  const getPaddingSize = () => {
-    switch (size) {
-      case 'sm':
-        return 'mx-2';
-      case 'md':
-        return 'mx-4';
-      case 'lg':
-        return 'mx-6';
-      case 'xl':
-        return 'mx-8';
-    }
-  };
+export const Gutter = ({children, className, ...props}: Props) => {
+  console.log({className}, 'iciciccici');
   return (
-    <View className={`${getPaddingSize()} h-full ${style || ''}`}>
+    <View
+      className={twMerge(cls('flex-1 sm:px-2 md:px-4 lg:px-6', className))}
+      {...props}>
       {children}
     </View>
   );
 };
-
-export default Gutter;

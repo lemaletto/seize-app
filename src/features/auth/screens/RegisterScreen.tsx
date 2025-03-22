@@ -119,9 +119,9 @@ export const RegisterScreen = () => {
   return (
     <Layout variant="primary" image={images.boite}>
       <HideKeyboard>
-        <Gutter style="justify-center">
+        <Gutter className="justify-center">
           <View className="w-full gap-5">
-            <Text type="semiBold" style={`font-bold text-2xl`}>
+            <Text className="font-bold text-2xl">
               Ready to become {'\n'}the best artist !
             </Text>
             <Input
@@ -182,9 +182,9 @@ export const RegisterScreen = () => {
             />
           </View>
           <View className="mt-7">
-            <Text style="font-thin" type="thin">
+            <Text className="font-thin">
               Vous avez déjà un compte ?{' '}
-              <Text onPress={() => redirect()} style={`underline`} type="mid">
+              <Text onPress={() => redirect()} className="underline">
                 Connectez-vous
               </Text>
             </Text>

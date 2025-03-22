@@ -26,7 +26,7 @@ const Header = ({
       </Pressable>
 
       <View className="items-end  flex-1">
-        {restricted && <Text type="semiBold">+18</Text>}
+        {restricted && <Text>+18</Text>}
       </View>
       <View style={{gap: 12}} className="flex-row">
         {soundtrack && (

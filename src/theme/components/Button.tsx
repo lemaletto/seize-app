@@ -1,14 +1,12 @@
 import {
-  Image,
-  View,
-  ActivityIndicator,
   GestureResponderEvent,
   ButtonProps,
   TouchableOpacity,
 } from 'react-native';
-import Icon from './icons/Icon';
-import Text from './Text';
-import {IconVariant} from './icons/iconDefinition';
+import {Text} from './Text';
+import {IconVariant} from './icons';
+import {twMerge} from 'tailwind-merge';
+import cls from 'classnames';
 
 enum ButtonVariant {
   primary = 'primary',
@@ -26,7 +24,6 @@ type Props = {
   variant?: `${ButtonVariant}`;
   icon?: keyof typeof IconVariant;
   onPress: (e?: GestureResponderEvent) => void;
-  style?: string;
   image?: string;
   text?: string;
   loading?: boolean;
@@ -34,13 +31,12 @@ type Props = {
   iconSize?: number;
   disabled?: boolean;
   iconColor?: string;
-} & Partial<ButtonProps> & {className?: string};
+} & Omit<ButtonProps, 'title'> & {className?: string};
 
-const Button = ({
+export const Button = ({
   variant = 'primary',
   icon,
   onPress,
-  style,
   image,
   text,
   active,
@@ -48,19 +44,21 @@ const Button = ({
   iconSize,
   iconColor,
   disabled,
+  className,
   ...props
 }: Props) => {
   return (
     <TouchableOpacity
       disabled={disabled}
-      className={`${props.className} w-full py-4 items-center border border-gray-400 rounded-lg `}
+      className={twMerge(
+        cls(
+          'w-full py-3 items-center border-2 border-gray-800 rounded-lg',
+          className,
+        ),
+      )}
       onPress={onPress}
       {...props}>
-      <Text type="semiBold" className="text-2xl text-red-400">
-        {text}
-      </Text>
+      <Text>{text}</Text>
     </TouchableOpacity>
   );
 };
-
-export default Button;

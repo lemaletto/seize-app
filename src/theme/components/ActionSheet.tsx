@@ -1,6 +1,5 @@
 import React, {forwardRef, useCallback, useMemo} from 'react';
 import {View} from 'react-native';
-import Gutter from './Gutter';
 import {
   BottomSheetBackdrop,
   BottomSheetBackdropProps,
@@ -8,6 +7,7 @@ import {
   BottomSheetView,
 } from '@gorhom/bottom-sheet';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {Gutter} from './Gutter';
 
 type Props = {
   children: React.ReactNode;
@@ -15,7 +15,7 @@ type Props = {
   snapPosition?: string[];
 };
 
-const ActionSheetComponent = forwardRef(
+export const ActionSheet = forwardRef(
   (
     {children, snapPosition = ['50%', '80%'], hideActionSheet}: Props,
     ref: any,
@@ -54,5 +54,3 @@ const ActionSheetComponent = forwardRef(
     );
   },
 );
-
-export default ActionSheetComponent;

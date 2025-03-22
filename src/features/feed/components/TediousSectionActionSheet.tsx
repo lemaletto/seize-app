@@ -18,9 +18,7 @@ export const TediousSectionActionSheet = ({
   const {me} = useMe();
   return (
     <View className="gap-4">
-      <Text type="semiBold" style="text-xl">
-        Tedious section
-      </Text>
+      <Text className="text-xl">Tedious section</Text>
       {lyricsUserId === me.id ? (
         <View className="gap-2">
           <Button

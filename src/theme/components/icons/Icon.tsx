@@ -8,8 +8,11 @@ type Props = {
   color?: string;
   type?: string;
 };
-const Icon = ({name = 'bell', style, size = 20, color = '#d1d1d1'}: Props) => {
+export const Icon = ({
+  name = 'bell',
+  style,
+  size = 20,
+  color = '#d1d1d1',
+}: Props) => {
   return <></>;
 };
-
-export default Icon;
