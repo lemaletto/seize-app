@@ -14,6 +14,7 @@ import {
   RenderingScreen,
   ShareScreen,
 } from '@features/share/screens';
+import {gestureDisabled} from './options';
 
 export const Routes = () => {
   const Stack = createStackNavigator();
@@ -22,16 +23,10 @@ export const Routes = () => {
     ...(IS_IOS ? {...TransitionPresets.ModalSlideFromBottomIOS} : {}),
   };
 
-  const hiddenHeader = {
-    headerShown: false,
-  };
-
-  const gestureDisabled = {
-    gestureEnabled: false,
-  };
-
   return (
-    <Stack.Navigator screenOptions={hiddenHeader} initialRouteName="Launch">
+    <Stack.Navigator
+      screenOptions={{headerShown: false}}
+      initialRouteName="Launch">
       {!isLoggedIn ? (
         <Stack.Group screenOptions={gestureDisabled}>
           <Stack.Screen name="Launch" component={LaunchScreen} />

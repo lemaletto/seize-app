@@ -6,7 +6,6 @@ export * from './Card';
 export * from './HideKeyboard';
 export * from './Button';
 export * from './Layout';
-export * from './icons/iconDefinition';
 export * from './Skeleton';
 export * from './Avatar';
 export * from './ActionSheet';

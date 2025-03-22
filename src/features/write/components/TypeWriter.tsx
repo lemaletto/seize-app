@@ -189,32 +189,21 @@ const TypeWriter = ({}: Props) => {
         <View style={{gap: 16}} className="flex-row justify-end items-center">
           <Button
             disabled={addDraftLoading || updateDraftLoading}
-            iconSize={15}
             variant="info"
             onPress={openSoundtrackActionSheet}
-            icon="musicalNote"
           />
           <Button
             disabled={getSavedDisabledState()}
-            iconSize={15}
             variant="primary"
             onPress={complete}
-            icon="check"
           />
           <Button
             disabled={getSavedDisabledState()}
-            iconSize={15}
             variant="quiet"
             onPress={onSaveOrUpdateDraft}
             loading={addDraftLoading || updateDraftLoading}
-            icon="pencil"
           />
-          <Button
-            iconSize={15}
-            variant="quiet"
-            onPress={openCTA}
-            icon="threeDots"
-          />
+          <Button variant="quiet" onPress={openCTA} />
         </View>
         <View>
           <Text className="text-2xl text-center">{me.artistName}</Text>
@@ -231,24 +220,6 @@ const TypeWriter = ({}: Props) => {
         )}
 
         <View className="flex-1 flex-row" />
-        {soundtrack ? (
-          <Animated.View
-            entering={FadeIn}
-            exiting={FadeOut}
-            style={{gap: 42}}
-            className="flex-row justify-center items-center">
-            <Button variant="ghost" onPress={resetTrack} icon="skipBack" />
-
-            <Button
-              variant="ghost"
-              onPress={playPause}
-              icon={isPlaying ? 'pause' : 'playOutline'}
-            />
-            <Button icon="square" variant="ghost" onPress={handleRemoveTrack} />
-          </Animated.View>
-        ) : (
-          <></>
-        )}
         <View className="mt-2 mb-10">
           <Input
             autoCapitalize="sentences"
@@ -264,56 +235,54 @@ const TypeWriter = ({}: Props) => {
   };
 
   return (
-    <Gutter>
-      <HideKeyboard>
-        <View className="flex-1 gap-3">
-          <View className="flex-1">
-            <FlatList
-              showsVerticalScrollIndicator={false}
-              scrollEnabled
-              ListHeaderComponent={renderHeader()}
-              data={textLines}
-              keyExtractor={lineItem =>
-                `${
-                  lineItem?.index !== undefined
-                    ? lineItem?.index
-                    : Math.floor(Math.random() * 1000)
-                }`
-              }
-              renderItem={({item: lineItem, index}) => (
-                <Animated.View entering={FadeIn} exiting={FadeOut}>
-                  <TextInput
-                    style={{
-                      fontFamily: 'Montserrat',
-                      fontWeight: '800',
-                    }}
-                    multiline
-                    className="bg-transparent text-xl text-white py-2 "
-                    ref={refs[lineItem.index]}
-                    onFocus={() => selectLine(lineItem.index)}
-                    onChangeText={line => {
-                      editLine(line, lineItem.index);
-                    }}
-                    cursorColor="#fff"
-                    selectionColor="#fff"
-                    // ? ai help to create lyrics
-                    placeholder="First things first"
-                    returnKeyType="next"
-                    onSubmitEditing={nextLine}
-                    value={lineItem.line}
-                    placeholderTextColor="#a5b5bd"
-                    onKeyPress={handleKeyPressed}
-                  />
-                  {index === textLines.length - 1 && (
-                    <View className={`h-[${bottomInset}]px`} />
-                  )}
-                </Animated.View>
-              )}
-            />
-          </View>
+    <HideKeyboard>
+      <View className="flex-1 gap-3">
+        <View className="flex-1">
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            scrollEnabled
+            ListHeaderComponent={renderHeader()}
+            data={textLines}
+            keyExtractor={lineItem =>
+              `${
+                lineItem?.index !== undefined
+                  ? lineItem?.index
+                  : Math.floor(Math.random() * 1000)
+              }`
+            }
+            renderItem={({item: lineItem, index}) => (
+              <Animated.View entering={FadeIn} exiting={FadeOut}>
+                <TextInput
+                  style={{
+                    fontFamily: 'Montserrat',
+                    fontWeight: '800',
+                  }}
+                  multiline
+                  className="bg-transparent text-xl text-white py-2 "
+                  ref={refs[lineItem.index]}
+                  onFocus={() => selectLine(lineItem.index)}
+                  onChangeText={line => {
+                    editLine(line, lineItem.index);
+                  }}
+                  cursorColor="#fff"
+                  selectionColor="#fff"
+                  // ? ai help to create lyrics
+                  placeholder="First things first"
+                  returnKeyType="next"
+                  onSubmitEditing={nextLine}
+                  value={lineItem.line}
+                  placeholderTextColor="#a5b5bd"
+                  onKeyPress={handleKeyPressed}
+                />
+                {index === textLines.length - 1 && (
+                  <View className={`h-[${bottomInset}]px`} />
+                )}
+              </Animated.View>
+            )}
+          />
         </View>
-      </HideKeyboard>
-    </Gutter>
+      </View>
+    </HideKeyboard>
   );
 };
 

@@ -184,7 +184,6 @@ export const SettingsScreen = () => {
               <View className="flex-row justify-end my-4">
                 <Button
                   variant="ghost"
-                  icon="cross"
                   onPress={() => {
                     navigation.goBack();
                   }}
@@ -311,24 +310,13 @@ export const SettingsScreen = () => {
                 <></>
               )}
 
-              <Button
-                variant="primary"
-                onPress={save}
-                icon="check"
-                text="Save"
-              />
+              <Button variant="primary" onPress={save} text="Save" />
               <Button
                 variant="quiet"
                 onPress={goToChangePassword}
-                icon="password"
                 text="Change my password"
               />
-              <Button
-                variant="quiet"
-                onPress={logout}
-                icon="logout"
-                text="Ciao"
-              />
+              <Button variant="quiet" onPress={logout} text="Ciao" />
               <Button
                 variant="danger"
                 onPress={deleteAccount}

@@ -1,4 +1,4 @@
-import {Text, Icon, IconVariant} from '../../../theme/components';
+import {Text, Icon} from '../../../theme/components';
 import {Button} from '../../../theme/components';
 import {LinearGradient} from 'react-native-linear-gradient';
 import {View, Image, TouchableOpacity} from 'react-native';
@@ -11,17 +11,14 @@ export const ShareScreen = () => {
   const shareButtons = [
     {
       size: 25,
-      name: 'downloadOutline',
       tag: 'download',
     },
     {
       size: 20,
-      name: 'tiktok',
       tag: 'shareTiktok',
     },
     {
       size: 25,
-      name: 'instagram',
       tag: 'shareInstagram',
     },
   ];
@@ -42,7 +39,7 @@ export const ShareScreen = () => {
         <TouchableOpacity
           className="absolute top-5 left-5 z-2"
           onPress={() => cancel()}>
-          <Icon name="chevronDown" />
+          <Icon name="creativity" />
         </TouchableOpacity>
         <LinearGradient
           start={{x: 1, y: 0.1}}
@@ -53,7 +50,7 @@ export const ShareScreen = () => {
           <View className="w-8/12 h-9/12 justify-between">
             <View className="h-8/12 w-full rounded-lg overflow-hidden relative">
               <View className="absolute top-0 left-0 h-full w-full items-center justify-center z-2">
-                <Icon name="playOutline" size={30} />
+                <Icon name="creativity" size={30} />
               </View>
               <Image
                 blurRadius={10}
@@ -65,11 +62,7 @@ export const ShareScreen = () => {
             <View>
               <View className="flex-row w-full justify-between items-center">
                 {shareButtons.map((item, id) => (
-                  <Icon
-                    key={id}
-                    name={item.name as keyof typeof IconVariant}
-                    size={item.size}
-                  />
+                  <Icon key={id} name="creativity" size={item.size} />
                 ))}
               </View>
             </View>

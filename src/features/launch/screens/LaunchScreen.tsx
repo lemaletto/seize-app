@@ -72,18 +72,18 @@ export const LaunchScreen = () => {
 
   return (
     <SafeAreaView className="flex-1 bg-gray-200 justify-center items-center">
-      <View className="flex-1">
-        <View className="gap-5">
+      <View style={{gap: 12}}>
+        <View style={{gap: 20}}>
           <Animated.View className="relative" style={[buttonAnimatedStyle]}>
             <Animated.View
               className="bg-[#ffffffba] rounded shadow absolute w-3 h-full"
               style={[shineAnimatedStyle]}
             />
-            <View className="py-2 border-y w-full border-white rounded-md">
+            <View className="py-2 border-y w-full flex-col items-center border-gray-800 rounded-md">
               <Text>Start writing</Text>
             </View>
           </Animated.View>
-          <Animated.View style={[mentionAnimatedStyle]}>
+          <Animated.View className="z-20 " style={[mentionAnimatedStyle]}>
             {getMeLoading || getVersionGuardLoading ? (
               <Loader />
             ) : (
@@ -92,12 +92,12 @@ export const LaunchScreen = () => {
           </Animated.View>
         </View>
 
-        <View className="absolute bottom-10">
+        <View>
           <Animated.View
             className="items-center flex-row gap-1"
             style={[mentionAnimatedStyle]}>
             <Text>An app from</Text>
-            <Text className="text-sky-800">malet</Text>
+            <Text className="text-gray-500">malet</Text>
           </Animated.View>
         </View>
       </View>

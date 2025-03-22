@@ -122,12 +122,7 @@ export const LoginScreen = () => {
               placeholder="*******"
               onFocus={onFocus}
             />
-            <Button
-              loading={loading}
-              variant="outlined"
-              text="Se connecter"
-              onPress={login}
-            />
+            <Button loading={loading} text="Se connecter" onPress={login} />
           </View>
           <View className="mt-7">
             <Text>

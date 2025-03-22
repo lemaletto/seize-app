@@ -118,7 +118,6 @@ const LyricsInfos = ({}: Props) => {
         <View className={`mb-20 mt-[${topInset}px]`}>
           {/* Header */}
           <Button
-            icon="chevronBack"
             className="w-10 rounded-full"
             variant="ghost"
             onPress={previousStep}
@@ -141,14 +140,10 @@ const LyricsInfos = ({}: Props) => {
                 entering={FadeIn}
                 exiting={FadeOut}
                 className="flex-row">
-                <Button variant="ghost" onPress={resetTrack} icon="skipBack" />
+                <Button variant="ghost" onPress={resetTrack} />
 
-                <Button
-                  variant="ghost"
-                  onPress={playPause}
-                  icon={isPlaying ? 'pause' : 'playOutline'}
-                />
-                <Button icon="square" variant="ghost" onPress={removeTrack} />
+                <Button variant="ghost" onPress={playPause} />
+                <Button variant="ghost" onPress={removeTrack} />
               </Animated.View>
             ) : (
               <></>

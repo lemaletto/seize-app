@@ -4,7 +4,6 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import {Text} from './Text';
-import {IconVariant} from './icons';
 import {twMerge} from 'tailwind-merge';
 import cls from 'classnames';
 
@@ -21,28 +20,18 @@ enum ButtonVariant {
 }
 
 type Props = {
-  variant?: `${ButtonVariant}`;
-  icon?: keyof typeof IconVariant;
-  onPress: (e?: GestureResponderEvent) => void;
-  image?: string;
   text?: string;
+  variant?: `${ButtonVariant}`;
+  onPress: (e?: GestureResponderEvent) => void;
   loading?: boolean;
-  active?: boolean;
-  iconSize?: number;
   disabled?: boolean;
-  iconColor?: string;
 } & Omit<ButtonProps, 'title'> & {className?: string};
 
 export const Button = ({
   variant = 'primary',
-  icon,
-  onPress,
-  image,
   text,
-  active,
+  onPress,
   loading,
-  iconSize,
-  iconColor,
   disabled,
   className,
   ...props

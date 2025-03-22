@@ -27,18 +27,12 @@ export const TediousSectionActionSheet = ({
             onPress={onDeleteLyrics}
             text="Delete this"
             variant="danger"
-            icon="trash"
           />
           <Text>This action cannot be revert</Text>
         </View>
       ) : (
         <View className="gap-2">
-          <Button
-            onPress={onReportLyrics}
-            text="Report this"
-            variant="quiet"
-            icon="bell"
-          />
+          <Button onPress={onReportLyrics} text="Report this" variant="quiet" />
           <Text>Any dangerous content ?</Text>
         </View>
       )}

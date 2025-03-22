@@ -40,7 +40,7 @@ const TypeWriterContext = createContext<ContextProps>({
   reset: () => {},
 });
 
-const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
+export const TypeWriterProvider = ({children}: {children: ReactNode}) => {
   const DEFAULT_DATA: CreateLyrics | Draft = {
     picture:
       'https://seize-content.s3.eu-west-3.amazonaws.com/DEFAULT_TYPEWRITER.jpeg',
@@ -95,7 +95,5 @@ const TypeWriterContextProvider = ({children}: {children: ReactNode}) => {
     </TypeWriterContext.Provider>
   );
 };
-
-export default TypeWriterContextProvider;
 
 export const useTypeWriterContext = () => useContext(TypeWriterContext);

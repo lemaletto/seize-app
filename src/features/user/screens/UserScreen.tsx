@@ -81,7 +81,6 @@ export const UserScreen = () => {
         <View className="flex-1 flex-row justify-end w-full">
           <Button
             variant="quiet"
-            icon="settings"
             onPress={() => {
               navigation.navigate('Settings');
             }}
@@ -106,7 +105,6 @@ export const UserScreen = () => {
                       Linking.openURL(`https://www.tiktok.com/@${me.tiktok}`);
                     });
                   }}
-                  icon="tiktok"
                   variant="ghost"
                 />
               ) : (
@@ -121,7 +119,6 @@ export const UserScreen = () => {
                       Linking.openURL(`https://www.twitter.com/${me.twitter}`);
                     });
                   }}
-                  icon="x_twitter"
                   variant="ghost"
                 />
               ) : (
@@ -138,7 +135,6 @@ export const UserScreen = () => {
                       );
                     });
                   }}
-                  icon="instagram"
                   variant="ghost"
                 />
               ) : (
@@ -155,16 +151,16 @@ export const UserScreen = () => {
         </View>
         <View className="my-4 w-7/12 border-[1px] border-[#3a3a3a] rounded-lg py-2 px-3 flex-row justify-between">
           <View className="flex-row items-center gap-3">
-            <Icon size={15} name="heartOutline" />
+            <Icon size={15} name="creativity" />
             <Text>{amountLike}</Text>
           </View>
           <View className="flex-row items-center gap-3">
-            <Icon size={15} name="person" />
+            <Icon size={15} name="creativity" />
             <Text>{me?.followers.length || 0}</Text>
           </View>
 
           <View className="flex-row items-center gap-3">
-            <Icon size={15} name="pencil" />
+            <Icon size={15} name="creativity" />
             <Text>
               {getProfileData?.getProfileByUserId?.lyrics?.length || 0}
             </Text>

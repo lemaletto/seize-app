@@ -7,5 +7,5 @@ type Props = {
 } & ActivityIndicatorProps;
 
 export const Loader = ({...props}: Props) => {
-  return <ActivityIndicator color="#fff" {...props} />;
+  return <ActivityIndicator color="#000" {...props} />;
 };

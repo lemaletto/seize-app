@@ -78,11 +78,7 @@ export const Card = ({
 
   const renderRightButtons = () => {
     return (
-      <Button
-        icon="downloadOutline"
-        variant="danger"
-        onPress={() => swipeableCb && swipeableCb()}
-      />
+      <Button variant="danger" onPress={() => swipeableCb && swipeableCb()} />
     );
   };
 

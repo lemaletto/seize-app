@@ -7,14 +7,16 @@ import {
 import DeviceInfo from 'react-native-device-info';
 import cls from 'classnames';
 
-import {Icon, Text} from '@theme/components';
+import {Text} from '@theme/components';
 import {Breakpoint, useBreakpoint} from '@hooks';
-import {IS_ANDROID, IS_IOS} from '../config/constants';
+import {IS_ANDROID, IS_IOS} from '@config/constants';
 import {twMerge} from 'tailwind-merge';
 import {FeedScreen} from '@features/feed/screens';
 import {WriteScreen} from '@features/write/screens';
 import SearchScreen from '@features/search/screens/SearchScreen';
 import {UserScreen} from '@features/user/screens';
+
+import {hiddenHeader} from './options';
 
 const Tab = createBottomTabNavigator();
 
@@ -42,7 +44,6 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
       <View className="flex-1 flex-row justify-center gap-2">
         {state.routes.map((route, index) => {
           const isFocused = state.index === index;
-          const routeName = route.name;
           return (
             <Pressable
               className={twMerge(
@@ -51,12 +52,13 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
               key={route.key}
               onPress={() => navigation.navigate(route.name)}>
               <View className="flex-1 items-center">
-                <Text>{routeName}</Text>
-                <Icon
-                  name="addPerson"
-                  color={isFocused ? 'gray-100' : 'gray-400'}
-                  size={24}
-                />
+                <Text
+                  className={`${isFocused ? 'text-gray-400' : 'text-inherit'}`}>
+                  {route.name}
+                </Text>
+                {isFocused && (
+                  <View className="absolute rounded-lg top-6 w-3 h-0.5 bg-gray-400" />
+                )}
               </View>
             </Pressable>
           );
@@ -68,6 +70,7 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
 
 export const HomeTab = () => (
   <Tab.Navigator
+    screenOptions={hiddenHeader}
     initialRouteName="Write"
     tabBar={props => <TabBar {...props} />}>
     <Tab.Screen name="Feed" component={FeedScreen} />

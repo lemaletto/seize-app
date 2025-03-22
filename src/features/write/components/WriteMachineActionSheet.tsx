@@ -17,7 +17,6 @@ const WriteMachineActionSheet = ({actions}: Props) => {
             variant="info"
             onPress={() => actions('draft')}
             text="Vos brouillons"
-            icon="libraryOutline"
           />
           <Text>Retrouver un texte que vous avez sauvegardé</Text>
         </View>
@@ -26,7 +25,6 @@ const WriteMachineActionSheet = ({actions}: Props) => {
             variant="outlined"
             text="Votre image"
             onPress={() => actions('image')}
-            icon="photo"
           />
           <Text>Ajouter une image de fond !</Text>
         </View>
@@ -35,7 +33,6 @@ const WriteMachineActionSheet = ({actions}: Props) => {
             variant="outlined"
             text="Générer une image random"
             onPress={() => actions('randomImage')}
-            icon="photo"
           />
           <Text>ou ajouter une image random !</Text>
         </View>

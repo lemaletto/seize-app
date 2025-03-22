@@ -273,12 +273,7 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
           <Text className="mx-2">•</Text>
           <Text>{createdAt}</Text>
         </View>
-        <Button
-          iconSize={10}
-          icon="threeDots"
-          variant="ghost"
-          onPress={openThreeDotMenu}
-        />
+        <Button variant="ghost" onPress={openThreeDotMenu} />
       </View>
       {/* BODY */}
       <Card
@@ -299,26 +294,18 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
       <View className="flex-row items-center gap-3 mx-2">
         <View className="flex-row items-center gap-3">
           <Button
-            active={likes.includes(me.id || '')}
             variant="ghost"
-            iconColor={likes.includes(me.id || '') ? '#6678fd' : '#fff'}
             onPress={handleLike}
-            icon={likes.includes(me.id || '') ? 'heartFilled' : 'heartOutline'}
             text={`${likes.length}`}
           />
           <Button
-            iconColor={dislikes.includes(me.id || '') ? '#ff2c5a' : '#fff'}
-            active={dislikes.includes(me.id || '')}
             variant="ghost"
             onPress={handleDislike}
-            icon="trash"
-            iconSize={17}
             text={`${dislikes.length}`}
           />
           <Button
             variant="ghost"
             onPress={openCommentsActionSheet}
-            icon="commentOutline"
             text={`${comments.length}`}
           />
           <View className="flex-4">

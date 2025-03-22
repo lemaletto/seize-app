@@ -254,17 +254,9 @@ export const LyricsScreen = () => {
                   exiting={FadeOut}
                   style={{gap: 12}}
                   className="flex-row">
-                  <Button
-                    variant="ghost"
-                    onPress={resetTrack}
-                    icon="skipBack"
-                  />
+                  <Button variant="ghost" onPress={resetTrack} />
 
-                  <Button
-                    variant="ghost"
-                    onPress={playPause}
-                    icon={isPlaying ? 'pause' : 'playOutline'}
-                  />
+                  <Button variant="ghost" onPress={playPause} />
                 </Animated.View>
               )}
             </View>

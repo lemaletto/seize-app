@@ -107,7 +107,7 @@ export const SoundtrackActionSheet = ({onOpenMusicDocument}: Props) => {
                   {loadingId === soundtrack.url ? (
                     <Loader />
                   ) : (
-                    <Icon name="playOutline" size={15} />
+                    <Icon name="creativity" size={15} />
                   )}
                 </View>
               </Pressable>

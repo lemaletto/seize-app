@@ -114,7 +114,7 @@ export const ProfileScreen = () => {
       <View className="w-full items-center">
         <View className="w-full flex-row">
           <Pressable onPress={goBack}>
-            <Icon name="chevronBack" color="#fff" />
+            <Icon name="creativity" color="#fff" />
           </Pressable>
         </View>
         {user && (
@@ -137,7 +137,6 @@ export const ProfileScreen = () => {
                       Linking.openURL(`https://www.tiktok.com/@${user.tiktok}`);
                     });
                   }}
-                  icon="tiktok"
                   variant="ghost"
                 />
               ) : (
@@ -154,7 +153,6 @@ export const ProfileScreen = () => {
                       );
                     });
                   }}
-                  icon="x_twitter"
                   variant="ghost"
                 />
               ) : (
@@ -171,7 +169,6 @@ export const ProfileScreen = () => {
                       );
                     });
                   }}
-                  icon="instagram"
                   variant="ghost"
                 />
               ) : (
@@ -193,12 +190,6 @@ export const ProfileScreen = () => {
               user?.followers.includes(me.id || '') ? 'quiet' : 'outlined'
             }
             loading={subscribeLoading}
-            iconSize={13}
-            icon={
-              user?.followers.includes(me.id || '')
-                ? 'removePerson'
-                : 'addPerson'
-            }
             text={
               user?.followers.includes(me.id || '')
                 ? 'Se désabonner'
@@ -209,16 +200,16 @@ export const ProfileScreen = () => {
         </View>
         <View className="my-4 w-7/12 border-[1px] border-[#3a3a3a] rounded-lg py-2 px-3 flex-row justify-between">
           <View className="flex-row items-center gap-3">
-            <Icon size={15} name="heartOutline" />
+            <Icon size={15} name="creativity" />
             <Text>{amountLike}</Text>
           </View>
           <View className="flex-row items-center gap-3">
-            <Icon size={15} name="person" />
+            <Icon size={15} name="creativity" />
             <Text>{user?.followers.length || 0}</Text>
           </View>
 
           <View className="flex-row items-center gap-3">
-            <Icon size={15} name="pencil" />
+            <Icon size={15} name="creativity" />
             <Text>{lyrics?.length || 0}</Text>
           </View>
         </View>

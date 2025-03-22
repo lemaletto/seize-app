@@ -47,7 +47,7 @@ export const useLaunchAnimation = ({onDidAnimated}: Props) => {
 
   const shineAnimatedStyle = useAnimatedStyle(() => ({
     transform: [{rotateZ: '0deg'}, {translateX: shineValue.value}],
-    shadowColor: '#ffffff',
+    shadowColor: '#000',
     shadowOffset: {width: 0, height: 0},
     shadowOpacity: 1,
     shadowRadius: 3,

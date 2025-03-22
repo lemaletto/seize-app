@@ -22,7 +22,7 @@ const Header = ({
   return (
     <View className="flex-row w-full items-center h-10 gap-3 justify-between">
       <Pressable onPress={onBackPress}>
-        <Icon name="chevronBack" color="#fff" />
+        <Icon name="creativity" color="#fff" />
       </Pressable>
 
       <View className="items-end  flex-1">
@@ -31,11 +31,11 @@ const Header = ({
       <View style={{gap: 12}} className="flex-row">
         {soundtrack && (
           <View>
-            <Button icon="music_user" variant="quiet" onPress={onGoToWrite} />
+            <Button variant="quiet" onPress={onGoToWrite} />
           </View>
         )}
         <View className="items-center gap-1">
-          <Icon name={hasLiked ? 'heartFilled' : 'heartOutline'} />
+          <Icon name={hasLiked ? 'creativity' : 'creativity'} />
           <Text>{likeCount}</Text>
         </View>
       </View>

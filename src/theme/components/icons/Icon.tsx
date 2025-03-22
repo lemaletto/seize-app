@@ -1,18 +1,14 @@
 import React from 'react';
-import {IconVariant} from './iconDefinition';
+import {svgs} from './svgs';
 
 type Props = {
-  name: keyof typeof IconVariant;
-  style?: string;
-  size?: number;
+  name: keyof typeof svgs;
+  className?: string;
   color?: string;
-  type?: string;
+  size?: number;
 };
-export const Icon = ({
-  name = 'bell',
-  style,
-  size = 20,
-  color = '#d1d1d1',
-}: Props) => {
-  return <></>;
+export const Icon = ({name, className, size, color}: Props) => {
+  const SvgIcon = svgs[name];
+
+  return <SvgIcon size={size} className={className} color={color} />;
 };
