@@ -8,7 +8,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Text} from './Text';
-import LinearGradient from 'react-native-linear-gradient';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
@@ -28,13 +27,13 @@ const Toast = ({type, title, message}: Props) => {
   const [mounted, setMounted] = useState(false);
 
   const config = {
-    duration: 250,
+    duration: 500,
     easing: Easing.ease,
   };
 
   const style = useAnimatedStyle(() => {
     return {
-      top: withTiming(top.value, config),
+      top: top.value,
     };
   });
 
@@ -42,30 +41,26 @@ const Toast = ({type, title, message}: Props) => {
     setMounted(true);
     setTimeout(() => {
       setMounted(false);
-    }, 2000);
+    }, 1500);
   }, []);
 
   useEffect(() => {
-    top.value = withTiming(mounted ? topInset - 30 : -INITIAL_TOP_VALUE);
+    top.value = withTiming(
+      mounted ? topInset - 80 : -INITIAL_TOP_VALUE,
+      config,
+    );
   }, [mounted]);
 
   return (
-    <AnimatedView style={[styles.blurView, style]}>
-      <LinearGradient
-        start={{x: 1, y: 0.1}}
-        end={{x: 0.1, y: 0.9}}
-        locations={[0.3, 0.9]}
-        style={styles.content}
-        colors={['#00095a42', '#00095a42']}>
-        <View className="items-center">
-          <Text className="text-white mb-1">{title}</Text>
-          {message && (
-            <Text className="text-white text-center text-xs w-10/12">
-              {message}
-            </Text>
-          )}
-        </View>
-      </LinearGradient>
+    <AnimatedView
+      className="absolute rounded-b-lg items-center justify-center z-50 w-full bg-gray-800 pt-24 pb-4"
+      style={style}>
+      <Text className="text-gray-200 mb-1">{title}</Text>
+      {message && (
+        <Text className="text-gray-200 text-center text-xs w-10/12">
+          {message}
+        </Text>
+      )}
     </AnimatedView>
   );
 };

@@ -7,6 +7,7 @@ module.exports = {
     './src/shared/**/*.{js,jsx,ts,tsx}',
     './src/common/**/*.{js,jsx,ts,tsx}',
     './src/theme/**/*.{js,jsx,ts,tsx}',
+    './src/**/*.{js,jsx,ts,tsx}',
   ],
   theme: {
     extend: {

@@ -1,18 +1,17 @@
 import React from 'react';
-import {Button, Gutter, Text} from '@theme/components';
+import {Gutter, Text} from '@theme/components';
+import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 
-type Props = {
-  loading: boolean;
-  onPress: () => Promise<void>;
-};
+const AnimatedGutter = Animated.createAnimatedComponent(Gutter);
 
-export const NetworkIssue = ({loading, onPress}: Props) => {
+export const NetworkIssue = () => {
   return (
-    <Gutter
+    <AnimatedGutter
+      entering={FadeIn}
+      exiting={FadeOut}
       style={{gap: 12}}
       className="absolute bg-gray-200 w-full h-full items-center justify-center">
-      <Text>Petit probleme de notre côté..</Text>
-      <Button onPress={onPress} loading={loading} text="Ressayer" />
-    </Gutter>
+      <Text>Il semblerait que vous ne soyez plus connecté..</Text>
+    </AnimatedGutter>
   );
 };

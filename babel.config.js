@@ -37,6 +37,7 @@ module.exports = {
           '@services': ['./src/services'],
           '@navigation': ['./src/navigation'],
           '@generated': ['./src/generated'],
+          '@config': ['./src/config'],
         },
       },
     ],

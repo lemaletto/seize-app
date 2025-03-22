@@ -8,7 +8,6 @@ type Props = {
 } & ViewProps;
 
 export const Gutter = ({children, className, ...props}: Props) => {
-  console.log({className}, 'iciciccici');
   return (
     <View
       className={twMerge(cls('flex-1 sm:px-2 md:px-4 lg:px-6', className))}

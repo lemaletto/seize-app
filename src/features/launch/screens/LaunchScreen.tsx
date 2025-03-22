@@ -1,9 +1,10 @@
-import {useEffect, useState} from 'react';
+import {useEffect} from 'react';
 import {View, SafeAreaView} from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import {useLazyQuery} from '@apollo/client';
 import {useNavigation} from '@react-navigation/native';
 import Animated from 'react-native-reanimated';
+import {useNetInfo} from '@react-native-community/netinfo';
 
 import {GetMeQuery, GetVersionGuardQuery} from '@generated';
 import {Loader, Text} from '@theme/components';
@@ -20,15 +21,12 @@ export const LaunchScreen = () => {
   const [getMe, {loading: getMeLoading}] = useLazyQuery<GetMeQuery>(GET_ME);
   const navigation = useNavigation<RootNavigationProp>();
   const {display} = useToast();
+
+  const {isConnected} = useNetInfo();
   const [
     getVersionGuard,
-    {
-      data: getVersionGuardData,
-      error: getVersionGuardError,
-      loading: getVersionGuardLoading,
-    },
+    {data: getVersionGuardData, loading: getVersionGuardLoading},
   ] = useLazyQuery<GetVersionGuardQuery>(GET_VERSION_GUARD);
-  const [isConnectedToInternet, setIsConnectedToInternet] = useState(true);
 
   const {
     animateElements,
@@ -50,17 +48,7 @@ export const LaunchScreen = () => {
   }, []);
 
   useEffect(() => {
-    if (getVersionGuardError) {
-      if (getVersionGuardError.message.match(/Network request failed/)) {
-        display('error', 'Veuillez essayer plus tard');
-        setIsConnectedToInternet(false);
-        return;
-      }
-    }
-  }, [getVersionGuardError]);
-
-  useEffect(() => {
-    if (!isEndAnimation || !isConnectedToInternet) {
+    if (!isEndAnimation || !isConnected) {
       return;
     }
 
@@ -80,7 +68,7 @@ export const LaunchScreen = () => {
       await getMe();
       setIsLoggedIn(true);
     })();
-  }, [isEndAnimation, isConnectedToInternet]);
+  }, [isEndAnimation, isConnected]);
 
   return (
     <SafeAreaView className="flex-1 bg-gray-200 justify-center items-center">
@@ -114,19 +102,7 @@ export const LaunchScreen = () => {
         </View>
       </View>
 
-      {!isConnectedToInternet && (
-        <NetworkIssue
-          loading={getVersionGuardLoading}
-          onPress={async () => {
-            const {data} = await getVersionGuard({
-              variables: {
-                version: DeviceInfo.getVersion(),
-              },
-            });
-            setIsConnectedToInternet(data?.getVersionGuard || false);
-          }}
-        />
-      )}
+      {isConnected === false && <NetworkIssue />}
 
       {getVersionGuardData?.getVersionGuard === false && <VersionGuard />}
     </SafeAreaView>

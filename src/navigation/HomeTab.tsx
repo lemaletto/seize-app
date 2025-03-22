@@ -1,10 +1,16 @@
-import {View, Pressable} from 'react-native';
+import {Pressable, View} from 'react-native';
+import React from 'react';
 import {
   BottomTabBarProps,
-  BottomTabNavigationOptions,
   createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
-import {HomeIcons} from '../features/home/components';
+import DeviceInfo from 'react-native-device-info';
+import cls from 'classnames';
+
+import {Icon, Text} from '@theme/components';
+import {Breakpoint, useBreakpoint} from '@hooks';
+import {IS_ANDROID, IS_IOS} from '../config/constants';
+import {twMerge} from 'tailwind-merge';
 import {FeedScreen} from '@features/feed/screens';
 import {WriteScreen} from '@features/write/screens';
 import SearchScreen from '@features/search/screens/SearchScreen';
@@ -13,74 +19,60 @@ import {UserScreen} from '@features/user/screens';
 const Tab = createBottomTabNavigator();
 
 const TabBar = ({state, navigation}: BottomTabBarProps) => {
+  const breakpoint = useBreakpoint();
+  const getBottomBarHeightByBreakpoint = (breakpoint: Breakpoint) => {
+    switch (breakpoint) {
+      case 'lg':
+        return 100;
+      default:
+        return IS_ANDROID || (!DeviceInfo.hasNotch() && IS_IOS) ? 64 : 94;
+    }
+  };
+
+  const getBottomBarPaddingTop = () => {
+    return IS_ANDROID || (!DeviceInfo.hasNotch() && IS_IOS)
+      ? 'pt-[18px]'
+      : 'pt-6';
+  };
+
   return (
     <View
-      style={{
-        position: 'absolute',
-        bottom: 0,
-        left: '2.5%',
-        width: '95%',
-        backgroundColor: '#00000077',
-        marginHorizontal: 'auto',
-        borderTopLeftRadius: 20,
-        borderTopRightRadius: 20,
-        paddingBottom: 20,
-      }}>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          paddingHorizontal: 40,
-          paddingVertical: 16,
-        }}>
-        {state.routes.map((route, index) => (
-          <Pressable
-            key={index}
-            onPress={() => {
-              navigation.navigate(route.name);
-            }}>
-            <HomeIcons
-              focused={
-                state.index != undefined
-                  ? state.routeNames[state.index] === route.name
-                  : undefined
-              }
-              route={route}
-              key={index}
-            />
-          </Pressable>
-        ))}
+      className="w-full overflow-hidden bg-transparent border-t"
+      style={{height: getBottomBarHeightByBreakpoint(breakpoint)}}>
+      <View className="flex-1 flex-row justify-center gap-2">
+        {state.routes.map((route, index) => {
+          const isFocused = state.index === index;
+          const routeName = route.name;
+          return (
+            <Pressable
+              className={twMerge(
+                cls('h-full flex-1', getBottomBarPaddingTop()),
+              )}
+              key={route.key}
+              onPress={() => navigation.navigate(route.name)}>
+              <View className="flex-1 items-center">
+                <Text>{routeName}</Text>
+                <Icon
+                  name="addPerson"
+                  color={isFocused ? 'gray-100' : 'gray-400'}
+                  size={24}
+                />
+              </View>
+            </Pressable>
+          );
+        })}
       </View>
     </View>
   );
 };
 
-export const HomeTab = () => {
-  const nestedScreenOptions: BottomTabNavigationOptions = {
-    headerShown: false,
-  };
-
-  return (
-    <Tab.Navigator
-      screenOptions={{tabBarHideOnKeyboard: true}}
-      tabBar={props => <TabBar {...props} />}>
-      <Tab.Screen name="FeedScreen" component={FeedScreen} />
-      <Tab.Screen
-        name="WriteScreen"
-        options={nestedScreenOptions}
-        component={WriteScreen}
-      />
-      <Tab.Screen
-        name="SearchScreen"
-        options={nestedScreenOptions}
-        component={SearchScreen}
-      />
-      <Tab.Screen
-        options={nestedScreenOptions}
-        name="UserScreen"
-        component={UserScreen}
-      />
-    </Tab.Navigator>
-  );
-};
+export const HomeTab = () => (
+  <Tab.Navigator
+    initialRouteName="Write"
+    tabBar={props => <TabBar {...props} />}>
+    <Tab.Screen name="Feed" component={FeedScreen} />
+    <Tab.Screen name="Write" component={WriteScreen} />
+    <Tab.Screen name="Search" component={SearchScreen} />
+    <Tab.Screen name="User" component={UserScreen} />
+  </Tab.Navigator>
+);
