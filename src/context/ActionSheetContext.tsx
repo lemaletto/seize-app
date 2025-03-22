@@ -17,7 +17,7 @@ type ActionSheetOptions = {
 type ContextProps = {
   showActionSheet: (
     ref: BottomSheetModal | null,
-    component: JSX.Element,
+    component: React.JSX.Element,
     cb?: () => void,
     options?: ActionSheetOptions,
   ) => void;
@@ -33,14 +33,14 @@ export const ActionSheetProvider = ({children}: {children: ReactNode}) => {
   const [actionSheetComponent, setActionSheetComponent] = useState<ReactNode>(
     <></>,
   );
-  const hideActionSheetRef = useRef<() => void | undefined>();
+  const hideActionSheetRef = useRef<() => void | undefined>(undefined);
   const actionSheetRef = useRef<BottomSheetModal | null>(null);
   const [snapPosition, setSnapPosition] = useState<string[] | undefined>();
 
   const showActionSheet = (
     // todo - remove this, not working
     ref: BottomSheetModal | null,
-    component: JSX.Element,
+    component: React.ReactElement,
     onClose?: () => void,
     options?: ActionSheetOptions,
   ) => {

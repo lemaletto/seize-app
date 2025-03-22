@@ -106,8 +106,8 @@ const useTypeWriter = ({lyricsInputText}: Props) => {
 
   useEffect(() => {
     if (!canCreateRefs) return;
-    const refsCreatedArray = Array.from(textLines).map(() =>
-      React.createRef<TextInput>(),
+    const refsCreatedArray = Array.from(textLines).map(
+      () => React.createRef<TextInput>() as React.RefObject<TextInput>,
     );
     setRefs(refsCreatedArray);
   }, [textLines, canCreateRefs]);

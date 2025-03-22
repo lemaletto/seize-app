@@ -31,7 +31,7 @@ const Input = React.forwardRef<any, Props>(
       ...props
     }: Props,
     ref: any,
-  ): JSX.Element => {
+  ): React.JSX.Element => {
     const [showPassword, setShowPassword] = useState(false);
     const getInputStyle = () => {
       switch (variant) {

@@ -17,7 +17,9 @@
       "@navigation/*": ["./src/navigation/*"],
       "@generated": ["./src/generated"],
       "@generated/*": ["./src/generated/*"]
-    }
+    },
+    "types": ["node"]
   },
-  "include": ["**/*.ts", "**/*.tsx", "src"]
+  "include": ["**/*.ts", "**/*.tsx", "src"],
+  "exclude": ["node_modules", "**/*.spec.ts*", "**/*.test.ts*"]
 }

@@ -105,7 +105,7 @@ export const useDraft = ({
 
         display('success', 'Draft has been updated');
 
-        return client.writeQuery<GetMeQuery>({
+        client.writeQuery<GetMeQuery>({
           query: GET_ME,
           data: {
             getMe: {
@@ -114,6 +114,7 @@ export const useDraft = ({
             },
           },
         });
+        return;
       }
 
       picture = await uploadImageFromURI(lyricsInput.picture, me.id || '');

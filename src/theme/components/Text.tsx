@@ -3,9 +3,7 @@ import {
   NativeSyntheticEvent,
   NativeTouchEvent,
   Text as RnText,
-  StyleProp,
   TextProps,
-  TextStyle,
 } from 'react-native';
 
 export type TextDefinitions =
@@ -37,41 +35,12 @@ const Text = ({
   onPress,
   ...props
 }: Props) => {
-  const EXCLUDED_FF = [
-    'extraLight',
-    'thin',
-    'regular',
-    'semiBold',
-    'dark',
-    'bold',
-    'mid',
-    'light',
-  ];
-
-  const getStyle = (): StyleProp<TextStyle> => {
-    let st = {};
-    if (shadow) {
-      st = {
-        ...st,
-        textShadowColor: 'rgba(255, 255, 255, 0.546)',
-        textShadowOffset: {width: 0, height: 1},
-        textShadowRadius: 7,
-      };
-    }
-    return {
-      ...st,
-      fontFamily: EXCLUDED_FF.includes(type) ? 'Montserrat' : 'Asar',
-      fontWeight: getFontWeight(),
-    };
-  };
-
   const getFontWeight = () => {
     switch (type) {
       case 'extraLight':
         return '100';
       case 'thin':
         return '200';
-
       case 'regular':
         return '500';
       case 'semiBold':
@@ -87,8 +56,7 @@ const Text = ({
   };
   return (
     <RnText
-      style={getStyle()}
-      className={`text-white ${style || ''}`}
+      className={`${props.className} text-white`}
       onPress={onPress}
       {...props}>
       {children}
