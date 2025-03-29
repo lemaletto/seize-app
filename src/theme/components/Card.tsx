@@ -13,25 +13,19 @@ enum CardSize {
 
 type Props = {
   onPress?: () => void;
-  image?: string | any;
+  image?: string;
   text: string;
   style?: string;
   size?: `${CardSize}`;
   type?: 'title' | 'body';
-  sideImage?: boolean;
-  bottomText?: string;
-  swipeableCb?: () => void;
 };
 export const Card = ({
   onPress,
   image,
   text,
   style,
-  sideImage,
-  bottomText,
   size = 'md',
   type = 'title',
-  swipeableCb,
 }: Props) => {
   const getCardSize = () => {
     switch (size) {
@@ -69,44 +63,26 @@ export const Card = ({
     }
   };
 
-  const getImage = (): ImageSourcePropType => {
+  const getImage = () => {
     if (image && JSON.stringify(image).match(/http/)) {
       return {uri: image};
     }
-    return image || '';
-  };
-
-  const renderRightButtons = () => {
-    return (
-      <Button variant="danger" onPress={() => swipeableCb && swipeableCb()} />
-    );
+    return typeof image === 'string' ? image : '';
   };
 
   const content = () => (
     <View className="w-full h-full flex-row justify-center items-center rounded-lg overflow-hidden">
-      {image && (
-        <Image
-          src={image}
-          resizeMode="cover"
-          blurRadius={10}
-          borderRadius={6}
-          className="h-full w-full z-10 absolute left-0 top-0"
-        />
-      )}
-      <LinearGradient
-        start={{x: 1, y: 0.1}}
-        end={{x: 0.1, y: 0.9}}
-        locations={[0.3, 0.9]}
-        colors={['#000000', '#020105']}
-        className="w-full h-full absolute"
+      <Image
+        src={getImage() as any}
+        resizeMode="cover"
+        blurRadius={10}
+        borderRadius={6}
+        className="h-full w-full z-10 absolute left-0 top-0"
       />
       <Text
         className={`z-30 w-8/12 text-center absolute ${getTextStyleByType()}`}>
         {text}
       </Text>
-      {bottomText && (
-        <Text className="absolute right-2 bottom-2 z-30">{bottomText}</Text>
-      )}
     </View>
   );
 

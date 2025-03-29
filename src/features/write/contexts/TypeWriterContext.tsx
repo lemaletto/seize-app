@@ -5,12 +5,9 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import {sampleLyrics} from '../../../mock/data';
-import {
-  CreateLyricsInput,
-  Draft,
-  TextInput as GQLTextInput,
-} from '../../../generated';
+import {sampleLyrics} from '../data';
+import {CreateLyricsInput, Draft, TextInput as GQLTextInput} from '@generated';
+import {images} from '@theme/images';
 
 export type CreateLyrics = CreateLyricsInput & {id?: string};
 
@@ -42,16 +39,16 @@ const TypeWriterContext = createContext<ContextProps>({
 
 export const TypeWriterProvider = ({children}: {children: ReactNode}) => {
   const DEFAULT_DATA: CreateLyrics | Draft = {
-    picture:
-      'https://seize-content.s3.eu-west-3.amazonaws.com/DEFAULT_TYPEWRITER.jpeg',
+    picture: images.boite,
     text: sampleLyrics,
     title: '',
     hashtags: [],
   };
 
   const [currentStep, setCurrentStep] = useState<number>(0);
-  const [lyricsInput, setLyricsInput] =
-    useState<CreateLyricsInput>(DEFAULT_DATA);
+  const [lyricsInput, setLyricsInput] = useState<CreateLyricsInput>(
+    JSON.parse(JSON.stringify(DEFAULT_DATA)),
+  );
 
   const nextStep = () => {
     setCurrentStep(prev => ++prev);
@@ -63,7 +60,8 @@ export const TypeWriterProvider = ({children}: {children: ReactNode}) => {
 
   const reset = (overrideDate?: CreateLyrics | Draft) => {
     setLyricsInput(
-      (overrideDate as CreateLyrics) || (DEFAULT_DATA as CreateLyrics),
+      (overrideDate as CreateLyrics) ||
+        (JSON.parse(JSON.stringify(DEFAULT_DATA)) as CreateLyrics),
     );
   };
 

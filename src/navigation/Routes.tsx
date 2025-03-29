@@ -6,7 +6,6 @@ import {HomeScreen} from '@features/home/screens';
 import {LoginScreen, RegisterScreen} from '@features/auth/screens';
 import {LyricsScreen} from '@features/lyrics/screens';
 import {ManagePassword, SettingsScreen} from '@features/settings/screens';
-import {TypeWriterFeaturePresentation} from '@features/write/screens';
 import {UserScreen} from '@features/user/screens';
 import {ProfileScreen} from '@features/profile/screens';
 import {
@@ -14,7 +13,8 @@ import {
   RenderingScreen,
   ShareScreen,
 } from '@features/share/screens';
-import {gestureDisabled} from './options';
+import {navigationOptions} from './options';
+import {TypeWriterScreen} from '@features/write/screens';
 
 export const Routes = () => {
   const Stack = createStackNavigator();
@@ -24,11 +24,10 @@ export const Routes = () => {
   };
 
   return (
-    <Stack.Navigator
-      screenOptions={{headerShown: false}}
-      initialRouteName="Launch">
+    <Stack.Navigator initialRouteName="Launch">
       {!isLoggedIn ? (
-        <Stack.Group screenOptions={gestureDisabled}>
+        <Stack.Group
+          screenOptions={{gestureEnabled: false, headerShown: false}}>
           <Stack.Screen name="Launch" component={LaunchScreen} />
           <Stack.Screen name="Register" component={RegisterScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
@@ -39,27 +38,60 @@ export const Routes = () => {
         </Stack.Group>
       ) : (
         <Stack.Group>
-          <Stack.Screen name="Home" component={HomeScreen} />
-          <Stack.Screen name="Lyrics" component={LyricsScreen} />
+          <Stack.Screen
+            name="Home"
+            component={HomeScreen}
+            options={{headerShown: false}}
+          />
+          <Stack.Screen
+            name="Lyrics"
+            component={LyricsScreen}
+            options={{headerShown: false}}
+          />
           <Stack.Screen
             name="Share"
             options={modalOptions}
             component={ShareScreen}
           />
-          <Stack.Screen name="Rendering" component={RenderingScreen} />
+          <Stack.Screen
+            name="Rendering"
+            component={RenderingScreen}
+            options={{headerShown: false}}
+          />
           <Stack.Screen
             name="Settings"
             component={SettingsScreen}
             options={modalOptions}
           />
-          <Stack.Screen name="Loading" component={LoadingScreen} />
-          <Stack.Screen name="User" component={UserScreen} />
-          <Stack.Screen name="Profile" component={ProfileScreen} />
           <Stack.Screen
-            name="TypeWriterFeaturePresentation"
-            component={TypeWriterFeaturePresentation}
+            name="Loading"
+            component={LoadingScreen}
+            options={{headerShown: false}}
           />
-          <Stack.Screen name="ManagePassword" component={ManagePassword} />
+          <Stack.Screen
+            name="User"
+            component={UserScreen}
+            options={{headerShown: false}}
+          />
+          <Stack.Screen
+            name="Profile"
+            component={ProfileScreen}
+            options={{headerShown: false}}
+          />
+          <Stack.Screen
+            name="ManagePassword"
+            component={ManagePassword}
+            options={{headerShown: false}}
+          />
+          <Stack.Screen
+            name="TypeWriter"
+            component={TypeWriterScreen}
+            options={navigationOptions({
+              options: {
+                displayBackButton: true,
+              },
+            })}
+          />
         </Stack.Group>
       )}
     </Stack.Navigator>

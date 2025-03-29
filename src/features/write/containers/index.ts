@@ -1,3 +1,1 @@
-import WriteContainer from './WriteContainer';
-
-export {WriteContainer};
+export * from './WriteContainer';

@@ -5,22 +5,19 @@ import DocumentPicker from '@react-native-documents/picker';
 import {View} from 'react-native';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Text, Button, Input, Gutter, HideKeyboard} from '@theme/components';
-import {useActionSheet, useSound, useToast} from '@context';
-import WriteMachineActionSheet, {
-  ActionSelectionType,
-} from './WriteMachineActionSheet';
+import {Text, HideKeyboard} from '@theme/components';
+import {useSound, useToast} from '@context';
+import {ActionSelectionType} from './WriteMachineActionSheet';
 import {useDraft, useTypeWriter} from '../hooks';
 import {useTypeWriterContext} from '../contexts';
 import {generateRandomImage, getImageFromGallery} from '../utils';
 import {useMe} from '@hooks';
-import {CreateLyricsInput, Draft} from '@generated';
-import {BottomSheetModal} from '@gorhom/bottom-sheet';
 import {DraftActionSheet} from './DraftActionSheet';
 import {SoundtrackActionSheet} from './SoundtrackActionSheet';
+import {CreateLyricsInput, Draft} from '@generated';
 
 type Props = {};
-const TypeWriter = ({}: Props) => {
+export const TypeWriter = ({}: Props) => {
   const {lyricsInput, setCurrentLyricsInput, nextStep, reset} =
     useTypeWriterContext();
   const {
@@ -53,33 +50,7 @@ const TypeWriter = ({}: Props) => {
   const {display} = useToast();
   const {me} = useMe();
 
-  const ctaActionSheetRef = useRef<BottomSheetModal>(null);
-  const draftActionSheetRef = useRef<BottomSheetModal>(null);
-  const soundtrackActionSheetRef = useRef<BottomSheetModal>(null);
-  const {showActionSheet, hideActionSheet} = useActionSheet();
-
   const {bottom: bottomInset, top: topInset} = useSafeAreaInsets();
-
-  const handleDocumentSelection = useCallback(async () => {
-    try {
-      const response = await DocumentPicker.pick({
-        presentationStyle: 'fullScreen',
-        type: [DocumentPicker.types.audio],
-      });
-      if (response[0] && response[0].uri) {
-        setCurrentLyricsInput(
-          'soundtrackName',
-          response[0].name?.toString() || '',
-        );
-        setSoundtrack(response[0].uri);
-      }
-    } catch (err: any) {
-      if (err?.message && err.message.includes('canceled the document')) {
-        return;
-      }
-      display('warning', 'An Error Occured', 'Cannot add this instrumental');
-    }
-  }, []);
 
   const complete = async (): Promise<void> => {
     try {
@@ -97,9 +68,8 @@ const TypeWriter = ({}: Props) => {
   const handleActions = async (type: ActionSelectionType) => {
     switch (type) {
       case 'draft':
-        hideActionSheet();
         await new Promise(() => setTimeout(() => {}, 750));
-        openDraftActionSheet();
+        // openDraftActionSheet();
         return;
       case 'image':
         const imageFromLib = await getImageFromGallery();
@@ -116,45 +86,32 @@ const TypeWriter = ({}: Props) => {
       default:
         break;
     }
-
-    hideActionSheet();
-  };
-
-  const openCTA = () => {
-    showActionSheet(
-      ctaActionSheetRef.current,
-      <WriteMachineActionSheet actions={handleActions} />,
-      undefined,
-      {height: ['50%']},
-    );
   };
 
   const selectDraft = (draft: Draft) => {
     setTextLines(draft.text);
     reset(draft as unknown as CreateLyricsInput);
-
-    hideActionSheet();
   };
 
-  const openDraftActionSheet = () => {
-    showActionSheet(
-      draftActionSheetRef.current,
-      <DraftActionSheet onSelectDraft={selectDraft} />,
-    );
-  };
+  // const openDraftActionSheet = () => {
+  //   showActionSheet(
+  //     draftActionSheetRef.current,
+  //     <DraftActionSheet onSelectDraft={selectDraft} />,
+  //   );
+  // };
 
-  const openSoundtrackActionSheet = async () => {
-    if (isPlaying) {
-      await removeTrack();
-      setSoundtrack(null);
-    }
-    showActionSheet(
-      soundtrackActionSheetRef.current,
-      <SoundtrackActionSheet onOpenMusicDocument={handleDocumentSelection} />,
-      () => {},
-      {height: ['70%']},
-    );
-  };
+  // const openSoundtrackActionSheet = async () => {
+  //   if (isPlaying) {
+  //     await removeTrack();
+  //     setSoundtrack(null);
+  //   }
+  //   showActionSheet(
+  //     soundtrackActionSheetRef.current,
+  //     <SoundtrackActionSheet onOpenMusicDocument={handleDocumentSelection} />,
+  //     () => {},
+  //     {height: ['70%']},
+  //   );
+  // };
 
   const getSavedDisabledState = () => {
     return (
@@ -186,48 +143,45 @@ const TypeWriter = ({}: Props) => {
   const renderHeader = () => {
     return (
       <View style={{marginTop: 0, gap: 12}}>
-        <View style={{gap: 16}} className="flex-row justify-end items-center">
-          <Button
+        {/* <Button
             disabled={addDraftLoading || updateDraftLoading}
-            variant="info"
             onPress={openSoundtrackActionSheet}
+            className="w-10"
           />
           <Button
             disabled={getSavedDisabledState()}
-            variant="primary"
             onPress={complete}
+            className="w-10"
           />
           <Button
             disabled={getSavedDisabledState()}
-            variant="quiet"
             onPress={onSaveOrUpdateDraft}
             loading={addDraftLoading || updateDraftLoading}
-          />
-          <Button variant="quiet" onPress={openCTA} />
-        </View>
-        <View>
-          <Text className="text-2xl text-center">{me.artistName}</Text>
+            className="w-10"
+          /> */}
+        {/* // todo - save draft + complete + open soundtrack ac */}
+        {/* <Button
+            variant="quiet"
+            onPress={openCTA}
+            className="w-10 bg-red-300"
+          /> */}
+
+        <View className="items-center">
+          <Text className="text-2xl text-center text-white">
+            {me.artistName}
+          </Text>
         </View>
 
-        {soundtrack ? (
-          <Animated.View entering={FadeIn} exiting={FadeOut}>
-            <Text className="text-center">
-              {format(position)} / {format(duration)}
-            </Text>
-          </Animated.View>
-        ) : (
-          <></>
-        )}
-
-        <View className="flex-1 flex-row" />
-        <View className="mt-2 mb-10">
-          <Input
-            autoCapitalize="sentences"
-            variant="tertiary"
-            value={lyricsInput.title}
-            onChangeText={changeTitle}
-            key="line"
-            placeholder="Votre titre..."
+        <View className="my-6">
+          <TextInput
+            multiline
+            className="text-xl text-white font-primary font-semibold"
+            cursorColor="#fff"
+            selectionColor="#fff"
+            // ? ai help to create lyrics
+            placeholder="Title"
+            returnKeyType="next"
+            placeholderTextColor="#a5b5bd"
           />
         </View>
       </View>
@@ -236,29 +190,18 @@ const TypeWriter = ({}: Props) => {
 
   return (
     <HideKeyboard>
-      <View className="flex-1 gap-3">
+      <View style={{gap: 12}} className="flex-1">
         <View className="flex-1">
           <FlatList
             showsVerticalScrollIndicator={false}
             scrollEnabled
             ListHeaderComponent={renderHeader()}
             data={textLines}
-            keyExtractor={lineItem =>
-              `${
-                lineItem?.index !== undefined
-                  ? lineItem?.index
-                  : Math.floor(Math.random() * 1000)
-              }`
-            }
-            renderItem={({item: lineItem, index}) => (
+            keyExtractor={(_, index) => `${index}`}
+            renderItem={({item: lineItem}) => (
               <Animated.View entering={FadeIn} exiting={FadeOut}>
                 <TextInput
-                  style={{
-                    fontFamily: 'Montserrat',
-                    fontWeight: '800',
-                  }}
-                  multiline
-                  className="bg-transparent text-xl text-white py-2 "
+                  className="bg-transparent text-base text-white py-2 font-primary font-medium"
                   ref={refs[lineItem.index]}
                   onFocus={() => selectLine(lineItem.index)}
                   onChangeText={line => {
@@ -274,9 +217,6 @@ const TypeWriter = ({}: Props) => {
                   placeholderTextColor="#a5b5bd"
                   onKeyPress={handleKeyPressed}
                 />
-                {index === textLines.length - 1 && (
-                  <View className={`h-[${bottomInset}]px`} />
-                )}
               </Animated.View>
             )}
           />
@@ -285,5 +225,3 @@ const TypeWriter = ({}: Props) => {
     </HideKeyboard>
   );
 };
-
-export default TypeWriter;

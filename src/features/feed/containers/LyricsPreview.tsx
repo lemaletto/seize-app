@@ -23,12 +23,11 @@ import {
 } from '../../../generated';
 import {useMutation} from '@apollo/client';
 import {DELETE_LYRICS, DISLIKE, LIKE, REPORT_LYRICS} from '../../lyrics';
-import {useActionSheet, useToast} from '../../../context';
+import {useToast} from '../../../context';
 import {useMe} from '../../../hooks';
 import {TediousSectionActionSheet} from '../components';
 import {client, dayjs} from '../../../services';
 import {CommentActionSheet} from '../components';
-import {BottomSheetModal} from '@gorhom/bottom-sheet';
 
 type Props = {
   lyrics: Lyrics;
@@ -43,13 +42,9 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     ignoreAndroidSystemSettings: false,
   };
 
-  const ctaActionSheet = useRef<BottomSheetModal>(null);
-  const commentActionSheet = useRef<BottomSheetModal>(null);
   const [comments, setComments] = useState(lyrics.comments || []);
   const [likes, setLikes] = useState(lyrics.likes || []);
   const [dislikes, setDislikes] = useState(lyrics.dislikes || []);
-
-  const {showActionSheet, hideActionSheet} = useActionSheet();
 
   const [hashtags, setHashtags] = useState<any[]>(lyrics.hashtags);
 
@@ -137,7 +132,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
         },
       });
 
-      hideActionSheet();
       await new Promise(res => setTimeout(res, 750));
       await client.refetchQueries({include: 'active'});
       display('success', 'You deleted this lyrics');
@@ -156,19 +150,19 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     }
   }, []);
 
-  const openThreeDotMenu = useCallback(() => {
-    showActionSheet(
-      ctaActionSheet.current,
-      <TediousSectionActionSheet
-        loading={deleteLyricsLoading}
-        lyricsUserId={lyrics.userId || ''}
-        onDeleteLyrics={handleDeleteLyrics}
-        onReportLyrics={handleReportLyrics}
-      />,
-      undefined,
-      {height: ['40%']},
-    );
-  }, []);
+  // const openThreeDotMenu = useCallback(() => {
+  //   showActionSheet(
+  //     ctaActionSheet.current,
+  //     <TediousSectionActionSheet
+  //       loading={deleteLyricsLoading}
+  //       lyricsUserId={lyrics.userId || ''}
+  //       onDeleteLyrics={handleDeleteLyrics}
+  //       onReportLyrics={handleReportLyrics}
+  //     />,
+  //     undefined,
+  //     {height: ['40%']},
+  //   );
+  // }, []);
 
   useEffect(() => {
     let intervalId: NodeJS.Timeout;
@@ -208,20 +202,20 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     );
   };
 
-  const openCommentsActionSheet = useCallback(() => {
-    if (lyrics.id) {
-      showActionSheet(
-        commentActionSheet.current,
-        <CommentActionSheet
-          onNavigateToProfile={navigateToProfile}
-          setComments={setComments}
-          lyricsId={lyrics.id}
-        />,
-        undefined,
-        {height: ['70%']},
-      );
-    }
-  }, [comments]);
+  // const openCommentsActionSheet = useCallback(() => {
+  //   if (lyrics.id) {
+  //     showActionSheet(
+  //       commentActionSheet.current,
+  //       <CommentActionSheet
+  //         onNavigateToProfile={navigateToProfile}
+  //         setComments={setComments}
+  //         lyricsId={lyrics.id}
+  //       />,
+  //       undefined,
+  //       {height: ['70%']},
+  //     );
+  //   }
+  // }, [comments]);
 
   const navigateToProfile = () => {
     if (!user) return;
@@ -232,7 +226,6 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
     ) {
       return;
     }
-    hideActionSheet();
 
     user.id === me.id
       ? navigation.navigate('User')
@@ -273,7 +266,8 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
           <Text className="mx-2">•</Text>
           <Text>{createdAt}</Text>
         </View>
-        <Button variant="ghost" onPress={openThreeDotMenu} />
+        {/* // todo - open three dots menu */}
+        <Button variant="ghost" onPress={() => {}} />
       </View>
       {/* BODY */}
       <Card
@@ -305,7 +299,8 @@ const LyricsPreview = memo(({lyrics, user}: Props) => {
           />
           <Button
             variant="ghost"
-            onPress={openCommentsActionSheet}
+            onPress={() => {}}
+            // onPress={openCommentsActionSheet}
             text={`${comments.length}`}
           />
           <View className="flex-4">

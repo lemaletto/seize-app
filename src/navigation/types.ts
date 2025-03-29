@@ -7,7 +7,8 @@ export type RootStackParamList = {
   GetStarted: undefined;
   Editor: undefined;
   Home: undefined;
-  Write: {
+  Write: undefined;
+  TypeWriter: {
     soundtrackId?: string;
   };
 

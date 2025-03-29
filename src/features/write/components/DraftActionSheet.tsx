@@ -82,14 +82,12 @@ export const DraftActionSheet = ({onSelectDraft}: Props) => {
         renderItem={({item}) => (
           <View className="gap-2">
             <Card
-              swipeableCb={() => handleDeleteDraft(item.id || '')}
               onPress={() => {
                 onSelectDraft(item);
               }}
               text={item.title}
               size="sm"
               image={item.picture || ''}
-              bottomText={`le ${dayjs(item.createdAt).format('DD MM YYYY')}`}
             />
           </View>
         )}

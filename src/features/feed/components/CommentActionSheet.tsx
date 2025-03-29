@@ -1,10 +1,5 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from 'react';
-import {Pressable, View} from 'react-native';
-import {
-  BottomSheetTextInput,
-  BottomSheetView,
-  TouchableOpacity,
-} from '@gorhom/bottom-sheet';
+import {Pressable, TextInput, TouchableOpacity, View} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
 import {Avatar, Loader, Text} from '../../../theme/components';
 import {
@@ -116,7 +111,7 @@ const CommentActionSheet = ({
   }, [error]);
 
   return (
-    <BottomSheetView className="flex-1">
+    <View className="flex-1">
       <FlatList
         ListHeaderComponent={() => (
           <Text className="text-[20px] mb-6">Commentaires</Text>
@@ -167,7 +162,7 @@ const CommentActionSheet = ({
           )
         }
       />
-      <BottomSheetTextInput
+      <TextInput
         className="text-white py-2 rounded-md bg-[#2424249a] text-[16px] px-3"
         style={{fontFamily: 'Montserrat'}}
         onSubmitEditing={async e => {
@@ -179,7 +174,7 @@ const CommentActionSheet = ({
         placeholder="Votre commentaire"
         placeholderTextColor="#838383"
       />
-    </BottomSheetView>
+    </View>
   );
 };
 

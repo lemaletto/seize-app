@@ -1,29 +1,29 @@
+import TrackPlayer from 'react-native-track-player';
 import React, {useEffect, useRef, useState} from 'react';
 import {View, ScrollView} from 'react-native';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
-import {Button, Gutter, Text} from '../../../theme/components';
+import {Button, Gutter, Text} from '@theme/components';
 import {LyricsOptionsActionSheet, LyricsText} from '../../lyrics/components';
 import {useNavigation} from '@react-navigation/native';
 import {Image} from 'react-native-compressor';
-import {RootNavigationProp} from '../../../navigation';
+import {RootNavigationProp} from '@navigation';
 import {
   CreateLyricsMutation,
   CreateLyricsMutationVariables,
   Lyrics,
-} from '../../../generated';
+} from '@generated';
 import {useTypeWriterContext} from '../contexts';
-import {useMe} from '../../../hooks';
-import {useActionSheet, useSound, useToast} from '../../../context';
+import {useMe} from '@hooks';
+import {useSound, useToast} from '@context';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useMutation} from '@apollo/client';
 import {CREATE_LYRICS} from '../../lyrics';
+// todo - absolute path
 import {uploadImageFromURI, uploadMusicFromURI} from '../../../lib';
-import TrackPlayer from 'react-native-track-player';
-import {BottomSheetModal} from '@gorhom/bottom-sheet';
 
 type Props = {};
 
-const LyricsInfos = ({}: Props) => {
+export const LyricsInfos = ({}: Props) => {
   const {lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
   const [hashtags, setHashtags] = useState([...(lyricsInput.hashtags || '')]);
@@ -40,27 +40,12 @@ const LyricsInfos = ({}: Props) => {
   const {duration, isPlaying, soundtrack, removeTrack, resetTrack, playPause} =
     useSound();
 
-  const {showActionSheet} = useActionSheet();
-  const aboutLyricsActionSheet = useRef<BottomSheetModal>(null);
-
   const onSetHashtags = (moodName: string) => {
     if (hashtags.includes(moodName)) {
       setHashtags(prev => prev.filter(it => it !== moodName));
       return;
     }
     setHashtags(prev => [...prev, moodName]);
-  };
-
-  const openAboutLyricsActionSheet = () => {
-    showActionSheet(
-      aboutLyricsActionSheet.current,
-      <LyricsOptionsActionSheet
-        hashtags={lyricsInput.hashtags}
-        onSelectHashTags={onSetHashtags}
-      />,
-      undefined,
-      {height: ['70%']},
-    );
   };
 
   useEffect(() => {
@@ -160,7 +145,8 @@ const LyricsInfos = ({}: Props) => {
               disabled={loading}
               variant="quiet"
               text="About the lyrics"
-              onPress={openAboutLyricsActionSheet}
+              onPress={() => {}}
+              // onPress={openAboutLyricsActionSheet}
             />
             <Button
               loading={loading}
@@ -174,5 +160,3 @@ const LyricsInfos = ({}: Props) => {
     </ScrollView>
   );
 };
-
-export default LyricsInfos;

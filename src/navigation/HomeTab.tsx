@@ -16,8 +16,6 @@ import {WriteScreen} from '@features/write/screens';
 import SearchScreen from '@features/search/screens/SearchScreen';
 import {UserScreen} from '@features/user/screens';
 
-import {hiddenHeader} from './options';
-
 const Tab = createBottomTabNavigator();
 
 const TabBar = ({state, navigation}: BottomTabBarProps) => {
@@ -70,7 +68,7 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
 
 export const HomeTab = () => (
   <Tab.Navigator
-    screenOptions={hiddenHeader}
+    screenOptions={{headerShown: false}}
     initialRouteName="Write"
     tabBar={props => <TabBar {...props} />}>
     <Tab.Screen name="Feed" component={FeedScreen} />

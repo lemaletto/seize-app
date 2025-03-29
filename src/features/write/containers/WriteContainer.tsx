@@ -1,35 +1,57 @@
-import React, {useEffect} from 'react';
-import {LyricsInfos, TypeWriter} from '../components';
-import {WriteStepsEnum} from '../steps';
-import {useTypeWriterContext} from '../contexts/TypeWriterContext';
+import React, {useCallback, useEffect, useLayoutEffect, useState} from 'react';
+import {Image, KeyboardAvoidingView, SafeAreaView, View} from 'react-native';
+import DocumentPicker from '@react-native-documents/picker';
 import {
-  Dimensions,
-  Image,
-  KeyboardAvoidingView,
-  SafeAreaView,
-  View,
-} from 'react-native';
-import {useToast, useSound} from '@context';
-import {RouteProp, useIsFocused, useRoute} from '@react-navigation/native';
-import {RootStackParamList} from '@navigation';
-import {IS_IOS} from '../../../config/constants';
-import {client} from '@services';
-import {GetSoundtrackQuery, GetSoundtrackQueryVariables} from '@generated';
-import {GET_SOUNDTRACK} from '../../soundtrack/queries';
-import {useDimensions} from '@hooks';
-import {Button, Gutter, Text} from '@theme/components';
+  RouteProp,
+  useIsFocused,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {RootNavigationProp, RootStackParamList} from '@navigation';
+import Modal from 'react-native-modal';
 
-const WriteContainer = () => {
+import {client} from '@services';
+import {useToast, useSound} from '@context';
+import {Button, Gutter, Text} from '@theme/components';
+import {GET_SOUNDTRACK} from '@features/soundtrack/queries';
+import {GetSoundtrackQuery, GetSoundtrackQueryVariables} from '@generated';
+
+import {WriteStepsEnum} from '../steps';
+import {useTypeWriterContext} from '../contexts';
+import {LyricsInfos, TypeWriter} from '../components';
+import {navigationOptions} from '@navigation/options';
+import {SoundtrackActionSheet} from '../components';
+
+export const WriteContainer = () => {
   const {currentStep, lyricsInput, previousStep, setCurrentLyricsInput} =
     useTypeWriterContext();
   const {display} = useToast();
-  const {screenHeight} = useDimensions();
+  const {bottom} = useSafeAreaInsets();
+  const navigation = useNavigation<RootNavigationProp>();
 
-  const route = useRoute<RouteProp<RootStackParamList, 'Write'>>();
+  const [canOpenContextualMenu, setCanOpenContextualMenu] =
+    useState<boolean>(false);
+
+  const route = useRoute<RouteProp<RootStackParamList, 'TypeWriter'>>();
 
   const {setSoundtrack, removeTrack} = useSound();
   const isScreenFocused = useIsFocused();
+
+  useLayoutEffect(() => {
+    navigation.setOptions(
+      navigationOptions({
+        options: {
+          displayBackButton: true,
+          rightButton: {
+            icon: 'three_dots',
+            onPress: () => setCanOpenContextualMenu(true),
+          },
+        },
+      }),
+    );
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -91,16 +113,47 @@ const WriteContainer = () => {
     );
   };
 
+  const getImage = () => {
+    const image = lyricsInput.picture;
+    if (image && JSON.stringify(image).match(/http/)) {
+      return {uri: image};
+    }
+    return image;
+  };
+
+  const handleDocumentSelection = useCallback(async () => {
+    try {
+      const response = await DocumentPicker.pick({
+        presentationStyle: 'fullScreen',
+        type: [DocumentPicker.types.audio],
+      });
+      if (response[0] && response[0].uri) {
+        setCurrentLyricsInput(
+          'soundtrackName',
+          response[0].name?.toString() || '',
+        );
+        setSoundtrack(response[0].uri);
+      }
+    } catch (err: any) {
+      if (err?.message && err.message.includes('canceled the document')) {
+        return;
+      }
+      display('warning', 'An Error Occured', 'Cannot add this instrumental');
+    }
+  }, []);
+
   return (
     <>
-      <Image
-        className="absolute h-full z-10 w-full top-0 left-0"
-        onError={handleImageError}
-        source={{uri: lyricsInput.picture}}
-        resizeMode="cover"
-        blurRadius={30}
-      />
-      <SafeAreaView className="flex-1 z-20">
+      <View className="absolute h-full w-full top-0 left-0">
+        <Image
+          className="w-full h-full"
+          onError={handleImageError}
+          source={getImage() as any}
+          resizeMode="cover"
+          blurRadius={30}
+        />
+      </View>
+      <SafeAreaView className="flex-1">
         <KeyboardAvoidingView className="flex-1">
           <Gutter>
             <View className="flex-1">{renderWriteBySteps()}</View>
@@ -108,25 +161,19 @@ const WriteContainer = () => {
         </KeyboardAvoidingView>
       </SafeAreaView>
 
-      {true ? (
+      {true && (
         <Animated.View
           entering={FadeIn}
           exiting={FadeOut}
-          style={{gap: 42}}
-          className="absolute px-4 bottom-0 z-20 left-0 w-full">
-          <View className="bg-gray-300 opacity-60 px-2 border border-t-1 border-x-1 py-4 rounded-t-lg w-full flex-row items-center justify-between">
-            <View className="sm:6/12 md:w-8/12 lg:w-full">
-              <Text numberOfLines={1}>
+          style={{gap: 42, bottom}}
+          className="absolute px-4 z-20 left-0 w-full">
+          <View className="bg-gray-50 opacity-80 px-2 border border-t-1 border-x-1 py-4 rounded-lg w-full flex-row items-center justify-between">
+            <View className="sm:w-6/12 md:w-8/12 lg:w-full">
+              <Text numberOfLines={1} className="font-primary font-normal">
                 Type Beat - La feve x Jueve dzjndza dazhkjdzha dzauhdz
               </Text>
             </View>
             <View className="flex-row" style={{gap: 3}}>
-              <Button
-                className="w-7 h-3 rounded-full"
-                variant="ghost"
-                text="dza"
-                onPress={() => {}}
-              />
               <Button
                 className="w-7 h-3 rounded-full"
                 variant="ghost"
@@ -140,11 +187,10 @@ const WriteContainer = () => {
             </View>
           </View>
         </Animated.View>
-      ) : (
-        <></>
       )}
+      <Modal isVisible={canOpenContextualMenu}>
+        <SoundtrackActionSheet onOpenMusicDocument={handleDocumentSelection} />,
+      </Modal>
     </>
   );
 };
-
-export default WriteContainer;

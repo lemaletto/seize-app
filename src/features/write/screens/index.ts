@@ -1,2 +1,2 @@
-export * from './TypeWriterFeaturePresentation';
+export * from './TypeWriterScreen';
 export * from './WriteScreen';

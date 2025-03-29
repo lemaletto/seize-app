@@ -5,7 +5,7 @@ export const FeedScreen = () => {
   return (
     <SafeAreaView className="bg-gray-200 flex-1">
       <Gutter>
-        <Text className="text-3xl">Feed</Text>
+        <Text className="text-xl">Feed</Text>
       </Gutter>
     </SafeAreaView>
   );

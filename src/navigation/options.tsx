@@ -1,18 +1,20 @@
-import {BottomTabNavigationOptions} from '@react-navigation/bottom-tabs';
-import {Header} from './Header';
+import {StackHeaderProps} from '@react-navigation/stack';
+import {Header, Option} from './Header';
 
-const hiddenHeader: BottomTabNavigationOptions = {
-  headerShown: false,
+type NavigationOption = Omit<Partial<StackHeaderProps>, 'options'> & {
+  options?: Option;
 };
 
-const header: BottomTabNavigationOptions = {
-  header: ({navigation, route}) => (
-    <Header navigation={navigation} route={route} />
-  ),
+const navigationOptions = ({options}: NavigationOption) => {
+  return {
+    header: ({navigation, route}: StackHeaderProps) => (
+      <Header navigation={navigation} route={route} options={options} />
+    ),
+  };
 };
 
 const gestureDisabled = {
   gestureEnabled: false,
 };
 
-export {hiddenHeader, header, gestureDisabled};
+export {navigationOptions, gestureDisabled};
