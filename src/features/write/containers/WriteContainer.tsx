@@ -1,5 +1,11 @@
 import React, {useCallback, useEffect, useLayoutEffect, useState} from 'react';
-import {Image, KeyboardAvoidingView, SafeAreaView, View} from 'react-native';
+import {
+  Dimensions,
+  Image,
+  KeyboardAvoidingView,
+  SafeAreaView,
+  View,
+} from 'react-native';
 import DocumentPicker from '@react-native-documents/picker';
 import {
   RouteProp,
@@ -188,9 +194,13 @@ export const WriteContainer = () => {
           </View>
         </Animated.View>
       )}
-      <Modal isVisible={canOpenContextualMenu}>
-        <SoundtrackActionSheet onOpenMusicDocument={handleDocumentSelection} />,
-      </Modal>
+      {/* <Modal
+        isVisible={canOpenContextualMenu}
+        deviceWidth={Dimensions.get('screen').width}
+        deviceHeight={300}
+        style={{margin: 0}}>
+        <SoundtrackActionSheet onOpenMusicDocument={handleDocumentSelection} />
+      </Modal> */}
     </>
   );
 };

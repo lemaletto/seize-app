@@ -1,5 +1,5 @@
 {
-  "extends": "@react-native/typescript-config/tsconfig.json",
+  "extends": "@react-native/typescript-config",
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
@@ -20,8 +20,8 @@
       "@config": ["./src/config"],
       "@config/*": ["./src/config/*"]
     },
-    "types": ["node"]
+    "types": ["node", "jest"]
   },
   "include": ["**/*.ts", "**/*.tsx", "src"],
-  "exclude": ["node_modules", "**/*.spec.ts*", "**/*.test.ts*"]
+  "exclude": ["node_modules", "**/Pods", "**/*.spec.ts*", "**/*.test.ts*"]
 }

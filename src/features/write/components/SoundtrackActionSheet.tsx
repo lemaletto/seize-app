@@ -1,14 +1,13 @@
 import React, {useEffect, useState} from 'react';
 import {Pressable, View} from 'react-native';
-import {ScrollView} from 'react-native-gesture-handler';
-import {Button, Icon, Loader, Skeleton, Text} from '../../../theme/components';
+import {Button, Icon, Loader, Skeleton, Text} from '@theme/components';
 import {
   GetSoundtracksByOffsetQuery,
   GetSoundtracksByOffsetQueryVariables,
 } from '@generated';
 import {useLazyQuery} from '@apollo/client';
 import {useSound} from '@context';
-import {GET_SOUNDTRACKS_BY_OFFSET} from '../../soundtrack/queries';
+import {GET_SOUNDTRACKS_BY_OFFSET} from '@features/soundtrack/queries';
 
 type Props = {
   onOpenMusicDocument: () => void;
@@ -93,51 +92,8 @@ export const SoundtrackActionSheet = ({onOpenMusicDocument}: Props) => {
   };
 
   return (
-    <View className="flex-1">
-      <ScrollView>
-        <View className="flex-1" style={{gap: 12}}>
-          {!loading &&
-            data?.getSoundtracksByOffset.map((soundtrack, index) => (
-              <Pressable
-                onPress={() => listen(soundtrack.url)}
-                className="py-4 px-2 border-b rounded-xl border-white flex-row items-center justify-between"
-                key={index}>
-                <Text>{soundtrack.name}</Text>
-                <View>
-                  {loadingId === soundtrack.url ? (
-                    <Loader />
-                  ) : (
-                    <Icon name="creativity" size={15} />
-                  )}
-                </View>
-              </Pressable>
-            ))}
-          {loading && <Skeleton />}
-          {data?.getSoundtracksByOffset.length === 0 && (
-            <View className="flex-1 items-center">
-              <Text className="text-gray-500 text-[12px]">
-                No soundtracks yet
-              </Text>
-            </View>
-          )}
-          {preventFetch && data?.getSoundtracksByOffset.length !== 0 ? (
-            <View className="items-center">
-              <Text className="text-gray-500 text-[12px]">
-                No more soundtracks
-              </Text>
-            </View>
-          ) : (
-            <Button
-              variant="ghost"
-              text="Get more soundtracks"
-              onPress={more}
-            />
-          )}
-        </View>
-      </ScrollView>
-      <View className="">
-        <Button text="Search in your phone" onPress={onOpenMusicDocument} />
-      </View>
+    <View className="flex-1 bg-white ">
+      <Text>I am the modal content!</Text>
     </View>
   );
 };
